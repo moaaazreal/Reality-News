@@ -1,0 +1,63 @@
+{
+ "last_live_update": "2026-12-05T15:48:44Z",
+ "last_workflow_execution": "2026-12-05T15:48:44Z",
+ "provider_status": {
+  "providers": {
+   "newsapi": {
+    "ok": true,
+    "articles": 29,
+    "error": null,
+    "at": "2026-12-05T15:23:47Z"
+   },
+   "worldnewsapi": {
+    "ok": true,
+    "articles": 50,
+    "error": null,
+    "at": "2026-12-05T15:23:52Z"
+   },
+   "apitube": {
+    "ok": true,
+    "articles": 0,
+    "error": null,
+    "at": "2026-12-05T15:24:08Z"
+   },
+   "newsdata": {
+    "ok": false,
+    "articles": 0,
+    "error": "422 Client Error: UNPROCESSABLE ENTITY for url: https://newsdata.io/api/1/latest?apikey=pub_5ac358d1a9474681a0887b20a5de",
+    "at": "2026-12-05T15:24:09Z"
+   },
+   "freenewsapi": {
+    "ok": true,
+    "articles": 0,
+    "error": null,
+    "at": "2026-12-05T15:24:41Z"
+   },
+   "dawn-rss": {
+    "ok": true,
+    "articles": 28,
+    "error": null,
+    "at": "2026-12-05T15:24:46Z"
+   },
+   "bbc-world-rss": {
+    "ok": true,
+    "articles": 28,
+    "error": null,
+    "at": "2026-12-05T15:24:50Z"
+   },
+   "reuters-tech-rss": {
+    "ok": true,
+    "articles": 102,
+    "error": null,
+    "at": "2026-12-05T15:24:53Z"
+   }
+  }
+ },
+ "records_processed": 137,
+ "published": {
+  "latest": 120,
+  "breaking": 5,
+  "trending": 12
+ },
+ "version": "20261205.1548"
+}

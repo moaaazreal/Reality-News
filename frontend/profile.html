@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile — Reality News</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="profile">
+<header id="site-header"></header>
+
+<main class="wrap">
+  <div class="page-head"><div class="crumb">Reality Auth · Personal</div><h1>👤 My Profile</h1></div>
+
+  <div class="pref-section">
+    <h3 id="prof-name"></h3>
+    <p style="color:var(--text-2);font-size:14.5px"><span id="prof-email"></span> · Joined <span id="prof-joined"></span></p>
+    <p style="margin-top:8px"><span class="badge cat" id="prof-provider"></span></p>
+    <div class="article-actions" style="margin-top:16px">
+      <a class="btn" href="my-library.html">🔖 Saved News</a>
+      <a class="btn" href="my-activity.html">🕘 Reading History</a>
+      <a class="btn" href="my-news.html">📰 My News Feed</a>
+    </div>
+  </div>
+
+  <div class="pref-section" id="prefs">
+    <h3>⚙ Account Preferences</h3>
+    <h4 style="font-size:14px;margin-bottom:10px;color:var(--text-2)">Followed Categories (personalized feed priority)</h4>
+    <div class="cat-checks" id="cat-checks"></div>
+    <h4 style="font-size:14px;margin:18px 0 10px;color:var(--text-2)">Reading preferences</h4>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center">
+      <div class="form-field" style="margin:0;max-width:220px">
+        <label for="font-select">Font size</label>
+        <select id="font-select">
+          <option value="normal">Normal</option>
+          <option value="large">Large</option>
+          <option value="xlarge">Extra Large</option>
+        </select>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:14px;margin-top:18px">
+        <input type="checkbox" id="history-pause" style="accent-color:var(--accent)"> Pause reading history
+      </label>
+    </div>
+    <div class="article-actions" style="margin-top:18px">
+      <button class="btn" id="export-btn">⬇ Export My Data (JSON)</button>
+      <button class="btn" id="clear-history-btn" style="color:var(--breaking);border-color:var(--breaking)">🗑 Clear Reading History</button>
+    </div>
+    <p class="auth-note">These preferences are saved locally in your browser. Per the Privacy Policy, users' private data is never published to public repositories.</p>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/user.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

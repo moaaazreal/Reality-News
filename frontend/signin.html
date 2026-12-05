@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In — Reality Auth</title>
+<meta name="description" content="Sign in with Reality Auth to sync bookmarks, collections and preferences.">
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="signin">
+<header id="site-header"></header>
+
+<main class="wrap">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo">REALITY <span style="color:var(--accent)">AUTH</span></div>
+      <div class="auth-sub">The central account system of Reality News</div>
+
+      <div id="auth-configured" class="notice" style="display:none">
+        ℹ️ <b>Note:</b> Reality Auth SSO is being activated. You can create a local account now and
+        start using bookmarks, collections, history and preferences — all saved in your browser.
+      </div>
+
+      <form id="signin-form">
+        <div class="form-field">
+          <label for="email-input">Email Address</label>
+          <input type="email" id="email-input" placeholder="you@example.com" required autocomplete="email">
+        </div>
+        <button class="btn primary" type="submit" style="width:100%;justify-content:center">Sign In →</button>
+      </form>
+      <div id="auth-note" class="auth-note">
+        Signing in is optional — all public news is readable without an account.
+        Creating an account never places news access behind a paywall. Cross-device
+        sync becomes available once Reality Auth SSO is live.
+      </div>
+      <div style="margin-top:18px;border-top:1px solid var(--border);padding-top:14px">
+        <a class="btn" href="index.html" style="width:100%;justify-content:center">← Continue without an account</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/user.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

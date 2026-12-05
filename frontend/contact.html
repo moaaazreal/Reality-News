@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Reality News</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="static">
+<header id="site-header"></header>
+<main class="wrap"><div class="static-page">
+  <h1>Contact Us</h1>
+  <div class="updated">Reality Corporation</div>
+  <p>Feedback, story tips, corrections and partnership queries — use the form or email.</p>
+  <form id="contact-form" style="max-width:560px;margin-top:20px">
+    <div class="form-field"><label>Name</label><input type="text" id="cf-name" required placeholder="Your name"></div>
+    <div class="form-field"><label>Email</label><input type="email" id="cf-email" required placeholder="you@example.com"></div>
+    <div class="form-field"><label>Subject</label>
+      <select id="cf-subject"><option>Feedback</option><option>Correction Report</option><option>Story Tip</option><option>Advertising</option><option>Other</option></select></div>
+    <div class="form-field"><label>Message</label><textarea id="cf-msg" rows="5" required placeholder="Your message..."></textarea></div>
+    <button class="btn primary" type="submit">Send Message →</button>
+    <p class="auth-note" id="cf-note">Note: this form opens through your email client. Direct submissions will be enabled once the live backend is connected.</p>
+  </form>
+  <script>
+  document.getElementById("contact-form").addEventListener("submit",(e)=>{
+    e.preventDefault();
+    const n=document.getElementById("cf-name").value, m=document.getElementById("cf-msg").value,
+          s=document.getElementById("cf-subject").value, em=document.getElementById("cf-email").value;
+    location.href="mailto:contact@realitynews?subject="+encodeURIComponent("[Reality News] "+s)+"&body="+encodeURIComponent("From: "+n+" <"+em+">\n\n"+m);
+  });
+  </script>
+</div></main>
+<footer id="site-footer"></footer>
+<script src="assets/js/config.js"></script><script src="assets/js/db.js"></script><script src="assets/js/api.js"></script><script src="assets/js/user.js"></script><script src="assets/js/ui.js"></script><script src="assets/js/main.js"></script>
+</body>
+</html>

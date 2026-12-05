@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reality News Archive — Historical Knowledge</title>
+<meta name="description" content="Historical events, timelines, topic encyclopedia, year and decade archives.">
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="archive-index">
+<header id="site-header"></header>
+
+<div class="archive-hero"><div class="wrap">
+  <div class="crumb" style="color:var(--accent);font-weight:800;letter-spacing:2px;font-size:12px;text-transform:uppercase">Reality News · Division 02</div>
+  <h1>REALITY NEWS <span style="color:var(--accent)">ARCHIVE</span></h1>
+  <p>Historical events, timelines, topic research and archived records — explore the past and connect it to current news.</p>
+  <form id="arch-search" style="display:flex;max-width:560px;margin:24px auto 0" action="search.html">
+    <input id="arch-q" type="search" placeholder="Historical events, topics, years..." aria-label="Search archive"
+      style="flex:1;padding:14px 18px;border:2px solid var(--text);border-right:none;border-radius:12px 0 0 12px;background:var(--surface);color:var(--text);font-size:15px;outline:none">
+    <button type="submit" style="background:var(--accent);color:#fff;border:2px solid var(--text);border-left:none;border-radius:0 12px 12px 0;padding:0 24px;font-weight:700">Search</button>
+  </form>
+</div></div>
+
+<main class="wrap">
+  <section class="section"><div class="section-head"><h2>Popular Historical Topics</h2><a class="more" href="topics.html">All Topics →</a></div><div class="topic-grid" id="arch-topics"></div></section>
+  <section class="section"><div class="section-head"><h2>Explore by Year</h2><a class="more" href="years.html">All Years →</a></div><div class="year-grid" id="arch-years"></div></section>
+  <section class="section"><div class="section-head"><h2>Explore by Decade</h2><a class="more" href="years.html">All Decades →</a></div><div class="decade-grid" id="arch-decades"></div></section>
+  <div class="desktop-only" id="arch-ad"></div>
+  <section class="section"><div class="section-head"><h2>Major Historical Events</h2><a class="more" href="events.html">All Events →</a></div><div id="arch-events"></div></section>
+  <section class="section"><div class="section-head"><h2>Historical Timelines</h2><a class="more" href="timelines.html">All Timelines →</a></div>
+    <div class="topic-grid" id="arch-timelines-list">
+      <a class="topic-chip" href="timeline.html?slug=artificial-intelligence">AI Timeline<small>1943 → today</small></a>
+      <a class="topic-chip" href="timeline.html?slug=space-exploration">Space Exploration<small>1957 → today</small></a>
+      <a class="topic-chip" href="timeline.html?slug=internet-history">Internet History<small>1969 → today</small></a>
+      <a class="topic-chip" href="timeline.html?slug=pakistan-history">Pakistan History<small>1947 → today</small></a>
+    </div></section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="../assets/js/config.js"></script><script src="../assets/js/db.js"></script><script src="../assets/js/api.js"></script><script src="../assets/js/user.js"></script><script src="../assets/js/ui.js"></script><script src="../assets/js/archive.js"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{document.getElementById("arch-ad").innerHTML=RN_UI.adSlotHTML("b728","Advertisement")})</script>
+</body>
+</html>

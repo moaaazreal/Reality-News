@@ -1,0 +1,52 @@
+{
+  "categories": [
+    {"id": "world", "name": "World"},
+    {"id": "pakistan", "name": "Pakistan"},
+    {"id": "politics", "name": "Politics"},
+    {"id": "technology", "name": "Technology"},
+    {"id": "ai", "name": "Artificial Intelligence"},
+    {"id": "business", "name": "Business"},
+    {"id": "economy", "name": "Economy"},
+    {"id": "science", "name": "Science"},
+    {"id": "space", "name": "Space"},
+    {"id": "health", "name": "Health"},
+    {"id": "environment", "name": "Environment"},
+    {"id": "sports", "name": "Sports"},
+    {"id": "education", "name": "Education"},
+    {"id": "entertainment", "name": "Entertainment"},
+    {"id": "gaming", "name": "Gaming"},
+    {"id": "security", "name": "Security"}
+  ],
+  "keyword_map": {
+    "ai": ["artificial intelligence", "ai model", "chatgpt", "openai", "gemini", "llm", "machine learning", "groq", "anthropic", "deepseek", "neural network", "claude"],
+    "space": ["nasa", "isro", "spacex", "rocket", "astronaut", "mars", "moon mission", "satellite launch", "space station", "asteroid"],
+    "science": ["scientists", "research", "discovery", "study finds", "physics", "chemistry", "biology", "quantum", "experiment"],
+    "technology": ["smartphone", "iphone", "android", "software", "startup", "chip", "semiconductor", "internet", "app", "gadget", "google", "apple", "microsoft", "meta", "cyber"],
+    "sports": ["cricket", "football", "match", "tournament", "world cup", "olympics", "score", "league", "player", "final", "ipl", "psl", "fifa"],
+    "business": ["company", "ceo", "merger", "acquisition", "market cap", "shares", "ipo", "profit", "brand", "revenue"],
+    "economy": ["inflation", "gdp", "imf", "rupee", "dollar", "interest rate", "trade", "budget", "stock market", "psx", "recession", "tax"],
+    "health": ["health", "virus", "disease", "hospital", "vaccine", "cancer", "who ", "outbreak", "medicine", "patients"],
+    "environment": ["climate", "global warming", "flood", "pollution", "carbon", "emissions", "wildfire", "earthquake", "drought"],
+    "politics": ["election", "parliament", "minister", "government", "senate", "policy", "president", "prime minister", "court ruling", "protest"],
+    "pakistan": ["pakistan", "karachi", "lahore", "islamabad", "punjab", "sindh", "kpk", "balochistan", "peshawar", "quetta"],
+    "security": ["cyberattack", "hacker", "data breach", "malware", "ransomware", "defense", "military", "terror", "attack", "missile"],
+    "education": ["university", "school", "exam", "students", "board result", "admission", "curriculum"],
+    "entertainment": ["film", "movie", "drama", "actor", "actress", "bollywood", "hollywood", "lollywood", "music", "concert", "netflix"],
+    "gaming": ["game", "gaming", "playstation", "xbox", "nintendo", "steam", "esports", "pubg", "console"]
+  },
+  "breaking_rules": {
+    "min_importance": 6,
+    "max_age_hours": 24
+  },
+  "groq": {
+    "model": "openai/gpt-oss-20b",
+    "fallback_model": "openai/gpt-oss-120b",
+    "max_articles_per_run": 25,
+    "temperature": 0.2
+  },
+  "publish_limits": {
+    "latest": 120,
+    "breaking": 15,
+    "trending": 12
+  }
+}

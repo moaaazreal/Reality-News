@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public news + archive data: readable by anyone, writable only by server (service account)
+    match /news_data/{doc} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /archive_data/{doc} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /meta/{doc} {
+      allow read: if true;
+      allow write: if false;
+    }
+    // User private data (future Reality Auth): only the owner
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

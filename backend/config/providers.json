@@ -1,0 +1,59 @@
+{
+  "providers": [
+    {
+      "id": "newsapi",
+      "name": "NewsAPI.org",
+      "enabled": true,
+      "weight": 1,
+      "note": "Free tier: developer plan, attribution required, no commercial republication"
+    },
+    {
+      "id": "worldnewsapi",
+      "name": "World News API",
+      "enabled": true,
+      "weight": 1,
+      "note": "Free tier quota limited"
+    },
+    {
+      "id": "apitube",
+      "name": "APITube",
+      "enabled": true,
+      "weight": 1,
+      "note": "Free tier"
+    },
+    {
+      "id": "newsdata",
+      "name": "NewsData.io",
+      "enabled": true,
+      "weight": 1,
+      "note": "Free tier: 200 credits/day"
+    },
+    {
+      "id": "freenewsapi",
+      "name": "FreeNewsAPI",
+      "enabled": true,
+      "weight": 1,
+      "note": "Free tier"
+    }
+  ],
+  "rss_feeds": [
+    {
+      "id": "dawn-rss",
+      "name": "Dawn News",
+      "url": "https://www.dawn.com/feeds/home",
+      "category_hint": "pakistan"
+    },
+    {
+      "id": "bbc-world-rss",
+      "name": "BBC World",
+      "url": "http://feeds.bbci.co.uk/news/world/rss.xml",
+      "category_hint": "world"
+    },
+    {
+      "id": "reuters-tech-rss",
+      "name": "Reuters Tech",
+      "url": "https://news.google.com/rss/search?q=technology&hl=en-US&gl=US&ceid=US:en",
+      "category_hint": "technology"
+    }
+  ]
+}

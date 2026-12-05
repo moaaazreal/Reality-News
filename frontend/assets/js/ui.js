@@ -1,0 +1,235 @@
+/* Reality News — Shared UI: header, nav, footer, cards, ticker, ads, theme */
+
+const RN_UI = (() => {
+  const C = window.RN_CONFIG;
+
+  /* ---------- helpers ---------- */
+  function esc(s) {
+    if (s == null) return "";
+    return String(s).replace(/[&<>"']/g, (m) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  }
+  function catName(id) {
+    const c = C.CATEGORIES.find((x) => x.id === id);
+    return c ? c.name : (id || "News").replace(/^\w/, (m) => m.toUpperCase());
+  }
+  function timeAgo(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (isNaN(d)) return "";
+    const s = Math.floor((Date.now() - d.getTime()) / 1000);
+    if (s < 60) return "just now";
+    if (s < 3600) return Math.floor(s / 60) + "m ago";
+    if (s < 86400) return Math.floor(s / 3600) + "h ago";
+    if (s < 604800) return Math.floor(s / 86400) + "d ago";
+    return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  }
+  function fmtDate(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (isNaN(d)) return "";
+    return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) +
+      " · " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  }
+  function slugify(s) {
+    return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
+  }
+  function qs(name) {
+    return new URLSearchParams(location.search).get(name);
+  }
+
+  /* ---------- theme (default: light) ---------- */
+  function applyTheme() {
+    const pref = localStorage.getItem("rn_theme");
+    const theme = pref || "light";
+    document.documentElement.setAttribute("data-theme", theme);
+  }
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute("data-theme");
+    const next = cur === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("rn_theme", next);
+  }
+
+  /* ---------- ads ---------- */
+  function adSlotHTML(type, label) {
+    if (!C.ADSTERRA.ENABLED) return "";
+    const map = { native: C.ADSTERRA.NATIVE_BANNER, b728: C.ADSTERRA.BANNER_728x90, b300: C.ADSTERRA.BANNER_160x300, b600: C.ADSTERRA.BANNER_160x600 };
+    if (!map[type]) return "";
+    return '<div class="ad-slot"><div class="ad-label">' + esc(label || "Advertisement") + "</div>" + map[type] + "</div>";
+  }
+  function injectGlobalAds() {
+    if (!C.ADSTERRA.ENABLED) return;
+    const holder = document.createElement("div");
+    holder.innerHTML = C.ADSTERRA.POPUNDER + C.ADSTERRA.SOCIAL_BAR;
+    document.body.appendChild(holder);
+  }
+
+  /* ---------- header / footer ---------- */
+  const NAV = [
+    ["index.html", "Home"], ["latest.html", "Latest"], ["breaking.html", "Breaking"],
+    ["category.html?cat=world", "World"], ["category.html?cat=pakistan", "Pakistan"],
+    ["category.html?cat=technology", "Tech"], ["category.html?cat=ai", "AI"],
+    ["category.html?cat=business", "Business"], ["category.html?cat=science", "Science"],
+    ["category.html?cat=sports", "Sports"], ["trending.html", "Trending"],
+    ["archive/index.html", "Archive"], ["search.html", "Search"]
+  ];
+
+  function isActive(href) {
+    const path = location.pathname.split("/").pop() || "index.html";
+    const [file, q] = href.split("?");
+    if (file !== path) return false;
+    if (!q) return true;
+    return location.search.includes(q.split("=")[1]);
+  }
+
+  function renderHeader() {
+    const el = document.getElementById("site-header");
+    if (!el) return;
+    const cat = C.CATEGORIES;
+    el.innerHTML =
+      '<div class="header-top"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;">' +
+        '<a class="logo" href="index.html">REALITY <span>NEWS</span><small>' + esc(C.TAGLINE) + "</small></a>" +
+        '<div class="header-actions">' +
+          '<button class="icon-btn" id="theme-toggle" title="Dark / Light mode" aria-label="Toggle theme">◐</button>' +
+          '<div class="user-menu-wrap" id="user-menu-wrap"></div>' +
+        "</div></div></div>" +
+      '<nav class="main-nav"><div class="wrap"><ul>' +
+        NAV.map(([href, label]) => '<li><a href="' + href + '" class="' + (isActive(href) ? "active" : "") + '">' + esc(label) + "</a></li>").join("") +
+      "</ul></div></nav>";
+
+    document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
+    if (window.RN_USER) window.RN_USER.renderUserMenu(document.getElementById("user-menu-wrap"));
+  }
+
+  function renderFooter() {
+    const el = document.getElementById("site-footer");
+    if (!el) return;
+    const year = new Date().getFullYear();
+    el.innerHTML =
+      '<div class="wrap"><div class="footer-grid">' +
+        '<div class="footer-col"><a class="logo" href="index.html" style="font-size:24px">REALITY <span>NEWS</span></a>' +
+          '<p class="footer-about">An independent digital news platform. Latest international and Pakistani news, breaking developments, and a historical archive of events, topics and timelines.</p></div>' +
+        '<div class="footer-col"><h4>Live News</h4><ul>' +
+          cat.slice(0, 6).map((c) => '<li><a href="category.html?cat=' + c.id + '">' + esc(c.name) + "</a></li>").join("") +
+        "</ul></div>" +
+        '<div class="footer-col"><h4>Archive</h4><ul>' +
+          '<li><a href="archive/index.html">Archive Home</a></li><li><a href="archive/search.html">Historical Search</a></li>' +
+          '<li><a href="archive/topics.html">Topic Encyclopedia</a></li><li><a href="archive/years.html">Years & Decades</a></li>' +
+          '<li><a href="archive/timelines.html">Timelines</a></li><li><a href="archive/events.html">Historical Events</a></li>' +
+        "</ul></div>" +
+        '<div class="footer-col"><h4>Reality</h4><ul>' +
+          '<li><a href="about.html">About Us</a></li><li><a href="editorial-policy.html">Editorial Policy</a></li>' +
+          '<li><a href="corrections.html">Corrections</a></li><li><a href="advertising.html">Advertising</a></li>' +
+          '<li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li>' +
+          '<li><a href="contact.html">Contact</a></li>' +
+        "</ul></div>" +
+      "</div>" +
+      '<div class="footer-bottom"><span>© ' + year + " Reality Corporation · Reality News</span>" +
+      '<span>AI-assisted summaries are labelled. Always read the original publisher report.</span></div></div>';
+  }
+
+  /* ---------- breaking ticker ---------- */
+  function renderTicker(articles) {
+    const bar = document.getElementById("breaking-ticker");
+    if (!bar) return;
+    const items = (articles || []).slice(0, 12);
+    if (!items.length) { bar.style.display = "none"; return; }
+    const links = items.map((a) =>
+      '<a href="article.html?id=' + encodeURIComponent(a.id || a.slug) + '">' + esc(a.title) + "</a>").join("");
+    bar.innerHTML =
+      '<div class="ticker-label">Breaking</div>' +
+      '<div class="ticker-track"><div class="ticker-inner">' + links + links + "</div></div>";
+    bar.style.display = "flex";
+  }
+
+  /* ---------- cards ---------- */
+  function imageHTML(a, cls) {
+    if (a.image && a.image.startsWith("http")) {
+      return '<img class="' + cls + '" loading="lazy" src="' + esc(a.image) + '" alt="' + esc(a.title) +
+        '" onerror="this.outerHTML=\'<div class=&quot;card-img-placeholder&quot;>' + esc(catName(a.category).slice(0, 2).toUpperCase()) + '</div>\'">';
+    }
+    return '<div class="card-img-placeholder">' + esc(catName(a.category).slice(0, 2).toUpperCase()) + "</div>";
+  }
+
+  function cardHTML(a, opts = {}) {
+    const id = encodeURIComponent(a.id || a.slug);
+    const badges = [];
+    if (a.breaking) badges.push('<span class="badge breaking">Breaking</span>');
+    badges.push('<span class="badge cat">' + esc(catName(a.category)) + "</span>");
+    if (a.ai_processed) badges.push('<span class="badge ai" title="AI-assisted summary">AI Summary</span>');
+    return (
+      '<article class="card">' +
+      '<a href="article.html?id=' + id + '">' + imageHTML(a, "card-img") + "</a>" +
+      '<div class="card-body">' +
+        '<div class="card-meta">' + badges.join("") + "<span>" + esc(a.source || "") + "</span><span>" + timeAgo(a.published_at) + "</span></div>" +
+        '<h3 class="card-title"><a href="article.html?id=' + id + '">' + esc(a.title) + "</a></h3>" +
+        (opts.noSummary ? "" : '<p class="card-summary">' + esc(a.summary || "") + "</p>") +
+        '<div class="card-actions">' +
+          '<a class="chip-btn" href="article.html?id=' + id + '">Read More →</a>' +
+          '<button class="chip-btn bm-btn" data-id="' + id + '" data-title="' + esc(a.title) + '">🔖 Bookmark</button>' +
+          '<button class="chip-btn sh-btn" data-id="' + id + '">↗ Share</button>' +
+        "</div>" +
+      "</div></article>"
+    );
+  }
+
+  function rowHTML(a) {
+    const id = encodeURIComponent(a.id || a.slug);
+    return (
+      '<article class="row-item">' +
+      '<a href="article.html?id=' + id + '">' + imageHTML(a, "card-img") + "</a>" +
+      '<div class="card-body">' +
+        '<div class="card-meta">' +
+          '<span class="badge cat">' + esc(catName(a.category)) + "</span>" +
+          (a.ai_processed ? '<span class="badge ai">AI Summary</span>' : "") +
+          "<span>" + esc(a.source || "") + "</span><span>" + fmtDate(a.published_at) + "</span></div>" +
+        '<h3 class="card-title"><a href="article.html?id=' + id + '">' + esc(a.title) + "</a></h3>" +
+        '<p class="card-summary">' + esc(a.summary || "") + "</p>" +
+        '<div class="card-actions"><a class="chip-btn" href="article.html?id=' + id + '">Read More →</a>' +
+        '<button class="chip-btn bm-btn" data-id="' + id + '" data-title="' + esc(a.title) + '">🔖 Bookmark</button></div>' +
+      "</div></article>"
+    );
+  }
+
+  /* Global delegation for bookmark / share buttons */
+  function bindCardActions(root) {
+    (root || document).addEventListener("click", (e) => {
+      const bm = e.target.closest(".bm-btn");
+      const sh = e.target.closest(".sh-btn");
+      if (bm) {
+        e.preventDefault();
+        window.RN_USER.toggleBookmark({ id: bm.dataset.id, title: bm.dataset.title || "" });
+        bm.classList.toggle("active", window.RN_USER.isBookmarked(bm.dataset.id));
+      }
+      if (sh) {
+        e.preventDefault();
+        const url = location.origin + location.pathname.replace(/[^/]*$/, "") + "article.html?id=" + sh.dataset.id;
+        if (navigator.share) navigator.share({ title: document.title, url }).catch(() => {});
+        else { navigator.clipboard.writeText(url).then(() => alert("Link copied: " + url)); }
+      }
+    });
+  }
+
+  function renderSkeletons(el, n, cls) {
+    let h = "";
+    for (let i = 0; i < (n || 6); i++) h += '<div class="skel ' + (cls || "skel-card") + '"></div>';
+    el.innerHTML = '<div class="grid ' + (cls === "skel-row" ? "" : "grid-4") + '">' + h + "</div>";
+  }
+
+  function init() {
+    applyTheme();
+    renderHeader();
+    renderFooter();
+    injectGlobalAds();
+    bindCardActions(document);
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js").catch(() => {});
+    }
+  }
+
+  return { esc, catName, timeAgo, fmtDate, slugify, qs, cardHTML, rowHTML, imageHTML,
+           renderTicker, adSlotHTML, renderSkeletons, init, toggleTheme, applyTheme };
+})();
+window.RN_UI = RN_UI;
+document.addEventListener("DOMContentLoaded", () => RN_UI.init());

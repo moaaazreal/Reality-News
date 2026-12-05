@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reality News — Live News. Historical Knowledge.</title>
+<meta name="description" content="Reality News — independent digital news platform. Latest international and Pakistani news, breaking developments, trending stories and a historical archive.">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+<header id="site-header"></header>
+<div class="ticker-bar" id="breaking-ticker" style="display:none"></div>
+
+<main class="wrap">
+  <div id="home-loading" class="loading-state">
+    <div class="spinner"></div>
+    <div class="state-title">Loading News for the First Time...</div>
+    <div class="state-sub">Fetching initial news data</div>
+  </div>
+  <div id="home-status" class="result-count" style="text-align:center;margin:10px 0"></div>
+  <div id="home-content"></div>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/user.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+"""Reality News — Backblaze B2 image storage
+Uploads article images, returns public-loadable URLs with download authorization
+(bucket is private; token refreshed each pipeline run, valid up to 7 days)."""
+
+import base64
+import hashlib
+import json
+import os
+import time
+
+import requests
+
+TOKEN_CACHE = os.path.join(os.path.dirname(__file__), "..", "..", "data", "b2_token.json")
+
+
+class B2Client:
+    def __init__(self):
+        self.key_id = os.environ.get("B2_KEY_ID", "")
+        self.app_key = os.environ.get("B2_APP_KEY", "")
+        self.bucket_name = os.environ.get("B2_BUCKET_NAME", "RealityNews")
+        self.bucket_id = os.environ.get("B2_BUCKET_ID", "")
+        self.auth = None
+        self.available = bool(self.key_id and self.app_key)
+
+    def _authorize(self):
+        r = requests.get("https://api.backblazeb2.com/b2api/v3/b2_authorize_account",
+                         auth=(self.key_id, self.app_key), timeout=30)
+        r.raise_for_status()
+        d = r.json()
+        info = d["apiInfo"]["storageApi"]
+        self.auth = {
+            "token": d["authorizationToken"],
+            "api_url": info["apiUrl"].rstrip("/"),
+            "download_url": info["downloadUrl"].rstrip("/"),
+            "account_id": d["accountId"],
+        }
+        if not self.bucket_id:
+            r = requests.get(self.auth["api_url"] + "/b2api/v3/b2_list_buckets",
+                             params={"accountId": self.auth["account_id"]},
+                             headers={"Authorization": self.auth["token"]}, timeout=30)
+            for b in r.json().get("buckets", []):
+                if b["bucketName"] == self.bucket_name:
+                    self.bucket_id = b["bucketId"]
+                    break
+
+    def _token_cached(self):
+        """Download-authorization token valid <=7 days; reuse if fresh."""
+        if os.path.exists(TOKEN_CACHE):
+            try:
+                with open(TOKEN_CACHE, "r", encoding="utf-8") as f:
+                    d = json.load(f)
+                if d.get("expires_at", 0) > time.time() + 3600:
+                    return d
+            except Exception:
+                pass
+        return None
+
+    def _save_token(self, tok):
+        os.makedirs(os.path.dirname(TOKEN_CACHE), exist_ok=True)
+        with open(TOKEN_CACHE, "w", encoding="utf-8") as f:
+            json.dump(tok, f)
+
+    def download_authorization(self):
+        """b2_get_download_authorization for the whole bucket, 7-day validity."""
+        if not self.available:
+            return None
+        cached = self._token_cached()
+        if cached:
+            return cached
+        if not self.auth:
+            self._authorize()
+        r = requests.post(self.auth["api_url"] + "/b2api/v3/b2_get_download_authorization",
+                          headers={"Authorization": self.auth["token"]},
+                          json={
+                              "bucketId": self.bucket_id,
+                              "fileNamePrefix": "",
+                              "validDurationInSeconds": 604800,  # 7 days max
+                          }, timeout=30)
+        if not r.ok:
+            return None
+        tok = {
+            "token": r.json()["authorizationToken"],
+            "download_url": self.auth["download_url"],
+            "bucket": self.bucket_name,
+            "expires_at": time.time() + 604800 - 3600,
+        }
+        self._save_token(tok)
+        return tok
+
+    def upload_image(self, image_bytes, ext="jpg", content_type="image/jpeg"):
+        """Upload to bucket; returns {url, key} or None."""
+        if not self.available:
+            return None
+        try:
+            if not self.auth:
+                self._authorize()
+            # get upload URL
+            r = requests.post(self.auth["api_url"] + "/b2api/v3/b2_get_upload_url",
+                              headers={"Authorization": self.auth["token"]},
+                              json={"bucketId": self.bucket_id}, timeout=30)
+            up = r.json()
+            key = f"news-images/{hashlib.sha1(image_bytes).hexdigest()}.{ext}"
+            r = requests.post(up["uploadUrl"],
+                              headers={
+                                  "Authorization": up["authorizationToken"],
+                                  "X-Bz-File-Name": key.replace("/", "%2F").replace("%2F", "/"),
+                                  "Content-Type": content_type,
+                                  "X-Bz-Content-Sha1": hashlib.sha1(image_bytes).hexdigest(),
+                              }, data=image_bytes, timeout=60)
+            r.raise_for_status()
+            return {"key": key}
+        except Exception:
+            return None
+
+    def image_url(self, key, auth_tok):
+        if not key or not auth_tok:
+            return None
+        return f"{auth_tok['download_url']}/file/{auth_tok['bucket']}/{key}?Authorization={auth_tok['token']}"

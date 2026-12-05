@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Category — Reality News</title>
+<meta name="description" content="Browse news by category.">
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="category">
+<header id="site-header"></header>
+<div class="ticker-bar" id="breaking-ticker" style="display:none"></div>
+
+<main class="wrap">
+  <div class="layout-2col">
+    <div>
+      <div class="page-head"><div class="crumb">Reality News Live · Category</div><h1 id="cat-name">Category</h1><p id="cat-count" class="result-count" style="margin-top:8px"></p></div>
+      <div id="page-loading" class="loading-state"><div class="spinner"></div><div class="state-title">Loading News...</div></div>
+      <div id="page-status" class="result-count"></div>
+      <div id="cat-list"></div>
+    </div>
+    <aside class="sidebar-ads"><div id="side-ad-slot"></div></aside>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/user.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/main.js"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{document.getElementById("side-ad-slot").innerHTML=RN_UI.adSlotHTML("b600","Advertisement")})</script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+/* Reality News — Page renderer dispatcher
+   Each page declares <body data-page="...">; only that page renders here. */
+
+document.addEventListener("DOMContentLoaded", () => {
+  const page = document.body.dataset.page;
+  if (!page) return;
+
+  const $ = (id) => document.getElementById(id);
+  const U = RN_UI, A = RN_API;
+
+  /* ============ HOME ============ */
+  if (page === "home") {
+    const loadingEl = $("home-loading");
+    const mainEl = $("home-content");
+
+    /* Breaking ticker: cached-first, background update */
+    (async () => {
+      const cached = await RN_DB.get("breaking_news", "current");
+      if (cached) U.renderTicker(cached.value.articles);
+      try {
+        const data = await A.load("news/breaking.json");
+        await RN_DB.put("breaking_news", "current", data);
+        U.renderTicker(data.articles);
+      } catch (e) { if (!cached) $("breaking-ticker").style.display = "none"; }
+    })();
+
+    /* Main content: smart loading */
+    A.smartLoad("live_news", "news/latest.json", (data, meta) => {
+      const arts = RN_USER.personalize(data.articles || []);
+      if (!arts.length) {
+        mainEl.innerHTML = '<div class="empty-state"><div class="icon">📰</div><h3>No news available yet</h3><p>The news pipeline is running — please refresh in a few minutes.</p></div>';
+        return;
+      }
+      const by = (c) => arts.filter((a) => a.category === c);
+      const cat = (id) => U.catName(id);
+      const grid = (arr, n, cls) =>
+        '<div class="grid ' + (cls || "grid-4") + '">' + arr.slice(0, n).map((a) => U.cardHTML(a)).join("") + "</div>";
+
+      const featured = arts[0];
+      let h = "";
+
+      /* 4. Main featured story */
+      h += '<section class="section"><div class="featured">' +
+        '<a href="article.html?id=' + encodeURIComponent(featured.id) + '">' + U.imageHTML(featured, "featured-img") + "</a>" +
+        '<div class="featured-body"><div class="card-meta">' +
+        (featured.breaking ? '<span class="badge breaking">Breaking</span>' : "") +
+        '<span class="badge cat">' + U.esc(cat(featured.category)) + "</span><span>" + U.esc(featured.source) + "</span><span>" + U.timeAgo(featured.published_at) + "</span></div>" +
+        '<h2><a href="article.html?id=' + encodeURIComponent(featured.id) + '">' + U.esc(featured.title) + "</a></h2>" +
+        '<p class="lead">' + U.esc(featured.summary || "") + "</p>" +
+        '<a class="btn primary" href="article.html?id=' + encodeURIComponent(featured.id) + '">Read Full Story →</a>' +
+        "</div></div></section>";
+
+      /* Top stories banner ad */
+      h += '<div class="desktop-only">' + U.adSlotHTML("b728", "Advertisement") + "</div>";
+
+      /* 5. Top Stories (importance score) */
+      const top = [...arts].sort((a, b) => (b.importance || 0) - (a.importance || 0)).slice(1, 9);
+      h += '<section class="section"><div class="section-head"><h2>Top Stories</h2><a class="more" href="latest.html">All Latest →</a></div>' + grid(top, 8) + "</section>";
+
+      /* 6. Latest News */
+      h += '<section class="section"><div class="section-head"><h2>Latest News</h2><a class="more" href="latest.html">View All →</a></div>' +
+        '<div class="row-list">' + arts.slice(1, 7).map(U.rowHTML).join("") + "</div></section>";
+
+      /* Native banner ad */
+      h += '<div class="ad-native">' + U.adSlotHTML("native", "Sponsored") + "</div>";
+
+      /* 7. World / 8. Pakistan / 9. Tech+AI / 10. Business+Economy / 11. Science+Space / 12. Sports */
+      const section = (title, arr, id, cls) => arr.length ?
+        '<section class="section" id="' + id + '"><div class="section-head"><h2>' + title + '</h2><a class="more" href="category.html?cat=' + (arr[0].category) + '">More →</a></div>' + grid(arr, 4, cls) + "</section>" : "";
+      h += section("World News", by("world"), "sec-world");
+      h += section("Pakistan News", by("pakistan"), "sec-pakistan");
+      h += section("Technology & AI", [...by("technology"), ...by("ai")].sort((a, b) => new Date(b.published_at) - new Date(a.published_at)), "sec-tech");
+      h += section("Business & Economy", [...by("business"), ...by("economy")], "sec-business");
+      h += section("Science & Space", [...by("science"), ...by("space")], "sec-science");
+      h += section("Sports", by("sports"), "sec-sports");
+
+      /* 13. Trending */
+      (async () => {
+        try {
+          const t = await A.load("news/trending.json");
+          await RN_DB.put("trending_news", "current", t);
+          if (t.articles && t.articles.length) {
+            document.getElementById("sec-trending").innerHTML =
+              '<div class="section-head"><h2>Trending Stories</h2><a class="more" href="trending.html">All Trending →</a></div>' +
+              '<div class="grid grid-4">' + t.articles.slice(0, 4).map((a) => U.cardHTML(a)).join("") + "</div>";
+          }
+        } catch (e) { document.getElementById("sec-trending").innerHTML = ""; }
+      })();
+      h += '<section class="section" id="sec-trending"></section>';
+
+      /* 14. Historical Discovery of the Day */
+      (async () => {
+        try {
+          const idx = await A.load("archive/index.json");
+          const events = idx.events || [];
+          if (events.length) {
+            const dayPick = events[new Date().getDate() % events.length];
+            document.getElementById("sec-discovery").innerHTML =
+              '<div class="section-head"><h2>Historical Discovery of the Day</h2><a class="more" href="archive/index.html">Archive →</a></div>' +
+              '<div class="context-box"><h3>🗂 ' + U.esc(dayPick.title) + "</h3>" +
+              '<div class="card-meta"><span class="badge cat">' + U.esc(dayPick.date || "Historical Event") + "</span></div>" +
+              "<p style='color:var(--text-2);font-size:14.5px;margin-top:10px'>" + U.esc(dayPick.description || "") + "</p>" +
+              '<a class="btn" style="margin-top:12px" href="archive/event.html?slug=' + encodeURIComponent(dayPick.slug) + '">Explore this Event →</a></div>';
+          }
+        } catch (e) { document.getElementById("sec-discovery").innerHTML = ""; }
+      })();
+      h += '<section class="section" id="sec-discovery"></section>';
+
+      mainEl.innerHTML = h;
+    }, { loadingEl, statusEl: $("home-status"), validate: (d) => Array.isArray(d.articles) });
+  }
+
+  /* ============ LATEST ============ */
+  else if (page === "latest") {
+    const PAGE = 12; let shown = PAGE; let all = [];
+    A.smartLoad("live_news", "news/latest.json", (data) => {
+      all = data.articles || [];
+      $("result-count").textContent = all.length + " articles";
+      const render = () => {
+        $("latest-list").innerHTML =
+          '<div class="row-list">' + all.slice(0, shown).map(U.rowHTML).join("") + "</div>";
+        $("load-more").style.display = shown < all.length ? "" : "none";
+      };
+      render();
+      $("load-more").addEventListener("click", () => { shown += PAGE; render(); });
+    }, { loadingEl: $("page-loading"), statusEl: $("page-status") });
+  }
+
+  /* ============ BREAKING ============ */
+  else if (page === "breaking") {
+    A.smartLoad("breaking_news", "news/breaking.json", (data) => {
+      const arts = data.articles || [];
+      $("result-count").textContent = arts.length + " breaking stories";
+      $("latest-list").innerHTML = arts.length ?
+        '<div class="row-list">' + arts.map(U.rowHTML).join("") :
+        '<div class="empty-state"><div class="icon">✅</div><h3>No breaking news right now</h3><p>Breaking News is reserved for major events only — regular news appears on the Latest page.</p></div>';
+      if (arts.length) $("latest-list").innerHTML += "</div>";
+    }, { loadingEl: $("page-loading"), statusEl: $("page-status") });
+  }
+
+  /* ============ TRENDING ============ */
+  else if (page === "trending") {
+    A.smartLoad("trending_news", "news/trending.json", (data) => {
+      const arts = data.articles || [];
+      $("result-count").textContent = arts.length + " trending stories";
+      $("latest-list").innerHTML =
+        '<div class="grid grid-4">' + (arts.map((a) => U.cardHTML(a)).join("") || "") + "</div>";
+    }, { loadingEl: $("page-loading"), statusEl: $("page-status") });
+  }
+
+  /* ============ CATEGORY ============ */
+  else if (page === "category") {
+    const cat = U.qs("cat") || "world";
+    const name = U.catName(cat);
+    $("cat-name").textContent = name;
+    document.title = name + " — Reality News";
+    A.smartLoad("live_news", "news/latest.json", (data) => {
+      const arts = RN_USER.personalize((data.articles || []).filter((a) => a.category === cat));
+      if (!arts.length) {
+        $("cat-list").innerHTML = '<div class="empty-state"><div class="icon">📭</div><h3>No ' + U.esc(name) + ' news right now</h3><p>No stories are available in this category at the moment.</p></div>';
+        return;
+      }
+      $("cat-count").textContent = arts.length + " articles";
+      $("cat-list").innerHTML =
+        '<div class="row-list">' + arts.map(U.rowHTML).join("") + "</div>";
+    }, { loadingEl: $("page-loading"), statusEl: $("page-status") });
+  }
+
+  /* ============ ARTICLE ============ */
+  else if (page === "article") {
+    const id = U.qs("id") || U.qs("slug");
+    (async () => {
+      /* cache-first: try article_details, else find in live data */
+      let art = null;
+      const cachedDetail = await RN_DB.get("article_details", "art_" + id);
+      if (cachedDetail) art = cachedDetail.value;
+      if (!art) {
+        for (const [store, path] of [["live_news", "news/latest.json"], ["breaking_news", "news/breaking.json"], ["trending_news", "news/trending.json"]]) {
+          try {
+            const d = await A.load(path);
+            art = (d.articles || []).find((x) => (x.id || x.slug) === id);
+            if (art) { await RN_DB.put("article_details", "art_" + id, art); break; }
+          } catch (e) {}
+        }
+      }
+      if (!art) {
+        $("article-content").innerHTML = '<div class="err-hero"><h1>404</h1><p>Story not found — it may have been archived.</p><a class="btn primary" href="index.html">← Back to Home</a></div>';
+        return;
+      }
+      await RN_USER.recordView(art);
+      document.title = art.title + " — Reality News";
+
+      const related = (await RN_DB.get("live_news", "current"))?.value?.articles
+        ?.filter((x) => x.id !== art.id && (x.category === art.category || (art.event && x.event === art.event)))
+        .slice(0, 4) || [];
+
+      $("article-content").innerHTML =
+        '<article class="article-wrap">' +
+        '<div class="article-head"><div class="crumb"><a href="category.html?cat=' + U.esc(art.category) + '">' + U.esc(U.catName(art.category)) + "</a></div>" +
+        "<h1>" + U.esc(art.title) + "</h1>" +
+        '<div class="article-meta"><span>' + U.esc(art.source || "Unknown source") + "</span><span>" + U.fmtDate(art.published_at) + "</span>" +
+        (art.ai_processed ? '<span class="badge ai">AI-assisted summary</span>' : "") +
+        (art.breaking ? '<span class="badge breaking">Breaking</span>' : "") + "</div></div>" +
+        (art.image ? '<div class="article-img-wrap"><img src="' + U.esc(art.image) + '" alt="' + U.esc(art.title) + '" onerror="this.parentElement.style.display=\'none\'">' +
+          (art.image_attribution ? '<div class="img-attribution">Image: ' + U.esc(art.image_attribution) + "</div>" : "") + "</div>" : "") +
+        (art.summary ? '<div class="article-summary"><span class="ai-label">AI Summary</span>' + U.esc(art.summary) + "</div>" : "") +
+        '<div class="article-actions">' +
+          '<button class="btn primary bm-btn" data-id="' + U.esc(art.id) + '" data-title="' + U.esc(art.title) + '">🔖 Bookmark</button>' +
+          '<button class="btn" id="share-btn">↗ Share</button>' +
+          '<a class="btn" href="' + U.esc(art.url || "#") + '" target="_blank" rel="noopener">📰 Read Original Report ↗</a>' +
+          '<a class="btn" href="corrections.html">⚠ Report Correction</a>' +
+        "</div>" +
+        '<div class="article-note">ℹ️ Reality News does not copy the publisher\'s full article. Headline, metadata and a short summary are shown per the provider\'s permitted usage — read the complete report at the original publisher via the link.</div>' +
+        (art.event ? '<div class="context-box"><h3>🗂 Related Historical Context</h3><p style="color:var(--text-2)">' + U.esc(art.event) + '</p><ul>' +
+          '<li><a href="archive/search.html?q=' + encodeURIComponent(art.event) + '">Search this event in Reality News Archive →</a></li>' +
+          '<li><a href="archive/index.html">Explore historical topics and timelines →</a></li></ul></div>' : "") +
+        (related.length ? '<section class="section"><div class="section-head"><h2>Related Stories</h2></div><div class="related-grid">' +
+          related.map((a) => U.cardHTML(a, { noSummary: true })).join("") + "</div></section>" : "") +
+        "</article>" +
+        '<div class="layout-2col" style="margin-top:10px"><div></div><aside class="sidebar-ads">' + U.adSlotHTML("b600", "Advertisement") + "</aside></div>";
+
+      document.getElementById("share-btn").addEventListener("click", () => {
+        const url = location.href;
+        if (navigator.share) navigator.share({ title: art.title, url }).catch(() => {});
+        else navigator.clipboard.writeText(url).then(() => alert("Link copied!"));
+      });
+      /* sidebar mobile banner */
+      $("article-content").insertAdjacentHTML("beforeend", '<div class="mobile-only" style="margin-top:20px">' + U.adSlotHTML("b300", "Advertisement") + "</div>");
+    })();
+  }
+
+  /* ============ SEARCH (live) ============ */
+  else if (page === "search") {
+    const form = $("search-form"), input = $("search-input");
+    const doSearch = async () => {
+      const q = (input.value || U.qs("q") || "").trim().toLowerCase();
+      if (!q) return;
+      input.value = q;
+      $("results").innerHTML = '<div class="loading-state"><div class="spinner"></div><div class="state-title">Searching...</div></div>';
+      let arts = [], events = [];
+      try {
+        const d = await A.load("news/latest.json");
+        await RN_DB.put("live_news", "current", d);
+        arts = d.articles || [];
+      } catch (e) {
+        const c = await RN_DB.get("live_news", "current"); arts = c ? c.value.articles || [] : [];
+      }
+      try { const idx = await A.load("archive/index.json"); events = idx.events || []; } catch (e) {}
+      const sort = $("sort-select").value;
+      const catF = $("cat-filter").value;
+      let hits = arts.filter((a) =>
+        (a.title + " " + (a.summary || "") + " " + (a.source || "")).toLowerCase().includes(q));
+      if (catF) hits = hits.filter((a) => a.category === catF);
+      hits.sort((a, b) => sort === "oldest" ? new Date(a.published_at) - new Date(b.published_at) : new Date(b.published_at) - new Date(a.published_at));
+      const evHits = events.filter((e) => (e.title + " " + (e.description || "")).toLowerCase().includes(q)).slice(0, 5);
+      $("result-count").textContent = hits.length + " live results" + (evHits.length ? " · " + evHits.length + " archive events" : "");
+      let h = "";
+      if (evHits.length) {
+        h += '<section class="section"><div class="section-head"><h2>Archive Events</h2></div>' +
+          '<div class="context-box"><ul>' + evHits.map((e) =>
+            '<li><a href="archive/event.html?slug=' + encodeURIComponent(e.slug) + '">' + U.esc(e.title) + "</a> — " + U.esc(e.date || "") + "</li>").join("") + "</ul></div></section>";
+      }
+      h += '<section class="section"><div class="section-head"><h2>Live News Results</h2></div>' +
+        (hits.length ? '<div class="row-list">' + hits.map(U.rowHTML).join("") + "</div>"
+          : '<div class="empty-state"><div class="icon">🔍</div><h3>No results for "' + U.esc(q) + '"</h3><p>Try different keywords or use the <a href="archive/search.html" style="color:var(--accent)">Archive Search</a>.</p></div>') + "</section>";
+      $("results").innerHTML = h;
+    };
+    form.addEventListener("submit", (e) => { e.preventDefault(); doSearch(); });
+    $("sort-select").addEventListener("change", doSearch);
+    $("cat-filter").addEventListener("change", doSearch);
+    if (U.qs("q")) { input.value = U.qs("q"); doSearch(); }
+  }
+
+  /* ============ MY NEWS ============ */
+  else if (page === "my-news") {
+    const followed = RN_USER.followedCategories();
+    A.smartLoad("live_news", "news/latest.json", (data) => {
+      const arts = data.articles || [];
+      const feed = followed.length ? arts.filter((a) => followed.includes(a.category)) : arts;
+      $("my-feed").innerHTML = feed.length ?
+        '<div class="row-list">' + feed.map(U.rowHTML).join("") + "</div>"
+        : '<div class="empty-state"><div class="icon">📰</div><h3>No news in your followed categories</h3><p><a href="profile.html#prefs" style="color:var(--accent)">Follow categories in Preferences →</a></p></div>';
+    }, { loadingEl: $("page-loading"), statusEl: $("page-status") });
+    const fc = $("followed-info");
+    fc.textContent = followed.length ? "Following: " + followed.map(U.catName).join(", ") : "No categories followed — showing the default feed. Customize in Preferences.";
+  }
+
+  /* ============ MY LIBRARY ============ */
+  else if (page === "my-library") {
+    (async () => {
+      const bms = (await RN_USER.getBookmarks()).map((r) => r.value).sort((a, b) => b.saved_at - a.saved_at);
+      $("library-list").innerHTML = bms.length ?
+        '<div class="grid grid-4">' + bms.map((a) => U.cardHTML(a)).join("") + "</div>"
+        : '<div class="empty-state"><div class="icon">🔖</div><h3>No saved articles yet</h3><p>News cards par Bookmark button dabain — saved articles yahan milenge.</p></div>';
+    })();
+  }
+
+  /* ============ MY ACTIVITY ============ */
+  else if (page === "my-activity") {
+    (async () => {
+      const hist = (await RN_USER.getHistory()).map((r) => r.value);
+      $("history-list").innerHTML = hist.length ?
+        '<div class="row-list">' + hist.map((a) =>
+          '<div class="row-item"><a href="article.html?id=' + encodeURIComponent(a.id) + '">' + U.imageHTML(a, "card-img") + "</a>" +
+          '<div class="card-body"><div class="card-meta"><span class="badge cat">' + U.esc(U.catName(a.category)) + "</span><span>Viewed " + U.timeAgo(new Date(a.viewed_at).toISOString()) + "</span></div>" +
+          '<h3 class="card-title"><a href="article.html?id=' + encodeURIComponent(a.id) + '">' + U.esc(a.title) + "</a></h3></div></div>").join("") + "</div>"
+        : '<div class="empty-state"><div class="icon">🕘</div><h3>No reading history yet</h3><p>Articles parhein — recently viewed yahan aayenge.</p></div>';
+    })();
+  }
+
+  /* ============ PROFILE ============ */
+  else if (page === "profile") {
+    const s = RN_USER.getSession();
+    if (!s) { location.href = "signin.html"; return; }
+    $("prof-name").textContent = s.name;
+    $("prof-email").textContent = s.email;
+    $("prof-provider").textContent = s.provider === "local-beta" ? "Reality Auth (Local Account)" : "Reality Auth";
+    $("prof-joined").textContent = new Date(s.joined).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+    /* preferences */
+    const prefs = RN_USER.getPrefs();
+    const checks = $("cat-checks");
+    checks.innerHTML = C.CATEGORIES.map((c) => {
+      const on = (prefs.categories || []).includes(c.id);
+      return '<label><input type="checkbox" value="' + c.id + '"' + (on ? " checked" : "") + "> " + U.esc(c.name) + "</label>";
+    }).join("");
+    checks.addEventListener("change", () => {
+      const cats = [...checks.querySelectorAll("input:checked")].map((i) => i.value);
+      RN_USER.savePrefs({ categories: cats });
+    });
+    $("font-select").value = prefs.fontSize || "normal";
+    $("font-select").addEventListener("change", (e) => RN_USER.savePrefs({ fontSize: e.target.value }));
+    $("history-pause").checked = RN_USER.historyPaused();
+    $("history-pause").addEventListener("change", (e) => RN_USER.pauseHistory(e.target.checked));
+    $("clear-history-btn").addEventListener("click", async () => {
+      await RN_DB.clear("reading_history"); alert("Reading history cleared."); location.reload();
+    });
+    $("export-btn").addEventListener("click", async () => {
+      const data = { prefs: RN_USER.getPrefs(), bookmarks: (await RN_USER.getBookmarks()).map((r) => r.value), history: (await RN_USER.getHistory()).map((r) => r.value) };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "reality-news-my-data.json"; a.click();
+    });
+  }
+
+  /* ============ SIGN IN ============ */
+  else if (page === "signin") {
+    const form = $("signin-form");
+    if (RN_USER.getSession()) { location.href = "profile.html"; return; }
+    if (RN_USER.isAuthConfigured()) {
+      /* Reality Auth SSO flow would redirect here */
+      $("auth-note").textContent = "Secure sign-in with Reality Auth:";
+    } else {
+      $("auth-configured").style.display = "";
+    }
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = $("email-input").value.trim();
+      if (!email.includes("@")) { alert("Please enter a valid email address."); return; }
+      await RN_USER.localSignIn(email);
+      location.href = "profile.html";
+    });
+  }
+});

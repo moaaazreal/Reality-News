@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Historical Search — Reality News Archive</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="archive-search">
+<header id="site-header"></header>
+<main class="wrap">
+  <div class="search-hero"><h1>🏛 Historical Search</h1>
+    <form class="search-form" id="arch-search-form">
+      <input type="search" id="arch-q" placeholder="Event, topic, keyword..." aria-label="Search archive">
+      <button type="submit">Search</button>
+    </form>
+    <div class="search-filters">
+      <input type="date" id="date-from" aria-label="From date" style="padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text)">
+      <input type="date" id="date-to" aria-label="To date" style="padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text)">
+      <select id="sort-select" style="padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text)">
+        <option value="oldest">Oldest First</option>
+        <option value="newest">Newest First</option>
+      </select>
+    </div>
+  </div>
+  <div id="arch-result-count" class="result-count"></div>
+  <div id="arch-results"></div>
+</main>
+<footer id="site-footer"></footer>
+<script src="../assets/js/config.js"></script><script src="../assets/js/db.js"></script><script src="../assets/js/api.js"></script><script src="../assets/js/user.js"></script><script src="../assets/js/ui.js"></script><script src="../assets/js/archive.js"></script>
+</body>
+</html>
