@@ -1,63 +1,63 @@
 {
- "last_live_update": "2026-12-05T15:48:44Z",
- "last_workflow_execution": "2026-12-05T15:48:44Z",
+ "last_live_update": "2026-12-05T16:10:06Z",
+ "last_workflow_execution": "2026-12-05T16:10:06Z",
  "provider_status": {
   "providers": {
    "newsapi": {
     "ok": true,
     "articles": 29,
     "error": null,
-    "at": "2026-12-05T15:23:47Z"
+    "at": "2026-12-05T16:05:21Z"
    },
    "worldnewsapi": {
     "ok": true,
     "articles": 50,
     "error": null,
-    "at": "2026-12-05T15:23:52Z"
+    "at": "2026-12-05T16:05:24Z"
    },
    "apitube": {
     "ok": true,
     "articles": 0,
     "error": null,
-    "at": "2026-12-05T15:24:08Z"
+    "at": "2026-12-05T16:05:31Z"
    },
    "newsdata": {
     "ok": false,
     "articles": 0,
-    "error": "422 Client Error: UNPROCESSABLE ENTITY for url: https://newsdata.io/api/1/latest?apikey=pub_5ac358d1a9474681a0887b20a5de",
-    "at": "2026-12-05T15:24:09Z"
+    "error": "no API key",
+    "at": "2026-12-05T16:05:31Z"
    },
    "freenewsapi": {
     "ok": true,
     "articles": 0,
     "error": null,
-    "at": "2026-12-05T15:24:41Z"
+    "at": "2026-12-05T16:05:32Z"
    },
    "dawn-rss": {
     "ok": true,
     "articles": 28,
     "error": null,
-    "at": "2026-12-05T15:24:46Z"
+    "at": "2026-12-05T16:05:32Z"
    },
    "bbc-world-rss": {
     "ok": true,
     "articles": 28,
     "error": null,
-    "at": "2026-12-05T15:24:50Z"
+    "at": "2026-12-05T16:05:32Z"
    },
    "reuters-tech-rss": {
     "ok": true,
     "articles": 102,
     "error": null,
-    "at": "2026-12-05T15:24:53Z"
+    "at": "2026-12-05T16:05:32Z"
    }
   }
  },
- "records_processed": 137,
+ "records_processed": 136,
  "published": {
   "latest": 120,
-  "breaking": 5,
+  "breaking": 4,
   "trending": 12
  },
- "version": "20261205.1548"
+ "version": "20261205.1610"
 }
