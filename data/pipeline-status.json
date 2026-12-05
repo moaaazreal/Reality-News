@@ -1,63 +1,63 @@
 {
- "last_live_update": "2026-12-05T16:10:06Z",
- "last_workflow_execution": "2026-12-05T16:10:06Z",
+ "last_live_update": "2026-12-05T22:48:41Z",
+ "last_workflow_execution": "2026-12-05T22:48:41Z",
  "provider_status": {
   "providers": {
    "newsapi": {
     "ok": true,
-    "articles": 29,
+    "articles": 31,
     "error": null,
-    "at": "2026-12-05T16:05:21Z"
+    "at": "2026-12-05T22:44:43Z"
    },
    "worldnewsapi": {
     "ok": true,
     "articles": 50,
     "error": null,
-    "at": "2026-12-05T16:05:24Z"
+    "at": "2026-12-05T22:44:45Z"
    },
    "apitube": {
     "ok": true,
     "articles": 0,
     "error": null,
-    "at": "2026-12-05T16:05:31Z"
+    "at": "2026-12-05T22:44:51Z"
    },
    "newsdata": {
     "ok": false,
     "articles": 0,
     "error": "no API key",
-    "at": "2026-12-05T16:05:31Z"
+    "at": "2026-12-05T22:44:51Z"
    },
    "freenewsapi": {
     "ok": true,
     "articles": 0,
     "error": null,
-    "at": "2026-12-05T16:05:32Z"
+    "at": "2026-12-05T22:44:51Z"
    },
    "dawn-rss": {
     "ok": true,
     "articles": 28,
     "error": null,
-    "at": "2026-12-05T16:05:32Z"
+    "at": "2026-12-05T22:44:51Z"
    },
    "bbc-world-rss": {
     "ok": true,
-    "articles": 28,
+    "articles": 24,
     "error": null,
-    "at": "2026-12-05T16:05:32Z"
+    "at": "2026-12-05T22:44:52Z"
    },
    "reuters-tech-rss": {
     "ok": true,
     "articles": 102,
     "error": null,
-    "at": "2026-12-05T16:05:32Z"
+    "at": "2026-12-05T22:44:52Z"
    }
   }
  },
- "records_processed": 136,
+ "records_processed": 134,
  "published": {
   "latest": 120,
-  "breaking": 4,
+  "breaking": 2,
   "trending": 12
  },
- "version": "20261205.1610"
+ "version": "20261205.2248"
 }
