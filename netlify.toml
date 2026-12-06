@@ -17,5 +17,10 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    # Owner Console (local 127.0.0.1:8765) may preview the site; everyone else cannot frame it
-    Content-Security-Policy = "frame-ancestors 'self' http://127.0.0.1:8765"
+    # HSTS — force HTTPS for a year, all subdomains
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    # block device access for third-party scripts (breach safeguard)
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=()"
+    # breach safeguards: no plugin embedding, no base-uri injection, upgrade to HTTPS,
+    # Owner Console (local 127.0.0.1:8765) may preview; nobody else may frame the site
+    Content-Security-Policy = "object-src 'none'; base-uri 'self'; frame-ancestors 'self' http://127.0.0.1:8765; upgrade-insecure-requests"

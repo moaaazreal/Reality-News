@@ -20,42 +20,87 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  /* ===== missing-keyword queue (blueprint 14.1–14.6) =====
-     Not-found searches join archive_search_queue; hourly Archive run processes them.
+  /* ===== missing-keyword queue (blueprint 14.1–14.6) + Turnstile bot gate =====
+     Not-found searches join archive_search_queue after human verification.
      Next-cycle timer uses Pakistan Standard Time; 00:00 shows processing state. */
+  let arcTurnstileToken = "";
+  window.arcTurnstileDone = (token) => { arcTurnstileToken = token; };
+  function loadTurnstileScript() {
+    return new Promise((resolve) => {
+      if (window.turnstile) return resolve();
+      const s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => resolve();
+      document.head.appendChild(s);
+    });
+  }
+  async function renderArcTurnstile(container, onDone) {
+    const CF = (window.RN_CONFIG.CLOUDFLARE) || {};
+    if (!CF.TURNSTILE_ENABLED || !CF.TURNSTILE_SITE_KEY) { onDone(); return; }
+    await loadTurnstileScript();
+    if (!window.turnstile) { onDone(); return; }
+    const el = document.createElement("div");
+    container.appendChild(el);
+    window.turnstile.render(el, {
+      sitekey: CF.TURNSTILE_SITE_KEY, theme: "light", callback: (t) => { arcTurnstileToken = t; onDone(); },
+    });
+  }
   async function queueMissingKeyword(q) {
-    let queued = false;
-    try {
-      const norm = q.trim().toLowerCase().replace(/\s+/g, " ");
-      let hash = 5381;
-      for (let i = 0; i < norm.length; i++) hash = ((hash << 5) + hash + norm.charCodeAt(i)) >>> 0;
-      const docId = "kw_" + hash.toString(16);
-      const existing = await A.fsGet("archive_search_queue", docId);
-      /* existing keyword stays pending (its request was already queued) */
-      queued = existing ? true : await A.fsCreate("archive_search_queue", docId,
-        { keyword: norm, request_count: 1, status: "pending" });
-    } catch (e) { /* queue write is best-effort — search UX must never break */ }
-
-    /* next hourly Archive cycle — PKT (UTC+5), timer to next hour boundary */
+    const CF = (window.RN_CONFIG.CLOUDFLARE) || {};
+    const turnstileOn = CF.TURNSTILE_ENABLED && CF.TURNSTILE_SITE_KEY;
+    const norm = q.trim().toLowerCase().replace(/\s+/g, " ");
+    let hash = 5381;
+    for (let i = 0; i < norm.length; i++) hash = ((hash << 5) + hash + norm.charCodeAt(i)) >>> 0;
+    const docId = "kw_" + hash.toString(16);
+    const pkTime = new Date(new Date().setMinutes(60, 0, 0) + 5 * 3600000).toISOString().slice(11, 16);
+    const wrap = document.createElement("div");
+    wrap.className = "empty-state";
+    wrap.innerHTML = '<div class="icon">🏛</div>' +
+      '<h3>Sorry, this topic is not available in our Archive yet.</h3>' +
+      '<p>Your search has been recorded and will be processed during the next scheduled Archive update (every 4 hours, Pakistan time).</p>' +
+      (turnstileOn ? '<div id="arc-turnstile-note" class="muted small">Complete the human verification box to submit this topic to the research queue.</div>' +
+        '<div id="arc-turnstile-holder" style="display:inline-block;margin-top:8px"></div>' : "");
+    /* queue write happens right away for non-turnstile mode; gated when turnstile is on */
+    const writeQueue = async () => {
+      try {
+        const existing = await A.fsGet("archive_search_queue", docId);
+        return existing ? true : await A.fsCreate("archive_search_queue", docId,
+          { keyword: norm, request_count: 1, status: "pending", ...(arcTurnstileToken ? { turnstile_token: arcTurnstileToken } : {}) });
+      } catch (e) { return false; }
+    };
+    if (turnstileOn) {
+      renderArcTurnstile(wrap.querySelector("#arc-turnstile-holder"), async () => {
+        wrap.querySelector("#arc-turnstile-note").textContent = "✅ Verified — added to the research queue.";
+        await writeQueue();
+      });
+      /* next-hour timer still shown */
+      const now = new Date();
+      const next = new Date(now.getTime()); next.setMinutes(0, 0, 0); next.setHours(next.getHours() + 1);
+      const mm = String(Math.floor((next - now) / 60000)).padStart(2, "0");
+      const ss = String(Math.floor(((next - now) % 60000) / 1000)).padStart(2, "0");
+      const t = document.createElement("p");
+      t.style.fontFamily = "var(--font-head)";
+      t.innerHTML = '⏱ Next update in <b>' + mm + ":" + ss + "</b> (PKT ~" + pkTime + ")";
+      wrap.appendChild(t);
+      return wrap.outerHTML;
+    }
+    const queued = await writeQueue();
     const now = new Date();
-    const next = new Date(now.getTime());
-    next.setMinutes(0, 0, 0);
-    next.setHours(next.getHours() + 1);
+    const next = new Date(now.getTime()); next.setMinutes(0, 0, 0); next.setHours(next.getHours() + 1);
     const msLeft = next - now;
     const hh = String(Math.floor(msLeft / 3600000)).padStart(2, "0");
     const mm = String(Math.floor((msLeft % 3600000) / 60000)).padStart(2, "0");
     const ss = String(Math.floor((msLeft % 60000) / 1000)).padStart(2, "0");
-    const pkTime = new Date(next.getTime() + 5 * 3600000).toISOString().slice(11, 16);
     const processing = mm === "59" && ss >= 50;
-
-    return '<div class="empty-state"><div class="icon">🏛</div>' +
-      '<h3>Sorry, this topic is not available in our Archive yet.</h3>' +
-      '<p>Your search has been ' + (queued ? "<b>added to our research queue</b>" : "recorded") +
-      ". It will be processed during the next scheduled Archive update (every hour, Pakistan time).</p>" +
+    const box = document.createElement("div");
+    box.innerHTML = '<p>Your search has been ' + (queued ? "<b>added to our research queue</b>" : "recorded") + ".</p>" +
       (processing
         ? '<p style="color:var(--breaking)">⏳ We are processing previous queries. Please wait — this may take a few minutes.</p>'
-        : '<p style="font-family:var(--font-head);font-size:18px">⏱ Next update in <b id="kw-timer">' + hh + ":" + mm + ":" + ss + "</b> (PKT ~" + pkTime + ")</p>") +
-      "</div>";
+        : '<p style="font-family:var(--font-head);font-size:18px">⏱ Next update in <b id="kw-timer">' + hh + ":" + mm + ":" + ss + "</b> (PKT ~" + pkTime + ")</p>");
+    wrap.appendChild(box);
+    return wrap.outerHTML;
   }
 
   /* ===== archive index ===== */
