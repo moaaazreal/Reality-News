@@ -13,8 +13,14 @@
 <header id="site-header"></header>
 
 <main class="wrap">
-  <div class="page-head"><div class="crumb">Reality Auth · Personal</div><h1>🔖 My Library</h1><p>Saved articles — cross-device sync is available via Reality Auth.</p></div>
+  <div class="page-head"><div class="crumb">Reality Auth · Personal</div><h1>🔖 My Library</h1>
+  <p>Saved articles and collections — stored in your browser. Cross-device sync activates after the secure private-data bridge is enabled.</p></div>
+  <div class="tabs">
+    <button class="tab-btn active" data-ltab="saved">Saved Articles</button>
+    <button class="tab-btn" data-ltab="collections">Collections</button>
+  </div>
   <div id="library-list"></div>
+  <div id="collections-view" style="display:none"></div>
 </main>
 
 <footer id="site-footer"></footer>

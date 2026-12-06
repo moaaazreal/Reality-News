@@ -155,8 +155,12 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
       document.title = t.name + " — Reality News Archive";
+      const followedTopics = (window.RN_USER && window.RN_USER.followedTopics()) || [];
+      const isFollowed = followedTopics.some((x) => x.toLowerCase() === String(t.name).toLowerCase());
       let h = '<div class="page-head"><div class="crumb"><a href="index.html">Archive</a> / Topics</div><h1>' + U.esc(t.name) + "</h1>" +
-        '<p>' + U.esc(t.overview || "") + "</p></div>";
+        '<p>' + U.esc(t.overview || "") + "</p>" +
+        (window.RN_USER ? '<button class="btn ' + (isFollowed ? "" : "primary") + '" id="follow-topic-btn">' +
+          (isFollowed ? "✓ Following — Click to Unfollow" : "+ Follow This Topic") + "</button>" : "") + "</div>";
       if (t.introduction) h += '<div class="context-box"><h3>📖 Historical Introduction</h3><p style="color:var(--text-2)">' + U.esc(t.introduction) + "</p></div>";
       if (t.key_dates && t.key_dates.length) {
         h += '<section class="section"><div class="section-head"><h2>Important Dates</h2></div><ul class="context-box" style="list-style:none">' +
@@ -191,6 +195,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
       h += '<div class="article-note">📚 Source references are preserved with each record. Reality News Archive does not claim to be a complete worldwide newspaper database.</div>';
       $("topic-content").innerHTML = h;
+      const fb = document.getElementById("follow-topic-btn");
+      if (fb) fb.onclick = () => {
+        const now = window.RN_USER.toggleFollowTopic(t.name);
+        fb.textContent = now ? "✓ Following — Click to Unfollow" : "+ Follow This Topic";
+        fb.classList.toggle("primary", !now);
+      };
     }).catch(() => {
       $("topic-content").innerHTML = '<div class="empty-state"><div class="icon">⚠</div><h3>Unable to load topic</h3><p>Please check your network and refresh.</p></div>';
     });

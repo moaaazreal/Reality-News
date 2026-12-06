@@ -180,6 +180,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const name = U.catName(cat);
     $("cat-name").textContent = name;
     document.title = name + " — Reality News";
+    /* hidden category notice (blueprint 19.4) */
+    if ((RN_USER.hiddenCategories() || []).includes(cat)) {
+      const note = document.createElement("div");
+      note.className = "notice";
+      note.innerHTML = '👁 This category is hidden in your <a href="profile.html#prefs">Preferences</a> — it stays out of your personal feed, but you can still browse it here.';
+      $("cat-name").after(note);
+    }
     A.smartLoad("live_news", "news/latest.json", (data) => {
       const arts = RN_USER.personalize((data.articles || []).filter((a) => a.category === cat));
       if (!arts.length) {
@@ -419,24 +426,126 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ============ MY NEWS ============ */
   else if (page === "my-news") {
     const followed = RN_USER.followedCategories();
+    const topics = RN_USER.followedTopics();
     A.smartLoad("live_news", "news/latest.json", (data) => {
       const arts = data.articles || [];
-      const feed = followed.length ? arts.filter((a) => followed.includes(a.category)) : arts;
+      const matchTopic = (a) => topics.some((t) =>
+        (a.title + " " + (a.summary || "") + " " + (a.event || "")).toLowerCase().includes(t.toLowerCase()));
+      let feed = arts;
+      if (followed.length || topics.length) {
+        feed = arts.filter((a) => followed.includes(a.category) || matchTopic(a));
+      }
       $("my-feed").innerHTML = feed.length ?
         '<div class="row-list">' + feed.map(U.rowHTML).join("") + "</div>"
         : '<div class="empty-state"><div class="icon">📰</div><h3>No news in your followed categories</h3><p><a href="profile.html#prefs" style="color:var(--accent)">Follow categories in Preferences →</a></p></div>';
     }, { loadingEl: $("page-loading"), statusEl: $("page-status") });
     const fc = $("followed-info");
-    fc.textContent = followed.length ? "Following: " + followed.map(U.catName).join(", ") : "No categories followed — showing the default feed. Customize in Preferences.";
+    const parts = [];
+    if (followed.length) parts.push("Categories: " + followed.map(U.catName).join(", "));
+    if (topics.length) parts.push("Topics: " + topics.join(", "));
+    fc.textContent = parts.length ? "Following — " + parts.join(" · ")
+      : "No categories or topics followed — showing the default feed. Follow categories in Preferences and topics from any Archive topic page.";
   }
 
-  /* ============ MY LIBRARY ============ */
+  /* ============ MY LIBRARY (saved + collections, blueprint 19.5) ============ */
   else if (page === "my-library") {
     (async () => {
-      const bms = (await RN_USER.getBookmarks()).map((r) => r.value).sort((a, b) => b.saved_at - a.saved_at);
-      $("library-list").innerHTML = bms.length ?
-        '<div class="grid grid-4">' + bms.map((a) => U.cardHTML(a)).join("") + "</div>"
-        : '<div class="empty-state"><div class="icon">🔖</div><h3>No saved articles yet</h3><p>News cards par Bookmark button dabain — saved articles yahan milenge.</p></div>';
+      const listEl = $("library-list");
+      const collEl = $("collections-view");
+
+      const renderSaved = async () => {
+        const bms = (await RN_USER.getBookmarks()).map((r) => r.value).sort((a, b) => b.saved_at - a.saved_at);
+        const cols = RN_USER.getCollections();
+        listEl.innerHTML = bms.length ?
+          '<div class="grid grid-4">' + bms.map((a) => U.cardHTML(a)).join("") + "</div>"
+          : '<div class="empty-state"><div class="icon">🔖</div><h3>No saved articles yet</h3><p>Tap the Bookmark button on any news card — saved articles will appear here.</p></div>';
+        if (bms.length && cols.length) {
+          const add = document.createElement("div");
+          add.className = "card mt-md";
+          add.innerHTML = '<div class="card-head"><h3>Add a saved article to a collection</h3></div>' +
+            '<div class="row gap-sm wrap">' +
+            '<select id="add-coll-target">' + cols.map((c) => '<option value="' + c.id + '">' + U.esc(c.name) + " (" + c.items.length + ")</option>").join("") + "</select>" +
+            '<select id="add-coll-article">' + bms.map((a) => '<option value="' + U.esc(a.id) + '">' + U.trunc(U.esc(a.title), 60) + "</option>").join("") + "</select>" +
+            '<button class="btn btn-sm btn-primary" id="add-coll-btn">Add →</button></div>';
+          listEl.appendChild(add);
+          document.getElementById("add-coll-btn").onclick = () => {
+            const art = bms.find((x) => x.id === document.getElementById("add-coll-article").value);
+            RN_USER.addToCollection(document.getElementById("add-coll-target").value, art);
+            UI.okToast ? UI.okToast("Added to collection.") : alert("Added to collection.");
+            renderCollections();
+          };
+        }
+      };
+
+      const renderCollections = () => {
+        const cols = RN_USER.getCollections();
+        collEl.innerHTML =
+          '<div class="card mb-md"><div class="row gap-sm wrap">' +
+          '<input type="text" id="col-name" placeholder="New collection name (e.g. AI Developments)" style="max-width:320px" maxlength="60" />' +
+          '<button class="btn btn-sm btn-primary" id="col-create">+ Create Collection</button></div></div>' +
+          (cols.length ? cols.map((c) => `
+            <div class="card mb-md" data-cid="${c.id}">
+              <div class="card-head"><h3>📂 ${U.esc(c.name)}</h3>
+                <span class="muted small">${c.items.length} item${c.items.length === 1 ? "" : "s"}</span></div>
+              <div class="row gap-sm mb-md">
+                <button class="btn btn-sm" data-ren="${c.id}">✏ Rename</button>
+                <button class="btn btn-sm" data-open="${c.id}">${c.items.length ? "View Items" : "Empty"}</button>
+                <button class="btn btn-sm" data-del="${c.id}" style="border-color:var(--danger);color:var(--danger)">🗑 Delete</button>
+              </div>
+              <div class="row-list" id="items-${c.id}" style="display:none"></div>
+            </div>`).join("")
+          : '<div class="empty-state"><div class="icon">📂</div><h3>No collections yet</h3><p>Collections let you group saved articles — e.g. "AI Developments", "Pakistan News", "Science Discoveries".</p></div>');
+        document.getElementById("col-create").onclick = () => {
+          const name = document.getElementById("col-name").value.trim();
+          if (!name) { alert("Please enter a collection name."); return; }
+          RN_USER.createCollection(name);
+          renderCollections();
+        };
+        collEl.querySelectorAll("[data-ren]").forEach((b) => b.onclick = () => {
+          const c = RN_USER.getCollections().find((x) => x.id === b.getAttribute("data-ren"));
+          const name = prompt("Rename collection:", c.name);
+          if (name && name.trim()) { RN_USER.renameCollection(c.id, name.trim()); renderCollections(); }
+        });
+        collEl.querySelectorAll("[data-del]").forEach((b) => b.onclick = () => {
+          if (confirm("Delete this collection? Saved articles themselves stay in Saved Articles.")) {
+            RN_USER.deleteCollection(b.getAttribute("data-del"));
+            renderCollections();
+          }
+        });
+        collEl.querySelectorAll("[data-open]").forEach((b) => b.onclick = () => {
+          const cid = b.getAttribute("data-open");
+          const list = document.getElementById("items-" + cid);
+          if (list.style.display === "none") {
+            const items = RN_USER.getCollectionItems(cid);
+            list.innerHTML = items.length ? items.map((a) => U.rowHTML(a)).join("")
+              : '<p class="muted small">No items yet — add saved articles from the Saved Articles tab.</p>';
+            list.style.display = "";
+            list.querySelectorAll("[data-rm]").forEach((rm) => rm.onclick = () => {
+              RN_USER.removeFromCollection(cid, rm.getAttribute("data-rm"));
+              renderCollections();
+            });
+          } else list.style.display = "none";
+        });
+      };
+
+      /* wire item remove buttons inside rowHTML */
+      document.addEventListener("click", (e) => {
+        const rm = e.target.closest("[data-rm]");
+        if (rm) {
+          const cid = rm.closest("[data-cid]").getAttribute("data-cid");
+          RN_USER.removeFromCollection(cid, rm.getAttribute("data-rm"));
+          renderCollections();
+        }
+      });
+
+      document.querySelectorAll("[data-ltab]").forEach((b) => b.addEventListener("click", () => {
+        document.querySelectorAll("[data-ltab]").forEach((x) => x.classList.toggle("active", x === b));
+        const t = b.getAttribute("data-ltab");
+        listEl.style.display = t === "saved" ? "" : "none";
+        collEl.style.display = t === "collections" ? "" : "none";
+        if (t === "collections") renderCollections();
+      }));
+      await renderSaved();
     })();
   }
 
@@ -449,7 +558,7 @@ document.addEventListener("DOMContentLoaded", () => {
           '<div class="row-item"><a href="article.html?id=' + encodeURIComponent(a.id) + '">' + U.imageHTML(a, "card-img") + "</a>" +
           '<div class="card-body"><div class="card-meta"><span class="badge cat">' + U.esc(U.catName(a.category)) + "</span><span>Viewed " + U.timeAgo(new Date(a.viewed_at).toISOString()) + "</span></div>" +
           '<h3 class="card-title"><a href="article.html?id=' + encodeURIComponent(a.id) + '">' + U.esc(a.title) + "</a></h3></div></div>").join("") + "</div>"
-        : '<div class="empty-state"><div class="icon">🕘</div><h3>No reading history yet</h3><p>Articles parhein — recently viewed yahan aayenge.</p></div>';
+        : '<div class="empty-state"><div class="icon">🕘</div><h3>No reading history yet</h3><p>Read some articles — your recently viewed stories will appear here.</p></div>';
     })();
   }
 
@@ -472,6 +581,16 @@ document.addEventListener("DOMContentLoaded", () => {
     checks.addEventListener("change", () => {
       const cats = [...checks.querySelectorAll("input:checked")].map((i) => i.value);
       RN_USER.savePrefs({ categories: cats });
+    });
+    /* hidden categories (blueprint 19.4) */
+    const hidden = $("hidden-checks");
+    hidden.innerHTML = C.CATEGORIES.map((c) => {
+      const on = (prefs.hidden_categories || []).includes(c.id);
+      return '<label><input type="checkbox" value="' + c.id + '"' + (on ? " checked" : "") + "> " + U.esc(c.name) + "</label>";
+    }).join("");
+    hidden.addEventListener("change", () => {
+      const cats = [...hidden.querySelectorAll("input:checked")].map((i) => i.value);
+      RN_USER.savePrefs({ hidden_categories: cats });
     });
     $("font-select").value = prefs.fontSize || "normal";
     $("font-select").addEventListener("change", (e) => RN_USER.savePrefs({ fontSize: e.target.value }));

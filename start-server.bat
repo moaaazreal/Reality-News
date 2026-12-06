@@ -14,13 +14,9 @@ if errorlevel 1 (
   exit /b 1
 )
 
-REM Data check - if no news data exists yet, collect first
-if not exist "data\news\latest.json" (
-  echo.
-  echo [i] No news data found - running first collection...
-  echo     (takes 5-10 minutes: APIs + Groq AI processing)
-  call collect-news.bat
-)
+REM NOTE: this server ONLY serves the site — news collection never runs here.
+REM Collection happens automatically on GitHub Actions (every 2 hours),
+REM or manually via collect-news.bat / the Owner Console.
 
 REM Open browser then start server
 echo.

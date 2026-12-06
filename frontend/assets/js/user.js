@@ -139,19 +139,79 @@ const RN_USER = (() => {
     if (p.theme) document.documentElement.setAttribute("data-theme", p.theme);
   }
 
-  /* ---------- personalized ordering ---------- */
+  /* ---------- personalized ordering + hidden categories (blueprint 19.4) ---------- */
+  function hiddenCategories() { return getPrefs().hidden_categories || []; }
   function personalize(articles) {
     const followed = followedCategories();
-    if (!followed.length) return articles;
-    return [...articles].sort((a, b) =>
-      (followed.includes(b.category) ? 1 : 0) - (followed.includes(a.category) ? 1 : 0));
+    const hidden = hiddenCategories();
+    let out = articles;
+    if (hidden.length) out = out.filter((a) => !hidden.includes(a.category));
+    if (followed.length) {
+      out = [...out].sort((a, b) =>
+        (followed.includes(b.category) ? 1 : 0) - (followed.includes(a.category) ? 1 : 0));
+    }
+    return out;
+  }
+
+  /* ---------- collections (blueprint 19.5) ---------- */
+  function getCollections() {
+    try { return JSON.parse(localStorage.getItem("rn_collections") || "[]"); } catch (e) { return []; }
+  }
+  function _saveCollections(cols) { localStorage.setItem("rn_collections", JSON.stringify(cols)); }
+  function createCollection(name) {
+    const cols = getCollections();
+    const id = "col_" + Date.now().toString(36);
+    cols.push({ id, name: String(name).slice(0, 60), created_at: Date.now(), items: [] });
+    _saveCollections(cols);
+    return id;
+  }
+  function renameCollection(id, name) {
+    const cols = getCollections();
+    const c = cols.find((x) => x.id === id);
+    if (c) { c.name = String(name).slice(0, 60); _saveCollections(cols); }
+    return c;
+  }
+  function deleteCollection(id) {
+    _saveCollections(getCollections().filter((x) => x.id !== id));
+  }
+  function addToCollection(id, article) {
+    const cols = getCollections();
+    const c = cols.find((x) => x.id === id);
+    if (!c) return false;
+    if (!c.items.some((x) => x.id === article.id)) {
+      c.items.push({ ...article, saved_at: Date.now() });
+      _saveCollections(cols);
+    }
+    return true;
+  }
+  function removeFromCollection(id, articleId) {
+    const cols = getCollections();
+    const c = cols.find((x) => x.id === id);
+    if (!c) return;
+    c.items = c.items.filter((x) => x.id !== articleId);
+    _saveCollections(cols);
+  }
+  function getCollectionItems(id) { return (getCollections().find((x) => x.id === id) || {}).items || []; }
+
+  /* ---------- followed topics (blueprint 19.7) ---------- */
+  function followedTopics() { return getPrefs().follow_topics || []; }
+  function toggleFollowTopic(name) {
+    const p = getPrefs();
+    const list = p.follow_topics || [];
+    const i = list.findIndex((t) => t.toLowerCase() === String(name).toLowerCase());
+    if (i >= 0) list.splice(i, 1); else list.push(String(name).slice(0, 60));
+    savePrefs({ follow_topics: list });
+    return list.includes(String(name));
   }
 
   return {
     getSession, isAuthConfigured, signIn, localSignIn, signOut, renderUserMenu,
     toggleBookmark, isBookmarked, getBookmarks,
+    getCollections, createCollection, renameCollection, deleteCollection,
+    addToCollection, removeFromCollection, getCollectionItems,
+    followedTopics, toggleFollowTopic,
     recordView, getHistory, pauseHistory, historyPaused,
-    getPrefs, savePrefs, followedCategories, personalize
+    getPrefs, savePrefs, followedCategories, hiddenCategories, personalize
   };
 })();
 window.RN_USER = RN_USER;
