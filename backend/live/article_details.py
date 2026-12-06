@@ -50,9 +50,10 @@ SUPPORTING SOURCES:
 
 
 class DetailGenerator:
-    def __init__(self, max_details=12):
+    def __init__(self, max_details=None):
         self.research = ResearchManager()
         self.providers = [p for p in (GroqProvider(), GeminiProvider(), OpenRouterProvider()) if p.available]
+        # None = generate details for ALL published articles (blueprint: full coverage required)
         self.max_details = max_details
         self.out_dir = os.path.join(ROOT, "data", "article-details")
 
@@ -81,7 +82,8 @@ class DetailGenerator:
         """articles: priority-sorted list. Returns count of generated details."""
         os.makedirs(self.out_dir, exist_ok=True)
         generated = 0
-        for a in articles[: self.max_details]:
+        targets = articles if self.max_details is None else articles[: self.max_details]
+        for a in targets:
             aid = a["id"]
             # skip if detail already exists
             detail_path = os.path.join(self.out_dir, f"{aid}.json")
@@ -123,7 +125,7 @@ class DetailGenerator:
             a["detail_status"] = "published"
             a["detail_document_id"] = aid
             generated += 1
-        rest = [a for a in articles[self.max_details:]]
+        rest = articles if self.max_details is None else articles[self.max_details:]
         for a in rest:
             if not a.get("detail_status"):
                 a["detail_status"] = "queued"

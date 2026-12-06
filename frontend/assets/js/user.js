@@ -7,23 +7,65 @@
 const RN_USER = (() => {
   const C = window.RN_CONFIG;
   const DB = window.RN_DB;
+  const A = window.RN_API;
 
-  /* ---------- auth ---------- */
+  /* ---------- auth (Reality Auth first-party mode, blueprint 19.1/19.3) ----------
+     Reality News uses the Reality Auth Supabase project directly:
+     signInWithPassword() against the SAME account system as realityauth.netlify.app.
+     The hosted consent (authorize.html) flow activates once the app is registered
+     in the Reality Auth owner console. */
+  let _sb = null;
+  async function sb() {
+    if (_sb) return _sb;
+    if (!window.supabase) await A.loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js");
+    _sb = window.supabase.createClient(C.SUPABASE.URL, C.SUPABASE.ANON_KEY);
+    return _sb;
+  }
+
   function session() { return localStorage.getItem("rn_auth_session"); }
   function getSession() {
     const s = session();
     try { return s ? JSON.parse(s) : null; } catch (e) { return null; }
   }
-  function isAuthConfigured() { return !!C.AUTH_URL; }
+  function isAuthConfigured() { return !!(C.AUTH_URL && C.SUPABASE && C.SUPABASE.URL); }
 
-  /* Local account — used until Reality Auth SSO is configured */
-  async function localSignIn(email) {
-    const name = email.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
-    const sess = { email, name, provider: "local-beta", joined: new Date().toISOString() };
+  /* Real Reality Auth sign-in (email + password, shared with realityauth.netlify.app) */
+  async function signIn(email, password) {
+    const client = await sb();
+    const { data, error } = await client.auth.signInWithPassword({ email, password });
+    if (error) {
+      const msg = error.message === "Invalid login credentials"
+        ? "Wrong email or password. If you don't have a Reality account yet, create one first."
+        : error.message === "Email not confirmed"
+        ? "Please confirm your email first — check your inbox for the verification link."
+        : error.message;
+      throw new Error(msg);
+    }
+    let name = (data.user.email || "").split("@")[0];
+    let role = null;
+    try {
+      const { data: prof } = await client.from("profiles").select("full_name, role").eq("id", data.user.id).single();
+      if (prof) { name = prof.full_name || name; role = prof.role || null; }
+    } catch (e) { /* profile read is best-effort */ }
+    const sess = {
+      email: data.user.email, name, role,
+      user_id: data.user.id,
+      provider: "reality-auth", joined: data.user.created_at || new Date().toISOString(),
+      signed_in_at: new Date().toISOString(),
+    };
     localStorage.setItem("rn_auth_session", JSON.stringify(sess));
     return sess;
   }
-  function signOut() {
+
+  /* Guest (browser-only) mode — clearly NOT a Reality Auth session */
+  async function localSignIn(email) {
+    const name = email.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
+    const sess = { email, name, provider: "guest-local", joined: new Date().toISOString() };
+    localStorage.setItem("rn_auth_session", JSON.stringify(sess));
+    return sess;
+  }
+  async function signOut() {
+    try { if (_sb) await _sb.auth.signOut(); } catch (e) {}
     localStorage.removeItem("rn_auth_session");
     location.reload();
   }
@@ -36,7 +78,7 @@ const RN_USER = (() => {
       wrap.innerHTML =
         '<button class="avatar-btn" id="avatar-btn" aria-label="Account menu">' + initial + "</button>" +
         '<div class="user-menu" id="user-menu">' +
-          '<div class="menu-head"><strong>' + RN_UI.esc(s.name) + "</strong><small>" + RN_UI.esc(s.email) + " · " + (s.provider === "local-beta" ? "Local Account" : "Reality Auth") + "</small></div>" +
+          '<div class="menu-head"><strong>' + RN_UI.esc(s.name) + "</strong><small>" + RN_UI.esc(s.email) + " · " + (s.provider === "reality-auth" ? "Reality Auth" : "Guest (browser only)") + "</small></div>" +
           '<a href="profile.html">👤 My Profile</a>' +
           '<a href="my-library.html">🔖 Saved News</a>' +
           '<a href="my-activity.html">🕘 Reading History</a>' +
@@ -106,7 +148,7 @@ const RN_USER = (() => {
   }
 
   return {
-    getSession, isAuthConfigured, localSignIn, signOut, renderUserMenu,
+    getSession, isAuthConfigured, signIn, localSignIn, signOut, renderUserMenu,
     toggleBookmark, isBookmarked, getBookmarks,
     recordView, getHistory, pauseHistory, historyPaused,
     getPrefs, savePrefs, followedCategories, personalize

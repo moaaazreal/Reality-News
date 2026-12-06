@@ -20,6 +20,44 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  /* ===== missing-keyword queue (blueprint 14.1–14.6) =====
+     Not-found searches join archive_search_queue; hourly Archive run processes them.
+     Next-cycle timer uses Pakistan Standard Time; 00:00 shows processing state. */
+  async function queueMissingKeyword(q) {
+    let queued = false;
+    try {
+      const norm = q.trim().toLowerCase().replace(/\s+/g, " ");
+      let hash = 5381;
+      for (let i = 0; i < norm.length; i++) hash = ((hash << 5) + hash + norm.charCodeAt(i)) >>> 0;
+      const docId = "kw_" + hash.toString(16);
+      const existing = await A.fsGet("archive_search_queue", docId);
+      /* existing keyword stays pending (its request was already queued) */
+      queued = existing ? true : await A.fsCreate("archive_search_queue", docId,
+        { keyword: norm, request_count: 1, status: "pending" });
+    } catch (e) { /* queue write is best-effort — search UX must never break */ }
+
+    /* next hourly Archive cycle — PKT (UTC+5), timer to next hour boundary */
+    const now = new Date();
+    const next = new Date(now.getTime());
+    next.setMinutes(0, 0, 0);
+    next.setHours(next.getHours() + 1);
+    const msLeft = next - now;
+    const hh = String(Math.floor(msLeft / 3600000)).padStart(2, "0");
+    const mm = String(Math.floor((msLeft % 3600000) / 60000)).padStart(2, "0");
+    const ss = String(Math.floor((msLeft % 60000) / 1000)).padStart(2, "0");
+    const pkTime = new Date(next.getTime() + 5 * 3600000).toISOString().slice(11, 16);
+    const processing = mm === "59" && ss >= 50;
+
+    return '<div class="empty-state"><div class="icon">🏛</div>' +
+      '<h3>Sorry, this topic is not available in our Archive yet.</h3>' +
+      '<p>Your search has been ' + (queued ? "<b>added to our research queue</b>" : "recorded") +
+      ". It will be processed during the next scheduled Archive update (every hour, Pakistan time).</p>" +
+      (processing
+        ? '<p style="color:var(--breaking)">⏳ We are processing previous queries. Please wait — this may take a few minutes.</p>'
+        : '<p style="font-family:var(--font-head);font-size:18px">⏱ Next update in <b id="kw-timer">' + hh + ":" + mm + ":" + ss + "</b> (PKT ~" + pkTime + ")</p>") +
+      "</div>";
+  }
+
   /* ===== archive index ===== */
   if (page === "archive-index") {
     getIndex().then((idx) => {
@@ -101,7 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
           '<h3 class="card-title"><a href="event.html?slug=' + encodeURIComponent(e.slug) + '">' + U.esc(e.title) + "</a></h3>" +
           '<p class="card-summary">' + U.esc(e.description || "") + "</p>" +
           '<div class="card-actions"><a class="chip-btn" href="event.html?slug=' + encodeURIComponent(e.slug) + '">Open Event →</a></div></div></div>').join("") + "</div>"
-        : '<div class="empty-state"><div class="icon">🏛</div><h3>No historical records for "' + U.esc(q) + '"</h3><p>Archive backfill is in progress — try again later.</p></div>';
+        : await RN_ARC.queueMissingKeyword(q);
     };
     form.addEventListener("submit", (e) => { e.preventDefault(); doSearch(); });
     $("sort-select").addEventListener("change", doSearch);
@@ -133,6 +171,24 @@ document.addEventListener("DOMContentLoaded", () => {
           t.related_events.map((e) => '<div class="card"><div class="card-body"><div class="card-meta"><span class="badge cat">' + U.esc(e.date || "") + "</span></div>" +
             '<h3 class="card-title"><a href="event.html?slug=' + encodeURIComponent(e.slug) + '">' + U.esc(e.title) + "</a></h3></div></div>").join("") + "</div></section>";
       }
+      /* blueprint 15.3: cross-link live news ("Latest Developments" on archive pages) */
+      (async () => {
+        try {
+          const live = await A.load("news/latest.json");
+          const words = (t.name || "").toLowerCase().split(/\s+/).filter((w) => w.length > 3);
+          const matches = (live.articles || []).filter((a) => {
+            const hay = (a.title + " " + (a.summary || "") + " " + (a.event || "")).toLowerCase();
+            return words.some((w) => hay.includes(w));
+          }).slice(0, 4);
+          if (!matches.length) return;
+          const sec = document.createElement("section");
+          sec.className = "section";
+          sec.innerHTML = '<div class="section-head"><h2>⚡ Latest Developments (Live News)</h2></div>' +
+            '<div class="grid grid-4">' + matches.map((a) => U.cardHTML(a, { noSummary: true })).join("") + "</div>";
+          $("topic-content").appendChild(sec);
+        } catch (e) { /* cross-linking is best-effort */ }
+      })();
+
       h += '<div class="article-note">📚 Source references are preserved with each record. Reality News Archive does not claim to be a complete worldwide newspaper database.</div>';
       $("topic-content").innerHTML = h;
     }).catch(() => {

@@ -306,6 +306,65 @@ document.addEventListener("DOMContentLoaded", () => {
     })();
   }
 
+  /* ============ SECTION VIEW ALL (blueprint 4.7) ============ */
+  else if (page === "section") {
+    const secKey = U.qs("sec") || "today";
+    const titles = { today: "Today", yesterday: "Yesterday", last_week: "Last Week", last_month: "Last Month" };
+    const title = titles[secKey] || "Today";
+    $("sec-name").textContent = title;
+    $("sec-crumb").textContent = "Home · " + title;
+    document.title = title + " — Reality News";
+
+    const PAGE = 12;
+    let pool = [], shown = 0;
+
+    const render = () => {
+      const catF = $("filter-cat").value, orderF = $("filter-order").value, dateF = $("filter-date").value;
+      let list = pool.filter((a) => !catF || a.category === catF);
+      if (dateF) list = list.filter((a) => (a.published_at || "").slice(0, 10) === dateF);
+      if (orderF === "newest") list.sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
+      else if (orderF === "oldest") list.sort((a, b) => new Date(a.published_at) - new Date(b.published_at));
+      else list.sort((a, b) => (b.importance || 0) - (a.importance || 0));
+      const slice = list.slice(0, shown + PAGE);
+      $("sec-grid").innerHTML = slice.length ? slice.map((a) => U.cardHTML(a)).join("")
+        : '<div class="empty-state" style="grid-column:1/-1"><div class="icon">📭</div><h3>No stories match these filters</h3></div>';
+      shown = slice.length;
+      $("sec-more-wrap").style.display = shown < list.length ? "" : "none";
+    };
+
+    (async () => {
+      const [live, sec] = await Promise.all([
+        A.load("news/latest.json"),
+        A.load("news/sections.json").catch(() => null),
+      ]);
+      const arts = RN_USER.personalize(live.articles || []);
+      const ids = sec ? ((sec.sections || sec)[secKey] || []) : [];
+      const byId = {};
+      arts.forEach((a) => { byId[a.id] = a; });
+      pool = ids.map((id) => byId[id]).filter(Boolean);
+      /* fallback: if sections data missing, derive by date window */
+      if (!pool.length) {
+        const now = new Date();
+        const win = { today: 0, yesterday: 1, last_week: 7, last_month: 28 }[secKey] ?? 0;
+        pool = arts.filter((a) => {
+          const d = (now - new Date(a.published_at)) / 86400000;
+          return win === 0 ? U.isToday(a.published_at) : d >= win - 1 && d < (win === 1 ? 2 : win);
+        });
+      }
+      /* filters */
+      const cats = [...new Set(pool.map((a) => a.category))];
+      $("filter-cat").innerHTML = '<option value="">All Categories</option>' +
+        cats.map((c) => '<option value="' + U.esc(c) + '">' + U.esc(U.catName(c)) + "</option>").join("");
+      const dates = [...new Set(pool.map((a) => (a.published_at || "").slice(0, 10)).filter(Boolean))].sort().reverse();
+      $("filter-date").innerHTML = '<option value="">All Dates</option>' +
+        dates.map((d) => '<option value="' + d + '">' + d + "</option>").join("");
+      ["filter-cat", "filter-order", "filter-date"].forEach((id) =>
+        document.getElementById(id).addEventListener("change", () => { shown = 0; render(); }));
+      document.getElementById("sec-load-more").addEventListener("click", () => { shown += 0; render(); });
+      render();
+    })();
+  }
+
   /* ============ SEARCH (live) ============ */
   else if (page === "search") {
     const form = $("search-form"), input = $("search-input");
@@ -391,7 +450,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!s) { location.href = "signin.html"; return; }
     $("prof-name").textContent = s.name;
     $("prof-email").textContent = s.email;
-    $("prof-provider").textContent = s.provider === "local-beta" ? "Reality Auth (Local Account)" : "Reality Auth";
+    $("prof-provider").textContent = s.provider === "reality-auth" ? "✅ Signed in with Reality Auth" : "Guest session (browser only — not a Reality Auth account)";
     $("prof-joined").textContent = new Date(s.joined).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
     /* preferences */
@@ -420,21 +479,34 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ============ SIGN IN ============ */
+  /* ============ SIGN IN (Reality Auth) ============ */
   else if (page === "signin") {
     const form = $("signin-form");
     if (RN_USER.getSession()) { location.href = "profile.html"; return; }
-    if (RN_USER.isAuthConfigured()) {
-      /* Reality Auth SSO flow would redirect here */
-      $("auth-note").textContent = "Secure sign-in with Reality Auth:";
-    } else {
-      $("auth-configured").style.display = "";
-    }
+    const errBox = $("auth-error");
+    const showErr = (msg) => { errBox.textContent = "⚠ " + msg; errBox.style.display = ""; };
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      errBox.style.display = "none";
       const email = $("email-input").value.trim();
-      if (!email.includes("@")) { alert("Please enter a valid email address."); return; }
-      await RN_USER.localSignIn(email);
+      const password = $("password-input").value;
+      const btn = $("signin-btn");
+      btn.disabled = true;
+      btn.textContent = "Signing in...";
+      try {
+        await RN_USER.signIn(email, password);
+        location.href = "profile.html";
+      } catch (err) {
+        showErr(err.message || "Sign-in failed. Please try again.");
+        btn.disabled = false;
+        btn.textContent = "Sign In with Reality Auth →";
+      }
+    });
+    const guestBtn = document.getElementById("guest-btn");
+    if (guestBtn) guestBtn.addEventListener("click", async () => {
+      const email = prompt("Enter an email-like name for your guest profile (stays in this browser only):", "");
+      if (!email || !email.includes("@")) return;
+      await RN_USER.localSignIn(email.trim());
       location.href = "profile.html";
     });
   }

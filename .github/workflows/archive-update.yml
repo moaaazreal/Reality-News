@@ -7,9 +7,8 @@ on:
   repository_dispatch:
     types: [update-archive, run-both]
   workflow_dispatch:
-  schedule:
-    # hourly ON THE HOUR (:00 every hour — PKT minutes match UTC since offset is whole hours)
-    - cron: "0 * * * *"
+  # NOTE: hourly schedule removed per owner decision — the archive pipeline now
+  # runs as part of the single 2-hourly Live News workflow (news + archive together).
 
 permissions:
   contents: write

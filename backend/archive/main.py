@@ -333,7 +333,7 @@ def main():
             print(f"\n[{i}/{len(topics)}] Topic: {topic['name']}")
             cp = backfill_topic(topic, cp)
             save_checkpoint(cp)
-            sleep_s = 8 if cp.get(topic["slug"], {}).get("status") == "done" else 15
+            sleep_s = 30  # GDELT burst rate-limit — 30s gap between topic requests
             # synthetic event record from latest timeline entry + recent articles
             recent = cp.get(topic["slug"], {}).get("records", 0)
             events.append({

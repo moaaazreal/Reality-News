@@ -54,6 +54,18 @@ const RN_API = (() => {
     }
   }
 
+  /* Create-only write (used by archive_search_queue; server rules restrict it) */
+  async function fsCreate(collection, docId, data) {
+    try {
+      const fs = await getFirestore();
+      if (!fs) return false;
+      await fs.collection(collection).doc(docId).set({ ...data, created_at: new Date().toISOString() });
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
   /* ---------- Raw JSON (dev fallback) ---------- */
   async function fetchJSON(url, timeoutMs = 15000) {
     const ctrl = new AbortController();
@@ -258,6 +270,6 @@ const RN_API = (() => {
     try { return await fetchJSON(dataUrl("news/manifest.json")); } catch (e) { return null; }
   }
 
-  return { smartLoad, load, getManifest, dataUrl, loadArchiveTopic, loadArchiveEvent, getFirestore, loadArticleDetail };
+  return { smartLoad, load, getManifest, dataUrl, loadArchiveTopic, loadArchiveEvent, getFirestore, loadArticleDetail, fsGet, fsCreate };
 })();
 window.RN_API = RN_API;

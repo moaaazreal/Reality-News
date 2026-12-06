@@ -6,6 +6,7 @@ Usage:  python backend/live/main.py  [--no-ai]"""
 import argparse
 import os
 import sys
+import time
 import traceback
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -26,7 +27,7 @@ from storage.b2_client import B2Client
 from firebase.firestore_client import FirestoreWriter
 
 
-def collect(pm):
+def collect(pm, provider_gap=30):
     raw = []
     for prov in pm.enabled():
         pid = prov["id"]
@@ -42,7 +43,9 @@ def collect(pm):
         except Exception as e:
             pm.record(pid, False, 0, str(e)[:120])
             print(f"  ✗ {pid}: {e}")
-    # RSS feeds (fallback always-on)
+        # Owner rule: generous gap between API providers — rate limits avoid
+        time.sleep(provider_gap)
+    # RSS feeds (fallback always-on, lighter gap)
     for feed in pm.rss_feeds():
         try:
             arts = P.fetch_rss(feed)
@@ -52,6 +55,7 @@ def collect(pm):
         except Exception as e:
             pm.record(feed["id"], False, 0, str(e)[:120])
             print(f"  ✗ rss {feed['id']}: {e}")
+        time.sleep(5)
     return raw
 
 
@@ -182,28 +186,39 @@ def main():
     if len(arts) < before:
         print(f"  Dropped {before - len(arts)} non-English articles (translation failed)")
 
-    print("[5/8] Uploading images to B2...")
-    try:
-        arts = upload_images(arts)
-    except Exception as e:
-        print(f"  ✗ B2 failed ({e}) — keeping provider image URLs")
-
-    print("[6/8] Retention + selection...")
+    print("[5/8] Retention + selection (published set)...")
     arts = retain(arts, settings.get("publish_limits", {}).get("latest", 120))
     breaking = select_breaking(arts, settings)
     trending = select_trending(arts, settings.get("publish_limits", {}).get("trending", 12))
     print(f"  latest={len(arts)} breaking={len(breaking)} trending={len(trending)}")
 
+    print("[6/8] Images for ALL published articles (B2 + Wikimedia Commons fallback)...")
+    try:
+        arts = upload_images(arts, max_images=120)
+    except Exception as e:
+        print(f"  ✗ B2 failed ({e}) — keeping provider image URLs")
+
+    # Blueprint 11.1: licence-checked Wikimedia Commons fallback for imageless articles
+    try:
+        from live.image_fallback import fill_missing_images
+        arts, commons_n = fill_missing_images(arts, max_fill=40)
+        if commons_n:
+            print(f"  ✓ {commons_n} imageless articles illustrated via Wikimedia Commons")
+    except Exception as e:
+        print(f"  ✗ Commons fallback failed ({e}) — continuing without")
+
     print("[7/8] Full article details (Tavily/Firecrawl research + AI coverage)...")
     details_generated = 0
+    quota_status = {}
     if not args.no_details:
         try:
             from live.article_details import DetailGenerator
             priority_sorted = sorted(
                 arts, key=lambda a: (0 if a.get("breaking") else 1, -(a.get("importance") or 0)))
-            dg = DetailGenerator(max_details=10 if not args.no_research else 0)
+            dg = DetailGenerator(max_details=None if not args.no_research else 0)
             details_generated = dg.generate_for(priority_sorted)
-            print(f"  details generated: {details_generated} (research {'ON' if not args.no_research else 'OFF'})")
+            quota_status = dg.research.quota.status()
+            print(f"  details generated: {details_generated} (ALL articles, research {'ON' if not args.no_research else 'OFF'})")
         except Exception as e:
             print(f"  ✗ details failed ({e}) — articles marked queued")
 
@@ -226,6 +241,7 @@ def main():
         "published": {"latest": len(arts), "breaking": len(breaking), "trending": len(trending),
                       "sections": {k: len(v) for k, v in sections.items()},
                       "details_generated": details_generated},
+        "quota_status": quota_status,
         "version": manifest["version"],
         "source": "live-pipeline",
     })

@@ -1,7 +1,8 @@
-name: Live News
+name: Live News + Archive
 
-# Blueprint 21.4 — Live News pipeline, every 2 hours
-# Triggers: Vercel dispatch (fetch-news), manual, schedule fallback
+# Blueprint 21.4 (owner-modified) — single 2-hourly run does ALL work:
+# live news (fetch/AI/images/details/publish) + archive (GDELT/keyword queue)
+# Triggers: Vercel dispatch (fetch-news/run-both), manual, 2-hourly schedule
 
 on:
   repository_dispatch:
@@ -10,6 +11,7 @@ on:
   schedule:
     # every 2 hours ON THE HOUR, aligned to Pakistan midnight:
     # odd UTC hours = PKT 00:00, 02:00, 04:00 ... (PKT = UTC+5)
+    # This single 2-hourly run does ALL work: live news + archive + keyword queue.
     - cron: "0 1-23/2 * * *"
 
 permissions:
@@ -22,7 +24,7 @@ concurrency:
 jobs:
   live-news:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -53,6 +55,24 @@ jobs:
           B2_BUCKET_ID: ${{ secrets.B2_BUCKET_ID }}
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
         run: python backend/live/main.py
+      - name: Run Archive pipeline (same 2-hourly cycle)
+        if: always()
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          GROQ_API_KEY_1: ${{ secrets.GROQ_API_KEY_1 }}
+          GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
+          GROQ_API_KEY_3: ${{ secrets.GROQ_API_KEY_3 }}
+          OPENROUTER_API_KEY_1: ${{ secrets.OPENROUTER_API_KEY_1 }}
+          OPENROUTER_API_KEY_2: ${{ secrets.OPENROUTER_API_KEY_2 }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          B2_KEY_ID: ${{ secrets.B2_KEY_ID }}
+          B2_APP_KEY: ${{ secrets.B2_APP_KEY }}
+          B2_BUCKET_NAME: ${{ secrets.B2_BUCKET_NAME }}
+          B2_BUCKET_ID: ${{ secrets.B2_BUCKET_ID }}
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: python backend/archive/main.py
       - name: Commit data backup
         run: |
           git config user.name "reality-news-bot"

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connecting Account — Reality News</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="../manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-page="auth-callback">
+<header id="site-header"></header>
+
+<main class="wrap">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo">REALITY <span style="color:var(--accent)">AUTH</span></div>
+      <div id="cb-body" class="auth-note" style="margin-top:18px">Connecting your account…</div>
+      <div style="margin-top:18px"><a class="btn primary" href="../index.html" style="width:100%;justify-content:center">← Back to Home</a></div>
+    </div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/db.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/user.js"></script>
+<script src="../assets/js/ui.js"></script>
+<script src="../assets/js/main.js"></script>
+<script>
+  /* Reality Auth consent-flow callback (REALITY-AUTH-OWNER-MANUAL.md §3 Step 3).
+     Active once the app "reality-news" is registered in the Reality Auth owner
+     console with callback https://<site>/auth/callback.html */
+  (function () {
+    var body = document.getElementById("cb-body");
+    var p = new URLSearchParams(location.search);
+    var savedState = sessionStorage.getItem("reality_state");
+
+    if (p.get("state") && p.get("state") !== savedState) {
+      body.innerHTML = "⚠ <b>State mismatch</b> — this sign-in request was not started from this site. Please go back and try Sign In again.";
+      return;
+    }
+    if (p.get("auth") === "granted") {
+      localStorage.setItem("reality_app", p.get("app") || "reality-news");
+      localStorage.setItem("reality_scopes", p.get("scopes") || "");
+      body.innerHTML = "✅ <b>Connected with Reality Auth.</b> The app <code>" +
+        RN_UI.esc(p.get("app") || "reality-news") + "</code> now has access to: " +
+        RN_UI.esc(p.get("scopes") || "") + ". Now sign in below to start your session.";
+      var link = document.createElement("a");
+      link.className = "btn primary";
+      link.style.cssText = "width:100%;justify-content:center;display:flex;margin-top:12px";
+      link.href = "../signin.html";
+      link.textContent = "Continue to Sign In →";
+      body.appendChild(link);
+    } else if (p.get("error") === "access_denied") {
+      body.innerHTML = "ℹ️ You declined the connection request. Nothing was shared. You can still browse all news freely, or sign in later.";
+    } else {
+      body.innerHTML = "ℹ️ No authorization response found. If you came here directly, use the <a href='../signin.html'>Sign In page</a>.";
+    }
+    sessionStorage.removeItem("reality_state");
+  })();
+</script>
+</body>
+</html>

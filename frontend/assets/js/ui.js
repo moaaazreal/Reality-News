@@ -37,6 +37,15 @@ const RN_UI = (() => {
   function qs(name) {
     return new URLSearchParams(location.search).get(name);
   }
+  function isToday(iso) {
+    if (!iso) return false;
+    const d = new Date(iso);
+    if (isNaN(d)) return false;
+    /* Pakistan Standard Time (UTC+5) calendar-day comparison */
+    const pk = new Date(d.getTime() + 5 * 3600000);
+    const nowPk = new Date(Date.now() + 5 * 3600000);
+    return pk.toISOString().slice(0, 10) === nowPk.toISOString().slice(0, 10);
+  }
 
   /* ---------- theme (default: light) ---------- */
   function applyTheme() {
@@ -261,11 +270,11 @@ const RN_UI = (() => {
     bindCardActions(document);
     mountAdSlots(document);
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("service-worker.js").catch(() => {});
+      navigator.serviceWorker.register("/service-worker.js").catch(() => {});
     }
   }
 
-  return { esc, catName, timeAgo, fmtDate, slugify, qs, cardHTML, rowHTML, imageHTML,
+  return { esc, catName, timeAgo, fmtDate, slugify, qs, isToday, cardHTML, rowHTML, imageHTML,
            renderTicker, adSlotHTML, mountAdSlots, renderSkeletons, init, toggleTheme, applyTheme };
 })();
 window.RN_UI = RN_UI;

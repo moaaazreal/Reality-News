@@ -18,25 +18,31 @@
       <div class="auth-logo">REALITY <span style="color:var(--accent)">AUTH</span></div>
       <div class="auth-sub">The central account system of Reality News</div>
 
-      <div id="auth-configured" class="notice" style="display:none">
-        ℹ️ <b>Note:</b> Reality Auth SSO is being activated. You can create a local account now and
-        start using bookmarks, collections, history and preferences — all saved in your browser.
-      </div>
+      <div id="auth-error" class="notice" style="display:none;color:var(--breaking,#c0392b)"></div>
 
       <form id="signin-form">
         <div class="form-field">
           <label for="email-input">Email Address</label>
           <input type="email" id="email-input" placeholder="you@example.com" required autocomplete="email">
         </div>
-        <button class="btn primary" type="submit" style="width:100%;justify-content:center">Sign In →</button>
+        <div class="form-field">
+          <label for="password-input">Password</label>
+          <input type="password" id="password-input" placeholder="Your Reality account password" required minlength="8" autocomplete="current-password">
+        </div>
+        <button class="btn primary" type="submit" id="signin-btn" style="width:100%;justify-content:center">Sign In with Reality Auth →</button>
+        <div class="auth-note" style="margin-top:8px">
+          <a href="https://realityauth.netlify.app/forgot-password.html" target="_blank" rel="noopener">Forgot password?</a>
+        </div>
       </form>
       <div id="auth-note" class="auth-note">
-        Signing in is optional — all public news is readable without an account.
-        Creating an account never places news access behind a paywall. Cross-device
-        sync becomes available once Reality Auth SSO is live.
+        One account for all Reality websites — created once on Reality Auth. Signing in is
+        optional — all public news is readable without an account. Your bookmarks, history
+        and preferences are saved in your browser; cross-device sync activates after the
+        secure private-data bridge is enabled.
       </div>
       <div style="margin-top:18px;border-top:1px solid var(--border);padding-top:14px">
-        <a class="btn" href="index.html" style="width:100%;justify-content:center">← Continue without an account</a>
+        <a class="btn primary" href="https://realityauth.netlify.app/register.html" target="_blank" rel="noopener" style="width:100%;justify-content:center">✦ Create a Reality Account</a>
+        <button class="btn" id="guest-btn" style="width:100%;justify-content:center;margin-top:8px">Continue as Guest (browser only)</button>
       </div>
     </div>
   </div>

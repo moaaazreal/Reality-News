@@ -1,8 +1,8 @@
 {
   "crons": [
     {
-      "path": "/api/dispatch-news",
-      "schedule": "0 */2 * * *"
+      "path": "/api/dispatch-news?op=fetch-news",
+      "schedule": "0 1-23/2 * * *"
     }
   ]
 }

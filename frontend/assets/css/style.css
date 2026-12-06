@@ -545,3 +545,10 @@ body[data-fontsize="xlarge"] { font-size: 19px; }
 @media print {
   .site-header, .site-footer, .ad-slot, .ticker-bar, .article-actions, .sidebar-ads { display: none !important; }
 }
+
+/* ---- section View All filter bar (blueprint 4.7) ---- */
+.filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 20px; }
+.filter-bar select {
+  padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--bg-2, #fff); color: var(--text); font-family: inherit; font-size: 14px;
+}
