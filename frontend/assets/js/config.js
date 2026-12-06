@@ -33,6 +33,14 @@ window.RN_CONFIG = {
     ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndrY2ljbWJkZnFvanBnY3ljbXR4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwOTQwNzIsImV4cCI6MjExMDY3MDA3Mn0.ZFT0bi-KkHJ0DbGn-3F7JAKVajitzNpmSCqbs2B_Gy4"
   },
 
+  /* Cloudflare integration (blueprint: Cloudflare = security layer)
+     Turnstile "Verify you are human" widget on the sign-in page (Managed mode).
+     ENABLED flips to true automatically once TURNSTILE_SITE_KEY is filled. */
+  CLOUDFLARE: {
+    TURNSTILE_SITE_KEY: "",   // paste your Turnstile sitekey here (dashboard → Turnstile → Add widget → Managed)
+    TURNSTILE_ENABLED: false, // set true after adding the sitekey
+  },
+
   CATEGORIES: [
     { id: "world",       name: "World" },
     { id: "pakistan",    name: "Pakistan" },

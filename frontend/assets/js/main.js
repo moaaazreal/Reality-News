@@ -607,15 +607,42 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ============ SIGN IN (Reality Auth) ============ */
+  /* ============ SIGN IN (Reality Auth + Cloudflare Turnstile) ============ */
   else if (page === "signin") {
     const form = $("signin-form");
     if (RN_USER.getSession()) { location.href = "profile.html"; return; }
     const errBox = $("auth-error");
     const showErr = (msg) => { errBox.textContent = "⚠ " + msg; errBox.style.display = ""; };
+
+    /* Cloudflare Turnstile (blueprint: Cloudflare security layer) — active when sitekey configured */
+    let turnstileToken = "";
+    let turnstileReady = false;
+    const CF = C.CLOUDFLARE || {};
+    if (CF.TURNSTILE_ENABLED && CF.TURNSTILE_SITE_KEY) {
+      const box = document.getElementById("turnstile-box");
+      const widget = box.querySelector(".cf-turnstile");
+      widget.setAttribute("data-sitekey", CF.TURNSTILE_SITE_KEY);
+      box.style.display = "";
+      window.rnTurnstileDone = (token) => { turnstileToken = token; turnstileReady = true; };
+      const s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+      s.async = true;
+      document.head.appendChild(s);
+      const btn = $("signin-btn");
+      btn.disabled = true;
+      btn.textContent = "Waiting for human verification…";
+      const wait = setInterval(() => {
+        if (turnstileReady) { clearInterval(wait); btn.disabled = false; btn.textContent = "Sign In with Reality Auth →"; }
+      }, 300);
+    }
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       errBox.style.display = "none";
+      if (CF.TURNSTILE_ENABLED && CF.TURNSTILE_SITE_KEY && !turnstileToken) {
+        showErr("Please complete the human verification box first.");
+        return;
+      }
       const email = $("email-input").value.trim();
       const password = $("password-input").value;
       const btn = $("signin-btn");
@@ -628,6 +655,10 @@ document.addEventListener("DOMContentLoaded", () => {
         showErr(err.message || "Sign-in failed. Please try again.");
         btn.disabled = false;
         btn.textContent = "Sign In with Reality Auth →";
+        /* reset the challenge for the next attempt */
+        if (CF.TURNSTILE_ENABLED && window.turnstile) {
+          try { window.turnstile.reset(); turnstileToken = ""; turnstileReady = false; } catch (e2) {}
+        }
       }
     });
     const guestBtn = document.getElementById("guest-btn");

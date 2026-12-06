@@ -29,6 +29,9 @@
           <label for="password-input">Password</label>
           <input type="password" id="password-input" placeholder="Your Reality account password" required minlength="8" autocomplete="current-password">
         </div>
+        <div id="turnstile-box" style="margin-top:14px;display:none">
+          <div class="cf-turnstile" data-sitekey="" data-theme="light" data-callback="rnTurnstileDone"></div>
+        </div>
         <button class="btn primary" type="submit" id="signin-btn" style="width:100%;justify-content:center">Sign In with Reality Auth →</button>
         <div class="auth-note" style="margin-top:8px">
           <a href="https://realityauth.netlify.app/forgot-password.html" target="_blank" rel="noopener">Forgot password?</a>
