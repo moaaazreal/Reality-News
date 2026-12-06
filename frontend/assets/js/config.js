@@ -35,10 +35,10 @@ window.RN_CONFIG = {
 
   /* Cloudflare integration (blueprint: Cloudflare = security layer)
      Turnstile "Verify you are human" widget on the sign-in page (Managed mode).
-     ENABLED flips to true automatically once TURNSTILE_SITE_KEY is filled. */
+     Widget: reality-news-signin — domains: reality-news.netlify.app + localhost */
   CLOUDFLARE: {
-    TURNSTILE_SITE_KEY: "",   // paste your Turnstile sitekey here (dashboard → Turnstile → Add widget → Managed)
-    TURNSTILE_ENABLED: false, // set true after adding the sitekey
+    TURNSTILE_SITE_KEY: "0x4AAAAAAGizafoa0TGqXBay",
+    TURNSTILE_ENABLED: true,
   },
 
   CATEGORIES: [

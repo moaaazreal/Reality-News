@@ -6,7 +6,11 @@ Ye file site folder ke andar publish surface par nahi aati (sirf `frontend/` dep
 
 ## 1. Turnstile — "Verify you are human" box (sign-in page)
 
-Code poora integrated hai. Sirf ye 3 steps tumhare hain:
+**DONE ✓ (wrangler API se automatically ban gaya — 06 Dec 2026)**
+- Widget: `reality-news-signin` (Managed mode)
+- Site Key: `0x4AAAAAAGizafoa0TGqXBay` → config.js mein live
+- Secret Key: `backend/.env` (TURNSTILE_SECRET_KEY) — server validation bridge ke liye
+- Domains: reality-news.netlify.app + localhost
 
 ### Step 1 — Widget banao (2 minute)
 1. https://dash.cloudflare.com → login (mrmoaazqamar@gmail.com)
@@ -22,13 +26,13 @@ Code poora integrated hai. Sirf ye 3 steps tumhare hain:
 `frontend/assets/js/config.js` mein:
 ```js
 CLOUDFLARE: {
-  TURNSTILE_SITE_KEY: "0x…apna-sitekey…",   // ← yahan paste
-  TURNSTILE_ENABLED: true,                   // ← true kar do
+  TURNSTILE_SITE_KEY: "0x4AAAAAAGizafoa0TGqXBay",  // LIVE ✓
+  TURNSTILE_ENABLED: true,                          // LIVE ✓
 },
 ```
 
-### Step 3 — Deploy
-Deploy ke baad sign-in page par Cloudflare box ("Verify you are human") automatic dikhega.
+### Step 3 — Status
+✅ COMPLETE — local server (localhost:8000) par ab sign-in page par Cloudflare box ("Verify you are human") automatic dikhega.
 - Box complete hone par hi Sign In button enable hota hai
 - Failed attempt par widget reset ho kar dobara challenge karta hai
 - Secret key ka server-side validation (siteverify API) abhi optional hai — secure bridge phase mein Netlify function ke sath add hoga
