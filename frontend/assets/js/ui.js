@@ -111,6 +111,10 @@ const RN_UI = (() => {
   }
 
   /* ---------- header / footer ---------- */
+  /* Base path prefix: archive pages live in /archive/ so root-page links need ../ */
+  const BASE = location.pathname.indexOf("/archive/") !== -1 ? "../" : "";
+  function page(p) { return BASE + p; }
+
   const NAV = [
     ["index.html", "Home"], ["latest.html", "Latest"], ["breaking.html", "Breaking"],
     ["category.html?cat=world", "World"], ["category.html?cat=pakistan", "Pakistan"],
@@ -132,15 +136,17 @@ const RN_UI = (() => {
     const el = document.getElementById("site-header");
     if (!el) return;
     const cat = C.CATEGORIES;
+    const onArchive = BASE !== "";
     el.innerHTML =
+      (onArchive ? '<div class="wrap" style="background:var(--accent,#1a3c6e);color:#fff;text-align:center;padding:7px 0;font-size:13px"><a href="' + page("index.html") + '" style="color:#fff;text-decoration:none;font-weight:600">← Back to Live News</a><span style="opacity:.75"> | You are viewing Reality News Archive</span></div>' : "") +
       '<div class="header-top"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;">' +
-        '<a class="logo" href="index.html">REALITY <span>NEWS</span><small>' + esc(C.TAGLINE) + "</small></a>" +
+        '<a class="logo" href="' + page("index.html") + '">REALITY <span>NEWS</span><small>' + esc(C.TAGLINE) + "</small></a>" +
         '<div class="header-actions">' +
           '<button class="icon-btn" id="theme-toggle" title="Dark / Light mode" aria-label="Toggle theme">◐</button>' +
           '<div class="user-menu-wrap" id="user-menu-wrap"></div>' +
         "</div></div></div>" +
       '<nav class="main-nav"><div class="wrap"><ul>' +
-        NAV.map(([href, label]) => '<li><a href="' + href + '" class="' + (isActive(href) ? "active" : "") + '">' + esc(label) + "</a></li>").join("") +
+        NAV.map(([href, label]) => '<li><a href="' + page(href) + '" class="' + (isActive(href) ? "active" : "") + '">' + esc(label) + "</a></li>").join("") +
       "</ul></div></nav>";
 
     document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
@@ -153,21 +159,21 @@ const RN_UI = (() => {
     const year = new Date().getFullYear();
     el.innerHTML =
       '<div class="wrap"><div class="footer-grid">' +
-        '<div class="footer-col"><a class="logo" href="index.html" style="font-size:24px">REALITY <span>NEWS</span></a>' +
+        '<div class="footer-col"><a class="logo" href="' + page("index.html") + '" style="font-size:24px">REALITY <span>NEWS</span></a>' +
           '<p class="footer-about">An independent digital news platform. Latest international and Pakistani news, breaking developments, and a historical archive of events, topics and timelines.</p></div>' +
         '<div class="footer-col"><h4>Live News</h4><ul>' +
-          cat.slice(0, 6).map((c) => '<li><a href="category.html?cat=' + c.id + '">' + esc(c.name) + "</a></li>").join("") +
+          cat.slice(0, 6).map((c) => '<li><a href="' + page("category.html?cat=" + c.id) + '">' + esc(c.name) + "</a></li>").join("") +
         "</ul></div>" +
         '<div class="footer-col"><h4>Archive</h4><ul>' +
-          '<li><a href="archive/index.html">Archive Home</a></li><li><a href="archive/search.html">Historical Search</a></li>' +
-          '<li><a href="archive/topics.html">Topic Encyclopedia</a></li><li><a href="archive/years.html">Years & Decades</a></li>' +
-          '<li><a href="archive/timelines.html">Timelines</a></li><li><a href="archive/events.html">Historical Events</a></li>' +
+          '<li><a href="' + page("archive/index.html") + '">Archive Home</a></li><li><a href="' + page("archive/search.html") + '">Historical Search</a></li>' +
+          '<li><a href="' + page("archive/topics.html") + '">Topic Encyclopedia</a></li><li><a href="' + page("archive/years.html") + '">Years & Decades</a></li>' +
+          '<li><a href="' + page("archive/timelines.html") + '">Timelines</a></li><li><a href="' + page("archive/events.html") + '">Historical Events</a></li>' +
         "</ul></div>" +
         '<div class="footer-col"><h4>Reality</h4><ul>' +
-          '<li><a href="about.html">About Us</a></li><li><a href="editorial-policy.html">Editorial Policy</a></li>' +
-          '<li><a href="corrections.html">Corrections</a></li><li><a href="advertising.html">Advertising</a></li>' +
-          '<li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li>' +
-          '<li><a href="contact.html">Contact</a></li>' +
+          '<li><a href="' + page("about.html") + '">About Us</a></li><li><a href="' + page("editorial-policy.html") + '">Editorial Policy</a></li>' +
+          '<li><a href="' + page("corrections.html") + '">Corrections</a></li><li><a href="' + page("advertising.html") + '">Advertising</a></li>' +
+          '<li><a href="' + page("privacy-policy.html") + '">Privacy Policy</a></li><li><a href="' + page("terms.html") + '">Terms of Use</a></li>' +
+          '<li><a href="' + page("contact.html") + '">Contact</a></li>' +
         "</ul></div>" +
       "</div>" +
       '<div class="footer-bottom"><span>© ' + year + " Reality Corporation · Reality News</span>" +
@@ -181,7 +187,7 @@ const RN_UI = (() => {
     const items = (articles || []).slice(0, 12);
     if (!items.length) { bar.style.display = "none"; return; }
     const links = items.map((a) =>
-      '<a href="article.html?id=' + encodeURIComponent(a.id || a.slug) + '">' + esc(a.title) + "</a>").join("");
+      '<a href="' + page("article.html?id=") + encodeURIComponent(a.id || a.slug) + '">' + esc(a.title) + "</a>").join("");
     bar.innerHTML =
       '<div class="ticker-label">Breaking</div>' +
       '<div class="ticker-track"><div class="ticker-inner">' + links + links + "</div></div>";
@@ -205,13 +211,13 @@ const RN_UI = (() => {
     if (a.ai_processed) badges.push('<span class="badge ai" title="AI-assisted summary">AI Summary</span>');
     return (
       '<article class="card">' +
-      '<a href="article.html?id=' + id + '">' + imageHTML(a, "card-img") + "</a>" +
+      '<a href="' + page("article.html?id=") + id + '">' + imageHTML(a, "card-img") + "</a>" +
       '<div class="card-body">' +
         '<div class="card-meta">' + badges.join("") + "<span>" + esc(a.source || "") + "</span><span>" + timeAgo(a.published_at) + "</span></div>" +
-        '<h3 class="card-title"><a href="article.html?id=' + id + '">' + esc(a.title) + "</a></h3>" +
+        '<h3 class="card-title"><a href="' + page("article.html?id=") + id + '">' + esc(a.title) + "</a></h3>" +
         (opts.noSummary ? "" : '<p class="card-summary">' + esc(a.summary || "") + "</p>") +
         '<div class="card-actions">' +
-          '<a class="chip-btn" href="article.html?id=' + id + '">Read More →</a>' +
+          '<a class="chip-btn" href="' + page("article.html?id=") + id + '">Read More →</a>' +
           '<button class="chip-btn bm-btn" data-id="' + id + '" data-title="' + esc(a.title) + '">🔖 Bookmark</button>' +
           '<button class="chip-btn sh-btn" data-id="' + id + '">↗ Share</button>' +
         "</div>" +
@@ -223,15 +229,15 @@ const RN_UI = (() => {
     const id = encodeURIComponent(a.id || a.slug);
     return (
       '<article class="row-item">' +
-      '<a href="article.html?id=' + id + '">' + imageHTML(a, "card-img") + "</a>" +
+      '<a href="' + page("article.html?id=") + id + '">' + imageHTML(a, "card-img") + "</a>" +
       '<div class="card-body">' +
         '<div class="card-meta">' +
           '<span class="badge cat">' + esc(catName(a.category)) + "</span>" +
           (a.ai_processed ? '<span class="badge ai">AI Summary</span>' : "") +
           "<span>" + esc(a.source || "") + "</span><span>" + fmtDate(a.published_at) + "</span></div>" +
-        '<h3 class="card-title"><a href="article.html?id=' + id + '">' + esc(a.title) + "</a></h3>" +
+        '<h3 class="card-title"><a href="' + page("article.html?id=") + id + '">' + esc(a.title) + "</a></h3>" +
         '<p class="card-summary">' + esc(a.summary || "") + "</p>" +
-        '<div class="card-actions"><a class="chip-btn" href="article.html?id=' + id + '">Read More →</a>' +
+        '<div class="card-actions"><a class="chip-btn" href="' + page("article.html?id=") + id + '">Read More →</a>' +
         '<button class="chip-btn bm-btn" data-id="' + id + '" data-title="' + esc(a.title) + '">🔖 Bookmark</button></div>' +
       "</div></article>"
     );
@@ -274,7 +280,7 @@ const RN_UI = (() => {
     }
   }
 
-  return { esc, catName, timeAgo, fmtDate, slugify, qs, isToday, cardHTML, rowHTML, imageHTML,
+  return { esc, catName, timeAgo, fmtDate, slugify, qs, isToday, page, BASE, cardHTML, rowHTML, imageHTML,
            renderTicker, adSlotHTML, mountAdSlots, renderSkeletons, init, toggleTheme, applyTheme };
 })();
 window.RN_UI = RN_UI;

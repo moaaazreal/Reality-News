@@ -79,11 +79,11 @@ const RN_USER = (() => {
         '<button class="avatar-btn" id="avatar-btn" aria-label="Account menu">' + initial + "</button>" +
         '<div class="user-menu" id="user-menu">' +
           '<div class="menu-head"><strong>' + RN_UI.esc(s.name) + "</strong><small>" + RN_UI.esc(s.email) + " · " + (s.provider === "reality-auth" ? "Reality Auth" : "Guest (browser only)") + "</small></div>" +
-          '<a href="profile.html">👤 My Profile</a>' +
-          '<a href="my-library.html">🔖 Saved News</a>' +
-          '<a href="my-activity.html">🕘 Reading History</a>' +
-          '<a href="my-news.html">📰 My News Feed</a>' +
-          '<a href="profile.html#prefs">⚙ Account Preferences</a>' +
+          '<a href="' + RN_UI.page("profile.html") + '">👤 My Profile</a>' +
+          '<a href="' + RN_UI.page("my-library.html") + '">🔖 Saved News</a>' +
+          '<a href="' + RN_UI.page("my-activity.html") + '">🕘 Reading History</a>' +
+          '<a href="' + RN_UI.page("my-news.html") + '">📰 My News Feed</a>' +
+          '<a href="' + RN_UI.page("profile.html") + '#prefs">⚙ Account Preferences</a>' +
           '<button id="signout-btn">↩ Sign Out</button>' +
         "</div>";
       const btn = document.getElementById("avatar-btn");
@@ -92,7 +92,7 @@ const RN_USER = (() => {
       document.addEventListener("click", () => menu.classList.remove("open"));
       document.getElementById("signout-btn").addEventListener("click", signOut);
     } else {
-      wrap.innerHTML = '<a class="signin-btn" href="signin.html">Sign In</a>';
+      wrap.innerHTML = '<a class="signin-btn" href="' + RN_UI.page("signin.html") + '">Sign In</a>';
     }
   }
 
