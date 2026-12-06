@@ -1,44 +1,37 @@
-name: Update News
+name: Live News
 
-# Reality News — news pipeline on GitHub Actions
-# Triggered by:
-#   1. Vercel cron (repository_dispatch: fetch-news) — every 2 hours
-#   2. Manual run (workflow_dispatch)
-#   3. Schedule fallback (every 2 hours)
+# Blueprint 21.4 — Live News pipeline, every 2 hours
+# Triggers: Vercel dispatch (fetch-news), manual, schedule fallback
 
 on:
   repository_dispatch:
-    types: [fetch-news]
+    types: [fetch-news, run-both]
   workflow_dispatch:
   schedule:
-    - cron: "30 */2 * * *"   # offset from Vercel cron to avoid double-run bursts
+    # every 2 hours ON THE HOUR, aligned to Pakistan midnight:
+    # odd UTC hours = PKT 00:00, 02:00, 04:00 ... (PKT = UTC+5)
+    - cron: "0 1-23/2 * * *"
 
 permissions:
   contents: write
 
 concurrency:
-  group: news-pipeline
+  group: live-news
   cancel-in-progress: false
 
 jobs:
-  fetch-news:
+  live-news:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: backend/requirements.txt
-
-      - name: Install dependencies
-        run: pip install -r backend/requirements.txt
-
-      - name: Run live news pipeline
+      - run: pip install -r backend/requirements.txt
+      - name: Run Live News pipeline
         env:
           GROQ_API_KEY_1: ${{ secrets.GROQ_API_KEY_1 }}
           GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
@@ -52,26 +45,22 @@ jobs:
           NEWSDATA_KEY: ${{ secrets.NEWDATA_KEY }}
           FREENEWSAPI_KEY: ${{ secrets.FREENEWSAPI_KEY }}
           WORLDNEWSAPI_KEY: ${{ secrets.WORLDNEWSAPI_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
           B2_KEY_ID: ${{ secrets.B2_KEY_ID }}
           B2_APP_KEY: ${{ secrets.B2_APP_KEY }}
           B2_BUCKET_NAME: ${{ secrets.B2_BUCKET_NAME }}
           B2_BUCKET_ID: ${{ secrets.B2_BUCKET_ID }}
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
         run: python backend/live/main.py
-
-      - name: Run archive discovery
-        env:
-          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
-        run: python backend/archive/main.py
-
-      - name: Commit data backup to repository
+      - name: Commit data backup
         run: |
           git config user.name "reality-news-bot"
           git config user.email "bot@realitynews"
           git add data/
           if git diff --cached --quiet; then
-            echo "No data changes to commit"
+            echo "No data changes"
           else
-            git commit -m "news backup: $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git commit -m "live backup: $(date -u +'%Y-%m-%d %H:%M UTC')"
             git push
           fi

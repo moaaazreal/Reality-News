@@ -1,0 +1,23 @@
+name: Validation
+
+# Blueprint 21.4 — daily data validation
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 19 * * *"   # daily 00:00 PKT on the hour (UTC 19:00)
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate data
+        run: python backend/maintenance/validate.py

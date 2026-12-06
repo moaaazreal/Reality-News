@@ -10,7 +10,8 @@ import time
 
 import requests
 
-TOKEN_CACHE = os.path.join(os.path.dirname(__file__), "..", "..", "data", "b2_token.json")
+# Runtime-only token cache — must NEVER live in tracked data/ (blueprint 26.6)
+TOKEN_CACHE = os.path.join(os.path.dirname(__file__), "..", "..", ".secrets", "b2_token.json")
 
 
 class B2Client:

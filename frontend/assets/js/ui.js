@@ -51,18 +51,54 @@ const RN_UI = (() => {
     localStorage.setItem("rn_theme", next);
   }
 
-  /* ---------- ads ---------- */
+  /* ---------- ads (working injection — scripts must execute) ---------- */
   function adSlotHTML(type, label) {
     if (!C.ADSTERRA.ENABLED) return "";
-    const map = { native: C.ADSTERRA.NATIVE_BANNER, b728: C.ADSTERRA.BANNER_728x90, b300: C.ADSTERRA.BANNER_160x300, b600: C.ADSTERRA.BANNER_160x600 };
+    const map = { native: "native", b728: "b728", b300: "b300", b600: "b600" };
     if (!map[type]) return "";
-    return '<div class="ad-slot"><div class="ad-label">' + esc(label || "Advertisement") + "</div>" + map[type] + "</div>";
+    return '<div class="ad-slot" data-rn-ad="' + map[type] + '">' +
+      '<div class="ad-label">' + esc(label || "Advertisement") + "</div></div>";
   }
+
+  /* Creates REAL script elements (innerHTML scripts never execute) */
+  function mountAdSlots(root) {
+    (root || document).querySelectorAll("[data-rn-ad]:not([data-rn-mounted])").forEach((el) => {
+      el.setAttribute("data-rn-mounted", "1");
+      const type = el.getAttribute("data-rn-ad");
+      const conf = { native: C.ADSTERRA.NATIVE_BANNER, b728: C.ADSTERRA.BANNER_728x90, b300: C.ADSTERRA.BANNER_160x300, b600: C.ADSTERRA.BANNER_160x600 }[type];
+      if (!conf || !C.ADSTERRA.ENABLED) return;
+      try {
+        const tpl = document.createElement("div");
+        tpl.innerHTML = conf;
+        [...tpl.querySelectorAll("script")].forEach((old) => {
+          const s = document.createElement("script");
+          [...old.attributes].forEach((a) => s.setAttribute(a.name, a.value));
+          if (old.src) s.src = old.src;
+          else s.textContent = old.textContent;
+          el.appendChild(s);
+        });
+      } catch (e) { /* ad failure must never break the page */ }
+    });
+  }
+
   function injectGlobalAds() {
     if (!C.ADSTERRA.ENABLED) return;
-    const holder = document.createElement("div");
-    holder.innerHTML = C.ADSTERRA.POPUNDER + C.ADSTERRA.SOCIAL_BAR;
-    document.body.appendChild(holder);
+    try {
+      const holder = document.createElement("div");
+      holder.style.display = "none";
+      [C.ADSTERRA.POPUNDER, C.ADSTERRA.SOCIAL_BAR].forEach((conf) => {
+        const tpl = document.createElement("div");
+        tpl.innerHTML = conf;
+        [...tpl.querySelectorAll("script")].forEach((old) => {
+          const s = document.createElement("script");
+          [...old.attributes].forEach((a) => s.setAttribute(a.name, a.value));
+          if (old.src) s.src = old.src;
+          else s.textContent = old.textContent;
+          holder.appendChild(s);
+        });
+      });
+      document.body.appendChild(holder);
+    } catch (e) {}
   }
 
   /* ---------- header / footer ---------- */
@@ -223,13 +259,14 @@ const RN_UI = (() => {
     renderFooter();
     injectGlobalAds();
     bindCardActions(document);
+    mountAdSlots(document);
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("service-worker.js").catch(() => {});
     }
   }
 
   return { esc, catName, timeAgo, fmtDate, slugify, qs, cardHTML, rowHTML, imageHTML,
-           renderTicker, adSlotHTML, renderSkeletons, init, toggleTheme, applyTheme };
+           renderTicker, adSlotHTML, mountAdSlots, renderSkeletons, init, toggleTheme, applyTheme };
 })();
 window.RN_UI = RN_UI;
 document.addEventListener("DOMContentLoaded", () => RN_UI.init());

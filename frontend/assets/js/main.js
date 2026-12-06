@@ -61,6 +61,31 @@ document.addEventListener("DOMContentLoaded", () => {
       h += '<section class="section"><div class="section-head"><h2>Latest News</h2><a class="more" href="latest.html">View All →</a></div>' +
         '<div class="row-list">' + arts.slice(1, 7).map(U.rowHTML).join("") + "</div></section>";
 
+      /* 7-10. Chronological sections: Today / Yesterday / Last Week / Last Month (blueprint 4.4)
+         Top 5 by AI rank + View All — filled async from sections data */
+      const secMeta = [
+        ["today", "Today"], ["yesterday", "Yesterday"],
+        ["last_week", "Last Week"], ["last_month", "Last Month"],
+      ];
+      h += secMeta.map(([key, title]) =>
+        '<section class="section" id="sec-' + key + '"><div class="section-head"><h2>' + title +
+        '</h2><a class="more" href="section.html?sec=' + key + '">View All →</a></div>' +
+        '<div class="grid grid-4" id="sec-body-' + key + '"><div class="skel skel-card"></div></div></section>').join("");
+      (async () => {
+        let secData = null;
+        try { secData = await A.load("news/sections.json"); } catch (e) {}
+        const byId = {};
+        arts.forEach((a) => { byId[a.id] = a; });
+        secMeta.forEach(([key]) => {
+          const body = document.getElementById("sec-body-" + key);
+          if (!body) return;
+          const ids = (secData && ((secData.sections || secData)[key])) || [];
+          const top = ids.slice(0, 5).map((id) => byId[id]).filter(Boolean);
+          body.innerHTML = top.length ? top.map((a) => U.cardHTML(a, { noSummary: true })).join("")
+            : '<div class="empty-state" style="grid-column:1/-1"><div class="icon">📭</div><h3>No stories in this period yet</h3></div>';
+        });
+      })();
+
       /* Native banner ad */
       h += '<div class="ad-native">' + U.adSlotHTML("native", "Sponsored") + "</div>";
 
@@ -107,6 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
       h += '<section class="section" id="sec-discovery"></section>';
 
       mainEl.innerHTML = h;
+      U.mountAdSlots(mainEl);
     }, { loadingEl, statusEl: $("home-status"), validate: (d) => Array.isArray(d.articles) });
   }
 
@@ -226,6 +252,57 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       /* sidebar mobile banner */
       $("article-content").insertAdjacentHTML("beforeend", '<div class="mobile-only" style="margin-top:20px">' + U.adSlotHTML("b300", "Advertisement") + "</div>");
+      U.mountAdSlots($("article-content"));
+
+      /* Full Article Details (blueprint Section 7) */
+      (async () => {
+        const wrap = document.getElementById("full-details");
+        if (!wrap) return;
+        const detail = await A.loadArticleDetail(art.id);
+        if (!detail) {
+          wrap.innerHTML = '<div class="context-box"><h3>📄 Full Article Details</h3>' +
+            '<p style="color:var(--text-2)">Detailed coverage for this story is queued in the research pipeline. ' +
+            'The AI summary above remains available, and the full report is always available at the original publisher.</p>' +
+            (art.url ? '<a class="btn" href="' + U.esc(art.url) + '" target="_blank" rel="noopener">Read Original Report ↗</a>' : "") + "</div>";
+          return;
+        }
+        const lis = (arr, fmt) => Array.isArray(arr) && arr.length ?
+          "<ul>" + arr.map((x) => "<li>" + U.esc(fmt ? fmt(x) : x) + "</li>").join("") + "</ul>" : "";
+        let h = '<div class="detail-box"><div class="detail-head"><h2>📄 Full Article Details</h2>' +
+          '<span class="badge ' + (detail.coverage_status === "complete" ? "cat" : "") + '">' +
+          U.esc(detail.coverage_status === "complete" ? "Complete available coverage" : "Limited-source coverage") + "</span>" +
+          '<span class="badge ai">AI-assisted coverage</span></div>';
+        if (detail.main_explanation) h += "<p>" + U.esc(detail.main_explanation) + "</p>";
+        if (detail.background) h += "<h3>Background & Context</h3><p>" + U.esc(detail.background) + "</p>";
+        if (detail.key_facts && detail.key_facts.length) h += "<h3>Key Facts</h3>" + lis(detail.key_facts);
+        if (detail.developments && detail.developments.length) h += "<h3>Key Developments</h3>" + lis(detail.developments);
+        if (detail.timeline && detail.timeline.length) {
+          h += '<h3>Timeline</h3><div class="timeline">' + detail.timeline.map((t) =>
+            '<div class="tl-item"><div class="tl-date">' + U.esc(t.time || t.date || "") + '</div><div class="tl-desc">' + U.esc(t.event || t.description || t.title || "") + "</div></div>").join("") + "</div>";
+        }
+        if (detail.why_it_matters) h += "<h3>Why This Matters</h3><p>" + U.esc(detail.why_it_matters) + "</p>";
+        if (detail.impact) h += "<h3>Impact</h3><p>" + U.esc(detail.impact) + "</p>";
+        if (detail.future_outlook) h += "<h3>What Happens Next</h3><p>" + U.esc(detail.future_outlook) + "</p>";
+        if (detail.unconfirmed_information) h += '<h3>What Remains Unconfirmed</h3><p style="color:var(--breaking)">' + U.esc(detail.unconfirmed_information) + "</p>";
+        if (detail.supporting_sources && detail.supporting_sources.length) {
+          h += "<h3>Supporting Sources</h3><ul>" + detail.supporting_sources.map((s) =>
+            '<li><a href="' + U.esc(s.url) + '" target="_blank" rel="noopener">' + U.esc(s.domain || s.url) + "</a> — " + U.esc(s.title || "") + "</li>").join("") + "</ul>";
+        }
+        h += '<div class="article-note">ℹ️ This detailed coverage is AI-assisted, written originally by Reality News from available source material — the publisher\'s copyrighted article is never copied. Verify important details at the original source.</div></div>';
+        wrap.innerHTML = h;
+        /* SEO: NewsArticle JSON-LD */
+        try {
+          const ld = document.createElement("script");
+          ld.type = "application/ld+json";
+          ld.textContent = JSON.stringify({
+            "@context": "https://schema.org", "@type": "NewsArticle",
+            headline: art.title, datePublished: art.published_at,
+            author: { "@type": "Organization", name: art.source || "Reality News" },
+            publisher: { "@type": "Organization", name: "Reality News" },
+          });
+          document.head.appendChild(ld);
+        } catch (e) {}
+      })();
     })();
   }
 

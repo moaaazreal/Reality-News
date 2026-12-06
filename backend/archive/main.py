@@ -202,14 +202,123 @@ def backfill_topic(topic, cp):
     return cp
 
 
+def process_keyword_queue(fs, max_keywords=3):
+    """Blueprint Section 14: hourly keyword queue processing.
+    Batch snapshot -> research -> build topic records -> publish -> clear ONLY
+    the processed snapshot entries (new entries submitted mid-run are preserved)."""
+    import hashlib
+    from search.web_research import ResearchManager
+    from ai.processor import GroqProvider, GeminiProvider, OpenRouterProvider
+
+    if not fs.available:
+        print("  keyword queue: Firestore not configured — skipped")
+        return 0
+
+    pending = fs.db.collection("archive_search_queue").where("status", "==", "pending").limit(max_keywords).get()
+    if not pending:
+        print("  keyword queue: empty")
+        return 0
+
+    batch_id = "batch_" + time.strftime("%Y%m%d%H%M%S")
+    snapshot = [(d.id, d.to_dict()) for d in pending]
+    print(f"  keyword queue: processing batch {batch_id} ({len(snapshot)} keywords)")
+
+    providers = [p for p in (GroqProvider(), GeminiProvider(), OpenRouterProvider()) if p.available]
+    research = ResearchManager()
+    processed_ids = []
+
+    for doc_id, data in snapshot:
+        keyword = (data.get("keyword") or "").strip()
+        if not keyword:
+            processed_ids.append(doc_id)
+            continue
+        try:
+            # 1) research
+            res = research.research(f"history of {keyword}", priority=4, max_sources=3,
+                                    advanced=False, extract=False)
+            sources_text = "\n".join(f"- [{s['domain']}] {s['title']}: {s['content'][:400]}"
+                                     for s in res.get("sources", []))
+            # 2) AI historical topic record
+            rec = None
+            prompt = f"""Create a historical topic record for Reality News Archive about: "{keyword}"
+Use ONLY the provided research material and well-established historical facts. No fabrication.
+Return STRICT JSON: {{"name": "...", "overview": "2-3 sentence overview", "introduction": "1-2 paragraph historical introduction",
+"important_dates": [{{"date": "...", "event": "..."}}], "timeline": [{{"date": "...", "title": "...", "description": "..."}}],
+"key_events": [{{"title": "...", "description": "..."}}]}}
+RESEARCH MATERIAL:
+{sources_text[:3000]}"""
+            import re as _re
+            for p in providers:
+                try:
+                    content = _re.sub(r"```(json)?", "", p._call(prompt, max_tokens=1200, temperature=0.3)).strip()
+                    m = _re.search(r"\{.*\}", content, _re.DOTALL)
+                    if m:
+                        rec = json.loads(m.group(0))
+                        break
+                except Exception:
+                    continue
+            if not rec:
+                fs.db.collection("archive_search_queue").document(doc_id).update(
+                    {"attempts": (data.get("attempts") or 0) + 1, "last_error": "ai-failed"})
+                continue
+            slug = "user-" + hashlib.sha1(keyword.lower().encode()).hexdigest()[:10]
+            record = {
+                "slug": slug, "name": rec.get("name", keyword)[:120],
+                "overview": rec.get("overview", ""), "introduction": rec.get("introduction", ""),
+                "key_dates": rec.get("important_dates", []),
+                "timeline": rec.get("timeline", []),
+                "related_events": rec.get("key_events", []),
+                "recent_articles": [], "keywords": [keyword.lower()],
+                "sources": [s["url"] for s in res.get("sources", [])],
+                "source": "Reality News Research Engine (Tavily/Firecrawl + AI)",
+                "research_status": "published", "requested_keyword": keyword,
+                "created_at": _now(), "updated_at": _now(),
+            }
+            # local + Firestore
+            os.makedirs(os.path.join(ARCHIVE_DIR, "topics"), exist_ok=True)
+            with open(os.path.join(ARCHIVE_DIR, "topics", f"{slug}.json"), "w", encoding="utf-8") as f:
+                json.dump(record, f, ensure_ascii=False, indent=1)
+            fs.write_archive_doc("topic", slug, record)
+            fs.write_archive_doc("event", slug, {
+                "slug": slug, "title": record["name"], "date": "",
+                "location": "Global", "description": record["overview"],
+                "timeline": record["timeline"], "source": record["source"],
+                "related": [],
+            })
+            processed_ids.append(doc_id)
+            print(f"  ✓ keyword processed: '{keyword}' -> {slug}")
+        except Exception as e:
+            fs.db.collection("archive_search_queue").document(doc_id).update(
+                {"attempts": (data.get("attempts") or 0) + 1, "last_error": str(e)[:150]})
+            print(f"  ✗ keyword failed: '{keyword}': {str(e)[:80]}")
+
+    # clear ONLY processed snapshot docs — new entries submitted mid-run survive (14.5)
+    for doc_id in processed_ids:
+        try:
+            fs.db.collection("archive_search_queue").document(doc_id).delete()
+        except Exception:
+            pass
+    return len(processed_ids)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--topics", help="comma-separated slugs (default: all)")
+    ap.add_argument("--skip-gdelt", action="store_true", help="skip GDELT backfill (queue processing only)")
     args = ap.parse_args()
 
     print("=" * 60)
-    print("REALITY NEWS — Archive Discovery (GDELT)")
+    print("REALITY NEWS — Archive Discovery v9.0 (GDELT + Research Engine)")
     print("=" * 60)
+
+    from firebase.firestore_client import FirestoreWriter
+    fs = FirestoreWriter()
+
+    # hourly keyword queue processing FIRST (blueprint 14.4)
+    try:
+        process_keyword_queue(fs)
+    except Exception as e:
+        print(f"  ✗ keyword queue: {str(e)[:120]}")
 
     topics = TOPIC_REGISTRY
     if args.topics:
@@ -219,26 +328,25 @@ def main():
     cp = load_checkpoint()
     events = []
 
-    for i, topic in enumerate(topics, 1):
-        print(f"\n[{i}/{len(topics)}] Topic: {topic['name']}")
-        cp = backfill_topic(topic, cp)
-        save_checkpoint(cp)
-        sleep_s = 8 if cp.get(topic["slug"], {}).get("status") == "done" else 15
-        # synthetic event record from latest timeline entry + recent articles
-        recent = cp.get(topic["slug"], {}).get("records", 0)
-        events.append({
-            "slug": topic["slug"],
-            "title": topic["name"],
-            "date": topic.get("timeline", [{}])[-1].get("date", ""),
-            "description": topic["overview"],
-            "source": "GDELT DOC 2.0 / Reality News topic registry",
-            "records": recent,
-        })
-        time.sleep(sleep_s)  # rate-limit courtesy
+    if not args.skip_gdelt:
+        for i, topic in enumerate(topics, 1):
+            print(f"\n[{i}/{len(topics)}] Topic: {topic['name']}")
+            cp = backfill_topic(topic, cp)
+            save_checkpoint(cp)
+            sleep_s = 8 if cp.get(topic["slug"], {}).get("status") == "done" else 15
+            # synthetic event record from latest timeline entry + recent articles
+            recent = cp.get(topic["slug"], {}).get("records", 0)
+            events.append({
+                "slug": topic["slug"],
+                "title": topic["name"],
+                "date": topic.get("timeline", [{}])[-1].get("date", ""),
+                "description": topic["overview"],
+                "source": "GDELT DOC 2.0 / Reality News topic registry",
+                "records": recent,
+            })
+            time.sleep(sleep_s)  # rate-limit courtesy
 
     # Event pages: write each topic as an event file too (fallback to registry if GDELT failed)
-    from firebase.firestore_client import FirestoreWriter
-    fs = FirestoreWriter()
     os.makedirs(os.path.join(ARCHIVE_DIR, "events"), exist_ok=True)
     for topic in topics:
         tpath = os.path.join(ARCHIVE_DIR, "topics", f"{topic['slug']}.json")

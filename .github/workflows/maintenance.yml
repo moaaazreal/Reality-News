@@ -1,0 +1,23 @@
+name: Maintenance
+
+# Blueprint 21.4 — weekly maintenance review
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 19 * * 0"   # weekly Monday 00:00 PKT on the hour (UTC Sunday 19:00)
+
+permissions:
+  contents: read
+
+jobs:
+  maintenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run maintenance checks
+        run: python backend/maintenance/maintenance.py

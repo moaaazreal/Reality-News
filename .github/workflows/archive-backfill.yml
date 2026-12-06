@@ -1,0 +1,42 @@
+name: Archive Backfill
+
+# Blueprint 21.4 — manual/resumable backfill in controlled batches
+
+on:
+  workflow_dispatch:
+    inputs:
+      topics:
+        description: "Comma-separated topic slugs (empty = all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: pip install -r backend/requirements.txt
+      - name: Run backfill
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: python backend/archive/main.py --topics "${{ github.event.inputs.topics }}"
+      - name: Commit checkpoint + data
+        run: |
+          git config user.name "reality-news-bot"
+          git config user.email "bot@realitynews"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No data changes"
+          else
+            git commit -m "archive backfill: $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push
+          fi

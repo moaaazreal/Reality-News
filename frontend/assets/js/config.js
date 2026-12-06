@@ -22,8 +22,16 @@ window.RN_CONFIG = {
   /* Local/dev JSON fallback (served by serve.py; local preview only) */
   DATA_BASE: "",           // "" = local ./data | production relies on Firestore
 
-  AUTH_URL: "",            // Reality Auth SSO URL — set when Auth service is live
+  AUTH_URL: "https://realityauth.netlify.app",  // Reality Auth SSO server
   AUTH_CLIENT_ID: "reality-news",
+  /* Reality Auth SSO (blueprint Section 19; see REALITY-AUTH-OWNER-MANUAL.md)
+     callback must be registered EXACTLY in the Auth owner console */
+  AUTH_CALLBACK: "/auth/callback.html",
+  AUTH_SCOPES: "profile email",
+  SUPABASE: {  // first-party PKCE mode — public anon key only
+    URL: "https://wkcicmbdfqojpgcycmtx.supabase.co",
+    ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndrY2ljbWJkZnFvanBnY3ljbXR4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwOTQwNzIsImV4cCI6MjExMDY3MDA3Mn0.ZFT0bi-KkHJ0DbGn-3F7JAKVajitzNpmSCqbs2B_Gy4"
+  },
 
   CATEGORIES: [
     { id: "world",       name: "World" },

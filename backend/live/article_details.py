@@ -1,0 +1,146 @@
+"""Reality News — Full Article Details System (Blueprint Section 7)
+For priority articles (breaking, high importance):
+  1. Tavily/Firecrawl research for supporting sources
+  2. AI generates structured detailed coverage (source-supported, original writing)
+  3. Publish to Firestore article_details/<id> + data/article-details/<id>.json
+Coverage depth depends on available source material — never fabricated."""
+
+import json
+import os
+import re
+import sys
+import time
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.insert(0, os.path.join(ROOT, "backend"))
+
+from search.web_research import ResearchManager
+from ai.processor import GroqProvider, GeminiProvider, OpenRouterProvider, ProviderDown
+
+DETAIL_PROMPT = """You are the senior editor of Reality News. Based ONLY on the provided article information and supporting sources, write a structured detailed news coverage in English.
+
+STRICT RULES:
+- Use only facts present in the provided material. NO fabricated facts, quotes, statistics or names.
+- If information is missing, state it plainly — never invent.
+- Clearly separate confirmed facts from expected/possible developments.
+- Original, explanatory newspaper-style writing (NOT a copy of any publisher text).
+
+Return STRICT JSON only (no markdown):
+{{
+ "main_explanation": "3-5 paragraph readable explanation of the entire story",
+ "background": "what happened before and why this event matters now",
+ "key_facts": ["verified fact 1", "verified fact 2", ...],
+ "developments": ["major development 1", ...],
+ "timeline": [{{"time": "date/time if known", "event": "description"}}],
+ "why_it_matters": "relevance of this event",
+ "impact": "supported or clearly qualified effects on people/organizations/economy",
+ "future_outlook": "expected next steps, clearly marked as expectations",
+ "unconfirmed": "information that remains unconfirmed or contradictory",
+ "coverage_status": "complete|limited"
+}}
+
+MAIN ARTICLE:
+TITLE: {title}
+SOURCE: {source}
+PUBLISHED: {published}
+DESCRIPTION: {description}
+
+SUPPORTING SOURCES:
+{sources}"""
+
+
+class DetailGenerator:
+    def __init__(self, max_details=12):
+        self.research = ResearchManager()
+        self.providers = [p for p in (GroqProvider(), GeminiProvider(), OpenRouterProvider()) if p.available]
+        self.max_details = max_details
+        self.out_dir = os.path.join(ROOT, "data", "article-details")
+
+    def _gen_coverage(self, article, sources_text):
+        prompt = DETAIL_PROMPT.format(
+            title=article["title"], source=article.get("source", ""),
+            published=article.get("published_at", ""),
+            description=(article.get("summary") or article["title"])[:1200],
+            sources=sources_text[:4000])
+        for round_no in range(3):
+            for p in self.providers:
+                try:
+                    content = p._call(prompt, max_tokens=1400, temperature=0.3)
+                    content = re.sub(r"```(json)?", "", content).strip()
+                    m = re.search(r"\{.*\}", content, re.DOTALL)
+                    if m:
+                        return json.loads(m.group(0))
+                except ProviderDown:
+                    continue
+                except Exception:
+                    continue
+            time.sleep(10)
+        return None
+
+    def generate_for(self, articles):
+        """articles: priority-sorted list. Returns count of generated details."""
+        os.makedirs(self.out_dir, exist_ok=True)
+        generated = 0
+        for a in articles[: self.max_details]:
+            aid = a["id"]
+            # skip if detail already exists
+            detail_path = os.path.join(self.out_dir, f"{aid}.json")
+            if os.path.exists(detail_path):
+                continue
+            # research supporting sources (priority: breaking=1, high importance=2)
+            priority = 1 if a.get("breaking") else (2 if (a.get("importance") or 0) >= 7 else 5)
+            research = self.research.research(
+                a["title"], priority=priority, max_sources=3,
+                advanced=(priority == 1), extract=(priority <= 2))
+            sources_text = "\n\n".join(
+                f"- [{s['domain']}] {s['title']}: {s['content'][:600]}"
+                for s in research.get("sources", []))
+            coverage = self._gen_coverage(a, sources_text or "(no additional sources available)")
+            if not coverage:
+                a["detail_status"] = "pending"
+                continue
+            detail = {
+                "article_id": aid,
+                "headline": a["title"],
+                "quick_summary": a.get("summary", ""),
+                "main_explanation": coverage.get("main_explanation", ""),
+                "background": coverage.get("background", ""),
+                "key_facts": coverage.get("key_facts", []),
+                "developments": coverage.get("developments", []),
+                "timeline": coverage.get("timeline", []),
+                "why_it_matters": coverage.get("why_it_matters", ""),
+                "impact": coverage.get("impact", ""),
+                "future_outlook": coverage.get("future_outlook", ""),
+                "unconfirmed_information": coverage.get("unconfirmed", ""),
+                "supporting_sources": research.get("sources", []),
+                "source_validation": "AI-checked against provided sources only",
+                "coverage_status": coverage.get("coverage_status", "limited"),
+                "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                "status": "published",
+            }
+            with open(detail_path, "w", encoding="utf-8") as f:
+                json.dump(detail, f, ensure_ascii=False, indent=1)
+            a["detail_status"] = "published"
+            a["detail_document_id"] = aid
+            generated += 1
+        rest = [a for a in articles[self.max_details:]]
+        for a in rest:
+            if not a.get("detail_status"):
+                a["detail_status"] = "queued"
+        return generated
+
+    def write_fs(self, fs):
+        """Publish generated details to Firestore article_details collection."""
+        count = 0
+        if not os.path.isdir(self.out_dir) or not fs.available:
+            return 0
+        for fn in os.listdir(self.out_dir):
+            if fn.endswith(".json"):
+                with open(os.path.join(self.out_dir, fn), "r", encoding="utf-8") as f:
+                    detail = json.load(f)
+                try:
+                    fs.db.collection("article_details").document(detail["article_id"]).set(detail)
+                    count += 1
+                except Exception:
+                    continue
+        return count

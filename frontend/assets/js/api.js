@@ -217,19 +217,39 @@ const RN_API = (() => {
     return data;
   }
 
-  /* Simple load: Firestore news doc -> JSON fallback (used by ticker/trending/search) */
+  /* Simple load: Firestore news doc -> JSON fallback (used by ticker/trending/search/sections) */
   async function load(path) {
     const kind = path.includes("breaking") ? "breaking_news"
       : path.includes("trending") ? "trending_news"
-      : path.includes("latest") ? "live_news" : null;
+      : path.includes("latest") ? "live_news"
+      : path.includes("sections") ? "sections"
+      : null;
     if (kind) {
-      const fsData = await fsGet("news_data", kind.replace("_news", ""));
-      if (fsData && fsData.articles) return fsData;
+      const fsData = await fsGet("news_data", kind === "sections" ? "sections" : kind.replace("_news", ""));
+      if (fsData && (fsData.articles || fsData.sections)) return fsData;
     } else if (path.includes("archive/index")) {
       const d = await fsGet("archive_data", "index");
       if (d) return d;
     }
     return fetchJSON(dataUrl(path));
+  }
+
+  /* Full article details (Blueprint Section 7) */
+  async function loadArticleDetail(id) {
+    const cached = await RN_DB.get("article_details", "detail_" + id);
+    if (cached) return cached.value;
+    const fsData = await fsGet("article_details", id);
+    if (fsData && fsData.status) {
+      await RN_DB.put("article_details", "detail_" + id, fsData);
+      return fsData;
+    }
+    try {
+      const data = await fetchJSON(dataUrl("article-details/" + id + ".json"));
+      await RN_DB.put("article_details", "detail_" + id, data);
+      return data;
+    } catch (e) {
+      return null;
+    }
   }
 
   async function getManifest() {
@@ -238,6 +258,6 @@ const RN_API = (() => {
     try { return await fetchJSON(dataUrl("news/manifest.json")); } catch (e) { return null; }
   }
 
-  return { smartLoad, load, getManifest, dataUrl, loadArchiveTopic, loadArchiveEvent, getFirestore };
+  return { smartLoad, load, getManifest, dataUrl, loadArchiveTopic, loadArchiveEvent, getFirestore, loadArticleDetail };
 })();
 window.RN_API = RN_API;

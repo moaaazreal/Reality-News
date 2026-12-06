@@ -18,7 +18,7 @@ load_dotenv(ROOT / "backend" / ".env")
 
 from fetchers import providers as P
 from live.provider_manager import ProviderManager, load_settings
-from live.publisher import publish
+from live.publisher import publish, select_breaking
 from ai.groq_client import GroqClient, keyword_categorize
 from ai.openrouter_client import OpenRouterClient
 from processing.normalizer import normalize, deduplicate, retain, _is_english
@@ -122,27 +122,6 @@ def upload_images(articles, max_images=40):
 import requests  # noqa: E402  (used by upload_images)
 
 
-def select_breaking(articles, settings):
-    rules = settings.get("breaking_rules", {})
-    min_imp = rules.get("min_importance", 8)
-    max_age_h = rules.get("max_age_hours", 12)
-    now = datetime.now(timezone.utc)
-    out = []
-    for a in articles:
-        try:
-            t = datetime.fromisoformat(a["published_at"].replace("Z", "+00:00"))
-            if t.tzinfo is None:
-                t = t.replace(tzinfo=timezone.utc)
-        except Exception:
-            continue
-        if (now - t) > timedelta(hours=max_age_h):
-            continue
-        if (a.get("importance") or 0) >= min_imp:
-            a["breaking"] = True
-            out.append(a)
-    return out[:settings.get("publish_limits", {}).get("breaking", 15)]
-
-
 def select_trending(articles, limit=12):
     """Stories reported by multiple sources/events = trending score."""
     from collections import Counter
@@ -167,29 +146,31 @@ def select_trending(articles, limit=12):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--no-ai", action="store_true", help="skip Groq AI (offline test)")
+    ap.add_argument("--no-ai", action="store_true", help="skip AI processing (offline test)")
+    ap.add_argument("--no-details", action="store_true", help="skip full article details generation")
+    ap.add_argument("--no-research", action="store_true", help="skip Tavily/Firecrawl research")
     args = ap.parse_args()
 
     print("=" * 60)
-    print("REALITY NEWS — Live News Pipeline")
+    print("REALITY NEWS — Live News Pipeline v9.0")
     print("=" * 60)
 
     pm = ProviderManager()
     settings = load_settings()
 
-    print("\n[1/6] Collecting news from providers...")
+    print("\n[1/8] Collecting news from providers...")
     raw = collect(pm)
     if not raw:
         print("  ⚠ No articles collected — check API keys/network.")
 
-    print(f"\n[2/6] Normalizing ({len(raw)} raw)...")
+    print(f"\n[2/8] Normalizing ({len(raw)} raw)...")
     arts = normalize(raw)
 
-    print(f"[3/6] Deduplicating ({len(arts)})...")
+    print(f"[3/8] Deduplicating ({len(arts)})...")
     arts = deduplicate(arts)
     print(f"  → {len(arts)} unique articles")
 
-    print("[4/6] AI processing (dual-provider: Groq + OpenRouter)...")
+    print("[4/8] AI processing (Groq + Gemini + OpenRouter, failover)...")
     try:
         arts = ai_process(arts, settings, use_ai=not args.no_ai)
     except Exception as e:
@@ -201,37 +182,62 @@ def main():
     if len(arts) < before:
         print(f"  Dropped {before - len(arts)} non-English articles (translation failed)")
 
-    print("[4b/6] Uploading images to B2...")
+    print("[5/8] Uploading images to B2...")
     try:
         arts = upload_images(arts)
     except Exception as e:
         print(f"  ✗ B2 failed ({e}) — keeping provider image URLs")
 
-    print("[5/6] Retention + selection...")
+    print("[6/8] Retention + selection...")
     arts = retain(arts, settings.get("publish_limits", {}).get("latest", 120))
     breaking = select_breaking(arts, settings)
     trending = select_trending(arts, settings.get("publish_limits", {}).get("trending", 12))
     print(f"  latest={len(arts)} breaking={len(breaking)} trending={len(trending)}")
 
-    print("[6/6] Publishing JSON + Firestore...")
-    publish(arts, breaking, trending, pm.report())
+    print("[7/8] Full article details (Tavily/Firecrawl research + AI coverage)...")
+    details_generated = 0
+    if not args.no_details:
+        try:
+            from live.article_details import DetailGenerator
+            priority_sorted = sorted(
+                arts, key=lambda a: (0 if a.get("breaking") else 1, -(a.get("importance") or 0)))
+            dg = DetailGenerator(max_details=10 if not args.no_research else 0)
+            details_generated = dg.generate_for(priority_sorted)
+            print(f"  details generated: {details_generated} (research {'ON' if not args.no_research else 'OFF'})")
+        except Exception as e:
+            print(f"  ✗ details failed ({e}) — articles marked queued")
+
+    print("[8/8] Publishing JSON + Firestore...")
+    manifest, sections = publish(arts, breaking, trending, pm.report())
 
     # Firestore (primary production store)
     fs = FirestoreWriter()
     import json as _json
-    with open(os.path.join(ROOT, "data", "news", "manifest.json"), "r", encoding="utf-8") as f:
-        manifest = _json.load(f)
     fs_ok = fs.write_news("live", {"version": manifest["version"], "updated_at": manifest["updated_at"], "count": len(arts), "articles": arts})
     fs.write_news("breaking", {"version": manifest["version"], "updated_at": manifest["updated_at"], "count": len(breaking), "articles": breaking})
     fs.write_news("trending", {"version": manifest["version"], "updated_at": manifest["updated_at"], "count": len(trending), "articles": trending})
+    fs.write_news("sections", {"version": manifest["version"], "updated_at": manifest["updated_at"],
+                               "sections": sections,
+                               "top5": {k: v[:5] for k, v in sections.items()}})
     fs.write_news("manifest", manifest)
     fs.write_pipeline_status({
         "last_live_update": manifest["updated_at"],
         "records_processed": len(arts) + len(breaking) + len(trending),
-        "published": {"latest": len(arts), "breaking": len(breaking), "trending": len(trending)},
+        "published": {"latest": len(arts), "breaking": len(breaking), "trending": len(trending),
+                      "sections": {k: len(v) for k, v in sections.items()},
+                      "details_generated": details_generated},
         "version": manifest["version"],
         "source": "live-pipeline",
     })
+    # article details -> Firestore
+    if details_generated or os.path.isdir(os.path.join(ROOT, "data", "article-details")):
+        try:
+            from live.article_details import DetailGenerator
+            n = DetailGenerator().write_fs(fs)
+            if n:
+                print(f"  ✓ Firestore article_details published: {n}")
+        except Exception as e:
+            print(f"  ✗ article_details Firestore: {e}")
     if fs_ok:
         print("  ✓ Firestore updated (news_data)")
     else:

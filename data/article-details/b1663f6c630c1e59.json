@@ -1,0 +1,53 @@
+{
+ "article_id": "b1663f6c630c1e59",
+ "headline": "Anthropic says it has found theoretical weaknesses in encryption technology",
+ "quick_summary": "Anthropic has reported discovering theoretical weaknesses in current encryption technology.",
+ "main_explanation": "Artificial intelligence firm Anthropic has reported discovering theoretical weaknesses in current encryption technology. Specifically, the company's latest model of Claude identified flaws in ML-KEM and ML-DSA, which are encryption forms promoted by the US government and regarded as the gold standard, previously thought to be unbreakable even by quantum computers.\n\nAnthropic stated that it utilized an algorithm that \"in theory\" solves certain mathematical problems underlying ML-KEM and ML-DSA. However, the company noted that this was achieved at a rate that would remain \"dramatically slower than the methods that already exist\" when applied in real-world scenarios. Furthermore, Anthropic explicitly stated that it tested whether the findings could pose a practical threat to widely deployed security schemes and concluded that they could not, though the results do lower something (text cuts off in source).\n\nThe discovery brings attention to the intersection of advanced AI models and foundational digital security standards. While the immediate practical threat has been ruled out by the discovering organization itself, the theoretical implications for government-backed security protocols remain a subject of interest.",
+ "background": "ML-KEM and ML-DSA have been promoted by the US government and widely considered the gold standard in encryption, holding a reputation for being unbreakable even by quantum computers.",
+ "key_facts": [
+  "Anthropic reported discovering theoretical weaknesses in current encryption technology.",
+  "The encryption forms affected are ML-KEM and ML-DSA.",
+  "ML-KEM and ML-DSA are promoted by the US government and were regarded as unbreakable, even by quantum computers.",
+  "Anthropic used an algorithm that \"in theory\" solves some of the mathematics problems behind ML-KEM and ML-DSA.",
+  "The rate of the algorithm's solution in real-world applications would be \"dramatically slower than the methods that already exist.\"",
+  "Anthropic tested whether the finding could pose a practical threat to widely-deployed security schemes and determined it could not."
+ ],
+ "developments": [
+  "Anthropic's latest model of Claude identified flaws in ML-KEM and ML-DSA."
+ ],
+ "timeline": [
+  {
+   "time": "Tue, 01 Dec 2026 08:40:34 GMT",
+   "event": "Reuters Tech published that Anthropic reported finding theoretical weaknesses in encryption technology."
+  }
+ ],
+ "why_it_matters": "It involves potential theoretical vulnerabilities found in systems that are considered the gold standard of US government-backed encryption and previously thought to be completely unbreakable, even by quantum computers.",
+ "impact": "The impact is currently theoretical; Anthropic stated the discovery does not pose a practical threat to widely-deployed security schemes because the algorithm's speed in real-world applications is dramatically slower than existing methods.",
+ "future_outlook": "Expected next steps or broader impacts are not mentioned in the text, though text excerpts note the results lower certain thresholds (incomplete in source).",
+ "unconfirmed_information": "The exact full consequence of lowering the security threshold or further details on the algorithm's complete implications remain cut off or unelaborated in the source material.",
+ "supporting_sources": [
+  {
+   "url": "https://www.bbc.co.uk/news/articles/c6y80vl349zko?at_campaign=rss&at_medium=RSS",
+   "title": "Anthropic says it has found theoretical weaknesses in encryption technology - BBC News",
+   "content": "[Skip to content](https://www.bbc.com/news/articles/c6y80vl349zko#bbc-main) Site search [Home](https://www.bbc.com/) News [Sport](https://www.bbc.com/sport) Business Technology [Health](https://www.bbc.com/health) Culture Arts Travel Earth Audio Video Live Documentaries [Weather](https://www.bbc.com/weather) [Newsletters](https://www.bbc.com/newsletters) [Watch Live](https://www.bbc.com/watch-live-news/) # Anthropic says it has found theoretical weaknesses in encryption technology 5 days ago Share Save [Add as preferred on Google](https://www.google.com/preferences/source?q=bbc.com) Katie Silver,Asia business correspondentand Helen Sullivan,BBC News ![Getty Images A binary code displayed on a laptop screen and Anthropic logo displayed on a phone screen](https://ichef.bbci.co.uk/news/480/cpsprodpb/fdf8/live/2064c550-ed8e-11f1-99b6-a35a62fa4264.jpg.webp)Getty Images Anthropic says that one of its latest models has found potential flaws in some of the world's most sophisticated encryption technology. The AI firm said the breakthrough posed no practical threat for \"today's security systems\" but did undermine its long-term confidence in the tech which underpins encryption, known as lattices. Encryption is fundamental to the security of the internet and communications, vital for keeping information private, from bank transfers to diplomatic cables. The discovery comes as UK Prime Minister Andy Burnham [announced on Monday](https://www.bbc.co.uk/news/articles/cm0evxd9x850o) that AI was now reaching a \"tipping point\", where it could cause \"significant harm\". Anthropic, the company behind the chatbot Claude, said in a statement on X that it undertook the exercise \"as part of our ongoing work on evaluating our models and on making cryptographic security harder to attack.\" Experts say it raises important questions about the future of online security. \"I think in the near term, no concern. The question longer term is what direction does this go?\", said Prof Chris Peikert, from the University of Michigan. \"This will require further research \\[with\\] techniques and additional ideas that we haven't yet discovered,\" he told the Today programme of BBC Radio 4. ## Gold standard The forms of encryption the latest model of Claude has found flaws in are known as ML-KEM and ML-DSA. Promoted by the US government, they are considered the gold standard in encryption and have been regarded as being unbreakable, even by quantum computers. Anthropic says it used an algorithm that \"in theory\" solves some of the maths problems behind ML-KEM and ML-DSA, but it did so at a rate that, when used in real-world applications, would still be \"dramatically slower than the methods that already exist.\" \"We tested whether it could be extended to pose a practical threat to widely-deployed security schemes – it could not,\" it said. But the company added that the \"results do, however, lower our long-term confidence in structured lattices,\" and were a \"limited signal that weaknesses in struc",
+   "domain": "bbc.co.uk",
+   "extracted": true
+  },
+  {
+   "url": "https://www.newstake.online/story/anthropic-says-it-has-found-theoretical-weaknesses-in-encryption-technology",
+   "title": "Anthropic says it has found theoretical weaknesses in encryption technology — Newstake",
+   "content": "Promoted by the US government, they are considered the gold standard in encryption and have been regarded as being unbreakable, even by quantum computers.\n\nAnthropic says it used an algorithm that \"in theory\" solves some of the maths problems behind ML-KEM and ML-DSA, but it did so at a rate that, when used in real-world applications, would still be \"dramatically slower than the methods that already exist.\"\n\n\"We tested whether it could be extended to pose a practical threat to widely-deployed security schemes – it could not,\" it said.\n\nBut the company added that the \"results do, however, lower our long-term confidence in structured lattices,\" and were a \"limited signal that weaknesses in structured lattices could be found in the future.\" [...] Anthropic, the company behind the chatbot Claude, said in a statement on X that it undertook the exercise \"as part of our ongoing work on evaluating our models and on making cryptographic security harder to attack.\"\n\nExperts say it raises important questions about the future of online security.\n\n\"I think in the near term, no concern. The question longer term is what direction does this go?\", said Prof Chris Peikert, from the University of Mic",
+   "domain": "newstake.online"
+  },
+  {
+   "url": "https://ca.news.yahoo.com/anthropic-says-found-theoretical-weaknesses-084039963.html",
+   "title": "Anthropic says it has found theoretical weaknesses in encryption technology - Yahoo News Canada",
+   "content": "## Gold standard\n\nThe forms of encryption the latest model of Claude has found flaws in are known as ML-KEM and ML-DSA.\n\nPromoted by the US government, they are considered the gold standard in encryption and have been regarded as being unbreakable, even by quantum computers.\n\nAnthropic says it used an algorithm that \"in theory\" solves some of the maths problems behind ML-KEM and ML-DSA, but it did so at a rate that, when used in real-world applications, would still be \"dramatically slower than the methods that already exist.\"\n\n\"We tested whether it could be extended to pose a practical threat to widely-deployed security schemes – it could not,\" it said. [...] But the company added that the \"results do, however, lower our long-term confidence in structured lattices,\" and were a \"limited signal that weaknesses in structured lattices could be found in the future.\"\n\nAnthropic shared the results with the US government, and said that the exercise was performed by an unreleased Claude model.\n\nIt recommends \"continuing the transition to post-quantum cryptography,\" referring to encryption methods designed to withstand the abilities of quantum computing.\n\n## The quantum challenge\n\nQuantum co",
+   "domain": "ca.news.yahoo.com"
+  }
+ ],
+ "source_validation": "AI-checked against provided sources only",
+ "coverage_status": "limited",
+ "generated_at": "2026-12-06T11:42:18Z",
+ "status": "published"
+}
