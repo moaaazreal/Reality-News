@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 import requests
 
 TIMEOUT = 20
-UA = {"User-Agent": "RealityNews/1.0 (+https://realitynews.netlify.app)"}
+UA = {"User-Agent": "RealityNews/1.0 (+https://reality-news.netlify.app)"}
 
 
 def _mkid(url, title):

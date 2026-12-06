@@ -47,6 +47,62 @@ const RN_UI = (() => {
     return pk.toISOString().slice(0, 10) === nowPk.toISOString().slice(0, 10);
   }
 
+  /* ---------- SEO (blueprint 25) — canonical, Open Graph, Twitter, JSON-LD ---------- */
+  const SITE_URL = "https://reality-news.netlify.app";
+  const SITE_PATH = location.pathname.replace(/\/archive\/.*/, "/archive/index.html") === "/archive/index.html"
+    ? location.pathname : location.pathname; // keep as-is
+  function setMeta(attr, key, content) {
+    let el = document.head.querySelector("meta[" + attr + '="' + key + '"]');
+    if (!el) { el = document.createElement("meta"); el.setAttribute(attr, key); document.head.appendChild(el); }
+    el.setAttribute("content", content);
+  }
+  function setLink(rel, href) {
+    let el = document.head.querySelector('link[rel="' + rel + '"]');
+    if (!el) { el = document.createElement("link"); el.setAttribute("rel", rel); document.head.appendChild(el); }
+    el.setAttribute("href", href);
+  }
+  function seo(opts) {
+    try {
+      const o = opts || {};
+      const relPath = location.pathname.replace(/^\/+/, "") || "index.html";
+      const url = SITE_URL + "/" + relPath.replace(/index\.html$/, "");
+      const title = document.title || "Reality News";
+      const desc = o.description || (document.querySelector('meta[name="description"]')?.content) || "Reality News — Live News. Historical Knowledge.";
+      const img = o.image || SITE_URL + "/assets/images/og-cover.png";
+      setLink("canonical", url);
+      setMeta("name", "description", desc);
+      setMeta("property", "og:site_name", "Reality News");
+      setMeta("property", "og:title", title);
+      setMeta("property", "og:description", desc);
+      setMeta("property", "og:url", url);
+      setMeta("property", "og:type", o.type || "website");
+      setMeta("property", "og:image", img.startsWith("http") ? img : SITE_URL + "/" + img.replace(/^\/+/, ""));
+      setMeta("name", "twitter:card", "summary_large_image");
+      setMeta("name", "twitter:title", title);
+      setMeta("name", "twitter:description", desc);
+      setMeta("name", "twitter:image", SITE_URL + "/assets/images/og-cover.png");
+      setLink("alternate", SITE_URL + "/");
+    } catch (e) { /* SEO is best-effort */ }
+  }
+  function orgJsonLd() {
+    try {
+      const ld = document.createElement("script");
+      ld.type = "application/ld+json";
+      ld.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "Organization", "name": "Reality News", "url": SITE_URL,
+            "parentOrganization": { "@type": "Organization", "name": "Reality Corporation" },
+            "description": "Independent digital news platform — live global news and a historical archive." },
+          { "@type": "WebSite", "name": "Reality News", "url": SITE_URL,
+            "potentialAction": { "@type": "SearchAction",
+              "target": SITE_URL + "/search.html?q={search_term_string}", "query-input": "required name=search_term_string" } }
+        ],
+      });
+      document.head.appendChild(ld);
+    } catch (e) {}
+  }
+
   /* ---------- theme (default: light) ---------- */
   function applyTheme() {
     const pref = localStorage.getItem("rn_theme");
@@ -270,6 +326,8 @@ const RN_UI = (() => {
 
   function init() {
     applyTheme();
+    seo();
+    if (location.pathname.indexOf("/archive/") === -1) orgJsonLd();
     renderHeader();
     renderFooter();
     injectGlobalAds();
@@ -280,7 +338,7 @@ const RN_UI = (() => {
     }
   }
 
-  return { esc, catName, timeAgo, fmtDate, slugify, qs, isToday, page, BASE, cardHTML, rowHTML, imageHTML,
+  return { esc, catName, timeAgo, fmtDate, slugify, qs, isToday, page, BASE, seo, orgJsonLd, cardHTML, rowHTML, imageHTML,
            renderTicker, adSlotHTML, mountAdSlots, renderSkeletons, init, toggleTheme, applyTheme };
 })();
 window.RN_UI = RN_UI;

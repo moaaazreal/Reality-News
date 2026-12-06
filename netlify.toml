@@ -15,6 +15,7 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    X-Frame-Options = "SAMEORIGIN"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    # Owner Console (local 127.0.0.1:8765) may preview the site; everyone else cannot frame it
+    Content-Security-Policy = "frame-ancestors 'self' http://127.0.0.1:8765"

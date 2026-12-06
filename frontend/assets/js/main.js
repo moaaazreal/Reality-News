@@ -290,15 +290,24 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         h += '<div class="article-note">ℹ️ This detailed coverage is AI-assisted, written originally by Reality News from available source material — the publisher\'s copyrighted article is never copied. Verify important details at the original source.</div></div>';
         wrap.innerHTML = h;
-        /* SEO: NewsArticle JSON-LD */
+        /* SEO: canonical + OG + NewsArticle JSON-LD (blueprint 25.3) */
         try {
+          U.seo({
+            type: "article",
+            description: (art.summary || art.title).slice(0, 180),
+            image: art.image || undefined,
+          });
           const ld = document.createElement("script");
           ld.type = "application/ld+json";
           ld.textContent = JSON.stringify({
             "@context": "https://schema.org", "@type": "NewsArticle",
-            headline: art.title, datePublished: art.published_at,
+            headline: art.title, description: (art.summary || "").slice(0, 300),
+            image: art.image ? [art.image] : undefined,
+            datePublished: art.published_at, dateModified: art.published_at,
+            articleSection: U.catName(art.category),
             author: { "@type": "Organization", name: art.source || "Reality News" },
             publisher: { "@type": "Organization", name: "Reality News" },
+            isBasedOn: art.url || undefined,
           });
           document.head.appendChild(ld);
         } catch (e) {}
