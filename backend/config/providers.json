@@ -54,6 +54,123 @@
       "name": "Reuters Tech",
       "url": "https://news.google.com/rss/search?q=technology&hl=en-US&gl=US&ceid=US:en",
       "category_hint": "technology"
+    },
+    {
+      "id": "tribune-rss",
+      "name": "The Express Tribune",
+      "url": "https://tribune.com.pk/rss",
+      "category_hint": "pakistan"
+    },
+    {
+      "id": "nation-rss",
+      "name": "The Nation",
+      "url": "https://www.nation.com.pk/rss",
+      "category_hint": "pakistan"
+    },
+    {
+      "id": "brecorder-rss",
+      "name": "Business Recorder",
+      "url": "https://www.brecorder.com/feeds/latest-news",
+      "category_hint": "business"
+    },
+    {
+      "id": "dailypakistan-rss",
+      "name": "Daily Pakistan (Urdu)",
+      "url": "https://dailypakistan.com.pk/rss",
+      "category_hint": "pakistan",
+      "lang": "ur"
+    },
+    {
+      "id": "urdupoint-rss",
+      "name": "UrduPoint (Urdu)",
+      "url": "https://www.urdupoint.com/rss/pakistan-news.xml",
+      "category_hint": "pakistan",
+      "lang": "ur"
+    },
+    {
+      "id": "qaumiawaz-rss",
+      "name": "Qaumi Awaz (Urdu)",
+      "url": "https://www.qaumiawaz.com/rss",
+      "category_hint": "pakistan",
+      "lang": "ur"
+    },
+    {
+      "id": "gnews-pk",
+      "name": "Google News Pakistan",
+      "url": "https://news.google.com/rss?hl=en-PK&gl=PK&ceid=PK:en",
+      "category_hint": "pakistan"
+    },
+    {
+      "id": "guardian-world",
+      "name": "The Guardian World",
+      "url": "https://www.theguardian.com/world/rss",
+      "category_hint": "world"
+    },
+    {
+      "id": "aljazeera-rss",
+      "name": "Al Jazeera English",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "category_hint": "world"
+    },
+    {
+      "id": "npr-rss",
+      "name": "NPR News",
+      "url": "https://feeds.npr.org/1001/rss.xml",
+      "category_hint": "world"
+    },
+    {
+      "id": "euronews-rss",
+      "name": "Euronews",
+      "url": "https://feeds.feedburner.com/euronews/en/home/",
+      "category_hint": "world"
+    },
+    {
+      "id": "globalvoices-rss",
+      "name": "Global Voices",
+      "url": "https://globalvoices.org/feed/",
+      "category_hint": "world"
+    },
+    {
+      "id": "politico-rss",
+      "name": "POLITICO",
+      "url": "https://www.politico.com/rss/politicopicks.xml",
+      "category_hint": "business"
+    },
+    {
+      "id": "axios-rss",
+      "name": "Axios",
+      "url": "https://api.axios.com/feed/top/",
+      "category_hint": "business"
+    },
+    {
+      "id": "cnbc-rss",
+      "name": "CNBC Business",
+      "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+      "category_hint": "business"
+    },
+    {
+      "id": "vox-rss",
+      "name": "Vox Explainers",
+      "url": "https://www.vox.com/rss/index.xml",
+      "category_hint": "world"
+    },
+    {
+      "id": "wired-rss",
+      "name": "Wired",
+      "url": "https://www.wired.com/feed/rss",
+      "category_hint": "technology"
+    },
+    {
+      "id": "techcrunch-rss",
+      "name": "TechCrunch",
+      "url": "https://techcrunch.com/feed/",
+      "category_hint": "technology"
+    },
+    {
+      "id": "engadget-rss",
+      "name": "Engadget",
+      "url": "https://www.engadget.com/rss.xml",
+      "category_hint": "technology"
     }
   ]
 }

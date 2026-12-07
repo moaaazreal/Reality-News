@@ -178,13 +178,70 @@ document.addEventListener("DOMContentLoaded", () => {
       if (to) hits = hits.filter((e) => !e.date || e.date <= to);
       hits.sort((a, b) => sort === "oldest" ? String(a.date).localeCompare(String(b.date)) : String(b.date).localeCompare(String(a.date)));
       $("arch-result-count").textContent = hits.length + " historical records found";
-      $("arch-results").innerHTML = hits.length ?
+      if (!hits.length) {
+        /* Feature 12 — Google-style fuzzy suggestion: "Showing results for … instead of" */
+        const names = [];
+        (idx.topics || []).forEach((t) => names.push(t.name || t.slug));
+        (idx.events || []).forEach((e) => names.push(e.title || e.slug));
+        const lev = (a, b) => {
+          const m = a.length, n = b.length;
+          if (!m || !n) return Math.max(m, n);
+          const d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]);
+          for (let j = 0; j <= n; j++) d[0][j] = j;
+          for (let i = 1; i <= m; i++)
+            for (let j = 1; j <= n; j++)
+              d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1,
+                d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+          return d[m][n];
+        };
+        const qn = q.replace(/\s+/g, " ");
+        const best = names.map((nm) => ({ nm, dist: lev(qn.toLowerCase(), String(nm).toLowerCase()) }))
+          .sort((x, y) => x.dist - y.dist)[0];
+        if (best && best.dist <= Math.max(2, Math.floor(qn.length / 3)) && best.nm.toLowerCase() !== qn) {
+          $("arch-result-count").textContent = "0 historical records found";
+          $("arch-results").innerHTML =
+            '<div class="empty-state"><div class="icon">🔎</div>' +
+            '<h3>Showing results for: ' + UI.esc(best.nm) + '</h3>' +
+            '<p>We found similar records under <b>' + UI.esc(best.nm) + '</b> — but nothing for exactly <b>"' + UI.esc(q) + '"</b>.</p>' +
+            '<p><a class="btn primary" href="#" id="instead-link">Search instead for: "' + UI.esc(q) + '"</a></p>' +
+            '<p class="muted small">Clicking "instead of" searches YOUR exact word only — not our suggestion.</p></div>';
+          const link = document.getElementById("instead-link");
+          if (link) link.onclick = (ev) => {
+            ev.preventDefault();
+            input.value = q;
+            doSearchExact(q);
+          };
+          return;
+        }
+        $("arch-results").innerHTML = await RN_ARC.queueMissingKeyword(q);
+        return;
+      }
+      /* normal render (hits guaranteed non-empty here) */
+      $("arch-results").innerHTML =
         '<div class="row-list">' + hits.map((e) =>
           '<div class="row-item"><div class="card-body"><div class="card-meta"><span class="badge cat">' + U.esc(e.date || "Historical") + "</span></div>" +
           '<h3 class="card-title"><a href="event.html?slug=' + encodeURIComponent(e.slug) + '">' + U.esc(e.title) + "</a></h3>" +
           '<p class="card-summary">' + U.esc(e.description || "") + "</p>" +
-          '<div class="card-actions"><a class="chip-btn" href="event.html?slug=' + encodeURIComponent(e.slug) + '">Open Event →</a></div></div></div>').join("") + "</div>"
-        : await RN_ARC.queueMissingKeyword(q);
+          '<div class="card-actions"><a class="chip-btn" href="event.html?slug=' + encodeURIComponent(e.slug) + '">Open Event →</a></div></div></div>').join("") + "</div>";
+    };
+    const doSearchExact = async (exactWord) => {
+      /* "instead of" search — the user's exact word, no fuzzy suggestions */
+      const idx = await getIndex();
+      const events = idx.events || [];
+      const hits = events.filter((e) =>
+        (e.title + " " + (e.description || "") + " " + (e.date || "")).toLowerCase().includes(exactWord.toLowerCase()));
+      if (hits.length) {
+        $("arch-result-count").textContent = hits.length + " historical records found";
+        $("arch-results").innerHTML =
+          '<div class="row-list">' + hits.map((e) =>
+            '<div class="row-item"><div class="card-body"><div class="card-meta"><span class="badge cat">' + U.esc(e.date || "Historical") + "</span></div>" +
+            '<h3 class="card-title"><a href="event.html?slug=' + encodeURIComponent(e.slug) + '">' + U.esc(e.title) + "</a></h3>" +
+            '<p class="card-summary">' + U.esc(e.description || "") + "</p>" +
+            '<div class="card-actions"><a class="chip-btn" href="event.html?slug=' + encodeURIComponent(e.slug) + '">Open Event →</a></div></div></div>').join("") + "</div>";
+        return;
+      }
+      $("arch-result-count").textContent = "0 historical records found";
+      $("arch-results").innerHTML = await RN_ARC.queueMissingKeyword(exactWord);
     };
     form.addEventListener("submit", (e) => { e.preventDefault(); doSearch(); });
     $("sort-select").addEventListener("change", doSearch);

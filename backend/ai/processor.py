@@ -163,7 +163,7 @@ class GroqProvider(_Provider):
     def __init__(self):
         import os
         super().__init__(
-            keys=[os.environ.get(f"GROQ_API_KEY_{i}") for i in (1, 2, 3)],
+            keys=[os.environ.get(f"GROQ_API_KEY_{i}") for i in (1, 2, 3, 4)],
             models=["openai/gpt-oss-20b", "openai/gpt-oss-120b"],
         )
 
@@ -175,7 +175,7 @@ class OpenRouterProvider(_Provider):
     def __init__(self):
         import os
         super().__init__(
-            keys=[os.environ.get("OPENROUTER_API_KEY_1"), os.environ.get("OPENROUTER_API_KEY_2")],
+            keys=[os.environ.get(f"OPENROUTER_API_KEY_{i}") for i in (1, 2, 3, 4)],
             models=["google/gemma-4-31b-it:free", "google/gemma-4-26b-a4b-it:free"],
         )
 
@@ -187,7 +187,7 @@ class GeminiProvider(_Provider):
     def __init__(self):
         import os
         super().__init__(
-            keys=[os.environ.get("GEMINI_API_KEY_1"), os.environ.get("GEMINI_API_KEY_2")],
+            keys=[os.environ.get(f"GEMINI_API_KEY_{i}") for i in (1, 2, 3, 4)],
             models=["gemini-flash-lite-latest", "gemini-3.1-flash-lite"],
         )
 
@@ -206,6 +206,179 @@ def _categorize_fallback(title, summary):
     if not scores:
         return "world"
     return max(scores, key=scores.get)
+
+
+class KeyLane:
+    """One provider lane: single-key shards working in parallel, 30s per key
+    between requests (owner rule). Failed batches spill to the shared pool."""
+
+    KEY_SLEEP = 30  # seconds after every request on a key
+
+    def __init__(self, provider_cls, name, weight, share, lock, stats):
+        self.provider_cls = provider_cls
+        self.name = name
+        self.weight = weight
+        self.lock = lock
+        self.stats = stats
+        self.queue = []
+        self.total = 0
+
+    def add(self, articles):
+        self.queue.extend(articles)
+        self.total = len(self.queue)
+
+    def build_shards(self):
+        """One single-key provider per key — each worker owns its key."""
+        proto = self.provider_cls()
+        shards = [_Shard(proto, k) for k in proto.keys]
+        return [s for s in shards if s.available]
+
+    def run(self, progress_cb=None):
+        shards = self.build_shards()
+        if not shards:
+            return self.queue  # everything spills to fallback
+        q = {"items": list(self.queue), "failed": []}
+        ql = threading.Lock()
+
+        def worker(shard):
+            while True:
+                with ql:
+                    if not q["items"]:
+                        return
+                    batch = q["items"][:BATCH_SIZE]
+                    q["items"] = q["items"][BATCH_SIZE:]
+                try:
+                    self._process_with(shard, batch)
+                    with self.lock:
+                        self.stats["ai_by_provider"][self.name] = \
+                            self.stats["ai_by_provider"].get(self.name, 0) + len(batch)
+                except Exception:
+                    with ql:
+                        q["failed"].extend(batch)
+                time.sleep(self.KEY_SLEEP)  # 30s per key between requests
+                if progress_cb:
+                    progress_cb()
+
+        threads = [threading.Thread(target=worker, args=(s,), daemon=True) for s in shards]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+        return q["failed"] + q["items"]
+
+    def _process_with(self, shard, batch):
+        """translate (if needed) + summarize on a single-key shard."""
+        if any(not _is_english(a["title"]) for a in batch):
+            items = self._call_shard(shard, lambda p: p.translate_batch(batch))
+            if items:
+                self._apply(batch, items, translate=True)
+        items = self._call_shard(shard, lambda p: p.summarize_batch(batch))
+        if items:
+            self._apply(batch, items, translate=False)
+
+    def _call_shard(self, shard, fn):
+        try:
+            _, items = fn(shard)
+            return items
+        except ProviderDown:
+            raise
+        except Exception:
+            raise ProviderDown("lane error")
+
+    def _apply(self, batch, items, translate=False):
+        for it in items:
+            try:
+                a = batch[int(it.get("i", -1))]
+            except Exception:
+                continue
+            if translate:
+                t = (it.get("title") or "").strip()
+                if t:
+                    if not a.get("title_ur"):  # R6: keep original Urdu/other title
+                        a["title_ur"] = a.get("title")
+                    a["title"] = t
+                    if it.get("summary"):
+                        a["summary"] = it["summary"]
+                    a["translated"] = True
+                    with self.lock:
+                        self.stats["translated"] += 1
+            else:
+                if it.get("summary"):
+                    a["summary"] = it["summary"]
+                cat = (it.get("category") or "world").lower()
+                a["category"] = cat if cat in VALID_CATEGORIES else "world"
+                a["event"] = it.get("event") or None
+                try:
+                    a["importance"] = max(1, min(10, int(it.get("importance", 5))))
+                except Exception:
+                    a["importance"] = 5
+                a["ai_processed"] = True
+
+
+class _Shard(_Provider):
+    """Single-key provider instance (one worker owns it)."""
+
+    def __init__(self, proto, key):
+        self.name = proto.name
+        self.url = proto.url
+        self.keys = [key]
+        self.models = proto.models
+        self.key_idx = 0
+        self.model_idx = 0
+        self.available = bool(key)
+        self.cooldown_until = 0
+        self.lock = threading.Lock()
+
+
+class WeightedAI:
+    """v2 AI engine (owner spec): 12 keys, 3 parallel lanes, weighted 50/30/20,
+    30s per key between requests, per-provider stats, spillover fallback."""
+
+    WEIGHTS = [("gemini", GeminiProvider, 0.5), ("groq", GroqProvider, 0.3),
+               ("openrouter", OpenRouterProvider, 0.2)]
+
+    def __init__(self):
+        self.stats = {"summarized": 0, "translated": 0, "failed": 0,
+                      "ai_by_provider": {"gemini": 0, "groq": 0, "openrouter": 0}}
+        self.lock = threading.Lock()
+        self.providers = [p for p in (GroqProvider(), GeminiProvider(), OpenRouterProvider()) if p.available]
+        self.lanes = [KeyLane(cls, name, weight, 0, self.lock, self.stats)
+                      for name, cls, weight in self.WEIGHTS if cls().available]
+
+    def _split(self, articles):
+        """Sticky pattern per 10: 5 gemini, 3 groq, 2 openrouter."""
+        buckets = {name: [] for name, _, _ in self.WEIGHTS}
+        pattern = ["gemini"] * 5 + ["groq"] * 3 + ["openrouter"] * 2
+        for i, a in enumerate(articles):
+            buckets[pattern[i % 10]].append(a)
+        # scale pattern if any lane missing (its share spills to others)
+        for lane in self.lanes:
+            lane.add(buckets[lane.name])
+        spill = [a for name, _, _ in self.WEIGHTS if name not in [l.name for l in self.lanes]
+                 for a in buckets[name]]
+        return spill
+
+    def process(self, articles, progress_cb=None):
+        total = len(articles)
+        spill = self._split(articles)
+        failed = []
+        for lane in self.lanes:
+            failed.extend(lane.run(progress_cb=progress_cb))
+        failed.extend(spill)
+        # fallback: leftover articles → any available provider (existing failover)
+        if failed:
+            print(f"  AI spillover: {len(failed)} articles via fallback provider pool")
+            dp = DualProviderAI()
+            if dp.providers:
+                failed = dp.process_all(failed)
+        with self.lock:
+            self.stats["failed"] = sum(1 for a in articles if not a.get("ai_processed"))
+        # keyword fallback for anything still unprocessed
+        for a in articles:
+            if not a.get("ai_processed"):
+                a["category"] = _categorize_fallback(a["title"], a.get("summary"))
+                a.setdefault("importance", 5)
+        return articles
 
 
 class DualProviderAI:
@@ -259,6 +432,8 @@ class DualProviderAI:
                 continue
             t = (it.get("title") or "").strip()
             if t:
+                if not a.get("title_ur"):  # R6: preserve original title
+                    a["title_ur"] = a.get("title")
                 a["title"] = t
                 if it.get("summary"):
                     a["summary"] = it["summary"]

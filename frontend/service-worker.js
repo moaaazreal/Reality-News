@@ -2,12 +2,12 @@
    Role: website shell + static asset cache + offline fallback.
    (News/archive data caching is IndexedDB's job — api.js) */
 
-const CACHE_NAME = "reality-news-shell-v1.1.0";
+const CACHE_NAME = "reality-news-shell-v1.2.0";
 const SHELL_ASSETS = [
   "./", "./index.html", "./latest.html", "./breaking.html", "./trending.html",
   "./category.html", "./article.html", "./search.html", "./offline.html", "./404.html",
   "./about.html", "./contact.html", "./editorial-policy.html", "./privacy-policy.html",
-  "./terms.html", "./advertising.html", "./corrections.html", "./signin.html", "./section.html", "./auth/callback.html",
+  "./terms.html", "./advertising.html", "./corrections.html", "./signin.html", "./section.html", "./digest.html", "./auth/callback.html",
   "./my-news.html", "./my-library.html", "./my-activity.html", "./profile.html",
   "./assets/css/style.css",
   "./assets/js/config.js", "./assets/js/db.js", "./assets/js/api.js",

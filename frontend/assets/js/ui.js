@@ -219,6 +219,7 @@ const RN_UI = (() => {
         '<div class="footer-col"><a class="logo" href="' + page("index.html") + '" style="font-size:24px">REALITY <span>NEWS</span></a>' +
           '<p class="footer-about">An independent digital news platform. Latest international and Pakistani news, breaking developments, and a historical archive of events, topics and timelines.</p></div>' +
         '<div class="footer-col"><h4>Live News</h4><ul>' +
+          '<li><a href="' + page("digest.html") + '">Daily Digest</a></li>' +
           cat.slice(0, 6).map((c) => '<li><a href="' + page("category.html?cat=" + c.id) + '">' + esc(c.name) + "</a></li>").join("") +
         "</ul></div>" +
         '<div class="footer-col"><h4>Archive</h4><ul>' +

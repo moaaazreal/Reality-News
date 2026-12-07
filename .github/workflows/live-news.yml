@@ -12,7 +12,7 @@ on:
     # every 4 hours ON THE HOUR, aligned to Pakistan midnight (owner decision):
     # UTC 3,7,11,15,19,23 = PKT 00:00, 04:00, 08:00, 12:00, 16:00, 20:00
     # This single run does ALL work: live news + archive + keyword queue.
-    - cron: "0 3-23/4 * * *"
+    - cron: "0 1-19/6 * * *"
 
 permissions:
   contents: write

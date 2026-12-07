@@ -185,21 +185,169 @@ def backfill_topic(topic, cp):
         "records": len(records),
         "status": "done" if records else "no_records",
     }
+    # Feature 10 — topic image (Wikimedia Commons, licence-checked, B2 upload)
+    topic_image = None
+    try:
+        from live.image_fallback import find_commons_image, _category_query
+        from storage.b2_client import B2Client
+        b2 = B2Client()
+        if b2.available:
+            tok = b2.download_authorization()
+            res = find_commons_image(topic["query"] or topic["name"],
+                                     fallback_query=_category_query(topic.get("type")))
+            if res:
+                data, ext, attribution, _ = res
+                up = b2.upload_image(data, ext, f"image/{ext}")
+                if up:
+                    topic_image = {"url": b2.image_url(up["key"], tok),
+                                   "key": up["key"], "attribution": attribution}
+    except Exception as e:
+        print(f"  ✗ topic image: {str(e)[:80]}")
+
     # Save topic file
     os.makedirs(os.path.join(ARCHIVE_DIR, "topics"), exist_ok=True)
+    payload = {
+        "slug": slug,
+        "name": topic["name"],
+        "overview": topic["overview"],
+        "introduction": topic["overview"],
+        "timeline": topic.get("timeline", []),
+        "key_dates": [{"date": t["date"], "event": t["title"]} for t in topic.get("timeline", [])],
+        "recent_articles": records[:25],
+        "source": "GDELT DOC 2.0 + Reality News topic registry",
+    }
+    if topic_image:
+        payload["image"] = topic_image["url"]
+        payload["image_attribution"] = topic_image["attribution"]
     with open(os.path.join(ARCHIVE_DIR, "topics", f"{slug}.json"), "w", encoding="utf-8") as f:
-        json.dump({
-            "slug": slug,
-            "name": topic["name"],
-            "overview": topic["overview"],
-            "introduction": topic["overview"],
-            "timeline": topic.get("timeline", []),
-            "key_dates": [{"date": t["date"], "event": t["title"]} for t in topic.get("timeline", [])],
-            "recent_articles": records[:25],
-            "source": "GDELT DOC 2.0 + Reality News topic registry",
-        }, f, ensure_ascii=False, indent=1)
-    print(f"  ✓ topic {slug}: {len(records)} recent records")
+        json.dump(payload, f, ensure_ascii=False, indent=1)
+    print(f"  ✓ topic {slug}: {len(records)} recent records" + (", image attached" if topic_image else ""))
     return cp
+
+
+# ---------------- Feature 11 — 100 random topics per run ----------------
+
+RANDOM_TOPICS_PROMPT = """Generate {n} DISTINCT encyclopedia topics for a news history archive.
+Mix of: {mix}.
+Exclude these already-covered names: {existing_hint}.
+Return STRICT JSON array only:
+[{{"name": "...", "type": "country|word|person|event|organization|technology",
+   "origin": "who/when/where this originated — founding or first recorded use (1-2 lines)",
+   "overview": "2-3 sentence historical overview",
+   "timeline": [{{"date": "YYYY or YYYY-MM", "title": "milestone", "description": "1-2 lines"}}]}}]"""
+
+RANDOM_MIX_POOL = [
+    "world countries", "famous inventions", "ancient civilizations", "scientific discoveries",
+    "internet history", "major wars", "space missions", "famous organizations",
+    "medical breakthroughs", "sports history", "technology companies", "famous leaders",
+    "economic systems", "architectural wonders", "literature movements", "music history",
+    "communication history", "transportation history", "famous treaties", "revolutionary movements",
+]
+
+
+def _slugify(name):
+    import re
+    return re.sub(r"[^a-z0-9]+", "-", (name or "").lower()).strip("-")[:60]
+
+
+def random_topics_pass(fs, count=100, b2=None):
+    """Feature 11 — discover 100 NEW random topics with full detail + images.
+    User keyword queue is processed separately BEFORE this (never mixed)."""
+    import random
+    import re as _re
+    print(f"\n[Random Topics] generating {count} new archive topics (AI + images)...")
+    try:
+        from ai.processor import GroqProvider, _is_english
+        from live.image_fallback import find_commons_image, _category_query
+        if b2 is None:
+            from storage.b2_client import B2Client
+            b2 = B2Client()
+    except Exception as e:
+        print(f"  ✗ random topics setup failed: {e}")
+        return []
+
+    prov = GroqProvider()
+    if not prov.available:
+        print("  ✗ no Groq keys — random topics skipped")
+        return []
+
+    # existing slugs (never duplicate)
+    existing = set()
+    tdir = os.path.join(ARCHIVE_DIR, "topics")
+    os.makedirs(tdir, exist_ok=True)
+    for fn in os.listdir(tdir):
+        if fn.endswith(".json"):
+            existing.add(fn[:-5])
+    existing.update(t.get("slug") for t in TOPIC_REGISTRY)
+    existing.update(load_checkpoint().keys())
+
+    made = []
+    attempts = 0
+    per_call = 5
+    while len(made) < count and attempts < count:
+        attempts += 1
+        mix = ", ".join(random.sample(RANDOM_MIX_POOL, 3))
+        hint = ", ".join(random.sample(sorted(existing), 12)) if len(existing) > 12 else "various"
+        try:
+            content = prov._call(RANDOM_TOPICS_PROMPT.format(
+                n=per_call, mix=mix, existing_hint=hint[:400]), max_tokens=1600)
+            items = prov._parse(content)
+        except Exception as e:
+            print(f"  ✗ AI batch {attempts}: {str(e)[:80]}")
+            time.sleep(30)
+            continue
+        if items:
+            for it in items:
+                if len(made) >= count:
+                    break
+                name = (it.get("name") or "").strip()
+                if not name or not _is_english(name):
+                    continue
+                slug = _slugify(name)
+                if not slug or slug in existing:
+                    continue
+                existing.add(slug)
+                timeline = it.get("timeline") or []
+                payload = {
+                    "slug": slug,
+                    "name": name,
+                    "type": (it.get("type") or "topic"),
+                    "origin": (it.get("origin") or "").strip(),
+                    "overview": (it.get("overview") or "").strip(),
+                    "introduction": (it.get("overview") or "").strip(),
+                    "timeline": [{"date": t.get("date", ""), "title": t.get("title", ""),
+                                  "description": t.get("description", "")} for t in timeline],
+                    "key_dates": [{"date": t.get("date", ""), "event": t.get("title", "")} for t in timeline],
+                    "recent_articles": [],
+                    "source": "AI discovery engine (random topics pass)",
+                }
+                # Feature 10 — image for every archive topic
+                try:
+                    res = find_commons_image(name, fallback_query=_category_query(it.get("type")))
+                    if res and b2.available:
+                        data, ext, attribution, _ = res
+                        tok = b2.download_authorization()
+                        up = b2.upload_image(data, ext, f"image/{ext}")
+                        if up:
+                            payload["image"] = b2.image_url(up["key"], tok)
+                            payload["image_attribution"] = attribution
+                except Exception:
+                    pass
+                with open(os.path.join(tdir, f"{slug}.json"), "w", encoding="utf-8") as f:
+                    json.dump(payload, f, ensure_ascii=False, indent=1)
+                made.append({"slug": slug, "name": name, "overview": payload["overview"],
+                             "type": payload["type"]})
+        time.sleep(30)  # per-key rule: 30s between every AI request
+    print(f"  ✓ random topics created: {len(made)}")
+    # Firestore: each as archive doc
+    for t in made:
+        try:
+            fs.write_archive_doc("topics", t["slug"],
+                                 {"slug": t["slug"], "name": t["name"],
+                                  "overview": t["overview"], "random_topic": True})
+        except Exception:
+            pass
+    return made
 
 
 def process_keyword_queue(fs, max_keywords=3):
@@ -305,6 +453,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--topics", help="comma-separated slugs (default: all)")
     ap.add_argument("--skip-gdelt", action="store_true", help="skip GDELT backfill (queue processing only)")
+    ap.add_argument("--skip-random", action="store_true", help="skip 100-random-topics pass")
     args = ap.parse_args()
 
     print("=" * 60)
@@ -320,7 +469,15 @@ def main():
     except Exception as e:
         print(f"  ✗ keyword queue: {str(e)[:120]}")
 
-    topics = TOPIC_REGISTRY
+    # Feature 11 — 100 random topics per run (user queue is separate, processed above)
+    random_topics = []
+    if not args.skip_random:
+        try:
+            random_topics = random_topics_pass(fs, count=100)
+        except Exception as e:
+            print(f"  ✗ random topics: {str(e)[:120]}")
+
+    topics = list(TOPIC_REGISTRY) + random_topics
     if args.topics:
         slugs = set(args.topics.split(","))
         topics = [t for t in topics if t["slug"] in slugs]

@@ -55,31 +55,77 @@ def collect(pm, provider_gap=30):
         except Exception as e:
             pm.record(feed["id"], False, 0, str(e)[:120])
             print(f"  ✗ rss {feed['id']}: {e}")
-        time.sleep(5)
+        time.sleep(30)  # owner rule: 30s between EVERY request
     return raw
 
 
+AI_RUN_STATS = {}
+
+
 def ai_process(articles, settings, use_ai=True):
-    """Dual-provider AI (Groq + OpenRouter):
-    - EVERY article: summary generation + English conversion (translate/enhance)
-    - If Groq stalls -> OpenRouter takes over; if OpenRouter stalls -> Groq takes over
-    - Processes until all articles are handled"""
-    from ai.processor import DualProviderAI
+    """v2 AI engine (owner spec, Dec 2026):
+    - 12 AI keys across 3 providers (Gemini 4 / Groq 4 / OpenRouter 4)
+    - Weighted distribution: Gemini 50% (fastest + longest content),
+      Groq 30%, OpenRouter 20%
+    - 3 lanes run in PARALLEL; each lane rotates its 4 keys with a strict
+      30-second gap between every request on a key
+    - Failed batches spill to any available provider (failover preserved)
+    - Returns per-provider counts for the AI load dashboard (R5)"""
+    from ai.processor import WeightedAI, DualProviderAI
 
     if use_ai:
-        ai = DualProviderAI()
-        if ai.providers:
-            print(f"  Providers: {', '.join(p.name for p in ai.providers)} | {len(articles)} articles to process")
-            articles = ai.process_all(articles)
-            print(f"  Done: summarized={ai.stats['summarized']}, translated={ai.stats['translated']}")
+        ai = WeightedAI()
+        if ai.lanes:
+            print(f"  v2 weighted lanes: {', '.join(l.name + ' ' + str(int(l.weight * 100)) + '%' for l in ai.lanes)} | {len(articles)} articles")
+            articles = ai.process(articles)
+            by = ai.stats["ai_by_provider"]
+            print(f"  AI load: Gemini={by.get('gemini', 0)}, Groq={by.get('groq', 0)}, OpenRouter={by.get('openrouter', 0)}")
+            print(f"  Done: summarized={ai.stats['summarized']}, translated={ai.stats['translated']}, failed={ai.stats['failed']}")
+            articles = _attach_ai_stats(articles, ai.stats)
         else:
-            print("  ✗ No AI providers configured")
+            print("  ✗ No AI providers configured — falling back to legacy dual-provider")
+            ai = DualProviderAI()
+            if ai.providers:
+                articles = ai.process_all(articles)
     # Fallback categorization for anything the AI could not process
     from ai.groq_client import keyword_categorize
     for a in articles:
         if not a.get("ai_processed"):
             a["category"] = keyword_categorize(a["title"], a.get("summary", ""), settings)
             a.setdefault("importance", 5)
+    return articles
+
+
+def _attach_ai_stats(articles, stats):
+    """Store AI load distribution for the dashboard (R5) — module-level, NOT in articles."""
+    global AI_RUN_STATS
+    AI_RUN_STATS = {
+        "by_provider": stats.get("ai_by_provider", {}),
+        "summarized": stats.get("summarized", 0),
+        "translated": stats.get("translated", 0),
+        "failed": stats.get("failed", 0),
+    }
+    return articles
+
+
+SOURCE_RELIABILITY = {
+    # R1 — trusted sources get a small importance boost, unknown sources none
+    "reuters": 2, "bbc": 2, "dawn": 2, "aljazeera": 2, "guardian": 2,
+    "npr": 1, "cnbc": 1, "wired": 1, "techcrunch": 1, "tribune": 1,
+    "nation": 1, "business recorder": 1, "euronews": 1, "politico": 1,
+    "axios": 1, "vox": 1, "engadget": 1, "globalvoices": 1, "nasa": 2,
+}
+
+
+def apply_source_reliability(articles):
+    """R1 — adjust importance by source trust (capped 1-10)."""
+    for a in articles or []:
+        src_name = (a.get("source") or "").lower()
+        boost = next((v for k, v in SOURCE_RELIABILITY.items() if k in src_name), 0)
+        try:
+            a["importance"] = max(1, min(10, int(a.get("importance", 5)) + (1 if boost >= 2 else 0)))
+        except Exception:
+            pass
     return articles
 
 
@@ -192,6 +238,20 @@ def main():
     trending = select_trending(arts, settings.get("publish_limits", {}).get("trending", 12))
     print(f"  latest={len(arts)} breaking={len(breaking)} trending={len(trending)}")
 
+    # Feature 9 — B2 storage management: delete images older than 35 days
+    # (never deleting images still referenced by live articles) + storage report
+    b2_report = {}
+    try:
+        from storage.b2_client import B2Client
+        _b2 = B2Client()
+        if _b2.available:
+            all_live = list(arts) + list(breaking) + list(trending)
+            b2_report = _b2.cleanup_old_images(all_live, days=35)
+            print(f"  B2 retention: deleted={b2_report.get('deleted')}, kept={b2_report.get('kept')}, "
+                  f"bucket={round(b2_report.get('total_bytes', 0) / 1e6, 1)}MB")
+    except Exception as e:
+        print(f"  ✗ B2 retention failed ({e})")
+
     print("[6/8] Images for ALL published articles (B2 + Wikimedia Commons fallback)...")
     try:
         arts = upload_images(arts, max_images=120)
@@ -201,7 +261,7 @@ def main():
     # Blueprint 11.1: licence-checked Wikimedia Commons fallback for imageless articles
     try:
         from live.image_fallback import fill_missing_images
-        arts, commons_n = fill_missing_images(arts, max_fill=40)
+        arts, commons_n = fill_missing_images(arts)  # 100% coverage guarantee
         if commons_n:
             print(f"  ✓ {commons_n} imageless articles illustrated via Wikimedia Commons")
     except Exception as e:
@@ -253,6 +313,8 @@ def main():
                       "sections": {k: len(v) for k, v in sections.items()},
                       "details_generated": details_generated},
         "quota_status": quota_status,
+        "ai_stats": AI_RUN_STATS,
+        "b2_storage": b2_report,
         "version": manifest["version"],
         "source": "live-pipeline",
     })

@@ -231,6 +231,8 @@ document.addEventListener("DOMContentLoaded", () => {
         '<article class="article-wrap">' +
         '<div class="article-head"><div class="crumb"><a href="category.html?cat=' + U.esc(art.category) + '">' + U.esc(U.catName(art.category)) + "</a></div>" +
         "<h1>" + U.esc(art.title) + "</h1>" +
+        ((RN_USER.getPrefs().urdu_mode && art.title_ur && art.title_ur !== art.title) ?
+          '<div style="font-size:20px;font-weight:600;direction:rtl;margin:4px 0;color:var(--text-2)">' + U.esc(art.title_ur) + "</div>" : "") +
         '<div class="article-meta"><span>' + U.esc(art.source || "Unknown source") + "</span><span>" + U.fmtDate(art.published_at) + "</span>" +
         (art.ai_processed ? '<span class="badge ai">AI-assisted summary</span>' : "") +
         (art.breaking ? '<span class="badge breaking">Breaking</span>' : "") + "</div></div>" +
@@ -423,6 +425,22 @@ document.addEventListener("DOMContentLoaded", () => {
     if (U.qs("q")) { input.value = U.qs("q"); doSearch(); }
   }
 
+  /* ============ DAILY DIGEST (R8) ============ */
+  else if (page === "digest") {
+    A.smartLoad("live_news", "news/latest.json", (data) => {
+      const arts = (data.articles || []).filter((a) => !a.internal_meta);
+      if (!arts.length) { $("digest-content").innerHTML = '<div class="empty-state"><div class="icon">📅</div><h3>No articles yet</h3><p>The digest builds after the first pipeline run.</p></div>'; return; }
+      const ranked = [...arts].sort((a, b) => (b.importance || 0) - (a.importance || 0));
+      const top = ranked[0];
+      const rest = ranked.slice(1, 11);
+      $("digest-content").innerHTML =
+        '<div class="section-head"><h2>⭐ Top Story of the Day</h2></div>' +
+        U.cardHTML(top) +
+        '<div class="section-head" style="margin-top:24px"><h2>Top 10 That Matter</h2></div>' +
+        '<div class="row-list">' + rest.map(U.rowHTML).join("") + "</div>";
+    }, { loadingEl: $("digest-content") });
+  }
+
   /* ============ MY NEWS ============ */
   else if (page === "my-news") {
     const followed = RN_USER.followedCategories();
@@ -594,6 +612,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     $("font-select").value = prefs.fontSize || "normal";
     $("font-select").addEventListener("change", (e) => RN_USER.savePrefs({ fontSize: e.target.value }));
+    $("urdu-toggle").checked = !!prefs.urdu_mode;
+    $("urdu-toggle").addEventListener("change", (e) => RN_USER.savePrefs({ urdu_mode: e.target.checked }));
     $("history-pause").checked = RN_USER.historyPaused();
     $("history-pause").addEventListener("change", (e) => RN_USER.pauseHistory(e.target.checked));
     $("clear-history-btn").addEventListener("click", async () => {

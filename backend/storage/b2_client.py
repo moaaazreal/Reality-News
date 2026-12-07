@@ -6,6 +6,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 import time
 
 import requests
@@ -117,3 +118,51 @@ class B2Client:
         if not key or not auth_tok:
             return None
         return f"{auth_tok['download_url']}/file/{auth_tok['bucket']}/{key}?Authorization={auth_tok['token']}"
+
+    def cleanup_old_images(self, live_articles, days=35):
+        """Feature 9 — B2 storage management: delete images older than `days`,
+        EXCEPT any still referenced by a current article. Returns a report."""
+        if not self.available:
+            return {"deleted": 0, "kept": 0, "total_bytes": 0, "error": "B2 not configured"}
+        try:
+            r = requests.get("https://api.backblazeb2.com/b2api/v3/b2_authorize_account",
+                             auth=(self.key_id, self.app_key), timeout=30).json()
+            tok = r["authorizationToken"]
+            api = r["apiInfo"]["storageApi"]["apiUrl"]
+            # keys still in use (parsed from article image URLs)
+            in_use = set()
+            for a in live_articles or []:
+                u = a.get("image") or ""
+                m = re.search(r"/file/[^/]+/(.+?)(\?|$)", u)
+                if m:
+                    in_use.add(m.group(1))
+            cutoff = time.time() - days * 86400
+            deleted, kept, total_bytes = 0, 0, 0
+            start = None
+            while True:
+                params = {"bucketId": self.bucket_id, "maxFileCount": 1000}
+                if start:
+                    params["startFileName"] = start
+                lst = requests.post(api + "/b2api/v2/b2_list_file_names", json=params,
+                                    headers={"Authorization": tok}, timeout=30).json()
+                files = lst.get("files", [])
+                if not files:
+                    break
+                for f in files:
+                    start = f["fileName"] + "\x00"
+                    total_bytes += f.get("size", 0)
+                    if f["fileName"] in in_use:
+                        kept += 1
+                        continue
+                    if f.get("uploadTimestamp", 0) < cutoff * 1000:
+                        requests.post(api + "/b2api/v2/b2_delete_file_version",
+                                      json={"fileName": f["fileName"], "fileId": f["fileId"]},
+                                      headers={"Authorization": tok}, timeout=30)
+                        deleted += 1
+                    else:
+                        kept += 1
+                if not lst.get("nextFileName"):
+                    break
+            return {"deleted": deleted, "kept": kept, "total_bytes": total_bytes, "retention_days": days}
+        except Exception as e:
+            return {"deleted": 0, "kept": 0, "total_bytes": 0, "error": str(e)[:120]}
