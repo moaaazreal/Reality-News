@@ -155,7 +155,7 @@ button { font-family: inherit; cursor: pointer; }
 .ticker-track { flex: 1; overflow: hidden; position: relative; }
 .ticker-inner {
   display: inline-flex; gap: 48px; white-space: nowrap;
-  animation: ticker 45s linear infinite; padding-left: 20px;
+  animation: ticker 90s linear infinite; padding-left: 20px;
   will-change: transform;
 }
 .ticker-bar:hover .ticker-inner { animation-play-state: paused; }

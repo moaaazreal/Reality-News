@@ -73,7 +73,8 @@ window.RN_CONFIG = {
 
   ADSTERRA: {
     ENABLED: true,
-    POPUNDER: '<script data-cfasync="false" src="https://afders.org/1/b5c965180aca56c85693cbc0133ed62d"><\/script>',
+    /* POPUNDER PERMANENTLY DISABLED per owner decision (Dec 2026) — never add it back.
+       All other Adsterra formats active. */
     SOCIAL_BAR: '<script data-cfasync="false" src="https://bicea.org/14/1cf50f70e1478759752e7695ef83b50e"><\/script>',
     NATIVE_BANNER: '<script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/f42d6807620e81b7c86ba0b0ae8fb68d"><\/script><div id="container-f42d6807620e81b7c86ba0b0ae8fb68d"></div>',
     BANNER_160x300: '<script>atOptions = { \'key\': \'b82e795ee44a3e35ca7bed4b1d966a52\', \'format\': \'iframe\', \'height\': 300, \'width\': 160, \'params\': {} };</script><script data-cfasync="false" src="https://bicea.org/22/b82e795ee44a3e35ca7bed4b1d966a52"><\/script>',

@@ -222,6 +222,17 @@ def main():
         except Exception as e:
             print(f"  ✗ details failed ({e}) — articles marked queued")
 
+    # Owner rule: content safety pass — no adult/abusive wording anywhere
+    try:
+        from live.content_filter import filter_articles
+        arts, hits = filter_articles(arts)
+        breaking, h2 = filter_articles(breaking)
+        trending, h3 = filter_articles(trending)
+        if hits + h2 + h3:
+            print(f"  ✓ content safety: {hits + h2 + h3} flagged terms softened")
+    except Exception as e:
+        print(f"  ✗ content filter failed ({e}) — publishing as-is")
+
     print("[8/8] Publishing JSON + Firestore...")
     manifest, sections = publish(arts, breaking, trending, pm.report())
 

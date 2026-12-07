@@ -62,12 +62,17 @@ SUMMARIZE_PROMPT = """Analyze these {n} news articles. Return STRICT JSON array 
 [{{"i": 0, "summary": "2-3 line factual summary in simple English based ONLY on the given text", "category": "one of: {cats}", "event": "event name in 2-5 words or null", "importance": <1-10 int, major international/national impact = 8-10>}}, ...]
 
 Rules: no added facts. If unsure use category "world".
+LANGUAGE SAFETY (mandatory): family-friendly professional newspaper English.
+Never output explicit, adult, sexual, or profane wording — describe such
+matters neutrally and softly (e.g. "assault", "adult-content", "unclothed").
 ARTICLES:
 {articles}"""
 
 TRANSLATE_PROMPT = """Translate these {n} news headlines+summaries into English. Return STRICT JSON array only:
 [{{"i": 0, "title": "English headline", "summary": "English summary"}}, ...]
 Rules: preserve exact meaning, no added facts, natural newspaper-style English.
+LANGUAGE SAFETY (mandatory): keep output family-friendly — replace explicit,
+adult, sexual, or profane wording with neutral professional phrasing.
 ARTICLES:
 {articles}"""
 

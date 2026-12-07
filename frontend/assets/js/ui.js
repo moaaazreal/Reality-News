@@ -148,22 +148,23 @@ const RN_UI = (() => {
 
   function injectGlobalAds() {
     if (!C.ADSTERRA.ENABLED) return;
+    /* Social Bar: injected DIRECTLY into body (not a hidden container —
+       hidden holders break the floating bar). POPUNDER is banned (owner). */
     try {
-      const holder = document.createElement("div");
-      holder.style.display = "none";
-      [C.ADSTERRA.POPUNDER, C.ADSTERRA.SOCIAL_BAR].forEach((conf) => {
+      const conf = C.ADSTERRA.SOCIAL_BAR;
+      if (conf && document.querySelector("script[data-rn-socialbar]") === null) {
         const tpl = document.createElement("div");
         tpl.innerHTML = conf;
         [...tpl.querySelectorAll("script")].forEach((old) => {
           const s = document.createElement("script");
+          s.setAttribute("data-rn-socialbar", "1");
           [...old.attributes].forEach((a) => s.setAttribute(a.name, a.value));
           if (old.src) s.src = old.src;
           else s.textContent = old.textContent;
-          holder.appendChild(s);
+          document.body.appendChild(s);
         });
-      });
-      document.body.appendChild(holder);
-    } catch (e) {}
+      }
+    } catch (e) { /* ad failure must never break the page */ }
   }
 
   /* ---------- header / footer ---------- */
