@@ -24,7 +24,10 @@ concurrency:
 jobs:
   live-news:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # 60-minute timeout was silently killing every scheduled run (~65 min
+    # cancellation pattern confirmed in run history). Full pipeline needs
+    # up to ~3h — well inside the 6-hour schedule window.
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
