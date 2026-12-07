@@ -4,6 +4,51 @@ Ye file site folder ke andar publish surface par nahi aati (sirf `frontend/` dep
 
 ---
 
+## 0. PROTECTION MATRIX — kya active hai, kya domain ke baad
+
+### ✅ ACTIVE NOW (bina domain ke, sab pages par):
+| Protection | Kahan | Kya karta hai |
+|---|---|---|
+| **Turnstile (Managed widget)** | sign-in page + archive search queue | Invisible/interactive human check — visitor ko page block NAHI hota |
+| **HSTS (1 saal)** | har page | HTTPS forced, downgrade attacks blocked |
+| **CSP frame-ancestors** | har page | Koi site Reality News ko iframe mein nahi chupa sakta (clickjacking blocked); sirf Owner Console preview allowed |
+| **CSP object-src/base-uri** | har page | Plugin/embed injection aur base-tag hijack blocked |
+| **Permissions-Policy** | har page | Camera/mic/location/payment/usb third-party scripts ke liye dead |
+| **Cross-Origin-Opener-Policy** | har page | Window isolation (spectre-style attacks mushkil) |
+| **X-Content-Type-Options** | har page | MIME-sniffing blocked |
+| **Referrer-Policy** | har page | User data URLs leak nahi hoti |
+| **Firestore rules lockdown** | data layer | News/archive public read-only; keyword queue sirf create (120 chars cap); private data owner-only |
+| **noindex private pages** | my-* / profile / auth | Private pages search engines mein nahi |
+
+### ⏳ ZONE-LEVEL (jaise hi tum domain Cloudflare mein add karo ge):
+Bot Fight Mode, WAF managed rules, rate limiting, DDoS shield — domain aate hi one-click.
+
+---
+
+## ⛔ CRITICAL RULE — FULL-PAGE CHALLENGE KABHI NAHI
+
+Wo black "Just a moment… / Performing security verification" page (jo poore site ko block
+kar deta hai) **kabhi enable nahi karna**. Ye tab aata hai jab Cloudflare zone par:
+
+- Security Level = "I'm Under Attack Mode" ❌ BANNED
+- Managed Challenge / JS Challenge rule poore site par ❌ BANNED
+- WAF custom rule "Block/Challenge all traffic" ❌ BANNED
+
+**Domain aane ke baad bhi ye settings hi rakhna (visitors-friendly, invisible protection):**
+```
+Security Level:          Low (ya Essentially Off)  — NEVER "I'm Under Attack" ❌
+Bot Fight Mode:          ON  ✓  (invisible, humans ko kuch nazar nahi aata)
+Browser Integrity Check: ON  ✓
+Managed Challenge rule:  sirf /api/* ya abuse hone par specific paths — full site par kabhi nahi
+Always Use HTTPS:        ON  ✓
+SSL/TLS mode:            Full (strict) ✓
+```
+
+Hamari philosophy: **Turnstile sirf interactive actions par** (sign-in, queue submit) —
+site browsing hamesha free aur instant rahegi, koi verification wall nahi.
+
+---
+
 ## 1. Turnstile — "Verify you are human" box (sign-in page)
 
 **DONE ✓ (wrangler API se automatically ban gaya — 06 Dec 2026)**

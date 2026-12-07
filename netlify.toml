@@ -21,6 +21,25 @@
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     # block device access for third-party scripts (breach safeguard)
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=()"
+    # cross-origin window isolation (safe for OAuth popups)
+    Cross-Origin-Opener-Policy = "same-origin-allow-popups"
+    # legacy plugin embedding blocked
+    X-Permitted-Cross-Domain-Policies = "none"
     # breach safeguards: no plugin embedding, no base-uri injection, upgrade to HTTPS,
     # Owner Console (local 127.0.0.1:8765) may preview; nobody else may frame the site
     Content-Security-Policy = "object-src 'none'; base-uri 'self'; frame-ancestors 'self' http://127.0.0.1:8765; upgrade-insecure-requests"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, must-revalidate"
+
+[[headers]]
+  for = "/service-worker.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/auth/*"
+  [headers.values]
+    Cache-Control = "no-store"
