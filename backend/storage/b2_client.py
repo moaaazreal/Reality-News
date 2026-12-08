@@ -136,6 +136,22 @@ class B2Client:
                 m = re.search(r"/file/[^/]+/(.+?)(\?|$)", u)
                 if m:
                     in_use.add(m.group(1))
+            # OWNER RULE: Reality Archive data is NEVER auto-deleted —
+            # archive topic images + cached category fallbacks are protected.
+            tdir = os.path.join(os.path.dirname(__file__), "..", "..", "data", "archive", "topics")
+            try:
+                for fn in os.listdir(tdir):
+                    if not fn.endswith(".json"):
+                        continue
+                    tp = json.load(open(os.path.join(tdir, fn), encoding="utf-8"))
+                    mu = re.search(r"/file/[^/]+/(.+?)(\?|$)", tp.get("image") or "")
+                    if mu:
+                        in_use.add(mu.group(1))
+            except Exception:
+                pass
+            for k in in_use:
+                pass
+            in_use = {k for k in in_use}
             cutoff = time.time() - days * 86400
             deleted, kept, total_bytes = 0, 0, 0
             start = None
@@ -151,7 +167,7 @@ class B2Client:
                 for f in files:
                     start = f["fileName"] + "\x00"
                     total_bytes += f.get("size", 0)
-                    if f["fileName"] in in_use:
+                    if f["fileName"] in in_use or f["fileName"].startswith("news-images/fallback/"):
                         kept += 1
                         continue
                     if f.get("uploadTimestamp", 0) < cutoff * 1000:
