@@ -427,12 +427,8 @@ RESEARCH MATERIAL:
             with open(os.path.join(ARCHIVE_DIR, "topics", f"{slug}.json"), "w", encoding="utf-8") as f:
                 json.dump(record, f, ensure_ascii=False, indent=1)
             fs.write_archive_doc("topic", slug, record)
-            fs.write_archive_doc("event", slug, {
-                "slug": slug, "title": record["name"], "date": "",
-                "location": "Global", "description": record["overview"],
-                "timeline": record["timeline"], "source": record["source"],
-                "related": [],
-            })
+            # NOTE: synthetic per-topic "event" docs removed (owner: they looked like
+            # duplicate topics in Firestore) — events only from real multi-source clusters
             processed_ids.append(doc_id)
             print(f"  ✓ keyword processed: '{keyword}' -> {slug}")
         except Exception as e:
@@ -528,10 +524,9 @@ def main():
         }
         with open(os.path.join(ARCHIVE_DIR, "events", f"{topic['slug']}.json"), "w", encoding="utf-8") as f:
             json.dump(event_payload, f, ensure_ascii=False, indent=1)
-        # Firestore: topic + event docs
+        # Firestore: topic doc only (synthetic event docs removed — owner decision)
         if tdata:
             fs.write_archive_doc("topic", topic["slug"], tdata)
-        fs.write_archive_doc("event", topic["slug"], event_payload)
 
     # Archive index
     current_year = datetime.now().year
@@ -552,7 +547,7 @@ def main():
         "topics": [{"slug": t["slug"], "name": t["name"], "overview": t["overview"]} for t in topics],
         "years": years,
         "decades": decades,
-        "events": events,
+        "events": [],  # synthetic per-topic events removed (owner decision) — real event clusters only
         "timelines": [{"slug": t["slug"], "title": t["name"]} for t in topics],
     }
     with open(os.path.join(ARCHIVE_DIR, "index.json"), "w", encoding="utf-8") as f:

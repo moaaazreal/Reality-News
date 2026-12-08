@@ -24,10 +24,13 @@ STRICT RULES:
 - If information is missing, state it plainly — never invent.
 - Clearly separate confirmed facts from expected/possible developments.
 - Original, explanatory newspaper-style writing (NOT a copy of any publisher text).
+- LENGTH REQUIREMENT (mandatory): the complete coverage must be AT LEAST 700 words
+  (target 700-900). main_explanation 400+ words, background 100+ words, plus
+  detailed why_it_matters, impact, future_outlook paragraphs. Thin coverage is rejected.
 
 Return STRICT JSON only (no markdown):
 {{
- "main_explanation": "3-5 paragraph readable explanation of the entire story",
+ "main_explanation": "6-10 paragraph readable explanation of the entire story — this field ALONE must be 400+ words",
  "background": "what happened before and why this event matters now",
  "key_facts": ["verified fact 1", "verified fact 2", ...],
  "developments": ["major development 1", ...],
@@ -63,14 +66,23 @@ class DetailGenerator:
             published=article.get("published_at", ""),
             description=(article.get("summary") or article["title"])[:1200],
             sources=sources_text[:4000])
+        expand_note = ""
         for round_no in range(3):
             for p in self.providers:
                 try:
-                    content = p._call(prompt, max_tokens=1400, temperature=0.3)
+                    content = p._call(prompt + expand_note, max_tokens=3200, temperature=0.3)
                     content = re.sub(r"```(json)?", "", content).strip()
                     m = re.search(r"\{.*\}", content, re.DOTALL)
                     if m:
-                        return json.loads(m.group(0))
+                        cov = json.loads(m.group(0))
+                        # LENGTH VALIDATION (owner rule): full coverage >= 700 words
+                        words = len(re.findall(r"\S+", " ".join(str(v) for v in cov.values() if isinstance(v, str)) + " " + " ".join(str(x) for x in cov.get("key_facts", []))))
+                        if words < 700 and round_no < 2:
+                            expand_note = ("\n\nIMPORTANT: your previous coverage was only ~" + str(words) +
+                                           " words — REJECTED. Rewrite with AT LEAST 700 words total "
+                                           "(main_explanation 400+ words, expand background, impact, future_outlook).")
+                            break  # next provider round, with expansion note
+                        return cov
                 except ProviderDown:
                     continue
                 except Exception:
