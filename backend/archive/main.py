@@ -190,7 +190,7 @@ def backfill_topic(topic, cp):
     try:
         from live.image_fallback import find_commons_image, _category_query
         from storage.b2_client import B2Client
-        b2 = B2Client()
+        b2 = B2Client(role="archive")
         if b2.available:
             tok = b2.download_authorization()
             res = find_commons_image(topic["query"] or topic["name"],
@@ -259,9 +259,9 @@ def random_topics_pass(fs, count=100, b2=None):
     try:
         from ai.processor import GroqProvider, _is_english
         from live.image_fallback import find_commons_image, _category_query
+        from storage.b2_client import B2Client
         if b2 is None:
-            from storage.b2_client import B2Client
-            b2 = B2Client()
+            b2 = B2Client(role="archive")
     except Exception as e:
         print(f"  ✗ random topics setup failed: {e}")
         return []

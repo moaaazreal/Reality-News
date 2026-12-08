@@ -16,13 +16,23 @@ TOKEN_CACHE = os.path.join(os.path.dirname(__file__), "..", "..", ".secrets", "b
 
 
 class B2Client:
-    def __init__(self):
-        self.key_id = os.environ.get("B2_KEY_ID", "")
-        self.app_key = os.environ.get("B2_APP_KEY", "")
-        self.bucket_name = os.environ.get("B2_BUCKET_NAME", "RealityNews")
-        self.bucket_id = os.environ.get("B2_BUCKET_ID", "")
+    def __init__(self, role="news"):
+        """role: 'news' (main bucket, 35-day retention) or
+        'archive' (RealityNewsArchive bucket — owner rule: archive data
+        stored separately and kept FOREVER, never auto-deleted)."""
+        self.role = role
+        if role == "archive":
+            self.key_id = os.environ.get("B2_ARCHIVE_KEY_ID", "")
+            self.app_key = os.environ.get("B2_ARCHIVE_APP_KEY", "")
+            self.bucket_name = os.environ.get("B2_ARCHIVE_BUCKET_NAME", "RealityNewsArchive")
+            self.bucket_id = os.environ.get("B2_ARCHIVE_BUCKET_ID", "")
+        else:
+            self.key_id = os.environ.get("B2_KEY_ID", "")
+            self.app_key = os.environ.get("B2_APP_KEY", "")
+            self.bucket_name = os.environ.get("B2_BUCKET_NAME", "RealityNews")
+            self.bucket_id = os.environ.get("B2_BUCKET_ID", "")
         self.auth = None
-        self.available = bool(self.key_id and self.app_key)
+        self.available = bool(self.key_id and self.app_key and self.bucket_id)
 
     def _authorize(self):
         r = requests.get("https://api.backblazeb2.com/b2api/v3/b2_authorize_account",
