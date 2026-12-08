@@ -312,6 +312,43 @@ def random_topics_pass(fs, count=100, b2=None):
     existing.update(t.get("slug") for t in TOPIC_REGISTRY)
     existing.update(load_checkpoint().keys())
 
+    # backfill: topics created earlier WITHOUT an image (e.g. created on a
+    # network where Commons was blocked) get an image on subsequent runs
+    try:
+        import json as _json
+        tok0 = b2.download_authorization() if b2.available else None
+        if tok0:
+            patched = 0
+            for fn in os.listdir(tdir):
+                if patched >= 5:
+                    break
+                if not fn.endswith(".json"):
+                    continue
+                try:
+                    tp = _json.load(open(os.path.join(tdir, fn), encoding="utf-8"))
+                except Exception:
+                    continue
+                if tp.get("image"):
+                    continue
+                res = find_commons_image(tp.get("name") or fn[:-5],
+                                         fallback_query=_category_query(tp.get("type")))
+                if res:
+                    data, ext, attribution, _ = res
+                    up = b2.upload_image(data, ext, f"image/{ext}")
+                    if up:
+                        tp["image"] = b2.image_url(up["key"], tok0)
+                        tp["image_attribution"] = attribution
+                        _json.dump(tp, open(os.path.join(tdir, fn), "w", encoding="utf-8"),
+                                   ensure_ascii=False, indent=1)
+                        fs.write_archive_doc("topic", tp.get("slug", fn[:-5]),
+                                             {"slug": tp.get("slug"), "image": tp["image"],
+                                              "image_attribution": attribution})
+                        patched += 1
+            if patched:
+                print(f"  ✓ topic images backfilled: {patched}")
+    except Exception as e:
+        print(f"  ✗ image backfill: {str(e)[:80]}")
+
     made = []
     attempts = 0
     max_attempts = 80
