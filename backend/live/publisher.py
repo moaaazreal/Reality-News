@@ -128,6 +128,28 @@ def publish(latest, breaking, trending, provider_report):
     }
     _write(os.path.join(NEWS_DIR, "manifest.json"), manifest)
 
+    # CRITICAL (deploy bug fix): mirror JSON into frontend/data/ so the
+    # PRODUCTION site (Netlify serves frontend/ only) can fetch /data/news/*.json.
+    # Without this, /data/* 404s on production and visitors see no news.
+    import shutil
+    fe_data = os.path.join(ROOT, "frontend", "data")
+    os.makedirs(os.path.join(fe_data, "news"), exist_ok=True)
+    os.makedirs(os.path.join(fe_data, "archive", "topics"), exist_ok=True)
+    for fn in ("latest.json", "breaking.json", "trending.json", "sections.json", "manifest.json"):
+        srcf = os.path.join(NEWS_DIR, fn)
+        if os.path.exists(srcf):
+            shutil.copy2(srcf, os.path.join(fe_data, "news", fn))
+    # archive index + topics mirror (read by archive frontend)
+    arc_idx = os.path.join(DATA_DIR, "archive", "index.json")
+    if os.path.exists(arc_idx):
+        shutil.copy2(arc_idx, os.path.join(fe_data, "archive", "index.json"))
+    arc_topics = os.path.join(DATA_DIR, "archive", "topics")
+    if os.path.isdir(arc_topics):
+        for fn in os.listdir(arc_topics):
+            if fn.endswith(".json"):
+                shutil.copy2(os.path.join(arc_topics, fn),
+                             os.path.join(fe_data, "archive", "topics", fn))
+    # pipeline status mirror (console + site status)
     _write(os.path.join(DATA_DIR, "pipeline-status.json"), {
         "last_live_update": now,
         "last_workflow_execution": now,
