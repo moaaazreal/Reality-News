@@ -266,10 +266,41 @@ def random_topics_pass(fs, count=100, b2=None):
         print(f"  ✗ random topics setup failed: {e}")
         return []
 
-    prov = GroqProvider()
-    if not prov.available:
-        print("  ✗ no Groq keys — random topics skipped")
+    # Provider pool with rotation: details phase may exhaust one provider's
+    # quota — random topics spread across ALL 3 providers (4 keys each).
+    from ai.processor import GeminiProvider, OpenRouterProvider
+    providers = [p for p in (GroqProvider(), GeminiProvider(), OpenRouterProvider()) if p.available]
+    if not providers:
+        print("  ✗ no AI providers — random topics skipped")
         return []
+    prov_idx = {"i": 0}
+
+    def next_provider():
+        p = providers[prov_idx["i"] % len(providers)]
+        prov_idx["i"] += 1
+        return p
+
+    def parse_repair(content):
+        """Parse AI JSON; if truncated, repair by trimming to last complete object."""
+        import re as _re
+        content = _re.sub(r"```(json)?", "", content).strip()
+        m = _re.search(r"\[.*\]", content, _re.DOTALL)
+        if m:
+            try:
+                return json.loads(m.group(0))
+            except Exception:
+                pass
+        # repair: cut to last complete object and close the array
+        m = _re.search(r"\[.*", content, _re.DOTALL)
+        if m:
+            frag = m.group(0)
+            last = frag.rfind("}")
+            if last > 0:
+                try:
+                    return json.loads(frag[:last + 1] + "]")
+                except Exception:
+                    return None
+        return None
 
     # existing slugs (never duplicate)
     existing = set()
@@ -283,61 +314,73 @@ def random_topics_pass(fs, count=100, b2=None):
 
     made = []
     attempts = 0
-    per_call = 5
-    while len(made) < count and attempts < count:
+    max_attempts = 80
+    per_call = 3  # small JSON = reliable parse, fits token budget
+    cooldown_hits = 0
+    while len(made) < count and attempts < max_attempts:
         attempts += 1
+        prov = next_provider()
         mix = ", ".join(random.sample(RANDOM_MIX_POOL, 3))
         hint = ", ".join(random.sample(sorted(existing), 12)) if len(existing) > 12 else "various"
         try:
             content = prov._call(RANDOM_TOPICS_PROMPT.format(
-                n=per_call, mix=mix, existing_hint=hint[:400]), max_tokens=1600)
-            items = prov._parse(content)
+                n=per_call, mix=mix, existing_hint=hint[:400]), max_tokens=3000, temperature=0.8)
         except Exception as e:
-            print(f"  ✗ AI batch {attempts}: {str(e)[:80]}")
-            time.sleep(30)
+            cooldown_hits += 1
+            if cooldown_hits % 6 == 1:
+                print(f"  … batch {attempts}: {prov.name} rate-limited ({str(e)[:40]}) — rotating provider")
+            time.sleep(5)  # provider rotation handles quota; short pause only
             continue
-        if items:
-            for it in items:
-                if len(made) >= count:
-                    break
-                name = (it.get("name") or "").strip()
-                if not name or not _is_english(name):
-                    continue
-                slug = _slugify(name)
-                if not slug or slug in existing:
-                    continue
-                existing.add(slug)
-                timeline = it.get("timeline") or []
-                payload = {
-                    "slug": slug,
-                    "name": name,
-                    "type": (it.get("type") or "topic"),
-                    "origin": (it.get("origin") or "").strip(),
-                    "overview": (it.get("overview") or "").strip(),
-                    "introduction": (it.get("overview") or "").strip(),
-                    "timeline": [{"date": t.get("date", ""), "title": t.get("title", ""),
-                                  "description": t.get("description", "")} for t in timeline],
-                    "key_dates": [{"date": t.get("date", ""), "event": t.get("title", "")} for t in timeline],
-                    "recent_articles": [],
-                    "source": "AI discovery engine (random topics pass)",
-                }
-                # Feature 10 — image for every archive topic
-                try:
-                    res = find_commons_image(name, fallback_query=_category_query(it.get("type")))
-                    if res and b2.available:
-                        data, ext, attribution, _ = res
-                        tok = b2.download_authorization()
-                        up = b2.upload_image(data, ext, f"image/{ext}")
-                        if up:
-                            payload["image"] = b2.image_url(up["key"], tok)
-                            payload["image_attribution"] = attribution
-                except Exception:
-                    pass
-                with open(os.path.join(tdir, f"{slug}.json"), "w", encoding="utf-8") as f:
-                    json.dump(payload, f, ensure_ascii=False, indent=1)
-                made.append({"slug": slug, "name": name, "overview": payload["overview"],
-                             "type": payload["type"]})
-        time.sleep(30)  # per-key rule: 30s between every AI request
+        items = parse_repair(content)
+        if not items:
+            print(f"  ✗ batch {attempts}: unparseable JSON even after repair ({prov.name})")
+            time.sleep(5)
+            continue
+        fresh = 0
+        for it in items:
+            if len(made) >= count:
+                break
+            name = (it.get("name") or "").strip()
+            if not name or not _is_english(name):
+                continue
+            slug = _slugify(name)
+            if not slug or slug in existing:
+                continue
+            existing.add(slug)
+            timeline = it.get("timeline") or []
+            payload = {
+                "slug": slug,
+                "name": name,
+                "type": (it.get("type") or "topic"),
+                "origin": (it.get("origin") or "").strip(),
+                "overview": (it.get("overview") or "").strip(),
+                "introduction": (it.get("overview") or "").strip(),
+                "timeline": [{"date": t.get("date", ""), "title": t.get("title", ""),
+                              "description": t.get("description", "")} for t in timeline],
+                "key_dates": [{"date": t.get("date", ""), "event": t.get("title", "")} for t in timeline],
+                "recent_articles": [],
+                "source": "AI discovery engine (random topics pass)",
+            }
+            # Feature 10 — image for every archive topic (archive bucket)
+            try:
+                res = find_commons_image(name, fallback_query=_category_query(it.get("type")))
+                if res and b2.available:
+                    data, ext, attribution, _ = res
+                    tok = b2.download_authorization()
+                    up = b2.upload_image(data, ext, f"image/{ext}")
+                    if up:
+                        payload["image"] = b2.image_url(up["key"], tok)
+                        payload["image_attribution"] = attribution
+            except Exception:
+                pass
+            with open(os.path.join(tdir, f"{slug}.json"), "w", encoding="utf-8") as f:
+                json.dump(payload, f, ensure_ascii=False, indent=1)
+            made.append({"slug": slug, "name": name, "overview": payload["overview"],
+                         "type": payload["type"]})
+            fresh += 1
+        print(f"  ✓ batch {attempts} ({prov.name}): +{fresh} topics (total {len(made)}/{count})")
+        if len(made) < count:
+            time.sleep(30)  # per-key rule: 30s between every AI request
     print(f"  ✓ random topics created: {len(made)}")
     # Firestore: each as archive doc
     for t in made:
