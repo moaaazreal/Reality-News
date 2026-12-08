@@ -1,0 +1,57 @@
+{
+ "article_id": "d55087556ccfb33f",
+ "headline": "Last week's DoorDash data breach reportedly impacted more than 273 million people",
+ "quick_summary": "A recent data breach at DoorDash has reportedly impacted over 273 million people, prompting security concerns and password changes.",
+ "main_explanation": "A major data breach at DoorDash, which occurred last week, has reportedly impacted over 273 million people. According to reports, hackers utilized artificial intelligence tools to exploit an unspecified vulnerability, allowing them to gain unauthorized access to extensive user information. The compromised data includes customer names, email addresses, phone numbers, and drop-off locations or addresses, raising significant security concerns and prompting users to change their passwords.\n\nFollowing the November breach, security researcher Troy Hunt's service, Have I Been Pwned (HIBP), obtained a copy of the stolen data and added 274 million email addresses to its platform. The impacted database includes inactive, deleted, or duplicate accounts accumulated over a decade of promotions and guest checkouts, multiple personas per person (such as disposable aliases, old college emails, and corporate addresses), as well as Dashers, merchants, and partner contacts alongside regular consumers. In response to the attack, DoorDash stated that it shut down the exploited vulnerability.",
+ "background": "DoorDash experienced a data breach in November where hackers leveraged AI-assisted tools and a vulnerability to steal large amounts of user data over a decade of operations, which included promotions and guest checkouts.",
+ "key_facts": [
+  "A data breach at DoorDash occurred in November, with reports published in December 2026.",
+  "Hackers used AI tools to exploit an unspecified vulnerability to gain access to user information.",
+  "The stolen data includes customer names, email addresses, phone numbers, and drop-off locations and addresses.",
+  "Security researcher Troy Hunt's service, Have I Been Pwned, obtained a copy of the stolen data and added 274 million email addresses.",
+  "The affected records span over a decade of promotions and guest checkouts, encompassing inactive, deleted, or duplicate accounts, multiple personas per person, as well as Dashers, merchants, and partner contacts."
+ ],
+ "developments": [
+  "DoorDash stated that it shut down the vulnerability used in the attack.",
+  "Have I Been Pwned added 274 million email addresses from the leaked data to its platform."
+ ],
+ "timeline": [
+  {
+   "time": "November 2026",
+   "event": "The data breach at DoorDash took place."
+  },
+  {
+   "time": "7 December 2026",
+   "event": "News reports and disclosures regarding the DoorDash data breach and its impact on over 273 million people were published."
+  }
+ ],
+ "why_it_matters": "The event matters because it involves the exposure of sensitive personal information—including names, contact details, and where people live or work—for hundreds of millions of individuals, prompting widespread security concerns and user password changes.",
+ "impact": "The breach has prompted security concerns and password changes among users, and exposed home or work addresses and personal contact details of consumers, Dashers, merchants, and partner contacts.",
+ "future_outlook": "An audited forensic count from DoorDash's incident-response team is awaited to confirm the exact official headcount of victims, as the current 273.9 million figure represents the size of the email list handed to HIBP rather than an official count.",
+ "unconfirmed_information": "The exact vulnerability exploited by the hackers has not been specified by DoorDash, and the 273.9 million figure is not an official headcount from DoorDash's incident-response team.",
+ "supporting_sources": [
+  {
+   "url": "https://newscord.org/article/doordash-discloses-ai-assisted-data-breach-exposing-273-million-users-details--Story_20261207_DoorDashdatabreachlec7341484",
+   "title": "DoorDash Discloses AI-Assisted Data Breach Exposing 273 Million Users’ Details: 7 outlets compared | NewsCord",
+   "content": "Published 7 Dec 2026, 17:29 UTC ## Dutch data center, Palestinian app Ekō and The Rights Forum accused Microsoft of processing Palestinians’ personal data in the Netherlands through its data center in the Midmeer region, according to a complaint filed with the Dutch Data Protection Authority and reported by Politico. Politico said data stored at Microsoft’s Dutch data center is directly linked to the smartphone app used by Palestinians and run by the Israeli government, the Coordinator app (Al Munasseq). The complaint said Palestinians enter personal data via the app to apply for permits to enter East Jerusalem and Israel for purposes such as work, medical appointments, or visiting religious sites. The complaint also said Palestinians use the app to prove their return to the West Bank by sending a selfie through the app with GPS location enabled on their phones, and it alleged processing of location data, device data, and biometric data without a legal basis under the General Data Protection Regulation (GDPR). Reporting for this section[![](https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.aljazeera.net/news/2026/12/7/%d9%88%d8%ab%d8%a7%d8%a6%d9%82-%d9%85%d8%b3%d8%b1%d8%a8%d8%a9-%d8%aa%d9%81%d8%b6%d8%ad-%d9%85%d8%a7%d9%8a%d9%83%d8%b1%d9%88%d8%b3%d9%88%d9%81%d8%aa-%d8%ae%d9%88%d8%a7%d8%af%d9%85&size=128)Al-Jazira Net](https://www.aljazeera.net/news/2026/12/7/%d9%88%d8%ab%d8%a7%d8%a6%d9%82-%d9%85%d8%b3%d8%b1%d8%a8%d8%a9-%d8%aa%d9%81%d8%b6%d8%ad-%d9%85%d8%a7%d9%8a%d9%83%d8%b1%d9%88%d8%b3%d9%88%d9%81%d8%aa-%d8%ae%d9%88%d8%a7%d8%af%d9%85)[![](https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.politico.eu/article/microsoft-israel-palestinian-surveillance-data-netherlands/&size=128)POLITICO.eu](https://www.politico.eu/article/microsoft-israel-palestinian-surveillance-data-netherlands/) Bias0.0Ownership ## Whistleblower evidence and denials Ekō and The Rights Forum told Politico they relied on internal Microsoft documents obtained from a whistleblower from within the company. Microsoft’s spokesperson told the newspaper that the company takes these allegations seriously, that they will be investigated, and that they will respond directly to any regulatory inquiries. Microsoft said it does not monitor customers’ work for data protection reasons, but it emphasized that all customers must comply with Microsoft’s terms of service. The Israeli Defense Ministry’s coordinating unit for activities in the territories, which runs the Coordinator app, said the app fully complies with national privacy rules and that the app was designed to improve and facilitate services provided by Israeli authorities to residents in the West Bank. The Rights Forum and Ekō said the evidence indicates Microsoft facilitates “large-scale privacy violations” of Palestinians and urged the Dutch Data Protection Authority to open an investigation and take enforcement actions if confir",
+   "domain": "newscord.org",
+   "extracted": true
+  },
+  {
+   "url": "https://windowsforum.com/news/doordash-breach-274-million-email-addresses-added-to-have-i-been-pwned.455729/latest",
+   "title": "DoorDash Breach: 274 Million Email Addresses Added to Have I Been Pwned",
+   "content": "- Inactive, deleted, or duplicate accounts created over a decade of promotions and guest checkouts.\n- Multiple personas per person, including disposable aliases, old college emails, and corporate addresses used to expense lunch orders.\n- Dashers, merchants, and partner contacts alongside consumers.\n\nUntil DoorDash releases an audited forensic count, the 273.9 million figure should be treated as the verified size of the email list handed to HIBP—not an official headcount from DoorDash’s incident-response team.\n\n## Timeline of an \"AI-Powered\" Intrusion​\n\nThe chronology pieced together from DoorDash’s Help Center advisories and reporting by BleepingComputer shows an intrusion that unfolded over weeks before hitting public view: [...] 273.9 million unique email addresses—a figure HIBP rounds to 274 million in its summary—allegedly stolen during a cyberattack DoorDash publicly disclosed just four days earlier.\n\nEven by modern breach standards, 274 million is an eyebrow-raising number. Before anyone panics and assumes a quarter of a billion living, breathing DoorDash customers just had their digital lives turned inside out, it pays to separate what security researchers have actually veri",
+   "domain": "windowsforum.com"
+  },
+  {
+   "url": "https://tech.yahoo.com/cybersecurity/articles/doordash-data-breach-leaks-over-143353635.html",
+   "title": "DoorDash data breach leaks over 273M users’ addresses",
+   "content": "The service, run by security researcher Troy Hunt, obtained a copy of the stolen data from a November breach. The leaked data includes customer names, email addresses, phone numbers, and the drop-off location and addresses of its customers.\n\nThe breach is particularly sensitive as it involves information about where people live or work.\n\nDoorDash said in a statement that hackers had \"used AI tools to gain access to information about our users\" during the attack. The hackers exploited a vulnerability that the company didn't specify to steal reams of data about customers. DoorDash said it shut down the unauthorized access and patched the affected systems. [...] # DoorDash data breach leaks over 273M users’ addresses\n\nTony Xu, co-founder and chief executive officer of DoorDash Inc., speaks during the Dash Forward event in San Francisco, California, US, on Tuesday, Sept. 29, 2026. DoorDash is allowing some users to order food by text message, stepping up efforts to integrate personal AI assistants ahead of its e-commerce rivals. Photographer: Jason Henry/Bloomberg via Getty Images\n\nA cyberattack and data theft at food delivery service DoorDash has affected more than 273 million custome",
+   "domain": "tech.yahoo.com"
+  }
+ ],
+ "source_validation": "AI-checked against provided sources only",
+ "coverage_status": "limited",
+ "generated_at": "2026-12-08T07:31:04Z",
+ "status": "published"
+}

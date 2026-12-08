@@ -1,0 +1,53 @@
+{
+ "article_id": "db6646c43b593761",
+ "headline": "Cohere updates its open source transcription model, launches a nano version",
+ "quick_summary": "Cohere has updated its open-source transcription model and introduced a new nano version. The updated model includes a speech-cleaning feature designed for dictation.",
+ "main_explanation": "Cohere has released an updated open transcription model named Transcribe 2 alongside a new, smaller Nano version. The updated Transcribe 2 model features a lower word error rate (WER) compared to its predecessor, alongside newly added word-level timestamps and automatic language detection. Furthermore, it incorporates both verbatim and speech-cleaning features, with the clean option specifically designed to assist dictation applications like Superwhisper, Handy, and TypeWhisper.\n\nSimultaneously, the newly introduced Nano version features 450 million parameters and is engineered to run on consumer devices. According to statements from the company, Transcribe 2 holds the highest ranking among open models on Hugging Face's OpenASR leaderboard and outperforms closed models, including ElevenLabs Scribe v3.",
+ "background": "The launch arrives at a time when open speech recognition models are increasingly competing with proprietary systems, providing new open options for tasks such as dictation, voice notes, and meeting note-taking.",
+ "key_facts": [
+  "Cohere launched Transcribe 2, an updated open transcription model, and a Nano version.",
+  "Transcribe 2 has a lower word error rate (WER) than its predecessor.",
+  "Transcribe 2 includes word-level timestamps and automatic language detection.",
+  "Transcribe 2 features verbatim and clean model options, with the clean model aimed at dictation apps such as Superwhisper, Handy, and TypeWhisper.",
+  "The Nano version has 450 million parameters and can run on consumer devices.",
+  "Cohere stated that Transcribe 2 is the highest-ranked open model on Hugging Face's OpenASR leaderboard and beats ElevenLabs Scribe v3."
+ ],
+ "developments": [
+  "Release of Transcribe 2 with improved speech-cleaning features for dictation.",
+  "Introduction of the 450-million-parameter Nano version capable of running on consumer hardware."
+ ],
+ "timeline": [
+  {
+   "time": "Mon, 07 Dec 2026 14:00:00 +0000",
+   "event": "Cohere updated its open-source transcription model and launched a nano version."
+  }
+ ],
+ "why_it_matters": "The release provides a new open option for dictation, voice notes, and meeting note-taking amid growing competition between open speech recognition models and proprietary systems.",
+ "impact": "Provides developers and users of dictation apps (such as Superwhisper, Handy, and TypeWhisper) the ability to utilize consumer-device-compatible or high-performing open models.",
+ "future_outlook": "Expected next steps include ongoing adoption of Transcribe 2 and the Nano version by applications allowing users to plug in their own transcription models.",
+ "unconfirmed_information": "Information regarding exact performance benchmarks beyond company claims and Hugging Face leaderboard rankings remains based on provided source statements.",
+ "supporting_sources": [
+  {
+   "url": "https://aiagentnews.io/stories/cohere-releases-transcribe-2-and-a-nano-transcription-model",
+   "title": "Cohere releases Transcribe 2 and a Nano transcription model | AI Agent News",
+   "content": "Cohere has launched Transcribe 2, an updated open transcription model with a lower word error rate than its predecessor, along with a Nano version that has 450 million parameters and can run on consumer devices. The company says Transcribe 2 ranks highest among open models on the Hugging Face OpenASR leaderboard and beats ElevenLabs Scribe v3.\n\nSource: techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version [...] Cohere also launched a Nano version with 450 million parameters that can run on consumer devices. According to the company, Transcribe 2 is the highest-ranked open model on the Hugging Face OpenASR leaderboard and outperforms closed models such as ElevenLabs Scribe v3. Cohere also said the model handles background noise, far-field speech and echo.",
+   "domain": "aiagentnews.io"
+  },
+  {
+   "url": "https://grafy.ai/news/cohere-launches-transcribe-2-and-a-nano-model-for-on-device-speech",
+   "title": "Cohere launches Transcribe 2 and a Nano — Grafy News",
+   "content": "Cohere has launched Transcribe 2, an updated open transcription model with a lower word error rate than its predecessor, and a smaller Nano version that can run on consumer devices, according to TechCrunch. The release matters because it adds a new open option for dictation, voice notes and meeting note-taking at a time when open speech recognition models are becoming more competitive with proprietary systems. [...] Cohere claimed Transcribe 2 is the highest-ranked open model on Hugging Face's OpenASR leaderboard and beats closed models such as ElevenLabs Scribe v3, according to TechCrunch. Those comparisons are company claims reported by TechCrunch. The report also placed the launch alongside Nvidia's Nemotron Transcribe 3.5 and Google's on-device Gemma models.\n\nSource: TechCrunch — AI — Cohere updates its open-source transcription model, launches a nano version [...] Cohere launched two related models. Transcribe 2 is the main update, and the Nano version is a 450-million-parameter model intended for consumer devices. Transcribe 2 remains a 2-billion-parameter model, so the Nano is substantially smaller on parameter count alone.",
+   "domain": "grafy.ai"
+  },
+  {
+   "url": "https://poweredbyai.app/ai-news/cohere-updates-its-open-source-transcription-model-launches-a-nano-version",
+   "title": "Cohere updates its open-source transcription model, launches a nano version",
+   "content": "model, but Cohere said it has a lower word error rate (WER) than its predecessor. Plus, the new model gains word-level timestamps and automatic language detection. It also has a verbatim and clean model, with the latter being useful for dictation apps like Superwhisper, Handy, and TypeWhisper that allow users to use their own models. The company claimed that the Transcribe 2 model is the highest-ranked open model on HuggingFace’s OpenASR leaderboard, and that it also beats closed models [...] model, but Cohere said it has a lower word error rate (WER) than its predecessor. Plus, the new model gains word-level timestamps and automatic language detection. It also has a verbatim and clean model, with the latter being useful for dictation apps like Superwhisper, Handy, and TypeWhisper that allow users to use their own models. The company claimed that the Transcribe 2 model is the highest-ranked open model on HuggingFace’s OpenASR leaderboard, and that it also beats closed models [...] On Monday, Canadian AI companyCoherelaunched a new version of its transcription model called Transcribe 2 with a lower word error rate than its previous version. It also launched a new Nano version of the",
+   "domain": "poweredbyai.app"
+  }
+ ],
+ "source_validation": "AI-checked against provided sources only",
+ "coverage_status": "complete",
+ "generated_at": "2026-12-08T07:41:22Z",
+ "status": "published"
+}
