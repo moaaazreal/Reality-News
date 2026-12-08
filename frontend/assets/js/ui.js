@@ -234,7 +234,7 @@ const RN_UI = (() => {
           '<li><a href="' + page("contact.html") + '">Contact</a></li>' +
         "</ul></div>" +
       "</div>" +
-      '<div class="footer-bottom"><span>© ' + year + " Reality Corporation · Reality News</span>" +
+      '<div class="footer-bottom"><span>© ' + year + ' <a href="https://realitycorp.netlify.app" target="_blank" rel="noopener" style="color:var(--accent)">Developed by Reality Corporation</a> · Reality News</span>' +
       '<span>AI-assisted summaries are labelled. Always read the original publisher report.</span></div></div>';
   }
 
