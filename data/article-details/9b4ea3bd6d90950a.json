@@ -1,0 +1,66 @@
+{
+ "article_id": "9b4ea3bd6d90950a",
+ "headline": "Nvidia’s secret deal with Beijing regulators helped Chinese AI labs catch up",
+ "quick_summary": "DeepSeek said it used technology subject to a secret deal between Nvidia and the Chinese government to train a frontier LLM in 2024.",
+ "main_explanation": "A secret, nonpublic agreement between Nvidia and Chinese antitrust regulators has drawn renewed attention, with reports indicating it helped Chinese artificial intelligence labs catch up with competitors. The arrangement stems from Nvidia's 2019 acquisition of Mellanox, an Israeli company specializing in ultrafast networking gear that connects GPU servers. To secure approval from Beijing for the $6.9 billion deal, Nvidia agreed to undisclosed conditions intended to ensure Chinese companies retained access to the technology. According to reports, one specific condition stipulated that key Mellanox technologies would not be moved to the United States, keeping them outside the reach of potential American export bans.\n\nThis arrangement reportedly facilitated advancements for Chinese AI labs, including DeepSeek. DeepSeek utilized technology subject to this secret deal to train a frontier large language model in 2024 at a training cost of just under $6 million. Operating under hardware constraints—since American labs primarily used H100 accelerators at the time—DeepSeek relied on Nvidia H800 chips, which were export-approved versions featuring slower communication links. The H800 chips themselves had been restricted from export to China in 2023. Ultimately, the unrestricted Mellanox technology appeared to allow Chinese labs to bypass limitations on Nvidia's chip sales.\n\nThe nonpublic agreement and its implications were discussed by Nvidia CEO Jensen Huang at a congressional hearing, bringing the historical deal back into the spotlight amid ongoing technological competition between the United States and China.",
+ "background": "The events trace back to 2019, when Nvidia sought to acquire Mellanox, an Israeli manufacturer of ultrafast networking gear, for $6.9 billion. The transaction required approval from Chinese antitrust regulators, who withheld approval until Nvidia accepted nonpublic provisions to keep critical Mellanox technology out of the United States. Subsequently, U.S. regulators restricted the export of certain chips, such as Nvidia H800 chips, to China in 2023. Despite these restrictions, Chinese labs utilized technology linked to the Nvidia-Beijing deal to train frontier language models in 2024.",
+ "key_facts": [
+  "Nvidia entered into a secret, nonpublic deal with Chinese antitrust regulators regarding its 2019 acquisition of Israeli company Mellanox.",
+  "The $6.9 billion acquisition of Mellanox required Chinese regulatory approval, which was granted only after Nvidia agreed to undisclosed conditions.",
+  "One condition stipulated that key Mellanox technologies would not be moved to the United States to avoid potential American export bans.",
+  "DeepSeek stated it used technology subject to this secret deal between Nvidia and the Chinese government to train a frontier LLM in 2024.",
+  "DeepSeek trained its model at a cost of just under $6 million using Nvidia H800 chips—export-approved versions with slower communication links—after those chips were restricted from export to China in 2023.",
+  "Unrestricted Mellanox technology appeared to allow Chinese labs to get around restrictions on Nvidia's chip sales.",
+  "Nvidia CEO Jensen Huang discussed the nonpublic agreement at a congressional hearing."
+ ],
+ "developments": [
+  "Renewed attention has been drawn to the nonpublic agreement between Nvidia and Chinese authorities following discussions at a congressional hearing.",
+  "DeepSeek publicly indicated its reliance on the technology tied to the secret deal for training its 2024 frontier LLM."
+ ],
+ "timeline": [
+  {
+   "time": "2019",
+   "event": "Nvidia moved to acquire Mellanox for $6.9 billion, prompting a nonpublic agreement with Chinese antitrust regulators."
+  },
+  {
+   "time": "2023",
+   "event": "U.S. regulators restricted the export of Nvidia H800 chips to China."
+  },
+  {
+   "time": "2024",
+   "event": "DeepSeek used technology subject to the Nvidia-Beijing deal to train a frontier LLM at a cost of just under $6 million."
+  },
+  {
+   "time": "Mon, 07 Dec 2026",
+   "event": "Reports highlighted how the secret deal helped Chinese AI labs catch up, following discussions at a congressional hearing."
+  }
+ ],
+ "why_it_matters": "The event matters because it highlights how regulatory agreements and networking technology can circumvent geopolitical hardware restrictions, allowing foreign competitors to advance their artificial intelligence capabilities despite official export controls.",
+ "impact": "Chinese AI labs, such as DeepSeek, were able to train frontier large language models efficiently and at a low cost ($ under $6 million) despite U.S. export restrictions on advanced chips, by utilizing hardware and unrestricted networking technology tied to Nvidia's historical agreement with Beijing.",
+ "future_outlook": "Expected next steps or broader implications are not explicitly detailed in the provided text beyond the ongoing scrutiny highlighted by congressional hearings.",
+ "unconfirmed_information": "The exact full scope of all undisclosed conditions within the Nvidia-Beijing agreement remains unconfirmed beyond the reported restriction on moving Mellanox technology to the United States.",
+ "supporting_sources": [
+  {
+   "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-secret-deal-beijing-regulators-212335516.html",
+   "title": "Nvidia’s secret deal with Beijing regulators helped Chinese AI labs catch up",
+   "content": "The capabilities created by the lab at a training cost of just under $6 million required them to get creative when using hardware seen as outmoded by American labs, which at the time were mainly using H100 accelerators. DeepSeek was using Nvidia H800 chips to train its model, an export-approved version of the H100 chips with slower communication links. Even those less-capable chips had been restricted from export to China in 2023. [...] In other words, the unrestricted Mellanox technology appeared to allow Chinese labs to get around restrictions on Nvidia's chip sales. CBS News first reported the connection between the Mellanox deal and DeepSeek's use of the InfiniBand networking technology. Nvidia has not responded to a request for comment from TechCrunch. [...] That agreement mattered, at least to DeepSeek, a Chinese AI lab working to build a rival to ChatGPT in 2024. When their V3 model dropped, it was a major moment in the evolution of open weight models, with Andrej Karpathy calling it a \"frontier-grade LLM trained on a joke of a budget.\"",
+   "domain": "finance.yahoo.com"
+  },
+  {
+   "url": "https://reformy.kz/en/nvidias-nonpublic-agreement-with-beijing-helped-chinese-ai-labs-catch-up-with-competitors",
+   "title": "Nvidia’s Nonpublic Agreement With Beijing Helped Chinese AI Labs Catch Up With Competitors – Reforms Portal",
+   "content": "Chinese antitrust regulators did not approve the deal until Nvidia agreed to a number of undisclosed conditions. They were intended to ensure that Chinese companies retained access to the technology. One condition stipulated that key Mellanox technologies would not be moved to the United States, where U.S. regulators could potentially ban the export of networking solutions abroad.\n\n## How this relates to DeepSeek [...] A nonpublic agreement between Nvidia and Chinese authorities, which company CEO Jensen Huang discussed at a congressional hearing, has drawn renewed attention. It may be linked to potential violations of U.S. export controls: Mellanox networking technologies, to which China retained access under the terms of the deal, helped the Chinese laboratory DeepSeek compensate for the limitations of the downgraded H800 chips.⁠​​​​​​‌​​‌‌​‌​‌‌‌​​​​‌‌‌​​​‌‌‌‌‌‌‌‌‌​‌​‌​‌​‌‌​‌​⁠\n\n### Содержание [...] To achieve such capabilities with modest training costs, the laboratory had to be inventive in working with hardware that U.S. labs considered outdated. At the time, they were primarily using H100 accelerators. DeepSeek trained the model on Nvidia H800 chips, an export version of the ",
+   "domain": "reformy.kz"
+  },
+  {
+   "url": "https://www.robovez.com/article/nvidia-secret-beijing-deal-helped-chinese-ai-labs-catch-up",
+   "title": "Nvidia's Secret Beijing Deal Helped Chinese AI Labs Catch Up | RoboVez",
+   "content": "The deal dates to 2019, when Nvidia moved to buy Mellanox, an Israeli company that made the ultrafast networking gear connecting GPU servers. The $6.9 billion acquisition needed approval from Chinese antitrust regulators, and they would not sign off unless Nvidia agreed to several nonpublic provisions. One of them, according to Reuters, said Mellanox's critical technology would not be moved to the United States, where American regulators might have been able to block its export. [...] Image: Anders Eidesvik / Wikimedia Commons\n\nTL;DR\n\nNvidia agreed to a nonpublic deal with Chinese regulators in 2019 to win approval for its $6.9 billion Mellanox acquisition, keeping the networking firm's key technology in China. DeepSeek later used that InfiniBand technology to train its V3 model on restricted H800 chips, working around US export limits. The arrangement is now under scrutiny over possible export-control violations.\n\nKey Points [...] For American policymakers, the Mellanox deal is a case study in how export controls can be undercut at the approval stage. The restrictions were designed to slow China's AI progress, yet a condition imposed by Beijing kept the key networking technology b",
+   "domain": "robovez.com"
+  }
+ ],
+ "source_validation": "AI-checked against provided sources only",
+ "coverage_status": "complete",
+ "generated_at": "2026-12-08T07:46:57Z",
+ "status": "published"
+}

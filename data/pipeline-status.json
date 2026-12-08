@@ -1,55 +1,169 @@
 {
- "last_live_update": "2026-12-06T12:34:18Z",
- "last_workflow_execution": "2026-12-06T12:34:18Z",
+ "last_live_update": "2026-12-08T07:47:22Z",
+ "last_workflow_execution": "2026-12-08T07:47:22Z",
  "provider_status": {
   "providers": {
    "newsapi": {
     "ok": true,
     "articles": 30,
     "error": null,
-    "at": "2026-12-06T12:00:26Z"
+    "at": "2026-12-08T06:18:24Z"
    },
    "worldnewsapi": {
     "ok": true,
     "articles": 50,
     "error": null,
-    "at": "2026-12-06T12:00:30Z"
+    "at": "2026-12-08T06:18:57Z"
    },
    "apitube": {
     "ok": true,
     "articles": 0,
     "error": null,
-    "at": "2026-12-06T12:00:43Z"
+    "at": "2026-12-08T06:19:32Z"
    },
    "newsdata": {
     "ok": false,
     "articles": 0,
-    "error": "422 Client Error: UNPROCESSABLE ENTITY for url: https://newsdata.io/api/1/latest?apikey=pub_5ac358d1a9474681a0887b20a5de",
-    "at": "2026-12-06T12:00:44Z"
+    "error": "no API key",
+    "at": "2026-12-08T06:20:02Z"
    },
    "freenewsapi": {
     "ok": true,
     "articles": 0,
     "error": null,
-    "at": "2026-12-06T12:00:47Z"
+    "at": "2026-12-08T06:20:02Z"
    },
    "dawn-rss": {
     "ok": true,
-    "articles": 29,
+    "articles": 27,
     "error": null,
-    "at": "2026-12-06T12:00:48Z"
+    "at": "2026-12-08T06:20:32Z"
    },
    "bbc-world-rss": {
     "ok": true,
-    "articles": 25,
+    "articles": 34,
     "error": null,
-    "at": "2026-12-06T12:00:50Z"
+    "at": "2026-12-08T06:21:02Z"
    },
    "reuters-tech-rss": {
     "ok": true,
     "articles": 102,
     "error": null,
-    "at": "2026-12-06T12:00:50Z"
+    "at": "2026-12-08T06:21:33Z"
+   },
+   "tribune-rss": {
+    "ok": true,
+    "articles": 0,
+    "error": null,
+    "at": "2026-12-08T06:22:03Z"
+   },
+   "nation-rss": {
+    "ok": true,
+    "articles": 0,
+    "error": null,
+    "at": "2026-12-08T06:22:34Z"
+   },
+   "brecorder-rss": {
+    "ok": true,
+    "articles": 30,
+    "error": null,
+    "at": "2026-12-08T06:23:04Z"
+   },
+   "dailypakistan-rss": {
+    "ok": true,
+    "articles": 0,
+    "error": null,
+    "at": "2026-12-08T06:23:35Z"
+   },
+   "urdupoint-rss": {
+    "ok": true,
+    "articles": 0,
+    "error": null,
+    "at": "2026-12-08T06:24:05Z"
+   },
+   "qaumiawaz-rss": {
+    "ok": true,
+    "articles": 0,
+    "error": null,
+    "at": "2026-12-08T06:24:35Z"
+   },
+   "gnews-pk": {
+    "ok": true,
+    "articles": 38,
+    "error": null,
+    "at": "2026-12-08T06:25:06Z"
+   },
+   "guardian-world": {
+    "ok": true,
+    "articles": 45,
+    "error": null,
+    "at": "2026-12-08T06:25:36Z"
+   },
+   "aljazeera-rss": {
+    "ok": true,
+    "articles": 25,
+    "error": null,
+    "at": "2026-12-08T06:26:06Z"
+   },
+   "npr-rss": {
+    "ok": true,
+    "articles": 10,
+    "error": null,
+    "at": "2026-12-08T06:26:37Z"
+   },
+   "euronews-rss": {
+    "ok": true,
+    "articles": 50,
+    "error": null,
+    "at": "2026-12-08T06:27:07Z"
+   },
+   "globalvoices-rss": {
+    "ok": true,
+    "articles": 15,
+    "error": null,
+    "at": "2026-12-08T06:27:38Z"
+   },
+   "politico-rss": {
+    "ok": true,
+    "articles": 0,
+    "error": null,
+    "at": "2026-12-08T06:28:08Z"
+   },
+   "axios-rss": {
+    "ok": true,
+    "articles": 100,
+    "error": null,
+    "at": "2026-12-08T06:28:38Z"
+   },
+   "cnbc-rss": {
+    "ok": true,
+    "articles": 30,
+    "error": null,
+    "at": "2026-12-08T06:29:08Z"
+   },
+   "vox-rss": {
+    "ok": true,
+    "articles": 0,
+    "error": null,
+    "at": "2026-12-08T06:29:38Z"
+   },
+   "wired-rss": {
+    "ok": true,
+    "articles": 50,
+    "error": null,
+    "at": "2026-12-08T06:30:08Z"
+   },
+   "techcrunch-rss": {
+    "ok": true,
+    "articles": 20,
+    "error": null,
+    "at": "2026-12-08T06:30:39Z"
+   },
+   "engadget-rss": {
+    "ok": true,
+    "articles": 20,
+    "error": null,
+    "at": "2026-12-08T06:31:09Z"
    }
   }
  },
@@ -60,10 +174,10 @@
   "trending": 12
  },
  "sections": {
-  "today": 113,
+  "today": 108,
   "yesterday": 0,
-  "last_week": 7,
+  "last_week": 12,
   "last_month": 0
  },
- "version": "20261206.1234"
+ "version": "20261208.0747"
 }
