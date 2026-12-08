@@ -59,6 +59,31 @@ def collect(pm, provider_gap=30):
     return raw
 
 
+
+PHASE_NAMES = {1: "Collection", 2: "Normalize", 3: "Deduplicate", 3.5: "AI Processing",
+               4: "Retention + Selection", 5: "Images", 6: "Full Details", 7: "Publishing"}
+
+
+def report_phase(phase, detail="", record=None):
+    """Live phase progress -> Firestore meta/pipeline_status (owner Live Monitor).
+    Fire-and-forget: a status write failure must NEVER break the pipeline."""
+    try:
+        import json as _j
+        payload = {
+            "phase": phase,
+            "phase_name": PHASE_NAMES.get(phase, str(phase)),
+            "phase_detail": str(detail)[:160],
+            "phase_updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "run_kind": "live",
+        }
+        if record:
+            payload["records_processed"] = record
+        fs = FirestoreWriter()
+        fs.write_pipeline_status(payload)
+    except Exception:
+        pass
+
+
 AI_RUN_STATS = {}
 
 
@@ -209,18 +234,22 @@ def main():
     settings = load_settings()
 
     print("\n[1/8] Collecting news from providers...")
+    report_phase(1, "collecting from 27 sources (30s gaps)")
     raw = collect(pm)
     if not raw:
         print("  ⚠ No articles collected — check API keys/network.")
 
     print(f"\n[2/8] Normalizing ({len(raw)} raw)...")
+    report_phase(2, "")
     arts = normalize(raw)
 
     print(f"[3/8] Deduplicating ({len(arts)})...")
+    report_phase(3, "")
     arts = deduplicate(arts)
     print(f"  → {len(arts)} unique articles")
 
     print("[4/8] AI processing (Groq + Gemini + OpenRouter, failover)...")
+    report_phase(3.5, "")
     try:
         arts = ai_process(arts, settings, use_ai=not args.no_ai)
     except Exception as e:
@@ -233,6 +262,7 @@ def main():
         print(f"  Dropped {before - len(arts)} non-English articles (translation failed)")
 
     print("[5/8] Retention + selection (published set)...")
+    report_phase(4, "")
     arts = retain(arts, settings.get("publish_limits", {}).get("latest", 120))
     breaking = select_breaking(arts, settings)
     trending = select_trending(arts, settings.get("publish_limits", {}).get("trending", 12))
@@ -253,6 +283,7 @@ def main():
         print(f"  ✗ B2 retention failed ({e})")
 
     print("[6/8] Images for ALL published articles (B2 + Wikimedia Commons fallback)...")
+    report_phase(5, "")
     try:
         arts = upload_images(arts, max_images=120)
     except Exception as e:
@@ -268,6 +299,7 @@ def main():
         print(f"  ✗ Commons fallback failed ({e}) — continuing without")
 
     print("[7/8] Full article details (Tavily/Firecrawl research + AI coverage)...")
+    report_phase(6, "")
     details_generated = 0
     quota_status = {}
     if not args.no_details:
@@ -294,6 +326,7 @@ def main():
         print(f"  ✗ content filter failed ({e}) — publishing as-is")
 
     print("[8/8] Publishing JSON + Firestore...")
+    report_phase(7, "")
     manifest, sections = publish(arts, breaking, trending, pm.report())
 
     # Firestore (primary production store)
