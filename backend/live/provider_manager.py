@@ -30,8 +30,16 @@ class ProviderManager:
     def rss_feeds(self):
         return self.config.get("rss_feeds", [])
 
+    @staticmethod
+    def _sanitize_error(err):
+        """Never store API keys in error strings (owner security rule)."""
+        import re as _re
+        if not err:
+            return None
+        return _re.sub(r"(apikey|api_key|key)=[A-Za-z0-9_\-]{8,}", r"\1=***", str(err))[:200]
+
     def record(self, pid, ok, count=0, error=None):
-        self.status[pid] = {"ok": ok, "articles": count, "error": error, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        self.status[pid] = {"ok": ok, "articles": count, "error": self._sanitize_error(error), "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
 
     def report(self):
         return {"providers": self.status}
