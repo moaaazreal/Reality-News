@@ -637,7 +637,8 @@ document.addEventListener("DOMContentLoaded", () => {
     /* Cloudflare Turnstile (owner rule): box visible FIRST, both sign-in options
    stay locked until Cloudflare verification passes */
     let turnstileToken = "";
-    const CF = C.CLOUDFLARE || {};
+    const RNCFG = window.RN_CONFIG || {};
+    const CF = RNCFG.CLOUDFLARE || {};
     const unlockOptions = () => {
       const opts = document.getElementById("auth-options");
       if (opts) { opts.style.opacity = "1"; opts.style.pointerEvents = "auto"; opts.style.filter = "none"; }
@@ -671,7 +672,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const raBtn = document.getElementById("realityauth-btn");
     if (raBtn) raBtn.addEventListener("click", () => {
       const returnTo = encodeURIComponent(location.origin + "/auth/callback.html?app=reality-news");
-      location.href = (C.AUTH_URL || "https://realityauth.netlify.app") + "/signin.html?return_to=" + returnTo;
+      location.href = (RNCFG.AUTH_URL || "https://realityauth.netlify.app") + "/signin.html?return_to=" + returnTo;
     });
 
 form.addEventListener("submit", async (e) => {

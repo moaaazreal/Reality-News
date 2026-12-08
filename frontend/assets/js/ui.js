@@ -213,6 +213,7 @@ const RN_UI = (() => {
   function renderFooter() {
     const el = document.getElementById("site-footer");
     if (!el) return;
+    const cat = C.CATEGORIES;
     const year = new Date().getFullYear();
     el.innerHTML =
       '<div class="wrap"><div class="footer-grid">' +
