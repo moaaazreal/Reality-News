@@ -634,29 +634,47 @@ document.addEventListener("DOMContentLoaded", () => {
     const errBox = $("auth-error");
     const showErr = (msg) => { errBox.textContent = "⚠ " + msg; errBox.style.display = ""; };
 
-    /* Cloudflare Turnstile (blueprint: Cloudflare security layer) — active when sitekey configured */
+    /* Cloudflare Turnstile (owner rule): box visible FIRST, both sign-in options
+   stay locked until Cloudflare verification passes */
     let turnstileToken = "";
-    let turnstileReady = false;
     const CF = C.CLOUDFLARE || {};
+    const unlockOptions = () => {
+      const opts = document.getElementById("auth-options");
+      if (opts) { opts.style.opacity = "1"; opts.style.pointerEvents = "auto"; opts.style.filter = "none"; }
+    };
+    const lockOptions = () => {
+      const opts = document.getElementById("auth-options");
+      if (opts) { opts.style.opacity = "0.45"; opts.style.pointerEvents = "none"; opts.style.filter = "grayscale(0.5)"; }
+    };
     if (CF.TURNSTILE_ENABLED && CF.TURNSTILE_SITE_KEY) {
       const box = document.getElementById("turnstile-box");
       const widget = box.querySelector(".cf-turnstile");
       widget.setAttribute("data-sitekey", CF.TURNSTILE_SITE_KEY);
-      box.style.display = "";
-      window.rnTurnstileDone = (token) => { turnstileToken = token; turnstileReady = true; };
+      window.rnTurnstileDone = (token) => {
+        turnstileToken = token;
+        unlockOptions();
+        const btn = $("signin-btn");
+        if (btn) btn.disabled = false;
+      };
       const s = document.createElement("script");
       s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
       s.async = true;
       document.head.appendChild(s);
+      lockOptions();
       const btn = $("signin-btn");
-      btn.disabled = true;
-      btn.textContent = "Waiting for human verification…";
-      const wait = setInterval(() => {
-        if (turnstileReady) { clearInterval(wait); btn.disabled = false; btn.textContent = "Sign In with Reality Auth →"; }
-      }, 300);
+      if (btn) { btn.disabled = true; btn.textContent = "Locked until verification"; }
+    } else {
+      unlockOptions(); // no turnstile configured — options stay available
     }
 
-    form.addEventListener("submit", async (e) => {
+    /* OPTION 1 — Reality Auth SSO redirect (returns to site after sign-in) */
+    const raBtn = document.getElementById("realityauth-btn");
+    if (raBtn) raBtn.addEventListener("click", () => {
+      const returnTo = encodeURIComponent(location.origin + "/auth/callback.html?app=reality-news");
+      location.href = (C.AUTH_URL || "https://realityauth.netlify.app") + "/signin.html?return_to=" + returnTo;
+    });
+
+form.addEventListener("submit", async (e) => {
       e.preventDefault();
       errBox.style.display = "none";
       if (CF.TURNSTILE_ENABLED && CF.TURNSTILE_SITE_KEY && !turnstileToken) {
@@ -681,12 +699,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
     });
-    const guestBtn = document.getElementById("guest-btn");
-    if (guestBtn) guestBtn.addEventListener("click", async () => {
-      const email = prompt("Enter an email-like name for your guest profile (stays in this browser only):", "");
-      if (!email || !email.includes("@")) return;
-      await RN_USER.localSignIn(email.trim());
-      location.href = "profile.html";
-    });
+    
   }
 });

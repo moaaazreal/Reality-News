@@ -20,33 +20,58 @@
 
       <div id="auth-error" class="notice" style="display:none;color:var(--breaking,#c0392b)"></div>
 
-      <form id="signin-form">
-        <div class="form-field">
-          <label for="email-input">Email Address</label>
-          <input type="email" id="email-input" placeholder="you@example.com" required autocomplete="email">
+      <!-- Cloudflare verification FIRST - both sign-in options stay locked until verified -->
+      <div class="verify-head" style="text-align:center;margin:6px 0 2px">
+        <div style="font-size:12px;color:var(--text-2)">Step 1 - Verify you are human</div>
+      </div>
+      <div id="turnstile-box" style="display:flex;justify-content:center;margin:6px 0 4px">
+        <div class="cf-turnstile" data-sitekey="" data-theme="light" data-callback="rnTurnstileDone"></div>
+      </div>
+
+      <div id="auth-options" style="opacity:0.45;pointer-events:none;filter:grayscale(0.5)">
+        <div style="font-size:12px;color:var(--text-2);text-align:center;margin:8px 0 12px">Step 2 - Sign in (unlocks after verification)</div>
+
+        <!-- OPTION 1 - Reality Auth SSO -->
+        <button class="btn primary" type="button" id="realityauth-btn" style="width:100%;justify-content:center;font-size:15px">
+          Sign In with Reality Auth
+        </button>
+        <div class="auth-note" style="text-align:center;margin-top:4px;font-size:11.5px">
+          You will be taken to the Reality Auth sign-in page and returned here.
         </div>
-        <div class="form-field">
-          <label for="password-input">Password</label>
-          <input type="password" id="password-input" placeholder="Your Reality account password" required minlength="8" autocomplete="current-password">
+
+        <div style="text-align:center;margin:14px 0;color:var(--text-2);font-size:11px;letter-spacing:1px">- OR -</div>
+
+        <!-- OPTION 2 - Email + Password (Reality Auth registered accounts) -->
+        <form id="signin-form">
+          <div class="form-field">
+            <label for="email-input">Email Address</label>
+            <input type="email" id="email-input" placeholder="you@example.com" required autocomplete="email">
+          </div>
+          <div class="form-field">
+            <label for="password-input">Password</label>
+            <input type="password" id="password-input" placeholder="Your Reality Auth password" required minlength="8" autocomplete="current-password">
+          </div>
+          <button class="btn primary" type="submit" id="signin-btn" style="width:100%;justify-content:center">
+            Sign In with Email and Password
+          </button>
+          <div class="auth-note" style="margin-top:6px;font-size:11.5px;text-align:center">
+            Only works if your account is already registered on Reality Auth.
+            <a href="https://realityauth.netlify.app/forgot-password.html" target="_blank" rel="noopener">Forgot password?</a>
+          </div>
+        </form>
+
+        <div class="auth-note" style="text-align:center;margin-top:16px;font-size:13px">
+          No account? <a href="https://realityauth.netlify.app/register.html" target="_blank" rel="noopener"><b>Sign up now on Reality Auth</b></a>
         </div>
-        <div id="turnstile-box" style="margin-top:14px;display:none">
-          <div class="cf-turnstile" data-sitekey="" data-theme="light" data-callback="rnTurnstileDone"></div>
-        </div>
-        <button class="btn primary" type="submit" id="signin-btn" style="width:100%;justify-content:center">Sign In with Reality Auth →</button>
-        <div class="auth-note" style="margin-top:8px">
-          <a href="https://realityauth.netlify.app/forgot-password.html" target="_blank" rel="noopener">Forgot password?</a>
-        </div>
-      </form>
+      </div>
+    
       <div id="auth-note" class="auth-note">
         One account for all Reality websites — created once on Reality Auth. Signing in is
         optional — all public news is readable without an account. Your bookmarks, history
         and preferences are saved in your browser; cross-device sync activates after the
         secure private-data bridge is enabled.
       </div>
-      <div style="margin-top:18px;border-top:1px solid var(--border);padding-top:14px">
-        <a class="btn primary" href="https://realityauth.netlify.app/register.html" target="_blank" rel="noopener" style="width:100%;justify-content:center">✦ Create a Reality Account</a>
-        <button class="btn" id="guest-btn" style="width:100%;justify-content:center;margin-top:8px">Continue as Guest (browser only)</button>
-      </div>
+
     </div>
   </div>
 </main>
