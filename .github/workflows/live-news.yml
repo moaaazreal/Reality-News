@@ -93,10 +93,13 @@ jobs:
         run: |
           git config user.name "reality-news-bot"
           git config user.email "bot@realitynews"
-          git add data/
+          git add data/ frontend/data/
           if git diff --cached --quiet; then
             echo "No data changes"
           else
             git commit -m "live backup: $(date -u +'%Y-%m-%d %H:%M UTC')"
             git push
           fi
+      # NOTE: no Netlify deploy needed after runs — production site reads live
+      # data directly from Firestore (resolveData: Firestore-first, JSON fallback).
+      # Netlify deploys are only required when CODE changes. (owner: save credits)
