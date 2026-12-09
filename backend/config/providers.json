@@ -31,9 +31,9 @@
     {
       "id": "freenewsapi",
       "name": "FreeNewsAPI",
-      "enabled": true,
+      "enabled": false,
       "weight": 1,
-      "note": "Free tier"
+      "note": "disabled Dec 9: service dead (returns HTML page) — owner may replace with currentsapi/gnews key later"
     }
   ],
   "rss_feeds": [
@@ -58,14 +58,16 @@
     {
       "id": "tribune-rss",
       "name": "The Express Tribune",
-      "url": "https://tribune.com.pk/rss",
-      "category_hint": "pakistan"
+      "url": "https://news.google.com/rss/search?q=site:tribune.com.pk+when:3d&hl=en&gl=PK&ceid=PK:en",
+      "category_hint": "pakistan",
+      "note": "verified Dec 9: direct feed dead/bot-blocked -> Google News site filter"
     },
     {
       "id": "nation-rss",
       "name": "The Nation",
-      "url": "https://www.nation.com.pk/rss",
-      "category_hint": "pakistan"
+      "url": "https://news.google.com/rss/search?q=site:nation.com.pk+when:3d&hl=en&gl=PK&ceid=PK:en",
+      "category_hint": "pakistan",
+      "note": "verified Dec 9: direct feed dead/bot-blocked -> Google News site filter"
     },
     {
       "id": "brecorder-rss",
@@ -76,23 +78,26 @@
     {
       "id": "dailypakistan-rss",
       "name": "Daily Pakistan (Urdu)",
-      "url": "https://dailypakistan.com.pk/rss",
+      "url": "https://news.google.com/rss/search?q=site:dailypakistan.com.pk+when:3d&hl=ur&gl=PK&ceid=PK:ur",
       "category_hint": "pakistan",
-      "lang": "ur"
+      "lang": "ur",
+      "note": "verified Dec 9: direct feed dead/bot-blocked -> Google News site filter"
     },
     {
       "id": "urdupoint-rss",
       "name": "UrduPoint (Urdu)",
-      "url": "https://www.urdupoint.com/rss/pakistan-news.xml",
+      "url": "https://news.google.com/rss/search?q=site:urdupoint.com+when:3d&hl=ur&gl=PK&ceid=PK:ur",
       "category_hint": "pakistan",
-      "lang": "ur"
+      "lang": "ur",
+      "note": "verified Dec 9: direct feed dead/bot-blocked -> Google News site filter"
     },
     {
       "id": "qaumiawaz-rss",
       "name": "Qaumi Awaz (Urdu)",
-      "url": "https://www.qaumiawaz.com/rss",
+      "url": "https://www.qaumiawaz.com/feed/",
       "category_hint": "pakistan",
-      "lang": "ur"
+      "lang": "ur",
+      "note": "verified Dec 9"
     },
     {
       "id": "gnews-pk",
@@ -133,8 +138,9 @@
     {
       "id": "politico-rss",
       "name": "POLITICO",
-      "url": "https://www.politico.com/rss/politicopicks.xml",
-      "category_hint": "business"
+      "url": "https://news.google.com/rss/search?q=site:politico.com+when:3d&hl=en&gl=US&ceid=US:en",
+      "category_hint": "business",
+      "note": "verified Dec 9: direct feed dead/bot-blocked -> Google News site filter"
     },
     {
       "id": "axios-rss",

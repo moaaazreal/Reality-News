@@ -136,23 +136,49 @@ def fetch_freenewsapi(key):
 
 # ---------------- RSS feeds ----------------
 def fetch_rss(feed):
-    """Minimal RSS 2.0 parser (no external feed lib needed)."""
+    """Minimal RSS 2.0 + Atom parser (no external feed lib needed).
+    Atom support added Dec 9 (vox etc. return <feed><entry> format)."""
     out = []
     try:
         r = _get(feed["url"])
         root = ET.fromstring(r.content)
+        seen = set()
+
+        def clean(html):
+            return re.sub(r"<[^>]+>", "", html or "")[:300]
+
+        def add(pid, title, link, desc, pub, media):
+            title = (title or "").strip()
+            link = (link or "").strip()
+            if not title or not link or (title, link) in seen:
+                return
+            seen.add((title, link))
+            out.append(_mk(pid, title, link, feed["name"], clean(desc),
+                           feed.get("category_hint", "world"), pub, media))
+
+        # RSS 2.0: <item>
         for item in root.iter("item"):
-            title = (item.findtext("title") or "").strip()
-            link = (item.findtext("link") or "").strip()
-            desc = (item.findtext("description") or "")
-            desc = re.sub(r"<[^>]+>", "", desc)[:300]
-            pub = item.findtext("pubDate")
+            enc = item.find("{http://search.yahoo.com/mrss/}content")
+            add("rss:" + feed["id"], item.findtext("title"), item.findtext("link"),
+                item.findtext("description"), item.findtext("pubDate"),
+                enc.get("url") if enc is not None else None)
+
+        # Atom: <entry> (link is an attribute, not text)
+        for item in root.iter("{http://www.w3.org/2005/Atom}entry"):
+            link = None
+            for l in item.findall("{http://www.w3.org/2005/Atom}link"):
+                if l.get("rel") in (None, "alternate"):
+                    link = l.get("href")
+                    break
             media = None
             enc = item.find("{http://search.yahoo.com/mrss/}content")
             if enc is not None:
                 media = enc.get("url")
-            out.append(_mk("rss:" + feed["id"], title, link, feed["name"], desc,
-                           feed.get("category_hint", "world"), pub, media))
+            add("rss:" + feed["id"],
+                item.findtext("{http://www.w3.org/2005/Atom}title"), link,
+                item.findtext("{http://www.w3.org/2005/Atom}summary") or
+                item.findtext("{http://www.w3.org/2005/Atom}content"),
+                item.findtext("{http://www.w3.org/2005/Atom}updated"), media)
     except Exception:
         return []
     return [x for x in out if x]
