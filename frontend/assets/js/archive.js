@@ -296,7 +296,11 @@ document.addEventListener("DOMContentLoaded", () => {
       })();
 
       h += '<div class="article-note">📚 Source references are preserved with each record. Reality News Archive does not claim to be a complete worldwide newspaper database.</div>';
+      h += '<div class="desktop-only" style="margin-top:16px">' + U.adSlotHTML("b728", "Advertisement") + "</div>" +
+           '<div style="margin-top:12px">' + U.adSlotHTML("native", "Sponsored") + "</div>" +
+           '<div class="mobile-only" style="margin-top:16px">' + U.adSlotHTML("b300", "Advertisement") + "</div>";
       $("topic-content").innerHTML = h;
+      U.mountAdSlots($("topic-content"));
       const fb = document.getElementById("follow-topic-btn");
       if (fb) fb.onclick = () => {
         const now = window.RN_USER.toggleFollowTopic(t.name);
@@ -411,7 +415,10 @@ document.addEventListener("DOMContentLoaded", () => {
         (e.related ? '<section class="section"><div class="section-head"><h2>Related Current News</h2></div><div class="related-grid">' +
           e.related.slice(0, 4).map((a) => U.cardHTML(a, { noSummary: true })).join("") + "</div></section>" : "") +
         '<div class="article-note">🔗 Source attribution: ' + U.esc(e.source || "Historical record") + ". References to original records are preserved.</div></article>" +
+        '<div class="desktop-only" style="margin-top:16px">' + U.adSlotHTML("b728", "Advertisement") + "</div>" +
+        '<div style="margin-top:12px">' + U.adSlotHTML("native", "Sponsored") + "</div>" +
         '<div class="mobile-only" style="margin-top:20px">' + U.adSlotHTML("b300", "Advertisement") + "</div>";
+      U.mountAdSlots($("event-content"));
     });
   }
 });

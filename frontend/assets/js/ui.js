@@ -235,7 +235,12 @@ const RN_UI = (() => {
           '<li><a href="' + page("contact.html") + '">Contact</a></li>' +
         "</ul></div>" +
       "</div>" +
-      '<div class="footer-bottom"><span>© ' + year + ' <a href="https://realitycorp.netlify.app" target="_blank" rel="noopener" style="color:var(--accent)">Developed by Reality Corporation</a> · Reality News</span>' +
+      '<div class="footer-ads" style="margin-top:18px">' +
+          '<div class="desktop-only">' + adSlotHTML("b728", "Advertisement") + '</div>' +
+          '<div style="margin-top:12px">' + adSlotHTML("native", "Sponsored") + '</div>' +
+          '<div class="mobile-only" style="margin-top:12px">' + adSlotHTML("b300", "Advertisement") + '</div>' +
+        '</div>' +
+        '<div class="footer-bottom"><span>© ' + year + ' <a href="https://realitycorp.netlify.app" target="_blank" rel="noopener" style="color:var(--accent)">Developed by Reality Corporation</a> · Reality News</span>' +
       '<span>AI-assisted summaries are labelled. Always read the original publisher report.</span></div></div>';
   }
 

@@ -143,9 +143,11 @@ document.addEventListener("DOMContentLoaded", () => {
       all = data.articles || [];
       $("result-count").textContent = all.length + " articles";
       const render = () => {
-        $("latest-list").innerHTML =
-          '<div class="row-list">' + all.slice(0, shown).map(U.rowHTML).join("") + "</div>";
+        const rows = all.slice(0, shown).map(U.rowHTML);
+        if (rows.length > 4) rows.splice(4, 0, '<div class="ad-native">' + U.adSlotHTML("native", "Sponsored") + "</div>");
+        $("latest-list").innerHTML = '<div class="row-list">' + rows.join("") + "</div>";
         $("load-more").style.display = shown < all.length ? "" : "none";
+        U.mountAdSlots($("latest-list"));
       };
       render();
       $("load-more").addEventListener("click", () => { shown += PAGE; render(); });
@@ -157,10 +159,14 @@ document.addEventListener("DOMContentLoaded", () => {
     A.smartLoad("breaking_news", "news/breaking.json", (data) => {
       const arts = data.articles || [];
       $("result-count").textContent = arts.length + " breaking stories";
-      $("latest-list").innerHTML = arts.length ?
-        '<div class="row-list">' + arts.map(U.rowHTML).join("") :
-        '<div class="empty-state"><div class="icon">✅</div><h3>No breaking news right now</h3><p>Breaking News is reserved for major events only — regular news appears on the Latest page.</p></div>';
-      if (arts.length) $("latest-list").innerHTML += "</div>";
+      if (arts.length) {
+        const rows = arts.map(U.rowHTML);
+        if (rows.length > 4) rows.splice(4, 0, '<div class="ad-native">' + U.adSlotHTML("native", "Sponsored") + "</div>");
+        $("latest-list").innerHTML = '<div class="row-list">' + rows.join("") + "</div>";
+        U.mountAdSlots($("latest-list"));
+      } else {
+        $("latest-list").innerHTML = '<div class="empty-state"><div class="icon">✅</div><h3>No breaking news right now</h3><p>Breaking News is reserved for major events only — regular news appears on the Latest page.</p></div>';
+      }
     }, { loadingEl: $("page-loading"), statusEl: $("page-status") });
   }
 
@@ -170,7 +176,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const arts = data.articles || [];
       $("result-count").textContent = arts.length + " trending stories";
       $("latest-list").innerHTML =
-        '<div class="grid grid-4">' + (arts.map((a) => U.cardHTML(a)).join("") || "") + "</div>";
+        '<div class="desktop-only">' + U.adSlotHTML("b728", "Advertisement") + "</div>" +
+        '<div class="grid grid-4">' + (arts.map((a) => U.cardHTML(a)).join("") || "") + "</div>" +
+        '<div class="ad-native" style="margin-top:16px">' + U.adSlotHTML("native", "Sponsored") + "</div>";
+      U.mountAdSlots($("latest-list"));
     }, { loadingEl: $("page-loading"), statusEl: $("page-status") });
   }
 
@@ -194,8 +203,13 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
       $("cat-count").textContent = arts.length + " articles";
+      const rows = arts.map(U.rowHTML);
+      if (rows.length > 4) rows.splice(4, 0, '<div class="ad-native">' + U.adSlotHTML("native", "Sponsored") + "</div>");
       $("cat-list").innerHTML =
-        '<div class="row-list">' + arts.map(U.rowHTML).join("") + "</div>";
+        '<div class="desktop-only" style="margin-bottom:14px">' + U.adSlotHTML("b728", "Advertisement") + "</div>" +
+        '<div class="row-list">' + rows.join("") + "</div>" +
+        '<div class="mobile-only" style="margin-top:20px">' + U.adSlotHTML("b300", "Advertisement") + "</div>";
+      U.mountAdSlots($("cat-list"));
     }, { loadingEl: $("page-loading"), statusEl: $("page-status") });
   }
 
