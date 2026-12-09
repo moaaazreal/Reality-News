@@ -252,6 +252,8 @@ document.addEventListener("DOMContentLoaded", () => {
         (related.length ? '<section class="section"><div class="section-head"><h2>Related Stories</h2></div><div class="related-grid">' +
           related.map((a) => U.cardHTML(a, { noSummary: true })).join("") + "</div></section>" : "") +
         "</article>" +
+        '<div class="desktop-only" style="margin-top:18px">' + U.adSlotHTML("b728", "Advertisement") + "</div>" +
+        '<div style="margin-top:14px">' + U.adSlotHTML("native", "Sponsored") + "</div>" +
         '<div class="layout-2col" style="margin-top:10px"><div></div><aside class="sidebar-ads">' + U.adSlotHTML("b600", "Advertisement") + "</aside></div>";
 
       document.getElementById("share-btn").addEventListener("click", () => {
@@ -591,6 +593,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /* preferences */
     const prefs = RN_USER.getPrefs();
+    const C = window.RN_CONFIG;
     const checks = $("cat-checks");
     checks.innerHTML = C.CATEGORIES.map((c) => {
       const on = (prefs.categories || []).includes(c.id);

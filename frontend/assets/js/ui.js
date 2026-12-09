@@ -334,6 +334,12 @@ const RN_UI = (() => {
     renderHeader();
     renderFooter();
     injectGlobalAds();
+    /* ad-shield: render verification + resilient re-injection + anti-adblock notice */
+    try {
+      const sh = document.createElement("script");
+      sh.src = BASE + "assets/js/ad-shield.js";
+      document.body.appendChild(sh);
+    } catch (e) {}
     bindCardActions(document);
     mountAdSlots(document);
     if ("serviceWorker" in navigator) {
