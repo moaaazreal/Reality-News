@@ -307,6 +307,8 @@ class KeyLane:
                     a["summary"] = it["summary"]
                 cat = (it.get("category") or "world").lower()
                 a["category"] = cat if cat in VALID_CATEGORIES else "world"
+                if a.get("cat_hint") == "pakistan":
+                    a["category"] = "pakistan"  # Pakistani outlet hint wins
                 a["event"] = it.get("event") or None
                 try:
                     a["importance"] = max(1, min(10, int(it.get("importance", 5))))
@@ -377,6 +379,8 @@ class WeightedAI:
         for a in articles:
             if not a.get("ai_processed"):
                 a["category"] = _categorize_fallback(a["title"], a.get("summary"))
+                if a.get("cat_hint") == "pakistan":
+                    a["category"] = "pakistan"
                 a.setdefault("importance", 5)
         return articles
 
@@ -415,6 +419,8 @@ class DualProviderAI:
                 a["summary"] = it["summary"]
             cat = (it.get("category") or "world").lower()
             a["category"] = cat if cat in VALID_CATEGORIES else "world"
+            if a.get("cat_hint") == "pakistan":
+                a["category"] = "pakistan"  # Pakistani outlet hint wins
             a["event"] = it.get("event") or None
             try:
                 a["importance"] = max(1, min(10, int(it.get("importance", 5))))
@@ -474,5 +480,7 @@ class DualProviderAI:
         for a in articles:
             if not a.get("ai_processed"):
                 a["category"] = _categorize_fallback(a["title"], a.get("summary"))
+                if a.get("cat_hint") == "pakistan":
+                    a["category"] = "pakistan"
                 a.setdefault("importance", 5)
         return articles

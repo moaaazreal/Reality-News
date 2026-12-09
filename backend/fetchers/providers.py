@@ -26,7 +26,7 @@ def _mk(provider, title, url, source, summary="", category="world",
     title = (title or "").strip()
     if not title or not url:
         return None
-    return {
+    rec = {
         "id": _mkid(url, title),
         "title": title,
         "summary": re.sub(r"\s+", " ", (summary or "")).strip(),
@@ -42,6 +42,11 @@ def _mk(provider, title, url, source, summary="", category="world",
         "importance": 0,
         "event": None,
     }
+    # Pakistan hint marker: Pakistani outlets ALWAYS land in the Pakistan
+    # section (owner rule) even when AI assigns a topical category later.
+    if category == "pakistan":
+        rec["cat_hint"] = "pakistan"
+    return rec
 
 
 def _get(url, **kw):
