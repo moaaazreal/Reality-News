@@ -354,6 +354,21 @@ def random_topics_pass(fs, count=100, b2=None):
     max_attempts = 80
     per_call = 3  # small JSON = reliable parse, fits token budget
     cooldown_hits = 0
+
+    def _report_random_progress(detail):
+        """Live phase report -> meta/pipeline_status (owner Live Monitor).
+        Fire-and-forget: monitoring must NEVER break the archive pipeline."""
+        try:
+            fs.write_pipeline_status({
+                "phase": 8, "phase_name": "Random Topics (archive)",
+                "phase_detail": str(detail)[:160],
+                "phase_updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                "run_kind": "archive",
+            })
+        except Exception:
+            pass
+
+    _report_random_progress(f"0/{count} topics — engine started")
     while len(made) < count and attempts < max_attempts:
         attempts += 1
         prov = next_provider()
@@ -366,6 +381,7 @@ def random_topics_pass(fs, count=100, b2=None):
             cooldown_hits += 1
             if cooldown_hits % 6 == 1:
                 print(f"  … batch {attempts}: {prov.name} rate-limited ({str(e)[:40]}) — rotating provider")
+                _report_random_progress(f"batch {attempts}: {prov.name} rate-limited — rotating")
             time.sleep(5)  # provider rotation handles quota; short pause only
             continue
         items = parse_repair(content)
@@ -416,9 +432,11 @@ def random_topics_pass(fs, count=100, b2=None):
                          "type": payload["type"]})
             fresh += 1
         print(f"  ✓ batch {attempts} ({prov.name}): +{fresh} topics (total {len(made)}/{count})")
+        _report_random_progress(f"{len(made)}/{count} topics (batch {attempts}, {prov.name})")
         if len(made) < count:
             time.sleep(30)  # per-key rule: 30s between every AI request
     print(f"  ✓ random topics created: {len(made)}")
+    _report_random_progress(f"{len(made)}/{count} topics — pass complete, writing to Firestore")
     # Firestore: each as archive doc
     for t in made:
         try:
