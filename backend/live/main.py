@@ -95,7 +95,7 @@ AI_RUN_STATS = {}
 #   3. DETAILS_TIME_BUDGET — hard budget for the Tavily/Firecrawl details phase
 # Anything that misses a budget falls back (keyword categorize) or is marked
 # queued for the next run — the run ALWAYS reaches the publish phase.
-AI_VOLUME_CAP = 240
+AI_VOLUME_CAP = 300
 AI_TIME_BUDGET_MIN = 60
 DETAILS_TIME_BUDGET_MIN = 55
 
@@ -305,7 +305,7 @@ def main():
 
     print("[5/8] Retention + selection (published set)...")
     report_phase(4, "")
-    arts = retain(arts, settings.get("publish_limits", {}).get("latest", 120))
+    arts = retain(arts, settings.get("publish_limits", {}).get("latest", 200))
     breaking = select_breaking(arts, settings)
     trending = select_trending(arts, settings.get("publish_limits", {}).get("trending", 12))
     print(f"  latest={len(arts)} breaking={len(breaking)} trending={len(trending)}")
@@ -327,7 +327,7 @@ def main():
     print("[6/8] Images for ALL published articles (B2 + Wikimedia Commons fallback)...")
     report_phase(5, "")
     try:
-        arts = upload_images(arts, max_images=120)
+        arts = upload_images(arts, max_images=200)
     except Exception as e:
         print(f"  ✗ B2 failed ({e}) — keeping provider image URLs")
 

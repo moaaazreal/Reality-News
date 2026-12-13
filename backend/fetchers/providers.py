@@ -77,13 +77,21 @@ def fetch_newsapi(key, categories=("world", "technology", "business", "sports", 
 
 
 # ---------------- World News API ----------------
+def _domain_name(url):
+    """Readable source name from the article URL (Dec 2026 fix: source_country
+    was being used as the source — visitors saw country codes like 'cy'/'ge'/'ug'
+    as publisher names)."""
+    m = re.search(r"https?://([^/]+)", url or "")
+    return (m.group(1).replace("www.", "") if m else "") or "WorldNewsAPI"
+
+
 def fetch_worldnewsapi(key):
     r = _get("https://api.worldnewsapi.com/search-news", params={
         "api-key": key, "language": "en", "number": 50,
         "sort": "publish-time", "sort-direction": "desc"})
     out = []
     for a in r.json().get("news", []):
-        out.append(_mk("worldnewsapi", a.get("title"), a.get("url"), a.get("source_country", "WorldNewsAPI"),
+        out.append(_mk("worldnewsapi", a.get("title"), a.get("url"), _domain_name(a.get("url")),
                        a.get("summary") or a.get("text", "")[:300], "world",
                        a.get("publish_date"), (a.get("image") or None)))
     return [x for x in out if x]
