@@ -1,12 +1,12 @@
 name: Live News + Archive
 
-# Blueprint 21.4 (owner-modified) — single 2-hourly run does ALL work:
+# Single scheduled run does ALL work:
 # live news (fetch/AI/images/details/publish) + archive (GDELT/keyword queue)
-# Triggers: Vercel dispatch (fetch-news/run-both), manual, 2-hourly schedule
+# Triggers: GitHub schedule (PRIMARY, every 4h) + manual workflow_dispatch.
+# (Vercel dispatcher/watchdog REMOVED Dec 2026 per owner decision — GitHub
+# scheduled workflow is now the only automated trigger.)
 
 on:
-  repository_dispatch:
-    types: [fetch-news, run-both]
   workflow_dispatch:
   schedule:
     # every 4 hours ON THE HOUR, aligned to Pakistan midnight (owner decision):
@@ -24,10 +24,11 @@ concurrency:
 jobs:
   live-news:
     runs-on: ubuntu-latest
-    # 60-minute timeout was silently killing every scheduled run (~65 min
-    # cancellation pattern confirmed in run history). Full pipeline needs
-    # up to ~3h — well inside the 6-hour schedule window.
-    timeout-minutes: 180
+    # 60-minute timeout silently killed every scheduled run (~65 min cancellation
+    # pattern, fixed Dec 7). Now 240 min: full live+archive pipeline fits the
+    # 6-hour schedule window, and the pipeline's internal phase time budgets
+    # (AI 60 min, details 55 min) guarantee the publish phase is always reached.
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

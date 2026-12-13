@@ -233,7 +233,7 @@ class KeyLane:
         shards = [_Shard(proto, k) for k in proto.keys]
         return [s for s in shards if s.available]
 
-    def run(self, progress_cb=None):
+    def run(self, progress_cb=None, deadline=None):
         shards = self.build_shards()
         if not shards:
             return self.queue  # everything spills to fallback
@@ -242,6 +242,12 @@ class KeyLane:
 
         def worker(shard):
             while True:
+                # HARD TIME BUDGET (Dec 2026 fix): scheduled runs were killed at
+                # the job timeout after hanging 3h in the AI phase. When the
+                # budget is gone, stop pulling batches; leftover items stay in
+                # q["items"] and fall through to the keyword-categorize fallback.
+                if deadline is not None and time.time() > deadline:
+                    return
                 with ql:
                     if not q["items"]:
                         return
@@ -360,19 +366,24 @@ class WeightedAI:
                  for a in buckets[name]]
         return spill
 
-    def process(self, articles, progress_cb=None):
+    def process(self, articles, progress_cb=None, deadline=None):
         total = len(articles)
         spill = self._split(articles)
         failed = []
         for lane in self.lanes:
-            failed.extend(lane.run(progress_cb=progress_cb))
+            failed.extend(lane.run(progress_cb=progress_cb, deadline=deadline))
         failed.extend(spill)
-        # fallback: leftover articles → any available provider (existing failover)
-        if failed:
+        # fallback: leftover articles → any available provider (existing failover).
+        # Dec 2026 fix: when the AI time budget is exhausted, do NOT retry through
+        # the spill pool (it re-attempted every failed batch up to 12+ more times,
+        # which is what pushed the phase past the job timeout) — keyword fallback instead.
+        if failed and (deadline is None or time.time() < deadline):
             print(f"  AI spillover: {len(failed)} articles via fallback provider pool")
             dp = DualProviderAI()
             if dp.providers:
-                failed = dp.process_all(failed)
+                failed = dp.process_all(failed, deadline=deadline)
+        elif failed:
+            print(f"  AI time budget exhausted — {len(failed)} articles use keyword fallback")
         with self.lock:
             self.stats["failed"] = sum(1 for a in articles if not a.get("ai_processed"))
         # keyword fallback for anything still unprocessed
@@ -393,9 +404,11 @@ class DualProviderAI:
         self.stats = {"summarized": 0, "translated": 0, "failed": 0}
         self.lock = threading.Lock()
 
-    def _try_providers(self, task, arts, max_rounds=5):
+    def _try_providers(self, task, arts, max_rounds=5, deadline=None):
         """Run a batch task on providers until one succeeds."""
         for round_no in range(max_rounds):
+            if deadline is not None and time.time() > deadline:
+                return None, None
             for p in self.providers:
                 try:
                     result = task(p, arts)
@@ -406,6 +419,8 @@ class DualProviderAI:
                 except Exception:
                     continue
             if round_no < max_rounds - 1:
+                if deadline is not None and time.time() > deadline:
+                    return None, None
                 time.sleep(12)
         return None, None
 
@@ -447,18 +462,18 @@ class DualProviderAI:
                 with self.lock:
                     self.stats["translated"] += 1
 
-    def process_batch(self, batch):
+    def process_batch(self, batch, deadline=None):
         """Process one batch: translate (if needed) + summarize, both failover-safe."""
         # translation pass for non-English batches
         if any(not _is_english(a["title"]) for a in batch):
             _, items = self._try_providers(
-                lambda p, b: p.translate_batch(b), batch)
+                lambda p, b: p.translate_batch(b), batch, deadline=deadline)
             if items:
                 self._apply_translation(batch, items)
 
         # summary pass
         _, items = self._try_providers(
-            lambda p, b: p.summarize_batch(b), batch)
+            lambda p, b: p.summarize_batch(b), batch, deadline=deadline)
         if items:
             self._apply_summary(batch, items)
         else:
@@ -466,12 +481,12 @@ class DualProviderAI:
                 self.stats["failed"] += len(batch)
         return batch
 
-    def process_all(self, articles, progress_cb=None):
+    def process_all(self, articles, progress_cb=None, deadline=None):
         total = len(articles)
         batches = [articles[i:i + BATCH_SIZE] for i in range(0, total, BATCH_SIZE)]
         done = 0
         with ThreadPoolExecutor(max_workers=WORKERS) as ex:
-            futures = {ex.submit(self.process_batch, b): b for b in batches}
+            futures = {ex.submit(self.process_batch, b, deadline): b for b in batches}
             for fut in as_completed(futures):
                 done += len(futures[fut])
                 if progress_cb:

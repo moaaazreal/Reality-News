@@ -86,8 +86,31 @@ def report_phase(phase, detail="", record=None):
 
 AI_RUN_STATS = {}
 
+# Dec 2026 fix — scheduled runs were being killed at the 180-min job timeout
+# after hanging for ~3h in the AI phase (phase 3.5). Three hard guards now:
+#   1. AI_VOLUME_CAP  — AI only processes the newest N articles (retain() would
+#      publish at most ~120 anyway; processing 700+ collected articles through
+#      30s-gapped lanes is what blew the time budget)
+#   2. AI_TIME_BUDGET — hard wall-clock budget for the whole AI phase
+#   3. DETAILS_TIME_BUDGET — hard budget for the Tavily/Firecrawl details phase
+# Anything that misses a budget falls back (keyword categorize) or is marked
+# queued for the next run — the run ALWAYS reaches the publish phase.
+AI_VOLUME_CAP = 240
+AI_TIME_BUDGET_MIN = 60
+DETAILS_TIME_BUDGET_MIN = 55
 
-def ai_process(articles, settings, use_ai=True):
+
+def _published_time(a):
+    try:
+        d = datetime.fromisoformat(a["published_at"].replace("Z", "+00:00"))
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=timezone.utc)
+        return d
+    except Exception:
+        return datetime.min.replace(tzinfo=timezone.utc)
+
+
+def ai_process(articles, settings, use_ai=True, deadline=None):
     """v2 AI engine (owner spec, Dec 2026):
     - 12 AI keys across 3 providers (Gemini 4 / Groq 4 / OpenRouter 4)
     - Weighted distribution: Gemini 50% (fastest + longest content),
@@ -95,6 +118,8 @@ def ai_process(articles, settings, use_ai=True):
     - 3 lanes run in PARALLEL; each lane rotates its 4 keys with a strict
       30-second gap between every request on a key
     - Failed batches spill to any available provider (failover preserved)
+    - Dec 2026 fix: hard wall-clock deadline + live phase heartbeat so the
+      phase can never silently consume the whole job timeout again
     - Returns per-provider counts for the AI load dashboard (R5)"""
     from ai.processor import WeightedAI, DualProviderAI
 
@@ -102,7 +127,17 @@ def ai_process(articles, settings, use_ai=True):
         ai = WeightedAI()
         if ai.lanes:
             print(f"  v2 weighted lanes: {', '.join(l.name + ' ' + str(int(l.weight * 100)) + '%' for l in ai.lanes)} | {len(articles)} articles")
-            articles = ai.process(articles)
+            done_batches = [0]
+            last_report = [time.time()]
+
+            def progress():
+                done_batches[0] += 1
+                if time.time() - last_report[0] >= 120:  # heartbeat every 2 min
+                    last_report[0] = time.time()
+                    print(f"  AI progress: {done_batches[0]} batches done")
+                    report_phase(3.5, f"AI progress: {done_batches[0]} batches done")
+
+            articles = ai.process(articles, progress_cb=progress, deadline=deadline)
             by = ai.stats["ai_by_provider"]
             print(f"  AI load: Gemini={by.get('gemini', 0)}, Groq={by.get('groq', 0)}, OpenRouter={by.get('openrouter', 0)}")
             print(f"  Done: summarized={ai.stats['summarized']}, translated={ai.stats['translated']}, failed={ai.stats['failed']}")
@@ -111,7 +146,7 @@ def ai_process(articles, settings, use_ai=True):
             print("  ✗ No AI providers configured — falling back to legacy dual-provider")
             ai = DualProviderAI()
             if ai.providers:
-                articles = ai.process_all(articles)
+                articles = ai.process_all(articles, deadline=deadline)
     # Fallback categorization for anything the AI could not process
     from ai.groq_client import keyword_categorize
     for a in articles:
@@ -249,9 +284,16 @@ def main():
     print(f"  → {len(arts)} unique articles")
 
     print("[4/8] AI processing (Groq + Gemini + OpenRouter, failover)...")
-    report_phase(3.5, "")
+    # AI volume cap: newest articles only (publish limit is ~120 anyway)
+    if len(arts) > AI_VOLUME_CAP:
+        arts.sort(key=_published_time, reverse=True)
+        skipped = len(arts) - AI_VOLUME_CAP
+        arts = arts[:AI_VOLUME_CAP]
+        print(f"  AI volume cap: processing newest {AI_VOLUME_CAP}, skipping {skipped} older articles")
+    report_phase(3.5, f"{len(arts)} articles queued for AI")
     try:
-        arts = ai_process(arts, settings, use_ai=not args.no_ai)
+        arts = ai_process(arts, settings, use_ai=not args.no_ai,
+                          deadline=time.time() + AI_TIME_BUDGET_MIN * 60)
     except Exception as e:
         print(f"  ✗ AI failed ({e}) — using original metadata fallback")
 
@@ -308,7 +350,8 @@ def main():
             priority_sorted = sorted(
                 arts, key=lambda a: (0 if a.get("breaking") else 1, -(a.get("importance") or 0)))
             dg = DetailGenerator(max_details=None if not args.no_research else 0)
-            details_generated = dg.generate_for(priority_sorted)
+            details_generated = dg.generate_for(
+                priority_sorted, deadline=time.time() + DETAILS_TIME_BUDGET_MIN * 60)
             quota_status = dg.research.quota.status()
             print(f"  details generated: {details_generated} (ALL articles, research {'ON' if not args.no_research else 'OFF'})")
         except Exception as e:

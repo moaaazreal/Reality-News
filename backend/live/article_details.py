@@ -90,8 +90,11 @@ class DetailGenerator:
             time.sleep(10)
         return None
 
-    def generate_for(self, articles):
-        """articles: priority-sorted list. Returns count of generated details."""
+    def generate_for(self, articles, deadline=None):
+        """articles: priority-sorted list. Returns count of generated details.
+        deadline: hard wall-clock budget (Dec 2026 fix) — articles left when the
+        budget expires are marked 'queued' and picked up by the next run (the
+        existing-detail file check makes this a natural retry queue)."""
         os.makedirs(self.out_dir, exist_ok=True)
         generated = 0
         targets = articles if self.max_details is None else articles[: self.max_details]
@@ -100,6 +103,11 @@ class DetailGenerator:
             # skip if detail already exists
             detail_path = os.path.join(self.out_dir, f"{aid}.json")
             if os.path.exists(detail_path):
+                continue
+            # hard time budget — never let the details phase consume the job timeout
+            if deadline is not None and time.time() > deadline:
+                if not a.get("detail_status"):
+                    a["detail_status"] = "queued"
                 continue
             # research supporting sources (priority: breaking=1, high importance=2)
             priority = 1 if a.get("breaking") else (2 if (a.get("importance") or 0) >= 7 else 5)
