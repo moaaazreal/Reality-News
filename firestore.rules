@@ -6,6 +6,13 @@ service cloud.firestore {
       allow read: if true;
       allow write: if false;
     }
+    // Full article details (AI coverage per article) — public read required:
+    // article.html loads the detail document directly from Firestore (Dec 2026 fix:
+    // missing rule made every detail 403 for visitors).
+    match /article_details/{doc} {
+      allow read: if true;
+      allow write: if false;
+    }
     match /archive_data/{doc} {
       allow read: if true;
       allow write: if false;
