@@ -63,7 +63,7 @@ def deduplicate(articles):
     return out
 
 
-def retain(articles, max_count=200, max_age_days=4, per_source_cap=40, pakistan_min=30):
+def retain(articles, max_count=300, max_age_days=4, per_source_cap=40, pakistan_min=30):
     """Published-set selection (owner rules, Dec 2026):
     1. PAKISTANI OUTLETS GUARANTEED — at least `pakistan_min` slots go to
        Pakistani articles (cat_hint or Pakistani source name), so high-volume
