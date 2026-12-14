@@ -286,9 +286,8 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!wrap) return;
         const detail = await A.loadArticleDetail(art.id);
         if (!detail) {
-          wrap.innerHTML = '<div class="context-box"><h3>📄 Full Article Details</h3>' +
-            '<p style="color:var(--text-2)">Detailed coverage for this story is queued in the research pipeline. ' +
-            'The AI summary above remains available, and the full report is always available at the original publisher.</p>' +
+          wrap.innerHTML = '<div class="context-box"><h3>📄 Full Article Details <span class="badge">⏳ In Processing</span></h3>' +
+            '<p style="color:var(--text-2)">Detailed coverage for this story is being prepared by the research pipeline and will appear here automatically after the next pipeline run (runs every 6 hours). Meanwhile, the AI summary above is ready, and the full report is always available at the original publisher.</p>' +
             (art.url ? '<a class="btn" href="' + U.esc(art.url) + '" target="_blank" rel="noopener">Read Original Report ↗</a>' : "") + "</div>";
           return;
         }

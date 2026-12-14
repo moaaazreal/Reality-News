@@ -10,6 +10,7 @@ import os
 import re
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "backend"))
@@ -90,61 +91,77 @@ class DetailGenerator:
             time.sleep(10)
         return None
 
-    def generate_for(self, articles, deadline=None):
+    def _process_one(self, a, deadline):
+        """Worker: research + coverage for one article. Returns (status, article)."""
+        aid = a["id"]
+        detail_path = os.path.join(self.out_dir, f"{aid}.json")
+        if os.path.exists(detail_path):
+            return "skip", a
+        if deadline is not None and time.time() > deadline:
+            if not a.get("detail_status"):
+                a["detail_status"] = "queued"
+            return "queued", a
+        # per-worker ResearchManager: its own seen-URL dedupe + quota state
+        # (QuotaManager state file is fresh on runners each run — safe)
+        research = ResearchManager().research(
+            a["title"], priority=self._prio(a), max_sources=3,
+            advanced=(self._prio(a) == 1), extract=(self._prio(a) <= 2))
+        sources_text = "\n\n".join(
+            f"- [{s['domain']}] {s['title']}: {s['content'][:600]}"
+            for s in research.get("sources", []))
+        coverage = self._gen_coverage(a, sources_text or "(no additional sources available)")
+        if not coverage:
+            a["detail_status"] = "pending"
+            return "pending", a
+        detail = {
+            "article_id": aid,
+            "headline": a["title"],
+            "quick_summary": a.get("summary", ""),
+            "main_explanation": coverage.get("main_explanation", ""),
+            "background": coverage.get("background", ""),
+            "key_facts": coverage.get("key_facts", []),
+            "developments": coverage.get("developments", []),
+            "timeline": coverage.get("timeline", []),
+            "why_it_matters": coverage.get("why_it_matters", ""),
+            "impact": coverage.get("impact", ""),
+            "future_outlook": coverage.get("future_outlook", ""),
+            "unconfirmed_information": coverage.get("unconfirmed", ""),
+            "supporting_sources": research.get("sources", []),
+            "source_validation": "AI-checked against provided sources only",
+            "coverage_status": coverage.get("coverage_status", "limited"),
+            "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "status": "published",
+        }
+        with open(detail_path, "w", encoding="utf-8") as f:
+            json.dump(detail, f, ensure_ascii=False, indent=1)
+        a["detail_status"] = "published"
+        a["detail_document_id"] = aid
+        return "ok", a
+
+    def _prio(self, a):
+        return 1 if a.get("breaking") else (2 if (a.get("importance") or 0) >= 7 else 5)
+
+    def generate_for(self, articles, deadline=None, workers=6):
         """articles: priority-sorted list. Returns count of generated details.
         deadline: hard wall-clock budget (Dec 2026 fix) — articles left when the
         budget expires are marked 'queued' and picked up by the next run (the
-        existing-detail file check makes this a natural retry queue)."""
+        existing-detail file check makes this a natural retry queue).
+        Parallelized (Dec 2026): N workers × research+AI per article raised the
+        per-run details throughput from ~75 to ~200+ — without it most rotated
+        articles never received details before leaving the publish set."""
         os.makedirs(self.out_dir, exist_ok=True)
-        generated = 0
         targets = articles if self.max_details is None else articles[: self.max_details]
-        for a in targets:
-            aid = a["id"]
-            # skip if detail already exists
-            detail_path = os.path.join(self.out_dir, f"{aid}.json")
-            if os.path.exists(detail_path):
-                continue
-            # hard time budget — never let the details phase consume the job timeout
-            if deadline is not None and time.time() > deadline:
-                if not a.get("detail_status"):
-                    a["detail_status"] = "queued"
-                continue
-            # research supporting sources (priority: breaking=1, high importance=2)
-            priority = 1 if a.get("breaking") else (2 if (a.get("importance") or 0) >= 7 else 5)
-            research = self.research.research(
-                a["title"], priority=priority, max_sources=3,
-                advanced=(priority == 1), extract=(priority <= 2))
-            sources_text = "\n\n".join(
-                f"- [{s['domain']}] {s['title']}: {s['content'][:600]}"
-                for s in research.get("sources", []))
-            coverage = self._gen_coverage(a, sources_text or "(no additional sources available)")
-            if not coverage:
-                a["detail_status"] = "pending"
-                continue
-            detail = {
-                "article_id": aid,
-                "headline": a["title"],
-                "quick_summary": a.get("summary", ""),
-                "main_explanation": coverage.get("main_explanation", ""),
-                "background": coverage.get("background", ""),
-                "key_facts": coverage.get("key_facts", []),
-                "developments": coverage.get("developments", []),
-                "timeline": coverage.get("timeline", []),
-                "why_it_matters": coverage.get("why_it_matters", ""),
-                "impact": coverage.get("impact", ""),
-                "future_outlook": coverage.get("future_outlook", ""),
-                "unconfirmed_information": coverage.get("unconfirmed", ""),
-                "supporting_sources": research.get("sources", []),
-                "source_validation": "AI-checked against provided sources only",
-                "coverage_status": coverage.get("coverage_status", "limited"),
-                "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                "status": "published",
-            }
-            with open(detail_path, "w", encoding="utf-8") as f:
-                json.dump(detail, f, ensure_ascii=False, indent=1)
-            a["detail_status"] = "published"
-            a["detail_document_id"] = aid
-            generated += 1
+        generated = 0
+        done = 0
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            futures = [ex.submit(self._process_one, a, deadline) for a in targets]
+            for f in as_completed(futures):
+                status, a = f.result()
+                done += 1
+                if status == "ok":
+                    generated += 1
+                if done % 20 == 0:
+                    print(f"  details progress: {done}/{len(targets)} done, {generated} generated")
         rest = articles if self.max_details is None else articles[self.max_details:]
         for a in rest:
             if not a.get("detail_status"):
