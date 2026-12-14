@@ -100,7 +100,12 @@ jobs:
             echo "No data changes"
           else
             git commit -m "live backup: $(date -u +'%Y-%m-%d %H:%M UTC')"
-            git push
+            # Runs can take hours; owner/code commits may land on remote meanwhile
+            # (this caused two backup-push failures Dec 13: non-fast-forward).
+            # Rebase our single data commit onto latest remote main, then push.
+            git fetch origin main
+            git rebase origin/main || git rebase --abort
+            git push origin main || (git fetch origin main && git rebase origin/main && git push origin main) || echo "::warning::backup push skipped (remote diverged) — data is safe in Firestore"
           fi
       # NOTE: no Netlify deploy needed after runs — production site reads live
       # data directly from Firestore (resolveData: Firestore-first, JSON fallback).
