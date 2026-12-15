@@ -97,7 +97,10 @@ AI_RUN_STATS = {}
 # queued for the next run — the run ALWAYS reaches the publish phase.
 AI_VOLUME_CAP = 350
 AI_TIME_BUDGET_MIN = 60
-DETAILS_TIME_BUDGET_MIN = 150
+# Dec 15 (owner): NO queuing — every published article's details in ONE run.
+# 6 parallel workers × ~200 min ceiling covers all ~300 even under rate limits;
+# quota cooldown inside the generator keeps the ceiling honest.
+DETAILS_TIME_BUDGET_MIN = 200
 
 
 def _published_time(a):

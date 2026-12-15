@@ -24,12 +24,10 @@ concurrency:
 jobs:
   live-news:
     runs-on: ubuntu-latest
-    # 60-minute timeout silently killed every scheduled run (~65 min cancellation
-    # pattern, fixed Dec 7). Now 330 min: publish limit is 300 articles, so the
-    # full run (collection ~15m + AI <=60m + images + details <=150m + publish)
-    # fits the 6-hour schedule window. Internal phase time budgets guarantee
-    # the publish phase is always reached.
-    timeout-minutes: 330
+    # Dec 15 (owner): 350 min (~5h50m) — the maximum that still fits the 6-hour
+    # schedule window. Details phase budget is now 200 min (6 parallel workers
+    # cover ALL ~300 articles in one run); archive runs in the remaining tail.
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

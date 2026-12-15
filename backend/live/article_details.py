@@ -9,6 +9,7 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -60,6 +61,10 @@ class DetailGenerator:
         # None = generate details for ALL published articles (blueprint: full coverage required)
         self.max_details = max_details
         self.out_dir = os.path.join(ROOT, "data", "article-details")
+        # quota-storm guard (Dec 15): runs overlap and daily AI quotas get
+        # exhausted — 201/205 details failed in one run with zero backoff.
+        self._fail_lock = threading.Lock()
+        self._consec_fails = 0
 
     def _gen_coverage(self, article, sources_text):
         prompt = DETAIL_PROMPT.format(
@@ -68,7 +73,7 @@ class DetailGenerator:
             description=(article.get("summary") or article["title"])[:1200],
             sources=sources_text[:4000])
         expand_note = ""
-        for round_no in range(3):
+        for round_no in range(2):
             for p in self.providers:
                 try:
                     content = p._call(prompt + expand_note, max_tokens=3200, temperature=0.3)
@@ -76,19 +81,29 @@ class DetailGenerator:
                     m = re.search(r"\{.*\}", content, re.DOTALL)
                     if m:
                         cov = json.loads(m.group(0))
-                        # LENGTH VALIDATION (owner rule): full coverage >= 700 words
+                        # LENGTH VALIDATION: regenerate only when truly thin
+                        # (Dec 15: the old 700-word hard gate forced an extra
+                        # AI call for nearly EVERY article — doubled quota burn)
                         words = len(re.findall(r"\S+", " ".join(str(v) for v in cov.values() if isinstance(v, str)) + " " + " ".join(str(x) for x in cov.get("key_facts", []))))
-                        if words < 700 and round_no < 2:
+                        if words < 450 and round_no < 1:
                             expand_note = ("\n\nIMPORTANT: your previous coverage was only ~" + str(words) +
                                            " words — REJECTED. Rewrite with AT LEAST 700 words total "
                                            "(main_explanation 400+ words, expand background, impact, future_outlook).")
                             break  # next provider round, with expansion note
+                        with self._fail_lock:
+                            self._consec_fails = 0
                         return cov
                 except ProviderDown:
                     continue
                 except Exception:
                     continue
-            time.sleep(10)
+            time.sleep(20)  # backoff between rounds (quota storms)
+        with self._fail_lock:
+            self._consec_fails += 1
+            if self._consec_fails >= 10:
+                print(f"  ⚠ {self._consec_fails} consecutive detail failures — AI daily quota likely exhausted, cooling down 5 min")
+                time.sleep(300)
+                self._consec_fails = 0
         return None
 
     def _process_one(self, a, deadline):
