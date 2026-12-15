@@ -280,17 +280,31 @@ document.addEventListener("DOMContentLoaded", () => {
       $("article-content").insertAdjacentHTML("beforeend", '<div class="mobile-only" style="margin-top:20px">' + U.adSlotHTML("b300", "Advertisement") + "</div>");
       U.mountAdSlots($("article-content"));
 
-      /* Full Article Details (blueprint Section 7) */
+      /* Full Article Details (blueprint Section 7) — progressive loading:
+         article renders first, details area shows a spinner immediately,
+         then content is verified before it replaces the spinner (owner spec:
+         details doc is large/slow — never leave the area blank) */
       (async () => {
         const wrap = document.getElementById("full-details");
         if (!wrap) return;
-        const detail = await A.loadArticleDetail(art.id);
-        if (!detail) {
+        const inProcessing = () => {
           wrap.innerHTML = '<div class="context-box"><h3>📄 Full Article Details <span class="badge">⏳ In Processing</span></h3>' +
             '<p style="color:var(--text-2)">Detailed coverage for this story is being prepared by the research pipeline and will appear here automatically after the next pipeline run (runs every 6 hours). Meanwhile, the AI summary above is ready, and the full report is always available at the original publisher.</p>' +
             (art.url ? '<a class="btn" href="' + U.esc(art.url) + '" target="_blank" rel="noopener">Read Original Report ↗</a>' : "") + "</div>";
-          return;
-        }
+        };
+        /* 1) loading state visible the moment the article renders */
+        wrap.innerHTML = '<div class="context-box" id="details-loading"><h3>📄 Full Article Details</h3>' +
+          '<div class="loading-state"><div class="spinner"></div><div class="state-title">Loading Details...</div>' +
+          '<div style="color:var(--text-2);font-size:.9em">Fetching detailed coverage — this usually takes a few seconds.</div></div></div>';
+        /* 2) fetch (IndexedDB cache → Firestore → JSON fallback) */
+        let detail = null;
+        try { detail = await A.loadArticleDetail(art.id); } catch (e) { detail = null; }
+        /* 3) verify the payload actually has coverage before showing */
+        const hasCoverage = detail && (
+          (detail.main_explanation && detail.main_explanation.length > 80) ||
+          (Array.isArray(detail.key_facts) && detail.key_facts.length) ||
+          (detail.background && detail.background.length > 40));
+        if (!hasCoverage) { inProcessing(); return; }
         const lis = (arr, fmt) => Array.isArray(arr) && arr.length ?
           "<ul>" + arr.map((x) => "<li>" + U.esc(fmt ? fmt(x) : x) + "</li>").join("") + "</ul>" : "";
         let h = '<div class="detail-box"><div class="detail-head"><h2>📄 Full Article Details</h2>' +
@@ -315,6 +329,12 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         h += '<div class="article-note">ℹ️ This detailed coverage is AI-assisted, written originally by Reality News from available source material — the publisher\'s copyrighted article is never copied. Verify important details at the original source.</div></div>';
         wrap.innerHTML = h;
+        /* 4) post-render verification — spinner must be gone and the detail
+           box must actually be in the DOM; otherwise fall back gracefully */
+        if (!wrap.querySelector(".detail-box") || wrap.querySelector("#details-loading")) {
+          inProcessing();
+          return;
+        }
         /* SEO: canonical + OG + NewsArticle JSON-LD (blueprint 25.3) */
         try {
           U.seo({
