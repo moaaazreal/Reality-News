@@ -19,16 +19,21 @@ sys.path.insert(0, os.path.join(ROOT, "backend"))
 from search.web_research import ResearchManager
 from ai.processor import GroqProvider, GeminiProvider, OpenRouterProvider, ProviderDown
 
-DETAIL_PROMPT = """You are the senior editor of Reality News. Based ONLY on the provided article information and supporting sources, write a structured detailed news coverage in English.
+DETAIL_PROMPT = """You are the senior editor of Reality News writing the complete detailed coverage file for this story.
 
 STRICT RULES:
 - Use only facts present in the provided material. NO fabricated facts, quotes, statistics or names.
 - If information is missing, state it plainly — never invent.
 - Clearly separate confirmed facts from expected/possible developments.
 - Original, explanatory newspaper-style writing (NOT a copy of any publisher text).
-- LENGTH REQUIREMENT (mandatory): the complete coverage must be AT LEAST 700 words
-  (target 700-900). main_explanation 400+ words, background 100+ words, plus
-  detailed why_it_matters, impact, future_outlook paragraphs. Thin coverage is rejected.
+- LENGTH REQUIREMENT (hard gate — output is machine-validated and REJECTED if short):
+  * TOTAL coverage must be 700-900 words. Aim high on the FIRST attempt.
+  * main_explanation: 400+ words — write 5-8 full paragraphs, each 60-90 words,
+    covering what happened, the sequence of events, actors involved, numbers/dates
+    from the material, reactions, and broader significance.
+  * background: 100+ words. why_it_matters: 60+ words. impact: 60+ words.
+    future_outlook: 60+ words. key_facts: 6-10 entries, each a full sentence.
+  * Padding or repeating the same sentence is forbidden — depth, not repetition.
 
 Return STRICT JSON only (no markdown):
 {{
@@ -57,7 +62,10 @@ SUPPORTING SOURCES:
 class DetailGenerator:
     def __init__(self, max_details=None):
         self.research = ResearchManager()
-        self.providers = [p for p in (GroqProvider(), GeminiProvider(), OpenRouterProvider()) if p.available]
+        # Details are token-heavy: Gemini first (free tier = 1500 calls/day, the
+        # largest daily pool), Groq second (fast, 14.4k calls/day but token-capped),
+        # OpenRouter last (free models often just 50 calls/day).
+        self.providers = [p for p in (GeminiProvider(), GroqProvider(), OpenRouterProvider()) if p.available]
         # None = generate details for ALL published articles (blueprint: full coverage required)
         self.max_details = max_details
         self.out_dir = os.path.join(ROOT, "data", "article-details")
@@ -76,22 +84,26 @@ class DetailGenerator:
         for round_no in range(2):
             for p in self.providers:
                 try:
-                    content = p._call(prompt + expand_note, max_tokens=3200, temperature=0.3)
+                    content = p._call(prompt + expand_note, max_tokens=4000, temperature=0.3)
                     content = re.sub(r"```(json)?", "", content).strip()
                     m = re.search(r"\{.*\}", content, re.DOTALL)
                     if m:
                         cov = json.loads(m.group(0))
-                        # LENGTH VALIDATION: regenerate only when truly thin
-                        # (Dec 15: the old 700-word hard gate forced an extra
-                        # AI call for nearly EVERY article — doubled quota burn)
+                        # LENGTH VALIDATION (owner rule: 700 words mandatory).
+                        # The hardened prompt makes first-pass 700+ the norm;
+                        # one targeted expansion round is the safety net, then
+                        # 550+ is accepted rather than wasting the whole article.
                         words = len(re.findall(r"\S+", " ".join(str(v) for v in cov.values() if isinstance(v, str)) + " " + " ".join(str(x) for x in cov.get("key_facts", []))))
-                        if words < 450 and round_no < 1:
+                        if words < 550 and round_no < 1:
                             expand_note = ("\n\nIMPORTANT: your previous coverage was only ~" + str(words) +
-                                           " words — REJECTED. Rewrite with AT LEAST 700 words total "
-                                           "(main_explanation 400+ words, expand background, impact, future_outlook).")
+                                           " words — REJECTED (minimum 700). Rewrite with AT LEAST 700 words total "
+                                           "(main_explanation 400+ words in 5-8 full paragraphs, background 100+ words, "
+                                           "expand why_it_matters, impact, future_outlook).")
                             break  # next provider round, with expansion note
                         with self._fail_lock:
                             self._consec_fails = 0
+                        if words < 700:
+                            cov["coverage_status"] = "limited"
                         return cov
                 except ProviderDown:
                     continue
