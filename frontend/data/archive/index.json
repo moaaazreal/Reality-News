@@ -1,6 +1,6 @@
 {
- "version": "20261217.0140",
- "updated_at": "2026-12-17T01:40:57Z",
+ "version": "20261217.0938",
+ "updated_at": "2026-12-17T09:38:06Z",
  "source_note": "Reality News Archive — sources: GDELT DOC 2.0, Reality News topic registry. Not a complete worldwide newspaper database; per-record source coverage preserved.",
  "topics": [
   {
@@ -44,24 +44,244 @@
    "overview": "The evolution of computing and consumer technology — mainframes to mobile to AI."
   },
   {
-   "slug": "manhattan-project",
-   "name": "Manhattan Project",
-   "overview": "The Manhattan Project was a clandestine effort during World II to develop the first nuclear weapons. It brought together leading scientists from the United States, United Kingdom, and Canada, culminating in the Trinity test and the bombings of Hiroshima and Nagasaki."
+   "slug": "voyager-1-interstellar-mission",
+   "name": "voyager-1-interstellar-mission",
+   "overview": "Voyager 1 is a robotic space probe designed to study the outer solar system and eventually interstellar space. It became the first human-made object to enter the interstellar medium, carrying with it a Golden Record of human culture and sounds."
   },
   {
-   "slug": "human-genome-project",
-   "name": "Human Genome Project",
-   "overview": "The Human Genome Project aimed to map and sequence all human DNA. Completed in 2003, it provided a reference sequence that has revolutionized genetics, medicine, and biotechnology."
+   "slug": "treaty-of-ghent",
+   "name": "treaty-of-ghent",
+   "overview": "The Treaty of Ghent peace agreement ended the War of 1812 between the United States and Great Britain. It restored the status quo ante bellum, meaning no territory was gained or lost by either side, while resolving few of the initial war grievances."
   },
   {
-   "slug": "war-of-1812",
-   "name": "War of 1812",
-   "overview": "The war saw naval battles on the Atlantic and land campaigns across the Great Lakes. It ended with the Treaty of Ghent, restoring pre-war boundaries but boosting American national confidence."
+   "slug": "creation-of-the-world-wide-web",
+   "name": "creation-of-the-world-wide-web",
+   "overview": "The World Wide Web is an information system where documents and other web resources are identified by Uniform Resource Locators and accessible over the Internet. It fundamentally transformed global communication, commerce, and information sharing."
   },
   {
-   "slug": "arab-spring",
-   "name": "Arab Spring",
-   "overview": "Mass movements in Tunisia, Egypt, Libya, and Syria demanded democratic reforms and an end to autocratic rule. The uprising led to regime changes and ongoing regional conflicts."
+   "slug": "the-treaty-of-utrecht",
+   "name": "The Treaty of Utrecht",
+   "overview": "This collection of peace treaties helped establish the principle of the balance of power in Europe, preventing any single nation from dominating the continent. It significantly altered the colonial map, granting Britain control of territories such as Gibraltar and Newfoundland, while reshaping the political boundaries of Spain and its empire."
+  },
+  {
+   "slug": "the-birth-of-bebop",
+   "name": "The Birth of Bebop",
+   "overview": "Bebop revolutionized jazz from a popular, dance-oriented swing style into an intellectually demanding, highly virtuosic art form. Characterized by fast tempos, intricate melodies, and complex chord progressions, it shifted the focus of jazz from large big bands to small, improvisational combos."
+  },
+  {
+   "slug": "the-mechanical-television",
+   "name": "The Mechanical Television",
+   "overview": "The mechanical television represented the foundational stepping stone of electronic visual broadcasting, utilizing rotating disks (Nipkow disks) to scan and display images. Although quickly superseded by all-electronic systems in the 1930s, Baird's apparatus proved that visual transmission over long distances was technically feasible."
+  },
+  {
+   "slug": "the-bretton-woods-system",
+   "name": "the-bretton-woods-system",
+   "overview": "This landmark international monetary architecture established a system of fixed exchange rates pegged to the US dollar, which was itself convertible to gold at a fixed rate. It birthed foundational global financial institutions, including the International Monetary Fund (IMF) and the International Bank for Reconstruction and Development (IBRD), to foster post-war economic stability."
+  },
+  {
+   "slug": "mosaic-web-browser",
+   "name": "mosaic-web-browser",
+   "overview": "Mosaic is widely credited as the software that popularized the World Wide Web by introducing a user-friendly graphical interface capable of displaying images inline with text, rather than as separate downloads. Its widespread success catalyzed the commercialization of the internet and directly inspired the creation of Netscape Navigator."
+  },
+  {
+   "slug": "polaroid-corporation",
+   "name": "Polaroid Corporation",
+   "overview": "Polaroid revolutionized photography by inventing and popularizing instant film, allowing pictures to be developed within minutes of being snapped without the need for a traditional darkroom. Under Edwin Land's visionary leadership, the company became a cultural and technological icon throughout the mid-to-late 20th century."
+  },
+  {
+   "slug": "xerox-corporation",
+   "name": "Xerox Corporation",
+   "overview": "Xerox is a major technology company that pioneered modern office printing and revolutionized workplace productivity through the invention of plain-paper xerography. Its Palo Alto Research Center (PARC) later developed foundational computing technologies including the graphical user interface, the computer mouse, and Ethernet, profoundly shaping the digital age."
+  },
+  {
+   "slug": "the-polaroid-camera",
+   "name": "The Polaroid Camera",
+   "overview": "The Polaroid camera revolutionized photography by introducing instant film technology that allowed pictures to be developed within seconds inside the camera body itself. It transformed both amateur snapshots and professional artistic practices by eliminating the need for traditional darkroom processing."
+  },
+  {
+   "slug": "the-velvet-revolution",
+   "name": "The Velvet Revolution",
+   "overview": "The Velvet Revolution was a non-violent transition of power in Czechoslovakia that overthrew the authoritarian Communist regime. Triggered by a brutal police crackdown on student protesters, the nationwide mobilization successfully dismantled one-party rule within weeks and led to the election of playwright Václav Havel as president."
+  },
+  {
+   "slug": "xerox-parc",
+   "name": "Xerox PARC",
+   "overview": "Xerox PARC (Palo Alto Research Center) was the birthplace of numerous modern computing technologies that fundamentally shaped the digital age. Despite operating as a corporate research lab, its visionary engineers pioneered concepts like the graphical user interface (GUI), computer networking, laser printing, and object-oriented programming."
+  },
+  {
+   "slug": "doctors-without-borders",
+   "name": "Doctors Without Borders",
+   "overview": "Doctors Without Borders (Médecins Sans Frontières) is an international humanitarian non-governmental organization best known for its project in war-torn and developing regions facing endemic diseases. It provides independent, emergency medical assistance to populations in danger, regardless of race, religion, or political affiliation, and was awarded the Nobel Peace Prize in 1999."
+  },
+  {
+   "slug": "mahatma-gandhi",
+   "name": "Mahatma Gandhi",
+   "overview": "Mohandas Karamchand Gandhi, commonly known as Mahatma Gandhi, was an Indian lawyer, anti-colonial nationalist, and political ethicist. He employed nonviolent resistance to lead the successful campaign for India's independence from British rule, inspiring movements for civil rights and freedom across the world. His philosophy of 'Satyagraha' (truth-force) emphasized mass civil disobedience rooted in total nonviolence."
+  },
+  {
+   "slug": "nokia-corporation",
+   "name": "Nokia Corporation",
+   "overview": "Nokia evolved from a regional industrial enterprise into a global telecommunications titan, eventually defining the mobile phone market in the late 1990s and 2000s before struggling to adapt to the smartphone revolution. Despite losing its dominant handset market share, the company successfully pivoted to become a powerhouse in telecommunications infrastructure and enterprise networking."
+  },
+  {
+   "slug": "republic-of-vanuatu",
+   "name": "Republic of Vanuatu",
+   "overview": "Vanuatu is an island nation located in the South Pacific Ocean, celebrated for its rich Melanesian cultural heritage and dramatic volcanic landscapes. The country achieved independence following the brief and bloodless 'Coconut War' in 1980 and has since become a vocal advocate on the global stage regarding climate change and indigenous rights."
+  },
+  {
+   "slug": "discovery-of-the-cosmic-microwave-background",
+   "name": "Discovery of the Cosmic Microwave Background",
+   "overview": "The detection of the Cosmic Microwave Background (CMB) provided the definitive observational evidence for the Big Bang theory by revealing the faint, ancient remnant radiation of the early universe. Penzias and Wilson detected an unexplained persistent background noise in their horn antenna, which was soon identified by Princeton theorists as photons left over from the universe's fiery creation."
+  },
+  {
+   "slug": "the-morris-worm",
+   "name": "The Morris Worm",
+   "overview": "The Morris Worm was one of the first computer worms distributed via the internet and the first to gain significant mainstream media attention. It exploited vulnerabilities in Unix systems to replicate itself, eventually infecting thousands of computers and causing widespread service disruptions. The incident led to the formation of the first Computer Emergency Response Team (CERT) to handle internet security threats."
+  },
+  {
+   "slug": "the-taiping-rebellion",
+   "name": "The Taiping Rebellion",
+   "overview": "The Taiping Rebellion was a massive civil war and revolutionary movement in China waged against the ruling Manchu-led Qing Dynasty. Led by Hong Xiuquan, who believed he was the younger brother of Jesus Christ, the movement sought to establish a utopian Christian-inspired state called the Heavenly Kingdom of Great Peace, resulting in one of the deadliest conflicts in human history."
+  },
+  {
+   "slug": "discovery-of-plate-tectonics",
+   "name": "Discovery of Plate Tectonics",
+   "overview": "The theory of plate tectonics revolutionized Earth sciences by explaining that the planet's lithosphere is broken into massive, moving segments floating on the asthenosphere. This breakthrough unified earlier hypotheses of continental drift and seafloor spreading, providing a comprehensive framework for understanding earthquakes, volcanic activity, and mountain-building."
+  },
+  {
+   "slug": "great-mosque-of-djenn",
+   "name": "Great Mosque of Djenné",
+   "overview": "The Great Mosque of Djenné is the largest mud-brick building in the world and a key example of Sahelian architecture. Its construction and annual re-plastering are communal projects that reflect the region's cultural traditions."
+  },
+  {
+   "slug": "kyrgyzstan",
+   "name": "Kyrgyzstan",
+   "overview": "Kyrgyzstan is a Central Asian republic known for its rugged mountains and nomadic heritage. Since independence, it has navigated economic transition while pursuing democratic reforms and regional cooperation."
+  },
+  {
+   "slug": "world-health-organization",
+   "name": "world-health-organization",
+   "overview": "The World Health Organization (WHO) is a specialized agency of the United Nations responsible for international public health. It plays a leading role in eradicating global diseases, responding to health emergencies, and setting international health standards and guidelines."
+  },
+  {
+   "slug": "akhenaten",
+   "name": "Akhenaten",
+   "overview": "A pharaoh known for initiating one of the earliest recorded forms of monotheism by centering Egyptian worship on the sun disc, Aten. His reign marked a radical departure from traditional polytheistic religion and artistic styles."
+  },
+  {
+   "slug": "bretton-woods-system",
+   "name": "bretton-woods-system",
+   "overview": "The Bretton Woods system was the first fully negotiated monetary order intended to govern monetary relations among independent nation-states. It pegged major world currencies to the US dollar, which was in turn convertible to gold, and established the International Monetary Fund (IMF) and the World Bank to stabilize exchange rates and finance reconstruction."
+  },
+  {
+   "slug": "treaty-of-utrecht",
+   "name": "treaty-of-utrecht",
+   "overview": "The Treaty of Utrecht is a series of peace accords that ended the War of the Spanish Succession and reshaped the geopolitical map of Europe. It established the principle of the balance of power on the continent and significantly expanded the British Empire through strategic territorial acquisitions."
+  },
+  {
+   "slug": "usenet",
+   "name": "usENET",
+   "overview": "USENET is a worldwide distributed discussion system that predates the modern World Wide Web, allowing users to read and post messages categorized into hierarchical newsgroups. It laid foundational groundwork for online community interaction, content moderation, and distributed network architecture."
+  },
+  {
+   "slug": "the-motown-record-corporation",
+   "name": "The Motown Record Corporation",
+   "overview": "A pivotal record label and artist development machine that defined the sound of 1960s popular music. It successfully bridged the racial divide in the US by creating crossover hits for Black artists on mainstream pop charts."
+  },
+  {
+   "slug": "the-steam-locomotive",
+   "name": "The Steam Locomotive",
+   "overview": "A rail transport vehicle that provided the primary motive power for the Industrial Revolution. It revolutionized the movement of goods and people, drastically reducing travel time across continents."
+  },
+  {
+   "slug": "the-cold-war",
+   "name": "The-Cold-War",
+   "overview": "A prolonged period of geopolitical tension and ideological conflict between the Western bloc and the Eastern bloc following World War II. While it did not erupt into direct large-scale military conflict between the superpowers, it was defined by massive nuclear arms races, proxy wars, and intense espionage."
+  },
+  {
+   "slug": "the-international-red-cross",
+   "name": "The International Red Cross",
+   "overview": "A global humanitarian network dedicated to protecting human life and health during armed conflicts. It is governed by the Geneva Conventions to ensure neutral assistance to victims of war."
+  },
+  {
+   "slug": "the-sagrada-fam-lia",
+   "name": "The Sagrada Família",
+   "overview": "A monumental basilica combining Gothic and Art Nouveau styles, renowned for its complex organic geometry. It remains one of the most famous unfinished architectural projects in the world."
+  },
+  {
+   "slug": "mikhail-gorbachev",
+   "name": "Mikhail Gorbachev",
+   "overview": "Mikhail Gorbachev was the eighth and final leader of the Soviet Union, whose reform policies of glasnost (openness) and perestroika (restructuring) inadvertently triggered the collapse of the Soviet bloc. He was awarded the Nobel Peace Prize in 1990 for his role in ending the Cold War and reducing superpower tensions. Despite his international acclaim, his domestic economic reforms caused severe instability, leading to his resignation in December 1991 following the dissolution of the USSR."
+  },
+  {
+   "slug": "sony-corporation",
+   "name": "Sony Corporation",
+   "overview": "Sony Corporation is a Japanese multinational conglomerate that became a global titan in consumer electronics, entertainment, and gaming. Originally starting in a bomb-damaged department store repairing radios, the company revolutionized portable media with the Walkman and shaped the home video landscape with the Betamax and later the PlayStation brand. Sony's relentless innovation transformed it into a cultural and technological powerhouse throughout the late 20th and early 21st centuries."
+  },
+  {
+   "slug": "the-wimbledon-championships",
+   "name": "The Wimbledon Championships",
+   "overview": "The oldest and most prestigious tennis tournament in the world, famous for its strict adherence to all-white attire. It is the only Grand Slam event still played on traditional grass courts."
+  },
+  {
+   "slug": "tour-de-france",
+   "name": "Tour de France",
+   "overview": "The Tour de France is the most prestigious annual cycling race, covering over 3,000 kilometers across France and occasionally neighboring countries. Since its inception, it has evolved into a global sporting phenomenon, showcasing endurance, strategy, and national pride."
+  },
+  {
+   "slug": "discovery-of-insulin",
+   "name": "Discovery of Insulin",
+   "overview": "A monumental medical breakthrough that transformed type 1 diabetes from a fatal diagnosis into a manageable chronic condition. Working alongside chemist James Collip and department head John Macleod, the team successfully purified the hormone extracted from pancreatic islets."
+  },
+  {
+   "slug": "disposal-of-the-smallpox-vaccine",
+   "name": "Disposal of the Smallpox Vaccine",
+   "overview": "The official eradication of smallpox marked the first time humanity successfully eliminated a major infectious disease through a systematic vaccination campaign. This milestone achievement validated Edward Jenner's 18th-century vaccination principles on a global scale and established modern protocols for worldwide disease eradication. The final remaining laboratory stocks were heavily secured, ending centuries of devastating epidemics."
+  },
+  {
+   "slug": "realism",
+   "name": "Realism",
+   "overview": "Realism was a prominent literary and artistic movement that sought to represent familiar things as they are, focusing on everyday, middle- and lower-class life without idealization. Authors and artists prioritized plausible plots, gritty social commentary, and psychological authenticity over sensationalism or heroic tropes. This movement paved the way for modern narrative techniques and heavily influenced subsequent developments in journalism and modern fiction."
+  },
+  {
+   "slug": "the-neo-assyrian-empire",
+   "name": "The Neo-Assyrian Empire",
+   "overview": "Known for its formidable military machine and administrative efficiency, it was the first true empire in history to govern a vast multi-ethnic territory. It dominated the Near East through strategic terror and innovative siege warfare before falling to a coalition of Medes and Babylonians."
+  },
+  {
+   "slug": "the-great-pyramid-of-giza",
+   "name": "The Great Pyramid of Giza",
+   "overview": "As the oldest and largest of the three pyramids in the Giza pyramid complex, it is the only wonder of the ancient world that remains largely intact today. Built primarily of limestone and granite blocks, this monumental architectural marvel served as a magnificent tomb designed to facilitate the pharaoh's ascent to the afterlife."
+  },
+  {
+   "slug": "the-crimean-war",
+   "name": "The Crimean War",
+   "overview": "A conflict triggered by disputes over the rights of Christian minorities in the Holy Land and the decline of the Ottoman Empire. It is notable for the first use of telegraphs in war reporting and the pioneering nursing work of Florence Nightingale."
+  },
+  {
+   "slug": "interpol",
+   "name": "Interpol",
+   "overview": "The world's largest international police organization, facilitating cross-border police cooperation. It enables member countries to share intelligence and track criminals through a global database and the 'Red Notice' system."
+  },
+  {
+   "slug": "the-arpanet",
+   "name": "The ARPANET",
+   "overview": "The first wide-area packet-switching network and the foundational precursor to the modern internet. It pioneered the TCP/IP protocols that allow different computer networks to communicate with one another."
+  },
+  {
+   "slug": "treaty-of-gandhakat",
+   "name": "treaty-of-gandhakat",
+   "overview": "The Treaty of Ghent peace treaty ended the War of 1812 between the United States and Great Britain. It largely restored relations to the status quo ante bellum, failing to resolve the maritime issues that caused the war, but successfully halting hostilities and opening a new era of peaceful Anglo-American diplomacy."
+  },
+  {
+   "slug": "transcendentalism",
+   "name": "Transcendentalism",
+   "overview": "Transcendentalism was an American literary and philosophical movement that emphasized the inherent goodness of people and nature, advocating for self-reliance and individualism. It profoundly shaped American literature by promoting intuition over empirical reason and inspiring social reform movements, including abolitionism and women's rights."
+  },
+  {
+   "slug": "the-palace-of-versailles",
+   "name": "the-palace-of-versailles",
+   "overview": "The Palace of Versailles is one of the grandest achievements of 17th-century French Baroque architecture and landscape design, serving as the opulent epicenter of absolute monarchy until the French Revolution. Designed largely by architects Louis Le Vau and Jules Hardouin-Mansart, alongside landscape gardener André Le Nôtre, the palace complex famously features the Hall of Mirrors and vast geometric gardens. It later transitioned into a museum of French history and a venue for monumental international treaties, such as the 1919 Treaty of Versailles."
   }
  ],
  "years": [
@@ -151,20 +371,196 @@
    "title": "Technology Evolution"
   },
   {
-   "slug": "manhattan-project",
-   "title": "Manhattan Project"
+   "slug": "voyager-1-interstellar-mission",
+   "title": "voyager-1-interstellar-mission"
   },
   {
-   "slug": "human-genome-project",
-   "title": "Human Genome Project"
+   "slug": "treaty-of-ghent",
+   "title": "treaty-of-ghent"
   },
   {
-   "slug": "war-of-1812",
-   "title": "War of 1812"
+   "slug": "creation-of-the-world-wide-web",
+   "title": "creation-of-the-world-wide-web"
   },
   {
-   "slug": "arab-spring",
-   "title": "Arab Spring"
+   "slug": "the-treaty-of-utrecht",
+   "title": "The Treaty of Utrecht"
+  },
+  {
+   "slug": "the-birth-of-bebop",
+   "title": "The Birth of Bebop"
+  },
+  {
+   "slug": "the-mechanical-television",
+   "title": "The Mechanical Television"
+  },
+  {
+   "slug": "the-bretton-woods-system",
+   "title": "the-bretton-woods-system"
+  },
+  {
+   "slug": "mosaic-web-browser",
+   "title": "mosaic-web-browser"
+  },
+  {
+   "slug": "polaroid-corporation",
+   "title": "Polaroid Corporation"
+  },
+  {
+   "slug": "xerox-corporation",
+   "title": "Xerox Corporation"
+  },
+  {
+   "slug": "the-polaroid-camera",
+   "title": "The Polaroid Camera"
+  },
+  {
+   "slug": "the-velvet-revolution",
+   "title": "The Velvet Revolution"
+  },
+  {
+   "slug": "xerox-parc",
+   "title": "Xerox PARC"
+  },
+  {
+   "slug": "doctors-without-borders",
+   "title": "Doctors Without Borders"
+  },
+  {
+   "slug": "mahatma-gandhi",
+   "title": "Mahatma Gandhi"
+  },
+  {
+   "slug": "nokia-corporation",
+   "title": "Nokia Corporation"
+  },
+  {
+   "slug": "republic-of-vanuatu",
+   "title": "Republic of Vanuatu"
+  },
+  {
+   "slug": "discovery-of-the-cosmic-microwave-background",
+   "title": "Discovery of the Cosmic Microwave Background"
+  },
+  {
+   "slug": "the-morris-worm",
+   "title": "The Morris Worm"
+  },
+  {
+   "slug": "the-taiping-rebellion",
+   "title": "The Taiping Rebellion"
+  },
+  {
+   "slug": "discovery-of-plate-tectonics",
+   "title": "Discovery of Plate Tectonics"
+  },
+  {
+   "slug": "great-mosque-of-djenn",
+   "title": "Great Mosque of Djenné"
+  },
+  {
+   "slug": "kyrgyzstan",
+   "title": "Kyrgyzstan"
+  },
+  {
+   "slug": "world-health-organization",
+   "title": "world-health-organization"
+  },
+  {
+   "slug": "akhenaten",
+   "title": "Akhenaten"
+  },
+  {
+   "slug": "bretton-woods-system",
+   "title": "bretton-woods-system"
+  },
+  {
+   "slug": "treaty-of-utrecht",
+   "title": "treaty-of-utrecht"
+  },
+  {
+   "slug": "usenet",
+   "title": "usENET"
+  },
+  {
+   "slug": "the-motown-record-corporation",
+   "title": "The Motown Record Corporation"
+  },
+  {
+   "slug": "the-steam-locomotive",
+   "title": "The Steam Locomotive"
+  },
+  {
+   "slug": "the-cold-war",
+   "title": "The-Cold-War"
+  },
+  {
+   "slug": "the-international-red-cross",
+   "title": "The International Red Cross"
+  },
+  {
+   "slug": "the-sagrada-fam-lia",
+   "title": "The Sagrada Família"
+  },
+  {
+   "slug": "mikhail-gorbachev",
+   "title": "Mikhail Gorbachev"
+  },
+  {
+   "slug": "sony-corporation",
+   "title": "Sony Corporation"
+  },
+  {
+   "slug": "the-wimbledon-championships",
+   "title": "The Wimbledon Championships"
+  },
+  {
+   "slug": "tour-de-france",
+   "title": "Tour de France"
+  },
+  {
+   "slug": "discovery-of-insulin",
+   "title": "Discovery of Insulin"
+  },
+  {
+   "slug": "disposal-of-the-smallpox-vaccine",
+   "title": "Disposal of the Smallpox Vaccine"
+  },
+  {
+   "slug": "realism",
+   "title": "Realism"
+  },
+  {
+   "slug": "the-neo-assyrian-empire",
+   "title": "The Neo-Assyrian Empire"
+  },
+  {
+   "slug": "the-great-pyramid-of-giza",
+   "title": "The Great Pyramid of Giza"
+  },
+  {
+   "slug": "the-crimean-war",
+   "title": "The Crimean War"
+  },
+  {
+   "slug": "interpol",
+   "title": "Interpol"
+  },
+  {
+   "slug": "the-arpanet",
+   "title": "The ARPANET"
+  },
+  {
+   "slug": "treaty-of-gandhakat",
+   "title": "treaty-of-gandhakat"
+  },
+  {
+   "slug": "transcendentalism",
+   "title": "Transcendentalism"
+  },
+  {
+   "slug": "the-palace-of-versailles",
+   "title": "the-palace-of-versailles"
   }
  ]
 }
