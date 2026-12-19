@@ -1,6 +1,6 @@
 {
- "version": "20261219.0234",
- "updated_at": "2026-12-19T02:34:01Z",
+ "version": "20261219.0917",
+ "updated_at": "2026-12-19T09:17:24Z",
  "source_note": "Reality News Archive — sources: GDELT DOC 2.0, Reality News topic registry. Not a complete worldwide newspaper database; per-record source coverage preserved.",
  "topics": [
   {
@@ -44,19 +44,149 @@
    "overview": "The evolution of computing and consumer technology — mainframes to mobile to AI."
   },
   {
-   "slug": "incandescent-light-bulb",
-   "name": "Incandescent Light Bulb",
-   "overview": "The incandescent bulb provided reliable electric lighting, replacing gas lamps and candles, and catalyzed urban electrification and night‑time productivity. Its development spurred advances in electrical infrastructure and industrial design."
+   "slug": "the-invention-of-the-electric-telegraph",
+   "name": "the-invention-of-the-electric-telegraph",
+   "overview": "The electric telegraph revolutionized long-distance communication by converting textual messages into electrical pulses sent over copper wires. It effectively detached information transmission from physical transport, creating the first near-instantaneous global communications network."
   },
   {
-   "slug": "kuwait",
-   "name": "Kuwait",
-   "overview": "Kuwait is a small Gulf country that became an oil-rich nation following the discovery of petroleum in the 1930s. Its economy has been heavily dependent on oil revenues, while its political system is a constitutional monarchy with a consultative assembly."
+   "slug": "the-voyager-program",
+   "name": "The Voyager Program",
+   "overview": "The Voyager Program consists of a pair of robotic space probes, Voyager 1 and Voyager 2, launched in 1977 to study the outer solar system. They provided unprecedented imagery and scientific data regarding Jupiter, Saturn, Uranus, and Neptune before eventually crossing the heliopause into interstellar space."
   },
   {
-   "slug": "perseverance-rover",
-   "name": "Perseverance Rover",
-   "overview": "Perseverance is part of NASA’s Mars 2020 mission, designed to investigate Martian geology, climate, and the potential for past life. It carries instruments to study rocks, soil, and the atmosphere, and it will cache samples for future return to Earth."
+   "slug": "the-birth-of-hip-hop",
+   "name": "the-birth-of-hip-hop",
+   "overview": "Hip hop culture emerged in the South Bronx during the early 1970s as an expression of marginalized urban youth. Pioneered by figures like DJ Kool Herc, who isolated and extended the percussion breaks of funk and soul records using two turntables, the movement quickly grew to encompass MCing (rapping), breakdancing, and graffiti art. It has since evolved from a hyper-local neighborhood subculture into a dominant global force in music, fashion, and social commentary."
+  },
+  {
+   "slug": "the-eiffel-tower",
+   "name": "the-eiffel-tower",
+   "overview": "Constructed as a temporary exhibit to celebrate the centennial of the French Revolution, the wrought-iron lattice tower initially faced fierce criticism from Parisian artists and intellectuals. It eventually defied expectations to become a global cultural icon of France and one of the most recognizable architectural wonders in the world. Standing at 330 meters, it held the title of the world's tallest man-made structure for 41 years."
+  },
+  {
+   "slug": "the-discovery-of-plate-tectonics",
+   "name": "the-discovery-of-plate-tectonics",
+   "overview": "Plate tectonics is the unifying theory of geology that explains how Earth's outer shell is divided into several large, moving plates that glide over the mantle. The paradigm shift occurred in the mid-20th century following discoveries like seafloor spreading, paleomagnetism, and the mapping of global earthquake belts. This revolutionary scientific breakthrough explained the formation of mountain ranges, ocean basins, and the distribution of earthquakes and volcanoes worldwide."
+  },
+  {
+   "slug": "hittite-empire",
+   "name": "Hittite Empire",
+   "overview": "The Hittite Empire was a major Bronze Age civilization that rivaled Egypt and Assyria. It introduced iron technology and complex legal codes, influencing the ancient Near East."
+  },
+  {
+   "slug": "baroque-opera",
+   "name": "Baroque Opera",
+   "overview": "Baroque opera emerged as a dramatic art form blending music, theater, and spectacle. It shaped European musical traditions and influenced later operatic styles."
+  },
+  {
+   "slug": "netscape-communications",
+   "name": "Netscape Communications",
+   "overview": "The company developed Navigator, the first commercially successful web browser, which popularized the World Wide Web. Its dominance triggered the first 'Browser War' against Microsoft in the late 1990s."
+  },
+  {
+   "slug": "the-seven-years-war",
+   "name": "The Seven Years' War",
+   "overview": "Often considered the first true 'world war,' this global conflict spanned multiple continents, altering imperial balances of power across Europe, the Americas, and India. The war culminated in the 1763 Treaties of Paris and Hubertusburg, which firmly established British global supremacy and territorial gains in North America at the expense of France."
+  },
+  {
+   "slug": "republic-of-rwanda",
+   "name": "Republic of Rwanda",
+   "overview": "Known as the 'Land of a Thousand Hills,' Rwanda's modern history has been defined by recovery and resilience following the devastating 1994 genocide against the Tutsi. Under subsequent leadership, the nation has transformed itself into one of Africa's fastest-growing economies, recognized for stringent environmental policies, cleanliness, and technological ambition."
+  },
+  {
+   "slug": "the-invention-of-the-safety-razor",
+   "name": "the-invention-of-the-safety-razor",
+   "overview": "The safety razor transformed personal grooming by making daily shaving safe, affordable, and accessible for the everyday consumer without requiring a trip to the barber. By combining a cheap, disposable stamped-steel blade with a sturdy, reusable handle, Gillette created one of the world's most enduring business models based on recurring consumable sales."
+  },
+  {
+   "slug": "the-invention-of-photography",
+   "name": "the-invention-of-photography",
+   "overview": "The invention of practical photography revolutionized how humanity captured, documented, and perceived reality. Moving from Niépce's initial heliographs to Daguerre's silver-plated copper sheets and Henry Fox Talbot's paper-based negative-positive process, photography democratized visual representation. It quickly evolved from a scientific novelty into an essential medium for journalism, art, and historical record-keeping."
+  },
+  {
+   "slug": "the-mercantilist-system",
+   "name": "The Mercantilist System",
+   "overview": "Mercantilism was a dominant economic system that equated national wealth and power with the accumulation of precious metals, primarily gold and silver. Governments exercised strict regulation over commerce, encouraging exports and utilizing colonial empires as captive markets and raw material sources to maintain a favorable balance of trade."
+  },
+  {
+   "slug": "eradication-of-smallpox",
+   "name": "Eradication of Smallpox",
+   "overview": "The first and only human infectious disease to be successfully wiped out through public health measures and vaccination. The milestone marked the culmination of decades of international cooperation, utilizing Edward Jenner's foundational vaccination techniques scaled to a global level."
+  },
+  {
+   "slug": "simon-bolivar",
+   "name": "simon-bolivar",
+   "overview": "Known as 'El Libertador,' Simón Bolívar was the instrumental figure in the liberation of much of northern South America from Spanish colonial rule. He successfully campaigned for the independence of territories that currently comprise Venezuela, Colombia, Ecuador, Peru, and Bolivia. His ambitious vision for a unified South American federation, Gran Colombia, ultimately dissolved due to internal political strife."
+  },
+  {
+   "slug": "packet-switching",
+   "name": "Packet Switching",
+   "overview": "A method of grouping data into packets to be transmitted across a digital network. This fundamental technology enabled the creation of the ARPANET and eventually the modern internet."
+  },
+  {
+   "slug": "the-treaty-of-paris-1783",
+   "name": "the-treaty-of-paris-1783",
+   "overview": "This historic document officially ended the American Revolutionary War and recognized the sovereignty and independence of the United States. It established generous new borders for the young republic, stretching west to the Mississippi River, while also resolving issues regarding fishing rights and pre-war debts."
+  },
+  {
+   "slug": "the-commercial-phonograph",
+   "name": "the-commercial-phonograph",
+   "overview": "The phonograph revolutionized communication history by becoming the first device capable of both recording and reproducing sound. Utilizing tinfoil-wrapped cylinders, Edison's invention shifted human culture from ephemeral live performance to permanent audio preservation."
+  },
+  {
+   "slug": "the-arpanet-project",
+   "name": "the-arpanet-project",
+   "overview": "ARPANET laid the foundational architecture for modern internet history by implementing packet switching to link research computers across geographic distances. Its early success proved the viability of decentralized data networks, eventually evolving into the global internet."
+  },
+  {
+   "slug": "mansa-musa",
+   "name": "Mansa Musa",
+   "overview": "Mansa Musa was the tenth Mansa (king) of the Mali Empire, renowned for his immense wealth and the legendary pilgrimage to Mecca that showcased the empire’s prosperity. His reign marked a golden age of trade, cultural patronage, and architectural development across West Africa."
+  },
+  {
+   "slug": "fifa-world-cup",
+   "name": "FIFA World Cup",
+   "overview": "The FIFA World Cup is the world’s premier international football competition, held every four years and featuring teams from all confederations. It has grown into a global cultural phenomenon, attracting billions of viewers and fostering international unity through sport."
+  },
+  {
+   "slug": "voyager-1-space-probe",
+   "name": "voyager-1-space-probe",
+   "overview": "Voyager 1 is a space probe that became the first human-made object to enter interstellar space, venturing beyond the heliosphere in 2012. Originally designed to study Jupiter and Saturn, the spacecraft provided unprecedented imagery and scientific data about the gas giants and their moons. Today, it continues to transmit faint telemetry data back to Earth from billions of miles away."
+  },
+  {
+   "slug": "emperor-haile-selassie",
+   "name": "emperor-haile-selassie",
+   "overview": "Haile Selassie I was Ethiopia's regent from 1916 to 1930 and Emperor from 1930 to 1974, known for modernizing the country and championing multilateral diplomacy through the League of Nations and the United Nations. He became a global symbol of anti-colonial resistance following his impassioned 1936 appeal against the Italian invasion. Within the Rastafari movement, founded in Jamaica in the 1930s, he is revered as a messianic figure and the incarnation of God."
+  },
+  {
+   "slug": "printing-press",
+   "name": "printing-press",
+   "overview": "Gutenberg's movable-type printing press revolutionized communication by mechanizing the book-making process. This technological leap dramatically lowered the cost of producing texts, accelerated the spread of human knowledge, and played a pivotal role in the European Renaissance and the Protestant Reformation."
+  },
+  {
+   "slug": "brazil",
+   "name": "Brazil",
+   "overview": "The largest country in both South America and Latin America, Brazil is culturally and geographically diverse, known for its vast Amazon rainforest and rich indigenous, African, and European heritage. It transitioned from a royal colony to an independent empire in 1822, and eventually became a federal presidential republic."
+  },
+  {
+   "slug": "the-hagia-sophia",
+   "name": "The Hagia Sophia",
+   "overview": "A masterpiece of Byzantine architecture famous for its massive dome and innovative use of pendentives. It has served as an Orthodox cathedral, a Catholic cathedral, an imperial mosque, a museum, and again a mosque."
+  },
+  {
+   "slug": "the-electric-telegraph",
+   "name": "The Electric Telegraph",
+   "overview": "The first technology to allow near-instantaneous long-distance communication via electrical pulses. It revolutionized diplomacy, warfare, and journalism by decoupling communication from the speed of physical travel."
+  },
+  {
+   "slug": "johannes-gutenberg",
+   "name": "Johannes Gutenberg",
+   "overview": "Johannes Gutenberg was a German goldsmith and printer who invented the movable-type printing press, fundamentally transforming human communication. His innovation drastically reduced the cost of producing books, enabling the mass dissemination of knowledge, the acceleration of the scientific revolution, and the spread of the Protestant Reformation across Europe."
+  },
+  {
+   "slug": "the-st-lawrence-seaway",
+   "name": "the-st-lawrence-seaway",
+   "overview": "The St. Lawrence Seaway is a system of locks, canals, and channels that enables oceangoing vessels to travel from the Atlantic Ocean into the Great Lakes. This monumental engineering feat dramatically transformed North American shipping, boosting industrial and agricultural trade by connecting landlocked heartland ports directly to global maritime routes."
   }
  ],
  "years": [
@@ -146,16 +276,120 @@
    "title": "Technology Evolution"
   },
   {
-   "slug": "incandescent-light-bulb",
-   "title": "Incandescent Light Bulb"
+   "slug": "the-invention-of-the-electric-telegraph",
+   "title": "the-invention-of-the-electric-telegraph"
   },
   {
-   "slug": "kuwait",
-   "title": "Kuwait"
+   "slug": "the-voyager-program",
+   "title": "The Voyager Program"
   },
   {
-   "slug": "perseverance-rover",
-   "title": "Perseverance Rover"
+   "slug": "the-birth-of-hip-hop",
+   "title": "the-birth-of-hip-hop"
+  },
+  {
+   "slug": "the-eiffel-tower",
+   "title": "the-eiffel-tower"
+  },
+  {
+   "slug": "the-discovery-of-plate-tectonics",
+   "title": "the-discovery-of-plate-tectonics"
+  },
+  {
+   "slug": "hittite-empire",
+   "title": "Hittite Empire"
+  },
+  {
+   "slug": "baroque-opera",
+   "title": "Baroque Opera"
+  },
+  {
+   "slug": "netscape-communications",
+   "title": "Netscape Communications"
+  },
+  {
+   "slug": "the-seven-years-war",
+   "title": "The Seven Years' War"
+  },
+  {
+   "slug": "republic-of-rwanda",
+   "title": "Republic of Rwanda"
+  },
+  {
+   "slug": "the-invention-of-the-safety-razor",
+   "title": "the-invention-of-the-safety-razor"
+  },
+  {
+   "slug": "the-invention-of-photography",
+   "title": "the-invention-of-photography"
+  },
+  {
+   "slug": "the-mercantilist-system",
+   "title": "The Mercantilist System"
+  },
+  {
+   "slug": "eradication-of-smallpox",
+   "title": "Eradication of Smallpox"
+  },
+  {
+   "slug": "simon-bolivar",
+   "title": "simon-bolivar"
+  },
+  {
+   "slug": "packet-switching",
+   "title": "Packet Switching"
+  },
+  {
+   "slug": "the-treaty-of-paris-1783",
+   "title": "the-treaty-of-paris-1783"
+  },
+  {
+   "slug": "the-commercial-phonograph",
+   "title": "the-commercial-phonograph"
+  },
+  {
+   "slug": "the-arpanet-project",
+   "title": "the-arpanet-project"
+  },
+  {
+   "slug": "mansa-musa",
+   "title": "Mansa Musa"
+  },
+  {
+   "slug": "fifa-world-cup",
+   "title": "FIFA World Cup"
+  },
+  {
+   "slug": "voyager-1-space-probe",
+   "title": "voyager-1-space-probe"
+  },
+  {
+   "slug": "emperor-haile-selassie",
+   "title": "emperor-haile-selassie"
+  },
+  {
+   "slug": "printing-press",
+   "title": "printing-press"
+  },
+  {
+   "slug": "brazil",
+   "title": "Brazil"
+  },
+  {
+   "slug": "the-hagia-sophia",
+   "title": "The Hagia Sophia"
+  },
+  {
+   "slug": "the-electric-telegraph",
+   "title": "The Electric Telegraph"
+  },
+  {
+   "slug": "johannes-gutenberg",
+   "title": "Johannes Gutenberg"
+  },
+  {
+   "slug": "the-st-lawrence-seaway",
+   "title": "the-st-lawrence-seaway"
   }
  ]
 }
