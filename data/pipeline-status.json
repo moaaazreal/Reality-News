@@ -1,177 +1,177 @@
 {
- "last_live_update": "2026-12-19T13:35:13Z",
- "last_workflow_execution": "2026-12-19T13:35:13Z",
+ "last_live_update": "2026-12-19T20:10:21Z",
+ "last_workflow_execution": "2026-12-19T20:10:21Z",
  "provider_status": {
   "providers": {
    "newsapi": {
     "ok": true,
-    "articles": 33,
+    "articles": 34,
     "error": null,
-    "at": "2026-12-19T12:51:55Z"
+    "at": "2026-12-19T17:24:45Z"
    },
    "worldnewsapi": {
     "ok": true,
     "articles": 50,
     "error": null,
-    "at": "2026-12-19T12:52:28Z"
+    "at": "2026-12-19T17:25:17Z"
    },
    "apitube": {
     "ok": true,
     "articles": 0,
     "error": null,
-    "at": "2026-12-19T12:53:02Z"
+    "at": "2026-12-19T17:25:52Z"
    },
    "newsdata": {
     "ok": false,
     "articles": 0,
     "error": "no API key",
-    "at": "2026-12-19T12:53:32Z"
+    "at": "2026-12-19T17:26:22Z"
    },
    "dawn-rss": {
     "ok": true,
-    "articles": 25,
+    "articles": 28,
     "error": null,
-    "at": "2026-12-19T12:53:32Z"
+    "at": "2026-12-19T17:26:22Z"
    },
    "bbc-world-rss": {
     "ok": true,
-    "articles": 22,
+    "articles": 26,
     "error": null,
-    "at": "2026-12-19T12:54:02Z"
+    "at": "2026-12-19T17:26:53Z"
    },
    "reuters-tech-rss": {
     "ok": true,
     "articles": 100,
     "error": null,
-    "at": "2026-12-19T12:54:32Z"
+    "at": "2026-12-19T17:27:23Z"
    },
    "tribune-rss": {
     "ok": true,
     "articles": 100,
     "error": null,
-    "at": "2026-12-19T12:55:03Z"
+    "at": "2026-12-19T17:27:53Z"
    },
    "nation-rss": {
     "ok": true,
     "articles": 100,
     "error": null,
-    "at": "2026-12-19T12:55:33Z"
+    "at": "2026-12-19T17:28:24Z"
    },
    "brecorder-rss": {
     "ok": true,
     "articles": 30,
     "error": null,
-    "at": "2026-12-19T12:56:03Z"
+    "at": "2026-12-19T17:28:54Z"
    },
    "dailypakistan-rss": {
     "ok": true,
     "articles": 100,
     "error": null,
-    "at": "2026-12-19T12:56:34Z"
+    "at": "2026-12-19T17:29:24Z"
    },
    "urdupoint-rss": {
     "ok": true,
     "articles": 100,
     "error": null,
-    "at": "2026-12-19T12:57:04Z"
+    "at": "2026-12-19T17:29:55Z"
    },
    "qaumiawaz-rss": {
     "ok": true,
     "articles": 8,
     "error": null,
-    "at": "2026-12-19T12:57:35Z"
+    "at": "2026-12-19T17:30:25Z"
    },
    "gnews-pk": {
     "ok": true,
     "articles": 38,
     "error": null,
-    "at": "2026-12-19T12:58:05Z"
+    "at": "2026-12-19T17:30:55Z"
    },
    "guardian-world": {
     "ok": true,
     "articles": 45,
     "error": null,
-    "at": "2026-12-19T12:58:36Z"
+    "at": "2026-12-19T17:31:26Z"
    },
    "aljazeera-rss": {
     "ok": true,
     "articles": 25,
     "error": null,
-    "at": "2026-12-19T12:59:06Z"
+    "at": "2026-12-19T17:31:56Z"
    },
    "npr-rss": {
     "ok": true,
     "articles": 10,
     "error": null,
-    "at": "2026-12-19T12:59:36Z"
+    "at": "2026-12-19T17:32:26Z"
    },
    "euronews-rss": {
     "ok": true,
     "articles": 50,
     "error": null,
-    "at": "2026-12-19T13:00:06Z"
+    "at": "2026-12-19T17:32:56Z"
    },
    "globalvoices-rss": {
     "ok": true,
     "articles": 15,
     "error": null,
-    "at": "2026-12-19T13:00:41Z"
+    "at": "2026-12-19T17:33:30Z"
    },
    "politico-rss": {
     "ok": true,
     "articles": 100,
     "error": null,
-    "at": "2026-12-19T13:01:12Z"
+    "at": "2026-12-19T17:34:01Z"
    },
    "axios-rss": {
     "ok": true,
     "articles": 100,
     "error": null,
-    "at": "2026-12-19T13:01:42Z"
+    "at": "2026-12-19T17:34:31Z"
    },
    "cnbc-rss": {
     "ok": true,
     "articles": 30,
     "error": null,
-    "at": "2026-12-19T13:02:12Z"
+    "at": "2026-12-19T17:35:01Z"
    },
    "vox-rss": {
     "ok": true,
     "articles": 10,
     "error": null,
-    "at": "2026-12-19T13:02:42Z"
+    "at": "2026-12-19T17:35:31Z"
    },
    "wired-rss": {
     "ok": true,
     "articles": 50,
     "error": null,
-    "at": "2026-12-19T13:03:12Z"
+    "at": "2026-12-19T17:36:01Z"
    },
    "techcrunch-rss": {
     "ok": true,
     "articles": 20,
     "error": null,
-    "at": "2026-12-19T13:03:42Z"
+    "at": "2026-12-19T17:36:31Z"
    },
    "engadget-rss": {
     "ok": true,
     "articles": 20,
     "error": null,
-    "at": "2026-12-19T13:04:12Z"
+    "at": "2026-12-19T17:37:01Z"
    }
   }
  },
- "records_processed": 264,
+ "records_processed": 258,
  "published": {
-  "latest": 237,
+  "latest": 231,
   "breaking": 15,
   "trending": 12
  },
  "sections": {
-  "today": 199,
-  "yesterday": 34,
-  "last_week": 4,
+  "today": 151,
+  "yesterday": 41,
+  "last_week": 39,
   "last_month": 0
  },
- "version": "20261219.1335"
+ "version": "20261219.2010"
 }
