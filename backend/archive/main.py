@@ -162,7 +162,10 @@ def backfill_topic(topic, cp):
     end = datetime.now(timezone.utc)
     start = end - timedelta(days=90)
     try:
-        recs = gdelt_search(topic["query"],
+        # topic.get("query") fallback: random-topics payloads carry no "query"
+        # field — the old topic["query"] raised KeyError 'query' for every
+        # random topic, killing the whole GDELT backfill for them (Dec 20).
+        recs = gdelt_search(topic.get("query") or topic["name"],
                             start.strftime("%Y%m%d%H%M%S"),
                             end.strftime("%Y%m%d%H%M%S"))
     except Exception as e:
@@ -598,8 +601,37 @@ def main():
             time.sleep(sleep_s)  # rate-limit courtesy
 
     # Event pages: write each topic as an event file too (fallback to registry if GDELT failed)
+    # Index accumulation fix (Dec 20): the old code built the index from ONLY
+    # this run's topics (registry + fresh randoms ~37) and OVERWROTE the
+    # Firestore index doc — hundreds of previously published topics vanished
+    # from the searchable index every run (owner saw "<100 records for weeks").
+    # Now: merge registry + this run + ALL accumulated data/archive/topics/*.json
+    # files (committed by the backup step each run), deduped by slug.
+    acc_slugs = {t["slug"] for t in topics}
+    index_topics = list(topics)
+    all_topics_dir = os.path.join(ARCHIVE_DIR, "topics")
+    if os.path.isdir(all_topics_dir):
+        for fn in sorted(os.listdir(all_topics_dir)):
+            if not fn.endswith(".json"):
+                continue
+            try:
+                with open(os.path.join(all_topics_dir, fn), "r", encoding="utf-8") as f:
+                    acc_data = json.load(f)
+                acc_slug = acc_data.get("slug") or fn[:-5]
+                if acc_slug in acc_slugs:
+                    continue
+                acc_slugs.add(acc_slug)
+                index_topics.append({"slug": acc_slug,
+                                     "name": acc_data.get("name", acc_slug),
+                                     "overview": acc_data.get("overview", ""),
+                                     "timeline": acc_data.get("timeline", [])})
+            except Exception:
+                continue
+    print(f"\n[index] accumulated topics for index: {len(index_topics)} "
+          f"(registry+run: {len(topics)}, restored from files: {len(index_topics) - len(topics)})")
+
     os.makedirs(os.path.join(ARCHIVE_DIR, "events"), exist_ok=True)
-    for topic in topics:
+    for topic in index_topics:
         tpath = os.path.join(ARCHIVE_DIR, "topics", f"{topic['slug']}.json")
         if os.path.exists(tpath):
             with open(tpath, "r", encoding="utf-8") as f:
@@ -642,11 +674,11 @@ def main():
         "version": datetime.now(timezone.utc).strftime("%Y%m%d.%H%M"),
         "updated_at": _now(),
         "source_note": "Reality News Archive — sources: GDELT DOC 2.0, Reality News topic registry. Not a complete worldwide newspaper database; per-record source coverage preserved.",
-        "topics": [{"slug": t["slug"], "name": t["name"], "overview": t["overview"]} for t in topics],
+        "topics": [{"slug": t["slug"], "name": t["name"], "overview": t["overview"]} for t in index_topics],
         "years": years,
         "decades": decades,
         "events": [],  # synthetic per-topic events removed (owner decision) — real event clusters only
-        "timelines": [{"slug": t["slug"], "title": t["name"]} for t in topics],
+        "timelines": [{"slug": t["slug"], "title": t["name"]} for t in index_topics],
     }
     with open(os.path.join(ARCHIVE_DIR, "index.json"), "w", encoding="utf-8") as f:
         json.dump(index_payload, f, ensure_ascii=False, indent=1)
@@ -654,7 +686,7 @@ def main():
     fs.write_archive_index(index_payload)
     fs.write_pipeline_status({
         "last_archive_update": _now(),
-        "archive_topics": len(topics),
+        "archive_topics": len(index_topics),
         "source": "archive-pipeline",
     })
     print("\n✓ Archive published — data/archive/ + Firestore updated.")
