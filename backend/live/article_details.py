@@ -61,7 +61,9 @@ SUPPORTING SOURCES:
 
 class DetailGenerator:
     def __init__(self, max_details=None):
-        self.research = ResearchManager()
+        # Dec 21 owner rule: Tavily keys are ARCHIVE-ONLY — the news details
+        # pipeline researches via Firecrawl only.
+        self.research = ResearchManager(allow_tavily=False)
         # Details are token-heavy: Gemini first (free tier = 1500 calls/day, the
         # largest daily pool), Groq second (fast, 14.4k calls/day but token-capped),
         # OpenRouter last (free models often just 50 calls/day).
@@ -130,7 +132,8 @@ class DetailGenerator:
             return "queued", a
         # per-worker ResearchManager: its own seen-URL dedupe + quota state
         # (QuotaManager state file is fresh on runners each run — safe)
-        research = ResearchManager().research(
+        # allow_tavily=False (Dec 21 owner rule: Tavily keys are archive-only)
+        research = ResearchManager(allow_tavily=False).research(
             a["title"], priority=self._prio(a), max_sources=3,
             advanced=(self._prio(a) == 1), extract=(self._prio(a) <= 2))
         sources_text = "\n\n".join(

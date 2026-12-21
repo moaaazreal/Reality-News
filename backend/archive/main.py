@@ -247,6 +247,113 @@ RANDOM_MIX_POOL = [
     "communication history", "transportation history", "famous treaties", "revolutionary movements",
 ]
 
+# ---------------- Dec 21 owner spec: 700-word deep archive standard ----------------
+# Every archive topic must carry AT LEAST 700 words and a BROAD timeline (15-25
+# major events spanning the topic's full history). AI keys only — news-resource
+# APIs are never used for archive repopulation.
+
+TOPIC_DEEP_PROMPT = """You are the senior encyclopedia editor of Reality News Archive.
+Write a deep, publication-quality encyclopedia record about: "{name}" (type: {ttype}).
+
+STRICT RULES:
+- Use only well-established historical facts. NO fabricated dates, quotes or statistics.
+- If a detail is uncertain, qualify it plainly — never invent.
+- LENGTH REQUIREMENT (mandatory): the complete record must be AT LEAST 700 words.
+- TIMELINE REQUIREMENT (mandatory): 15-25 MAJOR events spanning the topic's ENTIRE
+  history, earliest origin to the present. Each entry: {{"date": "YYYY or YYYY-MM",
+  "title": "milestone", "description": "1-2 full sentences"}}.
+{context_block}
+Return STRICT JSON only (no markdown):
+{{
+ "overview": "2-3 sentence summary",
+ "introduction": "2-3 paragraph readable historical introduction (250+ words)",
+ "history": "detailed narrative history across eras with turning points (200+ words)",
+ "significance": "why this topic matters today — legacy, impact, current relevance (100+ words)",
+ "timeline": [15-25 events as specified above],
+ "key_events": [{{"title": "...", "date": "...", "description": "2-3 sentences"}} — 5-8 items],
+ "related_topics": ["3-6 closely related encyclopedia topics, by name"],
+ "coverage_status": "complete|limited"
+}}"""
+
+
+def _count_topic_words(rec):
+    """Word count across every text field of an archive topic record."""
+    parts = [str(rec.get(k) or "") for k in
+             ("overview", "introduction", "history", "significance")]
+    tl = " ".join("%s %s %s" % (t.get("date", ""), t.get("title", ""),
+                                t.get("description", ""))
+                  for t in (rec.get("timeline") or []))
+    ke = " ".join("%s %s %s" % (e.get("title", ""), e.get("date", ""),
+                                e.get("description", ""))
+                  for e in (rec.get("key_events") or []))
+    return len(re.findall(r"\S+", " ".join(parts) + " " + tl + " " + ke))
+
+
+def deep_enrich_topic(name, ttype, providers, context_text=None):
+    """Generate a 700+ word encyclopedia record with a broad timeline.
+    Round-robins ALL provided provider instances (keys staggered across the
+    16-key pool); one expansion retry if the first round comes back thin.
+    Returns the record dict or None (caller keeps thin payload -> 'pending')."""
+    context_block = ""
+    if context_text:
+        context_block = ("\nRESEARCH MATERIAL (optional context, prefer well-established facts "
+                         "over this text):\n" + context_text[:2500] + "\n")
+    prompt = TOPIC_DEEP_PROMPT.format(name=name, ttype=(ttype or "topic"),
+                                      context_block=context_block)
+    note = ""
+    for round_no in range(2):
+        for p in providers:
+            try:
+                content = p._call(prompt + note, max_tokens=4000, temperature=0.35)
+                content = re.sub(r"```(json)?", "", content).strip()
+                m = re.search(r"\{.*\}", content, re.DOTALL)
+                if not m:
+                    continue
+                rec = json.loads(m.group(0))
+                words = _count_topic_words(rec)
+                if words >= 700:
+                    rec["word_count"] = words
+                    rec["timeline_events"] = len(rec.get("timeline") or [])
+                    rec["research_status"] = "complete"
+                    return rec
+                if words >= 550 and round_no == 1:
+                    rec["word_count"] = words
+                    rec["timeline_events"] = len(rec.get("timeline") or [])
+                    rec["research_status"] = "limited"
+                    return rec
+                if round_no == 0:
+                    note = ("\n\nIMPORTANT: your previous record was only ~%d words with %d "
+                            "timeline events — REJECTED. Rewrite with AT LEAST 700 words total "
+                            "(introduction 250+, history 200+, significance 100+) and 15-25 "
+                            "timeline events covering the FULL history."
+                            % (words, len(rec.get("timeline") or [])))
+                    break  # next round with expansion note
+            except Exception:
+                continue
+        time.sleep(8)
+    return None
+
+
+def build_provider_sets(n_workers):
+    """One (gemini, groq, openrouter) trio per worker; each instance's key_idx
+    staggered so ALL 16 AI keys (8 gemini + 4 groq + 4 openrouter) share the
+    load instead of hammering key #1 until it rate-limits."""
+    from ai.processor import GeminiProvider, GroqProvider, OpenRouterProvider
+    sets = []
+    for w in range(max(1, n_workers)):
+        trio = []
+        for pos, P in enumerate((GeminiProvider, GroqProvider, OpenRouterProvider)):
+            try:
+                p = P()
+            except Exception:
+                continue
+            if p.available and p.keys:
+                p.key_idx = (w * 3 + pos) % len(p.keys)
+                trio.append(p)
+        if trio:
+            sets.append(trio)
+    return sets
+
 
 def _slugify(name):
     import re
@@ -403,20 +510,32 @@ def random_topics_pass(fs, count=100, b2=None):
             if not slug or slug in existing:
                 continue
             existing.add(slug)
-            timeline = it.get("timeline") or []
+            # Dec 21 owner spec: every NEW topic is born at the 700-word deep
+            # standard with a broad timeline — AI keys only, no news-resource APIs.
+            rec = deep_enrich_topic(name, it.get("type"), providers)
+            tl_src = (rec or {}).get("timeline") or it.get("timeline") or []
             payload = {
                 "slug": slug,
                 "name": name,
                 "type": (it.get("type") or "topic"),
                 "origin": (it.get("origin") or "").strip(),
-                "overview": (it.get("overview") or "").strip(),
-                "introduction": (it.get("overview") or "").strip(),
+                "overview": (rec or {}).get("overview") or (it.get("overview") or "").strip(),
+                "introduction": (rec or {}).get("introduction") or (it.get("overview") or "").strip(),
+                "history": (rec or {}).get("history", ""),
+                "significance": (rec or {}).get("significance", ""),
                 "timeline": [{"date": t.get("date", ""), "title": t.get("title", ""),
-                              "description": t.get("description", "")} for t in timeline],
-                "key_dates": [{"date": t.get("date", ""), "event": t.get("title", "")} for t in timeline],
+                              "description": t.get("description", "")} for t in tl_src],
+                "key_dates": [{"date": t.get("date", ""), "event": t.get("title", "")} for t in tl_src],
+                "key_events": (rec or {}).get("key_events", []),
+                "related_topics": (rec or {}).get("related_topics", []),
+                "word_count": (rec or {}).get("word_count") or 0,
+                "research_status": (rec or {}).get("research_status", "pending"),
                 "recent_articles": [],
-                "source": "AI discovery engine (random topics pass)",
+                "source": "AI discovery engine (random topics pass — deep 700-word enrichment)"
+                          if rec else "AI discovery engine (random topics pass)",
             }
+            if not payload["word_count"]:
+                payload["word_count"] = _count_topic_words(payload)
             # Feature 10 — image for every archive topic (archive bucket)
             try:
                 res = find_commons_image(name, fallback_query=_category_query(it.get("type")))
@@ -432,7 +551,7 @@ def random_topics_pass(fs, count=100, b2=None):
             with open(os.path.join(tdir, f"{slug}.json"), "w", encoding="utf-8") as f:
                 json.dump(payload, f, ensure_ascii=False, indent=1)
             made.append({"slug": slug, "name": name, "overview": payload["overview"],
-                         "type": payload["type"]})
+                         "type": payload["type"], "payload": payload})
             fresh += 1
         print(f"  ✓ batch {attempts} ({prov.name}): +{fresh} topics (total {len(made)}/{count})")
         _report_random_progress(f"{len(made)}/{count} topics (batch {attempts}, {prov.name})")
@@ -440,15 +559,131 @@ def random_topics_pass(fs, count=100, b2=None):
             time.sleep(30)  # per-key rule: 30s between every AI request
     print(f"  ✓ random topics created: {len(made)}")
     _report_random_progress(f"{len(made)}/{count} topics — pass complete, writing to Firestore")
-    # Firestore: each as archive doc
+    # Firestore: each as archive doc (FULL payload — deep fields included)
     for t in made:
         try:
             fs.write_archive_doc("topics", t["slug"],
-                                 {"slug": t["slug"], "name": t["name"],
-                                  "overview": t["overview"], "random_topic": True})
+                                 t.get("payload") or {"slug": t["slug"], "name": t["name"],
+                                                      "overview": t["overview"], "random_topic": True})
         except Exception:
             pass
     return made
+
+
+def reupdate_existing_topics(fs, count=40, n_workers=4):
+    """Dec 21 owner spec: bring EVERY existing archive topic up to the 700-word
+    deep standard (broader timelines, history + significance). Thinnest topics
+    first; a bounded batch per run so 16 AI keys handle it without rate-limit
+    storms. Registry topics without a local file get a base file created so
+    they are enriched too. Preserves image / attribution / recent_articles."""
+    from concurrent.futures import ThreadPoolExecutor
+    tdir = os.path.join(ARCHIVE_DIR, "topics")
+    os.makedirs(tdir, exist_ok=True)
+
+    # registry topics without a file -> create base records so they queue up
+    for t in TOPIC_REGISTRY:
+        fp = os.path.join(tdir, t["slug"] + ".json")
+        if not os.path.exists(fp):
+            base = {"slug": t["slug"], "name": t["name"], "type": "topic",
+                    "overview": t.get("overview", ""),
+                    "introduction": t.get("overview", ""),
+                    "timeline": t.get("timeline", []),
+                    "key_dates": [{"date": e.get("date", ""), "event": e.get("title", "")}
+                                  for e in t.get("timeline", [])],
+                    "source": "Reality News topic registry"}
+            json.dump(base, open(fp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+    candidates = []
+    for fn in os.listdir(tdir):
+        if not fn.endswith(".json"):
+            continue
+        try:
+            tp = json.load(open(os.path.join(tdir, fn), encoding="utf-8"))
+        except Exception:
+            continue
+        w = _count_topic_words(tp)
+        if w >= 700 and tp.get("history") and (tp.get("timeline") or []):
+            continue  # already at the deep standard
+        candidates.append((w, fn, tp))
+    candidates.sort(key=lambda x: x[0])  # thinnest first
+    batch = candidates[:count]
+    if not batch:
+        print("  ✓ all existing topics already meet the 700-word standard")
+        return 0
+    print(f"\n[Re-Update] {len(batch)} of {len(candidates)} thin topics -> 700-word "
+          f"deep standard ({n_workers} workers, all AI keys)")
+
+    provider_sets = build_provider_sets(n_workers)
+    if not provider_sets:
+        print("  ✗ no AI providers — re-update skipped")
+        return 0
+
+    done = {"n": 0}
+    lock = __import__("threading").Lock()
+
+    def _report(detail):
+        try:
+            fs.write_pipeline_status({
+                "phase": 7, "phase_name": "Topic Re-Update (archive)",
+                "phase_detail": str(detail)[:160],
+                "phase_updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                "run_kind": "archive",
+            })
+        except Exception:
+            pass
+
+    def _work(item):
+        w, fn, tp = item
+        slug = tp.get("slug") or fn[:-5]
+        try:
+            rec = deep_enrich_topic(tp.get("name") or slug, tp.get("type"),
+                                    provider_sets[w % len(provider_sets)])
+        except Exception:
+            rec = None
+        if not rec:
+            return False
+        merged = dict(tp)
+        merged.update({
+            "overview": rec.get("overview") or tp.get("overview", ""),
+            "introduction": rec.get("introduction") or tp.get("introduction", ""),
+            "history": rec.get("history", ""),
+            "significance": rec.get("significance", ""),
+            "timeline": [{"date": t.get("date", ""), "title": t.get("title", ""),
+                          "description": t.get("description", "")}
+                         for t in (rec.get("timeline") or tp.get("timeline") or [])],
+            "key_dates": [{"date": t.get("date", ""), "event": t.get("title", "")}
+                          for t in (rec.get("timeline") or tp.get("timeline") or [])],
+            "key_events": rec.get("key_events") or tp.get("key_events", []),
+            "related_topics": rec.get("related_topics") or tp.get("related_topics", []),
+            "word_count": rec.get("word_count", 0),
+            "timeline_events": rec.get("timeline_events", len(rec.get("timeline") or [])),
+            "research_status": rec.get("research_status", "complete"),
+            "updated_at": _now(),
+            "source": tp.get("source") or "Reality News Archive — deep enrichment",
+        })
+        # never lose existing rich assets
+        for k in ("image", "image_attribution", "recent_articles", "requested_keyword"):
+            if tp.get(k):
+                merged[k] = tp[k]
+        try:
+            with open(os.path.join(tdir, fn), "w", encoding="utf-8") as f:
+                json.dump(merged, f, ensure_ascii=False, indent=1)
+            fs.write_archive_doc("topic" if not merged.get("random_topic") else "topics",
+                                 slug, merged)
+        except Exception:
+            pass
+        with lock:
+            done["n"] += 1
+            if done["n"] % 5 == 0 or done["n"] == len(batch):
+                print(f"  ✓ re-enriched {done['n']}/{len(batch)} (latest: {slug} — "
+                      f"{merged.get('word_count')} words, {merged.get('timeline_events')} timeline events)")
+                _report(f"{done['n']}/{len(batch)} topics re-enriched")
+        return True
+
+    with ThreadPoolExecutor(max_workers=min(n_workers, len(provider_sets))) as ex:
+        list(ex.map(_work, [(i, fn, tp) for i, (w, fn, tp) in enumerate(batch)]))
+    print(f"  ✓ re-update pass complete: {done['n']}/{len(batch)} topics upgraded")
+    return done["n"]
 
 
 def process_keyword_queue(fs, max_keywords=3):
@@ -487,40 +722,33 @@ def process_keyword_queue(fs, max_keywords=3):
                                     advanced=False, extract=False)
             sources_text = "\n".join(f"- [{s['domain']}] {s['title']}: {s['content'][:400]}"
                                      for s in res.get("sources", []))
-            # 2) AI historical topic record
-            rec = None
-            prompt = f"""Create a historical topic record for Reality News Archive about: "{keyword}"
-Use ONLY the provided research material and well-established historical facts. No fabrication.
-Return STRICT JSON: {{"name": "...", "overview": "2-3 sentence overview", "introduction": "1-2 paragraph historical introduction",
-"important_dates": [{{"date": "...", "event": "..."}}], "timeline": [{{"date": "...", "title": "...", "description": "..."}}],
-"key_events": [{{"title": "...", "description": "..."}}]}}
-RESEARCH MATERIAL:
-{sources_text[:3000]}"""
-            import re as _re
-            for p in providers:
-                try:
-                    content = _re.sub(r"```(json)?", "", p._call(prompt, max_tokens=1200, temperature=0.3)).strip()
-                    m = _re.search(r"\{.*\}", content, _re.DOTALL)
-                    if m:
-                        rec = json.loads(m.group(0))
-                        break
-                except Exception:
-                    continue
+            # 2) AI historical topic record — Dec 21 owner spec: user-requested
+            #    topics get the SAME 700-word deep standard as everything else
+            rec = deep_enrich_topic(keyword, "topic", providers, context_text=sources_text)
             if not rec:
                 fs.db.collection("archive_search_queue").document(doc_id).update(
                     {"attempts": (data.get("attempts") or 0) + 1, "last_error": "ai-failed"})
                 continue
             slug = "user-" + hashlib.sha1(keyword.lower().encode()).hexdigest()[:10]
+            tl_src = rec.get("timeline") or []
             record = {
                 "slug": slug, "name": rec.get("name", keyword)[:120],
-                "overview": rec.get("overview", ""), "introduction": rec.get("introduction", ""),
-                "key_dates": rec.get("important_dates", []),
-                "timeline": rec.get("timeline", []),
+                "overview": rec.get("overview", ""),
+                "introduction": rec.get("introduction", ""),
+                "history": rec.get("history", ""),
+                "significance": rec.get("significance", ""),
+                "key_dates": rec.get("important_dates", [{"date": t.get("date", ""), "event": t.get("title", "")} for t in tl_src]),
+                "timeline": [{"date": t.get("date", ""), "title": t.get("title", ""), "description": t.get("description", "")} for t in tl_src],
+                "key_events": rec.get("key_events", []),
+                "related_topics": rec.get("related_topics", []),
+                "word_count": rec.get("word_count", 0),
+                "timeline_events": rec.get("timeline_events", len(tl_src)),
                 "related_events": rec.get("key_events", []),
                 "recent_articles": [], "keywords": [keyword.lower()],
                 "sources": [s["url"] for s in res.get("sources", [])],
                 "source": "Reality News Research Engine (Tavily/Firecrawl + AI)",
-                "research_status": "published", "requested_keyword": keyword,
+                "research_status": rec.get("research_status", "complete"),
+                "requested_keyword": keyword,
                 "created_at": _now(), "updated_at": _now(),
             }
             # local + Firestore
@@ -550,7 +778,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--topics", help="comma-separated slugs (default: all)")
     ap.add_argument("--skip-gdelt", action="store_true", help="skip GDELT backfill (queue processing only)")
-    ap.add_argument("--skip-random", action="store_true", help="skip 100-random-topics pass")
+    ap.add_argument("--skip-random", action="store_true", help="skip random-topics pass")
+    ap.add_argument("--skip-reupdate", action="store_true", help="skip 700-word re-update pass")
+    ap.add_argument("--random-count", type=int, default=50,
+                    help="new random topics per run (Dec 21 owner spec: 50)")
+    ap.add_argument("--reupdate-count", type=int, default=40,
+                    help="existing thin topics re-enriched to 700 words per run")
     args = ap.parse_args()
 
     print("=" * 60)
@@ -566,11 +799,21 @@ def main():
     except Exception as e:
         print(f"  ✗ keyword queue: {str(e)[:120]}")
 
-    # Feature 11 — 100 random topics per run (user queue is separate, processed above)
+    # Dec 21 owner spec — priority order: (1) re-update EXISTING topics to the
+    # 700-word deep standard, (2) then 50 fresh random topics per run.
+    reupdated = 0
+    if not args.skip_reupdate:
+        try:
+            reupdated = reupdate_existing_topics(fs, count=args.reupdate_count)
+        except Exception as e:
+            print(f"  ✗ re-update: {str(e)[:120]}")
+
+    # Feature 11 — 50 random topics per run (Dec 21 owner spec: 50, not 100,
+    # so all 16 AI keys cover everything without rate-limit storms)
     random_topics = []
     if not args.skip_random:
         try:
-            random_topics = random_topics_pass(fs, count=100)
+            random_topics = random_topics_pass(fs, count=args.random_count)
         except Exception as e:
             print(f"  ✗ random topics: {str(e)[:120]}")
 
@@ -670,6 +913,29 @@ def main():
         {"decade": "1970s", "overview": "Oil crises, détente, and the personal computer's birth."},
     ]
     os.makedirs(ARCHIVE_DIR, exist_ok=True)
+    # Dec 21: archive coverage stats — surfaced on the archive index page
+    stat_words, stat_enriched, stat_tl = 0, 0, 0
+    if os.path.isdir(all_topics_dir):
+        for fn in os.listdir(all_topics_dir):
+            if not fn.endswith(".json"):
+                continue
+            try:
+                sp = json.load(open(os.path.join(all_topics_dir, fn), encoding="utf-8"))
+            except Exception:
+                continue
+            w = sp.get("word_count") or _count_topic_words(sp)
+            stat_words += w
+            if w >= 700 and sp.get("history"):
+                stat_enriched += 1
+            stat_tl += len(sp.get("timeline") or [])
+    stats_payload = {
+        "topics": len(index_topics),
+        "enriched_700w": stat_enriched,
+        "total_words": stat_words,
+        "avg_words": round(stat_words / max(1, len(index_topics))),
+        "timeline_events": stat_tl,
+        "reupdated_this_run": reupdated,
+    }
     index_payload = {
         "version": datetime.now(timezone.utc).strftime("%Y%m%d.%H%M"),
         "updated_at": _now(),
@@ -679,6 +945,7 @@ def main():
         "decades": decades,
         "events": [],  # synthetic per-topic events removed (owner decision) — real event clusters only
         "timelines": [{"slug": t["slug"], "title": t["name"]} for t in index_topics],
+        "stats": stats_payload,
     }
     with open(os.path.join(ARCHIVE_DIR, "index.json"), "w", encoding="utf-8") as f:
         json.dump(index_payload, f, ensure_ascii=False, indent=1)

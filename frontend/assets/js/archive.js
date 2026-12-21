@@ -127,7 +127,13 @@ document.addEventListener("DOMContentLoaded", () => {
         location.href = "search.html?q=" + encodeURIComponent($("arch-q").value);
       });
 
-      $("arch-topics").innerHTML = topics.map((t) =>
+      const st = idx.stats;
+      $("arch-topics").innerHTML =
+        (st ? '<div class="context-box" style="margin-bottom:14px"><b>📊 Archive coverage:</b> ' +
+          st.enriched_700w + " of " + st.topics + " topics fully enriched (700+ words) · avg " +
+          st.avg_words + " words/topic · " + st.timeline_events + " timeline events · " +
+          Number(st.total_words || 0).toLocaleString() + " total words</div>" : "") +
+        topics.map((t) =>
         '<a class="topic-chip" href="topic.html?slug=' + encodeURIComponent(t.slug) + '">' + U.esc(t.name) +
         "<small>" + U.esc(t.overview ? "Encyclopedia entry" : "Historical topic") + "</small></a>").join("");
 
@@ -181,15 +187,22 @@ document.addEventListener("DOMContentLoaded", () => {
       input.value = q;
       const idx = await getIndex();
       const events = idx.events || [];
+      const topics = idx.topics || [];
       const from = $("date-from").value, to = $("date-to").value;
       const sort = $("sort-select").value;
+      /* Dec 21 FEATURE FIX: search ENCYCLOPEDIA TOPICS too — the events list is
+         (by design) almost always empty, so the old code returned 0 hits even
+         for fully covered topics. Topic hits have no date, so the date-range
+         filters apply to event hits only. */
+      const thits = topics.filter((t) =>
+        (t.name + " " + (t.overview || "")).toLowerCase().includes(q));
       let hits = events.filter((e) =>
         (e.title + " " + (e.description || "") + " " + (e.date || "")).toLowerCase().includes(q));
       if (from) hits = hits.filter((e) => !e.date || e.date >= from);
       if (to) hits = hits.filter((e) => !e.date || e.date <= to);
       hits.sort((a, b) => sort === "oldest" ? String(a.date).localeCompare(String(b.date)) : String(b.date).localeCompare(String(a.date)));
-      $("arch-result-count").textContent = hits.length + " historical records found";
-      if (!hits.length) {
+      $("arch-result-count").textContent = (thits.length + hits.length) + " historical records found";
+      if (!(thits.length + hits.length)) {
         /* Feature 12 — Google-style fuzzy suggestion: "Showing results for … instead of" */
         const names = [];
         (idx.topics || []).forEach((t) => names.push(t.name || t.slug));
@@ -229,11 +242,22 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       /* normal render (hits guaranteed non-empty here) */
       $("arch-results").innerHTML =
-        '<div class="row-list">' + hits.map((e) =>
+        (thits.length ?
+          '<div class="section-head" style="margin-top:8px"><h2>📚 Encyclopedia Topics (' + thits.length + ')</h2></div>' +
+          '<div class="grid grid-3">' + thits.slice(0, 12).map((t) =>
+            '<div class="card"><div class="card-body"><div class="card-meta"><span class="badge cat">Topic</span></div>' +
+            '<h3 class="card-title"><a href="topic.html?slug=' + encodeURIComponent(t.slug) + '">' + U.esc(t.name) + "</a></h3>" +
+            '<p class="card-summary">' + U.esc(t.overview || "") + "</p>" +
+            '<div class="card-actions"><a class="chip-btn" href="topic.html?slug=' + encodeURIComponent(t.slug) + '">Open Topic →</a></div></div></div>').join("") + "</div>"
+          : "") +
+        (hits.length ?
+          '<div class="section-head" style="margin-top:16px"><h2>🗓 Historical Events (' + hits.length + ')</h2></div>' +
+          '<div class="row-list">' + hits.map((e) =>
           '<div class="row-item"><div class="card-body"><div class="card-meta"><span class="badge cat">' + U.esc(e.date || "Historical") + "</span></div>" +
           '<h3 class="card-title"><a href="event.html?slug=' + encodeURIComponent(e.slug) + '">' + U.esc(e.title) + "</a></h3>" +
           '<p class="card-summary">' + U.esc(e.description || "") + "</p>" +
-          '<div class="card-actions"><a class="chip-btn" href="event.html?slug=' + encodeURIComponent(e.slug) + '">Open Event →</a></div></div></div>').join("") + "</div>";
+          '<div class="card-actions"><a class="chip-btn" href="event.html?slug=' + encodeURIComponent(e.slug) + '">Open Event →</a></div></div></div>').join("") + "</div>"
+          : "");
     };
     const doSearchExact = async (exactWord) => {
       /* "instead of" search — the user's exact word, no fuzzy suggestions */
@@ -272,9 +296,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const isFollowed = followedTopics.some((x) => x.toLowerCase() === String(t.name).toLowerCase());
       let h = '<div class="page-head"><div class="crumb"><a href="index.html">Archive</a> / Topics</div><h1>' + U.esc(t.name) + "</h1>" +
         '<p>' + U.esc(t.overview || "") + "</p>" +
+        (t.word_count ? '<p class="muted small">📊 ' + t.word_count + ' words · ' + ((t.timeline || []).length || t.timeline_events || 0) + ' timeline events' +
+          (t.research_status === "complete" ? ' · ✅ fully enriched' : t.research_status === "limited" ? ' · ◐ limited coverage' : "") + "</p>" : "") +
         (window.RN_USER ? '<button class="btn ' + (isFollowed ? "" : "primary") + '" id="follow-topic-btn">' +
           (isFollowed ? "✓ Following — Click to Unfollow" : "+ Follow This Topic") + "</button>" : "") + "</div>";
       if (t.introduction) h += '<div class="context-box"><h3>📖 Historical Introduction</h3><p style="color:var(--text-2)">' + U.esc(t.introduction) + "</p></div>";
+      /* Dec 21: deep-enrichment sections (700-word archive standard) */
+      if (t.history) h += '<div class="context-box"><h3>🏛 Detailed History</h3><p style="color:var(--text-2)">' + U.esc(t.history) + "</p></div>";
+      if (t.significance) h += '<div class="context-box"><h3>⭐ Why It Matters</h3><p style="color:var(--text-2)">' + U.esc(t.significance) + "</p></div>";
       if (t.key_dates && t.key_dates.length) {
         h += '<section class="section"><div class="section-head"><h2>Important Dates</h2></div><ul class="context-box" style="list-style:none">' +
           t.key_dates.map((k) => "<li><b>" + U.esc(k.date) + "</b> — " + U.esc(k.event) + "</li>").join("") + "</ul></section>";

@@ -10,8 +10,11 @@ from search.tavily_client import TavilyClient
 
 
 class ResearchManager:
-    def __init__(self):
-        self.tavily = TavilyClient()
+    def __init__(self, allow_tavily=True):
+        """Dec 21 owner rule: TAVILY KEYS ARE ARCHIVE-ONLY. The live-news
+        pipeline (article_details) must pass allow_tavily=False so its research
+        falls back to Firecrawl only; archive keyword-queue keeps full Tavily."""
+        self.tavily = TavilyClient() if allow_tavily else None
         self.firecrawl = FirecrawlClient()
         self.quota = QuotaManager()
         self._seen_urls = set()
@@ -22,8 +25,8 @@ class ResearchManager:
         engines = []
         results = []
 
-        # 1) Tavily search (primary discovery)
-        if self.tavily.available and self.quota.can_use("tavily", 2 if advanced else 1):
+        # 1) Tavily search (primary discovery — archive only, see __init__)
+        if self.tavily and self.tavily.available and self.quota.can_use("tavily", 2 if advanced else 1):
             results = self.tavily.search(query, advanced=advanced, max_results=max_sources + 2)
             self.quota.record("tavily", 2 if advanced else 1)
             if results:
