@@ -71,10 +71,21 @@ document.addEventListener("DOMContentLoaded", () => {
       } catch (e) { return false; }
     };
     if (turnstileOn) {
-      renderArcTurnstile(wrap.querySelector("#arc-turnstile-holder"), async () => {
-        wrap.querySelector("#arc-turnstile-note").textContent = "✅ Verified — added to the research queue.";
-        await writeQueue();
-      });
+      /* CRITICAL FIX (Dec 21): the old code rendered the Turnstile widget into
+         wrap BEFORE wrap was attached to the DOM (caller sets innerHTML from
+         wrap.outerHTML). A Turnstile iframe rendered into a detached node is
+         dead after re-insertion — the callback never fired and writeQueue()
+         never ran, so the research queue stayed empty for weeks. Deferred
+         render: wait until the caller has inserted the HTML, then render the
+         widget into the now-attached holder. */
+      setTimeout(() => {
+        const holder = document.getElementById("arc-turnstile-holder");
+        if (holder) renderArcTurnstile(holder, async () => {
+          const note = document.getElementById("arc-turnstile-note");
+          if (note) note.textContent = "✅ Verified — added to the research queue.";
+          await writeQueue();
+        });
+      }, 150);
       /* next-hour timer still shown */
       const now = new Date();
       const next = new Date(now.getTime()); next.setMinutes(0, 0, 0); next.setHours(next.getHours() + 1);
