@@ -59,6 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
     wrap.className = "empty-state";
     wrap.innerHTML = '<div class="icon">🏛</div>' +
       '<h3>Sorry, this topic is not available in our Archive yet.</h3>' +
+      '<div id="arc-instant-holder"></div>' +
       '<p>Your search has been recorded and will be processed during the next scheduled Archive update (every 4 hours, Pakistan time).</p>' +
       (turnstileOn ? '<div id="arc-turnstile-note" class="muted small">Complete the human verification box to submit this topic to the research queue.</div>' +
         '<div id="arc-turnstile-holder" style="display:inline-block;margin-top:8px"></div>' : "");
@@ -70,34 +71,61 @@ document.addEventListener("DOMContentLoaded", () => {
           { keyword: norm, request_count: 1, status: "pending", ...(arcTurnstileToken ? { turnstile_token: arcTurnstileToken } : {}) });
       } catch (e) { return false; }
     };
-    if (turnstileOn) {
-      /* CRITICAL FIX (Dec 21): the old code rendered the Turnstile widget into
-         wrap BEFORE wrap was attached to the DOM (caller sets innerHTML from
-         wrap.outerHTML). A Turnstile iframe rendered into a detached node is
-         dead after re-insertion — the callback never fired and writeQueue()
-         never ran, so the research queue stayed empty for weeks. Deferred
-         render: wait until the caller has inserted the HTML, then render the
-         widget into the now-attached holder. */
-      setTimeout(() => {
+    /* Dec 21 INSTANT REFERENCE (owner): free knowledge FIRST — fetch a live
+       Wikipedia summary/extract straight from the browser (CORS allowed, no
+       key, no quota) so the visitor sees real content immediately instead of
+       an empty "not available" state. The full 700-word Reality News record
+       is still queued for the next scheduled pipeline run. */
+    const renderInstantReference = async () => {
+      const holder = document.getElementById("arc-instant-holder");
+      if (!holder) return;
+      try {
+        const API = "https://en.wikipedia.org";
+        const sr = await fetch(API + "/w/api.php?action=opensearch&search=" +
+          encodeURIComponent(norm) + "&limit=1&namespace=0&format=json&origin=*").then((r) => r.json());
+        const title = sr && sr[1] && sr[1][0];
+        if (!title) return;
+        const sum = await fetch(API + "/api/rest_v1/page/summary/" +
+          encodeURIComponent(String(title).replace(/ /g, "_"))).then((r) => r.json());
+        if (!sum || !sum.extract) return;
+        let extract = String(sum.extract);
+        try {
+          const ex = await fetch(API + "/w/api.php?action=query&prop=extracts&explaintext=1" +
+            "&exintro=1&titles=" + encodeURIComponent(String(title)) + "&format=json&origin=*").then((r) => r.json());
+          const pages = ex && ex.query && ex.query.pages;
+          if (pages) {
+            const pk = Object.keys(pages)[0];
+            if (pages[pk] && pages[pk].extract && pages[pk].extract.length > extract.length) {
+              extract = String(pages[pk].extract);
+            }
+          }
+        } catch (e2) { /* summary is enough */ }
+        holder.innerHTML = '<div class="context-box" style="margin:12px 0"><h3>⚡ Instant Reference</h3>' +
+          '<p style="color:var(--text-2)">' + U.esc(extract.slice(0, 1200)) + (extract.length > 1200 ? "…" : "") + "</p>" +
+          '<p class="muted small">Reference content from <a href="' +
+          (sum.content_urls && sum.content_urls.desktop ? sum.content_urls.desktop.page : "#") +
+          '" target="_blank" rel="noopener">' + U.esc(String(title)) + " — Wikipedia</a> (CC BY-SA). " +
+          "Your full Reality News archive record is being prepared by the research pipeline.</p></div>";
+      } catch (e) { /* instant reference is best-effort */ }
+    };
+    setTimeout(() => {
+      renderInstantReference();
+      if (turnstileOn) {
+        /* CRITICAL FIX (Dec 21): render the Turnstile widget only AFTER the
+           caller has attached wrap to the DOM (a widget rendered into a
+           detached node dies on innerHTML re-insertion — the callback never
+           fires and the queue write never happens). */
         const holder = document.getElementById("arc-turnstile-holder");
         if (holder) renderArcTurnstile(holder, async () => {
           const note = document.getElementById("arc-turnstile-note");
           if (note) note.textContent = "✅ Verified — added to the research queue.";
           await writeQueue();
         });
-      }, 150);
-      /* next-hour timer still shown */
-      const now = new Date();
-      const next = new Date(now.getTime()); next.setMinutes(0, 0, 0); next.setHours(next.getHours() + 1);
-      const mm = String(Math.floor((next - now) / 60000)).padStart(2, "0");
-      const ss = String(Math.floor(((next - now) % 60000) / 1000)).padStart(2, "0");
-      const t = document.createElement("p");
-      t.style.fontFamily = "var(--font-head)";
-      t.innerHTML = '⏱ Next update in <b>' + mm + ":" + ss + "</b> (PKT ~" + pkTime + ")";
-      wrap.appendChild(t);
-      return wrap.outerHTML;
-    }
-    const queued = await writeQueue();
+      }
+    }, 150);
+    /* non-turnstile mode: queue write right away; turnstile mode: write is
+       gated behind human verification (see deferred render above) */
+    const queued = turnstileOn ? true : await writeQueue();
     const now = new Date();
     const next = new Date(now.getTime()); next.setMinutes(0, 0, 0); next.setHours(next.getHours() + 1);
     const msLeft = next - now;
@@ -106,7 +134,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const ss = String(Math.floor((msLeft % 60000) / 1000)).padStart(2, "0");
     const processing = mm === "59" && ss >= 50;
     const box = document.createElement("div");
-    box.innerHTML = '<p>Your search has been ' + (queued ? "<b>added to our research queue</b>" : "recorded") + ".</p>" +
+    box.innerHTML = (turnstileOn ? "" : '<p>Your search has been ' + (queued ? "<b>added to our research queue</b>" : "recorded") + ".</p>") +
       (processing
         ? '<p style="color:var(--breaking)">⏳ We are processing previous queries. Please wait — this may take a few minutes.</p>'
         : '<p style="font-family:var(--font-head);font-size:18px">⏱ Next update in <b id="kw-timer">' + hh + ":" + mm + ":" + ss + "</b> (PKT ~" + pkTime + ")</p>");
@@ -336,6 +364,7 @@ document.addEventListener("DOMContentLoaded", () => {
       })();
 
       h += '<div class="article-note">📚 Source references are preserved with each record. Reality News Archive does not claim to be a complete worldwide newspaper database.</div>';
+      if (t.attribution) h += '<div class="muted small" style="margin-top:6px"> ℹ️ ' + U.esc(t.attribution) + '</div>';
       h += '<div class="desktop-only" style="margin-top:16px">' + U.adSlotHTML("b728", "Advertisement") + "</div>" +
            '<div style="margin-top:12px">' + U.adSlotHTML("native", "Sponsored") + "</div>" +
            '<div class="mobile-only" style="margin-top:16px">' + U.adSlotHTML("b300", "Advertisement") + "</div>";

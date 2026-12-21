@@ -296,8 +296,11 @@ def deep_enrich_topic(name, ttype, providers, context_text=None):
     Returns the record dict or None (caller keeps thin payload -> 'pending')."""
     context_block = ""
     if context_text:
-        context_block = ("\nRESEARCH MATERIAL (optional context, prefer well-established facts "
-                         "over this text):\n" + context_text[:2500] + "\n")
+        # Dec 21 owner chain: Wikipedia/Wikidata/Dictionary context (up to 6k
+        # chars) is placed in front of the AI so it synthesizes from free
+        # knowledge + Tavily material, meeting the 700-word standard.
+        context_block = ("\nRESEARCH MATERIAL (free knowledge sources + web research — "
+                         "prefer well-established facts):\n" + context_text[:6000] + "\n")
     prompt = TOPIC_DEEP_PROMPT.format(name=name, ttype=(ttype or "topic"),
                                       context_block=context_block)
     note = ""
@@ -370,6 +373,7 @@ def random_topics_pass(fs, count=100, b2=None):
         from ai.processor import GroqProvider, _is_english
         from live.image_fallback import find_commons_image, _category_query
         from storage.b2_client import B2Client
+        from search.knowledge import knowledge_fetch
         if b2 is None:
             b2 = B2Client(role="archive")
     except Exception as e:
@@ -510,9 +514,11 @@ def random_topics_pass(fs, count=100, b2=None):
             if not slug or slug in existing:
                 continue
             existing.add(slug)
-            # Dec 21 owner spec: every NEW topic is born at the 700-word deep
-            # standard with a broad timeline — AI keys only, no news-resource APIs.
-            rec = deep_enrich_topic(name, it.get("type"), providers)
+            # Dec 21 owner chain: FREE knowledge FIRST (Wikipedia/Wikidata/
+            # Dictionary) -> then AI synthesizes the 700-word record from it.
+            kb = knowledge_fetch(name)
+            rec = deep_enrich_topic(name, it.get("type"), providers,
+                                    context_text=kb.get("block") or None)
             tl_src = (rec or {}).get("timeline") or it.get("timeline") or []
             payload = {
                 "slug": slug,
@@ -534,6 +540,9 @@ def random_topics_pass(fs, count=100, b2=None):
                 "source": "AI discovery engine (random topics pass — deep 700-word enrichment)"
                           if rec else "AI discovery engine (random topics pass)",
             }
+            if kb.get("found"):
+                payload["knowledge_sources"] = kb.get("urls", [])
+                payload["attribution"] = "Contains content synthesized with knowledge from Wikipedia/Wikidata — CC BY-SA"
             if not payload["word_count"]:
                 payload["word_count"] = _count_topic_words(payload)
             # Feature 10 — image for every archive topic (archive bucket)
@@ -575,8 +584,10 @@ def reupdate_existing_topics(fs, count=40, n_workers=4):
     deep standard (broader timelines, history + significance). Thinnest topics
     first; a bounded batch per run so 16 AI keys handle it without rate-limit
     storms. Registry topics without a local file get a base file created so
-    they are enriched too. Preserves image / attribution / recent_articles."""
+    they are enriched too. Preserves image / attribution / recent_articles.
+    Chain per owner: free knowledge (Wikipedia/Wikidata) FIRST, then AI."""
     from concurrent.futures import ThreadPoolExecutor
+    from search.knowledge import knowledge_fetch
     tdir = os.path.join(ARCHIVE_DIR, "topics")
     os.makedirs(tdir, exist_ok=True)
 
@@ -636,10 +647,12 @@ def reupdate_existing_topics(fs, count=40, n_workers=4):
         w, fn, tp = item
         slug = tp.get("slug") or fn[:-5]
         try:
+            kb = knowledge_fetch(tp.get("name") or slug)  # free sources first
             rec = deep_enrich_topic(tp.get("name") or slug, tp.get("type"),
-                                    provider_sets[w % len(provider_sets)])
+                                    provider_sets[w % len(provider_sets)],
+                                    context_text=kb.get("block") or None)
         except Exception:
-            rec = None
+            rec, kb = None, {"found": False}
         if not rec:
             return False
         merged = dict(tp)
@@ -665,6 +678,9 @@ def reupdate_existing_topics(fs, count=40, n_workers=4):
         for k in ("image", "image_attribution", "recent_articles", "requested_keyword"):
             if tp.get(k):
                 merged[k] = tp[k]
+        if kb.get("found"):
+            merged["knowledge_sources"] = kb.get("urls", [])
+            merged["attribution"] = "Contains content synthesized with knowledge from Wikipedia/Wikidata — CC BY-SA"
         try:
             with open(os.path.join(tdir, fn), "w", encoding="utf-8") as f:
                 json.dump(merged, f, ensure_ascii=False, indent=1)
@@ -717,14 +733,20 @@ def process_keyword_queue(fs, max_keywords=3):
             processed_ids.append(doc_id)
             continue
         try:
-            # 1) research
+            # 1) FREE knowledge sources FIRST (owner chain: Wikipedia/Wikidata/
+            #    Dictionary) — no quota, instant, well-established facts
+            from search.knowledge import knowledge_fetch
+            kb = knowledge_fetch(keyword)
+            context_text = kb.get("block") or ""
+            # 2) Tavily web research SECOND (quota-backed, adds current context)
             res = research.research(f"history of {keyword}", priority=4, max_sources=3,
                                     advanced=False, extract=False)
             sources_text = "\n".join(f"- [{s['domain']}] {s['title']}: {s['content'][:400]}"
                                      for s in res.get("sources", []))
-            # 2) AI historical topic record — Dec 21 owner spec: user-requested
-            #    topics get the SAME 700-word deep standard as everything else
-            rec = deep_enrich_topic(keyword, "topic", providers, context_text=sources_text)
+            if sources_text:
+                context_text = (context_text + "\n\nWeb research:\n" + sources_text).strip()
+            # 3) AI synthesizes the 700-word record with all knowledge in front
+            rec = deep_enrich_topic(keyword, "topic", providers, context_text=context_text or None)
             if not rec:
                 fs.db.collection("archive_search_queue").document(doc_id).update(
                     {"attempts": (data.get("attempts") or 0) + 1, "last_error": "ai-failed"})
@@ -745,8 +767,10 @@ def process_keyword_queue(fs, max_keywords=3):
                 "timeline_events": rec.get("timeline_events", len(tl_src)),
                 "related_events": rec.get("key_events", []),
                 "recent_articles": [], "keywords": [keyword.lower()],
-                "sources": [s["url"] for s in res.get("sources", [])],
-                "source": "Reality News Research Engine (Tavily/Firecrawl + AI)",
+                "sources": [s["url"] for s in res.get("sources", [])] + (kb.get("urls") or []),
+                "attribution": ("Contains content synthesized with knowledge from Wikipedia/Wikidata — CC BY-SA"
+                                if kb.get("found") else ""),
+                "source": "Reality News Research Engine (Wikipedia/Wikidata + Tavily/Firecrawl + AI)",
                 "research_status": rec.get("research_status", "complete"),
                 "requested_keyword": keyword,
                 "created_at": _now(), "updated_at": _now(),
