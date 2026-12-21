@@ -1,0 +1,21 @@
+{
+ "slug": "the-morris-worm",
+ "title": "The Morris Worm",
+ "date": "",
+ "location": "Global",
+ "description": "The Morris Worm was one of the first computer worms distributed via the internet and the first to gain significant mainstream media attention. It exploited vulnerabilities in Unix systems to replicate itself, eventually infecting thousands of computers and causing widespread service disruptions. The incident led to the formation of the first Computer Emergency Response Team (CERT) to handle internet security threats.",
+ "timeline": [
+  {
+   "date": "1988-11",
+   "title": "Release of the Worm",
+   "description": "Robert Tappan Morris launched the worm from MIT, intending to gauge the size of the internet, but a flaw in its replication code caused it to overwhelm systems."
+  },
+  {
+   "date": "1988-11",
+   "title": "Creation of CERT",
+   "description": "Following the attack, DARPA established the Computer Emergency Response Team at Carnegie Mellon University to coordinate responses to future security incidents."
+  }
+ ],
+ "source": "AI discovery engine (random topics pass)",
+ "related": []
+}
