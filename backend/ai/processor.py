@@ -187,7 +187,9 @@ class GeminiProvider(_Provider):
     def __init__(self):
         import os
         super().__init__(
-            keys=[os.environ.get(f"GEMINI_API_KEY_{i}") for i in (1, 2, 3, 4)],
+            # keys 1-4 (original pool) + 5-8 (new keys added Dec 21 alongside,
+            # owner: never replace old keys — extend the pool)
+            keys=[os.environ.get(f"GEMINI_API_KEY_{i}") for i in (1, 2, 3, 4, 5, 6, 7, 8)],
             models=["gemini-flash-lite-latest", "gemini-3.1-flash-lite"],
         )
 
