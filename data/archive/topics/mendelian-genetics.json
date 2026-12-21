@@ -1,0 +1,232 @@
+{
+ "slug": "mendelian-genetics",
+ "name": "Mendelian Genetics",
+ "type": "technology",
+ "origin": "Gregor Mendel’s pea‑plant experiments, first published in 1866 in the region of Silesia (now part of the Czech Republic).",
+ "overview": "Mendelian Genetics refers to the fundamental principles of heredity established by Gregor Mendel, describing how traits are passed from parents to offspring through discrete units called genes. It forms the bedrock of classical genetics, introducing the concepts of dominance, segregation, and independent assortment.",
+ "introduction": "Mendelian Genetics represents the first systematic attempt to quantify the laws of inheritance, transforming biology from a descriptive science into a predictive, mathematical one. Before the mid-19th century, the prevailing theory of inheritance was 'blending inheritance,' which posited that parental traits mixed like paints to produce an intermediate offspring. This theory struggled to explain why certain traits, such as a specific flower color or seed shape, could disappear in one generation only to reappear unchanged in the next. Gregor Mendel, an Augustinian friar and botanist, challenged this notion through rigorous experimentation with Pisum sativum, the common garden pea. By meticulously tracking seven distinct characteristics over several years, Mendel discovered that inheritance is not a fluid blending process but is instead governed by discrete 'factors'—now known as genes—that remain distinct across generations.\n\nHis work established three primary laws: the Law of Dominance, which states that some alleles mask others; the Law of Segregation, which dictates that an organism carries two alleles for each trait and passes only one to its offspring; and the Law of Independent Assortment, which suggests that different traits are inherited independently of one another. Despite the profound implications of his findings, Mendel's work remained largely ignored by the scientific community upon its initial publication in 1866. It was not until the turn of the 20th century that his laws were rediscovered, providing the missing mechanism for Charles Darwin's theory of natural selection and paving the way for the modern synthesis of evolutionary biology and the eventual discovery of the DNA double helix.",
+ "history": "The history of Mendelian Genetics is characterized by a long period of obscurity followed by a rapid ascent to scientific dominance. Mendel conducted his experiments between 1856 and 1863, applying a mathematical rigor previously unseen in biology. He published his results, 'Experiments on Plant Hybridization,' in 1865, but the academic world was not yet prepared for a quantitative approach to heredity. The 'Mendelian revolution' effectively began in 1900, when three independent botanists—Hugo de Vries, Carl Correns, and Erich von Tschermak—simultaneously rediscovered Mendel's laws while conducting their own hybridization experiments. This rediscovery sparked an era of intense validation and expansion, as scientists began applying these laws to animals and humans.\n\nBy the 1910s and 1920s, the field evolved into 'Classical Genetics.' Thomas Hunt Morgan's work with Drosophila melanogaster revealed that genes are located on chromosomes, adding a physical dimension to Mendel's abstract 'factors.' However, the simplicity of Mendelian ratios was soon found to be an oversimplification. The discovery of incomplete dominance, codominance, and polygenic inheritance showed that while Mendel's laws were fundamentally correct, they represented the simplest case of inheritance. The mid-20th century transition to molecular biology, culminating in the 1953 Watson and Crick model of DNA, provided the chemical explanation for how Mendelian segregation and assortment actually occur at the molecular level, integrating the discrete logic of Mendel with the physical structure of the genome.",
+ "significance": "Mendelian Genetics remains the foundational framework for understanding genetic diseases, agricultural breeding, and evolutionary biology. Its legacy is most visible in the clinical diagnosis of monogenic disorders, such as cystic fibrosis or sickle cell anemia, where Mendelian patterns of inheritance allow physicians to predict the probability of a child inheriting a condition. In agriculture, the application of these principles enabled the 'Green Revolution,' allowing for the selective breeding of high-yield, disease-resistant crop varieties. Furthermore, the conceptual shift from blending to particulate inheritance was the essential prerequisite for the entire field of genomics, providing the logical structure necessary to map the human genome and develop modern CRISPR-based gene editing technologies.",
+ "timeline": [
+  {
+   "date": "1856",
+   "title": "Commencement of Pea Experiments",
+   "description": "Gregor Mendel begins his systematic hybridization experiments with Pisum sativum in the garden of St. Thomas's Abbey."
+  },
+  {
+   "date": "1863",
+   "title": "Completion of Primary Data Collection",
+   "description": "Mendel concludes his primary experiments, having analyzed thousands of pea plants to establish mathematical ratios of inheritance."
+  },
+  {
+   "date": "1865",
+   "title": "Presentation of Findings",
+   "description": "Mendel presents his work to the Natural History Society of Brünn, introducing the concept of particulate inheritance."
+  },
+  {
+   "date": "1866",
+   "title": "Publication of 'Experiments on Plant Hybridization'",
+   "description": "Mendel's seminal paper is published, though it fails to gain significant traction among contemporary biologists."
+  },
+  {
+   "date": "1900",
+   "title": "The Rediscovery",
+   "description": "Hugo de Vries, Carl Correns, and Erich von Tschermak independently rediscover Mendel's laws, validating his work."
+  },
+  {
+   "date": "1902",
+   "title": "Sutton-Boveri Chromosome Theory",
+   "description": "Walter Sutton and Theodor Boveri propose that chromosomes are the physical carriers of Mendelian factors."
+  },
+  {
+   "date": "1909",
+   "title": "Coining of 'Gene'",
+   "description": "Wilhelm Johannsen introduces the term 'gene' to replace Mendel's 'factor' and 'element.'"
+  },
+  {
+   "date": "1910",
+   "title": "Morgan's Drosophila Research",
+   "description": "Thomas Hunt Morgan demonstrates that genes are located on specific chromosomes through studies of fruit flies."
+  },
+  {
+   "date": "1915",
+   "title": "Discovery of Linkage",
+   "description": "Morgan and his team establish that genes located close together on a chromosome tend to be inherited together, modifying the Law of Independent Assortment."
+  },
+  {
+   "date": "1920",
+   "title": "Integration with Evolution",
+   "description": "The 'Modern Synthesis' begins to merge Mendelian genetics with Darwinian natural selection."
+  },
+  {
+   "date": "1940",
+   "title": "One Gene-One Enzyme Hypothesis",
+   "description": "George Beadle and Edward Tatum propose that genes act by regulating specific chemical enzymes."
+  },
+  {
+   "date": "1944",
+   "title": "Avery-MacLeod-McCarty Experiment",
+   "description": "Researchers demonstrate that DNA, not protein, is the material responsible for heredity."
+  },
+  {
+   "date": "1953",
+   "title": "DNA Double Helix Model",
+   "description": "James Watson and Francis Crick describe the structure of DNA, providing the molecular basis for Mendelian inheritance."
+  },
+  {
+   "date": "1965",
+   "title": "Cracking the Genetic Code",
+   "description": "Marshall Nirenberg and others decipher the triplet codons that translate DNA sequences into proteins."
+  },
+  {
+   "date": "1977",
+   "title": "Sanger Sequencing",
+   "description": "Frederick Sanger develops a method to read the exact sequence of nucleotides in a DNA molecule."
+  },
+  {
+   "date": "1983",
+   "title": "PCR Invention",
+   "description": "Kary Mullis develops Polymerase Chain Reaction, allowing for the amplification of specific Mendelian alleles."
+  },
+  {
+   "date": "1990",
+   "title": "Human Genome Project Launch",
+   "description": "An international effort begins to map every gene in the human genome, expanding on Mendelian mapping."
+  },
+  {
+   "date": "2003",
+   "title": "Completion of Human Genome Project",
+   "description": "The first high-quality sequence of the human genome is completed, revealing the complexity of polygenic traits."
+  },
+  {
+   "date": "2012",
+   "title": "CRISPR-Cas9 Development",
+   "description": "Jennifer Doudna and Emmanuelle Charpentier develop a tool for precise genome editing based on genetic principles."
+  },
+  {
+   "date": "2020",
+   "title": "Modern Genomic Medicine",
+   "description": "The application of Mendelian principles reaches a peak with personalized medicine and targeted gene therapies."
+  }
+ ],
+ "key_dates": [
+  {
+   "date": "1856",
+   "event": "Commencement of Pea Experiments"
+  },
+  {
+   "date": "1863",
+   "event": "Completion of Primary Data Collection"
+  },
+  {
+   "date": "1865",
+   "event": "Presentation of Findings"
+  },
+  {
+   "date": "1866",
+   "event": "Publication of 'Experiments on Plant Hybridization'"
+  },
+  {
+   "date": "1900",
+   "event": "The Rediscovery"
+  },
+  {
+   "date": "1902",
+   "event": "Sutton-Boveri Chromosome Theory"
+  },
+  {
+   "date": "1909",
+   "event": "Coining of 'Gene'"
+  },
+  {
+   "date": "1910",
+   "event": "Morgan's Drosophila Research"
+  },
+  {
+   "date": "1915",
+   "event": "Discovery of Linkage"
+  },
+  {
+   "date": "1920",
+   "event": "Integration with Evolution"
+  },
+  {
+   "date": "1940",
+   "event": "One Gene-One Enzyme Hypothesis"
+  },
+  {
+   "date": "1944",
+   "event": "Avery-MacLeod-McCarty Experiment"
+  },
+  {
+   "date": "1953",
+   "event": "DNA Double Helix Model"
+  },
+  {
+   "date": "1965",
+   "event": "Cracking the Genetic Code"
+  },
+  {
+   "date": "1977",
+   "event": "Sanger Sequencing"
+  },
+  {
+   "date": "1983",
+   "event": "PCR Invention"
+  },
+  {
+   "date": "1990",
+   "event": "Human Genome Project Launch"
+  },
+  {
+   "date": "2003",
+   "event": "Completion of Human Genome Project"
+  },
+  {
+   "date": "2012",
+   "event": "CRISPR-Cas9 Development"
+  },
+  {
+   "date": "2020",
+   "event": "Modern Genomic Medicine"
+  }
+ ],
+ "key_events": [
+  {
+   "title": "Mendel's Pea Experiments",
+   "date": "1856-1863",
+   "description": "The foundational research that identified the laws of segregation and independent assortment using garden peas."
+  },
+  {
+   "title": "The 1900 Rediscovery",
+   "date": "1900",
+   "description": "The simultaneous realization by three scientists that Mendel's laws explained the patterns of inheritance they were observing."
+  },
+  {
+   "title": "Chromosome Theory of Inheritance",
+   "date": "1902",
+   "description": "The critical link established between Mendel's abstract factors and the physical chromosomes observed during meiosis."
+  },
+  {
+   "title": "The Modern Synthesis",
+   "date": "1920s-1940s",
+   "description": "The unification of Mendelian genetics and Darwinian evolution, creating the current framework of biological science."
+  },
+  {
+   "title": "Discovery of the DNA Structure",
+   "date": "1953",
+   "description": "The revelation of the double helix, explaining how genetic information is stored and replicated according to Mendelian rules."
+  }
+ ],
+ "related_topics": [
+  "Molecular Biology",
+  "Epigenetics",
+  "Darwinism",
+  "Chromosomal Theory of Inheritance",
+  "Population Genetics"
+ ],
+ "word_count": 1133,
+ "research_status": "complete",
+ "recent_articles": [],
+ "source": "AI discovery engine (random topics pass — deep 700-word enrichment)"
+}

@@ -1,24 +1,99 @@
 {
  "slug": "intel-corporation",
  "title": "Intel Corporation",
- "date": "",
+ "date": "2024",
  "location": "Global",
- "description": "A pioneer in the semiconductor industry that revolutionized computing with the invention of the microprocessor. The company's x86 architecture became the industry standard for personal computers worldwide.",
+ "description": "Intel Corporation is an American multinational corporation and one of the world's largest semiconductor chip manufacturers. It is best known for pioneering the x86 architecture and dominating the microprocessor market for personal computers and servers.",
  "timeline": [
   {
-   "date": "1971",
-   "title": "Intel 4004",
-   "description": "The release of the first commercially available microprocessor."
+   "date": "1968-07",
+   "title": "Foundation",
+   "description": "Robert Noyce and Gordon Moore found Intel Corporation in Mountain View, California."
+  },
+  {
+   "date": "1971-11",
+   "title": "Intel 4004 Launch",
+   "description": "Intel releases the 4004, the first commercially available single-chip microprocessor."
+  },
+  {
+   "date": "1974",
+   "title": "8080 Microprocessor",
+   "description": "The 8080 is released, becoming the CPU for the Altair 8800 and sparking the hobbyist computer boom."
+  },
+  {
+   "date": "1978",
+   "title": "8086 Architecture",
+   "description": "Intel introduces the 8086, establishing the x86 instruction set that remains prevalent today."
+  },
+  {
+   "date": "1981",
+   "title": "IBM PC Partnership",
+   "description": "IBM selects the Intel 8088 processor for its first Personal Computer, catapulting Intel to industry prominence."
   },
   {
    "date": "1985",
-   "title": "80386 Processor",
-   "description": "Introduced 32-bit computing, enabling more complex software and multitasking."
+   "title": "Strategic Pivot",
+   "description": "Intel shifts its primary focus from memory chips (DRAM) to microprocessors due to intense Japanese competition."
   },
   {
-   "date": "1991",
+   "date": "1989",
+   "title": "Intel 486",
+   "description": "The 486 processor is released, integrating the math coprocessor onto the main CPU die."
+  },
+  {
+   "date": "1993",
    "title": "Pentium Brand",
-   "description": "Launch of the Pentium line, cementing Intel's dominance in the consumer PC market."
+   "description": "Intel launches the Pentium processor and the 'Intel Inside' marketing campaign to build consumer brand loyalty."
+  },
+  {
+   "date": "1997",
+   "title": "Pentium II",
+   "description": "The Pentium II is released, introducing a cartridge-based design to increase cache memory."
+  },
+  {
+   "date": "2000",
+   "title": "Pentium 4",
+   "description": "Intel introduces the Pentium 4, focusing heavily on increasing clock speeds via the NetBurst architecture."
+  },
+  {
+   "date": "2006",
+   "title": "Core Architecture",
+   "description": "Intel pivots to the Core microarchitecture, emphasizing efficiency and multi-core processing over raw clock speed."
+  },
+  {
+   "date": "2011",
+   "title": "Sandy Bridge",
+   "description": "The introduction of Sandy Bridge integrates the graphics processing unit (GPU) directly onto the CPU die."
+  },
+  {
+   "date": "2014",
+   "title": "Broadwell Transition",
+   "description": "Intel begins the transition to 14nm process technology, though it faces several production delays."
+  },
+  {
+   "date": "2017",
+   "title": "Coffee Lake",
+   "description": "Intel increases core counts in consumer CPUs to compete with AMD's Ryzen series."
+  },
+  {
+   "date": "2021-04",
+   "title": "Pat Gelsinger CEO",
+   "description": "Former Intel executive Pat Gelsinger returns as CEO to lead a turnaround in manufacturing technology."
+  },
+  {
+   "date": "2021-09",
+   "title": "IDM 2.0 Strategy",
+   "description": "Intel announces its Integrated Device Manufacturing 2.0 strategy, including opening its fabs to external customers."
+  },
+  {
+   "date": "2023",
+   "title": "Intel 4 Process",
+   "description": "Intel begins production on the Intel 4 process node, utilizing EUV lithography for the first time in high volume."
+  },
+  {
+   "date": "2024",
+   "title": "Core Ultra Launch",
+   "description": "Intel releases the Core Ultra series, integrating AI-specific Neural Processing Units (NPUs) into consumer chips."
   }
  ],
  "source": "AI discovery engine (random topics pass)",
