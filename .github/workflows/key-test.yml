@@ -26,6 +26,7 @@ jobs:
           GEMINI_API_KEY_7: ${{ secrets.GEMINI_API_KEY_7 }}
           GEMINI_API_KEY_8: ${{ secrets.GEMINI_API_KEY_8 }}
         run: |
+          pip install requests -q
           python - << 'PYEOF'
           import os, requests
           for i in range(1, 9):
