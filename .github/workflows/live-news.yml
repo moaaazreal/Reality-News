@@ -8,6 +8,23 @@ name: Live News + Archive
 
 on:
   workflow_dispatch:
+    inputs:
+      reupdate_count:
+        description: "Archive re-update: thin topics to upgrade this run (mass backfill: 500+)"
+        required: false
+        default: "40"
+      reupdate_workers:
+        description: "Archive re-update parallel workers (mass backfill: 6-8)"
+        required: false
+        default: "4"
+      skip_random:
+        description: "Skip random-topics generation"
+        type: boolean
+        default: false
+      skip_gdelt:
+        description: "Skip GDELT backfill"
+        type: boolean
+        default: false
   schedule:
     # every 4 hours ON THE HOUR, aligned to Pakistan midnight (owner decision):
     # UTC 3,7,11,15,19,23 = PKT 00:00, 04:00, 08:00, 12:00, 16:00, 20:00
@@ -104,7 +121,12 @@ jobs:
           B2_ARCHIVE_APP_KEY: ${{ secrets.B2_ARCHIVE_APP_KEY }}
           B2_ARCHIVE_BUCKET_NAME: ${{ secrets.B2_ARCHIVE_BUCKET_NAME }}
           B2_ARCHIVE_BUCKET_ID: ${{ secrets.B2_ARCHIVE_BUCKET_ID }}
-        run: python backend/archive/main.py
+        run: >
+          python backend/archive/main.py
+          --reupdate-count ${{ github.event.inputs.reupdate_count || '40' }}
+          --reupdate-workers ${{ github.event.inputs.reupdate_workers || '4' }}
+          ${{ github.event.inputs.skip_random == 'true' && '--skip-random' || '' }}
+          ${{ github.event.inputs.skip_gdelt == 'true' && '--skip-gdelt' || '' }}
       - name: Commit data backup
         run: |
           git config user.name "reality-news-bot"

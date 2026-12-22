@@ -211,10 +211,11 @@ def _categorize_fallback(title, summary):
 
 
 class KeyLane:
-    """One provider lane: single-key shards working in parallel, 30s per key
-    between requests (owner rule). Failed batches spill to the shared pool."""
+    """One provider lane: single-key shards working in parallel, 60s per key
+    between requests (owner rule, Dec 22: raised from 30s). Failed batches
+    spill to the shared pool."""
 
-    KEY_SLEEP = 30  # seconds after every request on a key
+    KEY_SLEEP = 60  # seconds after every request on a key (owner rule: 1 min)
 
     def __init__(self, provider_cls, name, weight, share, lock, stats):
         self.provider_cls = provider_cls
@@ -263,7 +264,7 @@ class KeyLane:
                 except Exception:
                     with ql:
                         q["failed"].extend(batch)
-                time.sleep(self.KEY_SLEEP)  # 30s per key between requests
+                time.sleep(self.KEY_SLEEP)  # 60s per key between requests
                 if progress_cb:
                     progress_cb()
 
@@ -342,7 +343,8 @@ class _Shard(_Provider):
 
 class WeightedAI:
     """v2 AI engine (owner spec): 12 keys, 3 parallel lanes, weighted 50/30/20,
-    30s per key between requests, per-provider stats, spillover fallback."""
+    60s per key between requests (Dec 22: raised from 30s), per-provider stats,
+    spillover fallback."""
 
     WEIGHTS = [("gemini", GeminiProvider, 0.5), ("groq", GroqProvider, 0.3),
                ("openrouter", OpenRouterProvider, 0.2)]

@@ -124,7 +124,7 @@ def gdelt_search(query, start, end, max_records=40):
     r = requests.get(GDELT_DOC, params=params, timeout=30,
                      headers={"User-Agent": "RealityNews/1.0"})
     if r.status_code == 429:
-        time.sleep(30)
+        time.sleep(60)  # owner rule: 60s before retry (was 30s)
         r = requests.get(GDELT_DOC, params=params, timeout=30,
                          headers={"User-Agent": "RealityNews/1.0"})
     r.raise_for_status()
@@ -304,8 +304,13 @@ def deep_enrich_topic(name, ttype, providers, context_text=None):
     prompt = TOPIC_DEEP_PROMPT.format(name=name, ttype=(ttype or "topic"),
                                       context_block=context_block)
     note = ""
+    first_call = True
     for round_no in range(2):
         for p in providers:
+            if not first_call:
+                # Owner rule (Dec 22): every provider call >=60s after the last
+                time.sleep(60)
+            first_call = False
             try:
                 content = p._call(prompt + note, max_tokens=4000, temperature=0.35)
                 content = re.sub(r"```(json)?", "", content).strip()
@@ -333,7 +338,6 @@ def deep_enrich_topic(name, ttype, providers, context_text=None):
                     break  # next round with expansion note
             except Exception:
                 continue
-        time.sleep(8)
     return None
 
 
@@ -565,7 +569,7 @@ def random_topics_pass(fs, count=100, b2=None):
         print(f"  ✓ batch {attempts} ({prov.name}): +{fresh} topics (total {len(made)}/{count})")
         _report_random_progress(f"{len(made)}/{count} topics (batch {attempts}, {prov.name})")
         if len(made) < count:
-            time.sleep(30)  # per-key rule: 30s between every AI request
+            time.sleep(60)  # per-key rule: 60s between every AI request (was 30s)
     print(f"  ✓ random topics created: {len(made)}")
     _report_random_progress(f"{len(made)}/{count} topics — pass complete, writing to Firestore")
     # Firestore: each as archive doc (FULL payload — deep fields included)
@@ -807,7 +811,9 @@ def main():
     ap.add_argument("--random-count", type=int, default=50,
                     help="new random topics per run (Dec 21 owner spec: 50)")
     ap.add_argument("--reupdate-count", type=int, default=40,
-                    help="existing thin topics re-enriched to 700 words per run")
+                    help="how many thin topics to re-enrich per run (default: 40)")
+    ap.add_argument("--reupdate-workers", type=int, default=4,
+                    help="parallel re-update workers (default: 4; raise for mass backfills)")
     args = ap.parse_args()
 
     print("=" * 60)
@@ -828,7 +834,8 @@ def main():
     reupdated = 0
     if not args.skip_reupdate:
         try:
-            reupdated = reupdate_existing_topics(fs, count=args.reupdate_count)
+            reupdated = reupdate_existing_topics(fs, count=args.reupdate_count,
+                                                 n_workers=args.reupdate_workers)
         except Exception as e:
             print(f"  ✗ re-update: {str(e)[:120]}")
 
@@ -854,7 +861,7 @@ def main():
             print(f"\n[{i}/{len(topics)}] Topic: {topic['name']}")
             cp = backfill_topic(topic, cp)
             save_checkpoint(cp)
-            sleep_s = 30  # GDELT burst rate-limit — 30s gap between topic requests
+            sleep_s = 60  # GDELT burst rate-limit — 60s gap between topic requests (was 30s)
             # synthetic event record from latest timeline entry + recent articles
             recent = cp.get(topic["slug"], {}).get("records", 0)
             events.append({

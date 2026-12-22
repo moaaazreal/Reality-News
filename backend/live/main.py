@@ -27,7 +27,7 @@ from storage.b2_client import B2Client
 from firebase.firestore_client import FirestoreWriter
 
 
-def collect(pm, provider_gap=30):
+def collect(pm, provider_gap=60):
     raw = []
     for prov in pm.enabled():
         pid = prov["id"]
@@ -44,6 +44,7 @@ def collect(pm, provider_gap=30):
             pm.record(pid, False, 0, str(e)[:120])
             print(f"  ✗ {pid}: {e}")
         # Owner rule: generous gap between API providers — rate limits avoid
+        # (Dec 22: raised to 60s per owner instruction — 1 min per provider call)
         time.sleep(provider_gap)
     # RSS feeds (fallback always-on, lighter gap)
     for feed in pm.rss_feeds():
@@ -55,7 +56,7 @@ def collect(pm, provider_gap=30):
         except Exception as e:
             pm.record(feed["id"], False, 0, str(e)[:120])
             print(f"  ✗ rss {feed['id']}: {e}")
-        time.sleep(30)  # owner rule: 30s between EVERY request
+        time.sleep(60)  # owner rule: 60s between EVERY request (was 30s)
     return raw
 
 
@@ -119,7 +120,7 @@ def ai_process(articles, settings, use_ai=True, deadline=None):
     - Weighted distribution: Gemini 50% (fastest + longest content),
       Groq 30%, OpenRouter 20%
     - 3 lanes run in PARALLEL; each lane rotates its 4 keys with a strict
-      30-second gap between every request on a key
+      60-second gap between every request on a key (Dec 22: raised from 30s)
     - Failed batches spill to any available provider (failover preserved)
     - Dec 2026 fix: hard wall-clock deadline + live phase heartbeat so the
       phase can never silently consume the whole job timeout again
@@ -272,7 +273,7 @@ def main():
     settings = load_settings()
 
     print("\n[1/8] Collecting news from providers...")
-    report_phase(1, "collecting from 27 sources (30s gaps)")
+    report_phase(1, "collecting from 27 sources (60s gaps)")
     raw = collect(pm)
     if not raw:
         print("  ⚠ No articles collected — check API keys/network.")
