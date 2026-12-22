@@ -37,17 +37,24 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
   async function renderArcTurnstile(container, onDone) {
+    /* Dec 22 fix: only ONE widget per page session — re-rendering on every
+       keystroke stacked multiple "Verifying…" boxes (owner report). */
+    if (arcTurnstileToken) { onDone(); return; }
+    if (renderArcTurnstile._busy) return;
+    renderArcTurnstile._busy = true;
     const CF = (window.RN_CONFIG.CLOUDFLARE) || {};
-    if (!CF.TURNSTILE_ENABLED || !CF.TURNSTILE_SITE_KEY) { onDone(); return; }
+    if (!CF.TURNSTILE_ENABLED || !CF.TURNSTILE_SITE_KEY) { renderArcTurnstile._busy = false; onDone(); return; }
     await loadTurnstileScript();
-    if (!window.turnstile) { onDone(); return; }
+    if (!window.turnstile) { renderArcTurnstile._busy = false; onDone(); return; }
     const el = document.createElement("div");
     container.appendChild(el);
     window.turnstile.render(el, {
-      sitekey: CF.TURNSTILE_SITE_KEY, theme: "light", callback: (t) => { arcTurnstileToken = t; onDone(); },
+      sitekey: CF.TURNSTILE_SITE_KEY, theme: "light", callback: (t) => {
+        renderArcTurnstile._busy = false; arcTurnstileToken = t; onDone();
+      },
     });
   }
-  async function queueMissingKeyword(q) {
+  async function queueMissingKeyword(q, opts = {}) {
     const CF = (window.RN_CONFIG.CLOUDFLARE) || {};
     const turnstileOn = CF.TURNSTILE_ENABLED && CF.TURNSTILE_SITE_KEY;
     const norm = q.trim().toLowerCase().replace(/\s+/g, " ");
@@ -58,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const wrap = document.createElement("div");
     wrap.className = "empty-state";
     wrap.innerHTML = '<div class="icon">🏛</div>' +
-      '<h3>Sorry, this topic is not available in our Archive yet.</h3>' +
+      (opts.skipHeading ? "" : '<h3>Sorry, this topic is not available in our Archive yet.</h3>') +
       '<div id="arc-instant-holder"></div>' +
       '<p>Your search has been recorded and will be processed during the next scheduled Archive update (every 4 hours, Pakistan time).</p>' +
       (turnstileOn ? '<div id="arc-turnstile-note" class="muted small">Complete the human verification box to submit this topic to the research queue.</div>' +
@@ -186,10 +193,13 @@ document.addEventListener("DOMContentLoaded", () => {
           '<p class="card-summary">' + U.esc(e.description || "") + "</p></div></div>").join("") + "</div>"
         : '<div class="empty-state">Historical events are being discovered — available soon.</div>';
 
-      /* live on-page search: typing filters archive right here — no navigation */
+      /* live on-page search: typing filters archive right here — no navigation.
+         Dec 22 fix: stale-guard (only the LATEST keystroke renders) + the
+         research-queue / Turnstile flow is gated behind an explicit button so
+         fast typing never stacks multiple verification boxes. */
       const resultsEl = $("arch-search-results"), mainEl = $("arch-main");
       const body = $("arch-search-body"), title = $("arch-search-title");
-      let tmr = null;
+      let tmr = null, searchSeq = 0;
 
       const showDefault = () => {
         resultsEl.hidden = true; mainEl.hidden = false;
@@ -212,6 +222,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const doSearch = async (raw) => {
         const q = String(raw || "").trim().toLowerCase();
         if (q.length < 2) return showDefault();
+        const seq = ++searchSeq;
         mainEl.hidden = true; resultsEl.hidden = false;
         title.textContent = 'Search — "' + q + '"';
         body.innerHTML = '<div class="empty-state"><div class="icon">🔎</div><h3>Searching the archive…</h3></div>';
@@ -222,9 +233,27 @@ document.addEventListener("DOMContentLoaded", () => {
           (e.title + " " + (e.description || "") + " " + (e.date || "")).toLowerCase().includes(q));
         const total = thits.length + hits.length;
 
+        if (seq !== searchSeq) return; /* a newer keystroke superseded this search */
+
         if (!total) {
-          body.innerHTML = '<div class="result-count">0 historical records found</div>' +
-            await window.RN_ARC.queueMissingKeyword(q);
+          /* light zero-result state — heavy queue/Turnstile flow only on click,
+             rendered OUTSIDE the light box so the heading never duplicates */
+          body.innerHTML =
+            '<div class="result-count">0 historical records found</div>' +
+            '<div class="empty-state" id="arc-zero-box"><div class="icon">🏛</div>' +
+            '<h3>Sorry, this topic is not available in our Archive yet.</h3>' +
+            '<p>Add it to the research queue — the pipeline will prepare a full record during the next scheduled archive update.</p>' +
+            '<button class="btn primary" id="arc-queue-btn">➕ Add "' + U.esc(q) + '" to research queue</button></div>' +
+            '<div id="arc-queue-slot"></div>';
+          const btn = document.getElementById("arc-queue-btn");
+          if (btn) btn.onclick = async () => {
+            btn.disabled = true;
+            btn.textContent = "⏳ Preparing verification…";
+            const zero = document.getElementById("arc-zero-box");
+            if (zero) zero.remove();
+            const slot = document.getElementById("arc-queue-slot");
+            if (slot) slot.innerHTML = await window.RN_ARC.queueMissingKeyword(q);
+          };
           return;
         }
         body.innerHTML =
