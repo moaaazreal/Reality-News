@@ -41,10 +41,10 @@ concurrency:
 jobs:
   live-news:
     runs-on: ubuntu-latest
-    # Dec 15 (owner): 350 min (~5h50m) — the maximum that still fits the 6-hour
-    # schedule window. Details phase budget is now 200 min (6 parallel workers
-    # cover ALL ~300 articles in one run); archive runs in the remaining tail.
-    timeout-minutes: 350
+    # Dec 22 (owner): 360 min (6 hours) — full window for mass 700-word re-updates.
+    # Details phase budget is 200 min (6 parallel workers cover ALL ~300 articles
+    # in one run); archive runs in the remaining tail.
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -367,8 +367,8 @@ def _slugify(name):
     return re.sub(r"[^a-z0-9]+", "-", (name or "").lower()).strip("-")[:60]
 
 
-def random_topics_pass(fs, count=100, b2=None):
-    """Feature 11 — discover 100 NEW random topics with full detail + images.
+def random_topics_pass(fs, count=20, b2=None):
+    """Feature 11 — discover NEW random topics with full detail + images.
     User keyword queue is processed separately BEFORE this (never mixed)."""
     import random
     import re as _re
@@ -808,8 +808,8 @@ def main():
     ap.add_argument("--skip-gdelt", action="store_true", help="skip GDELT backfill (queue processing only)")
     ap.add_argument("--skip-random", action="store_true", help="skip random-topics pass")
     ap.add_argument("--skip-reupdate", action="store_true", help="skip 700-word re-update pass")
-    ap.add_argument("--random-count", type=int, default=50,
-                    help="new random topics per run (Dec 21 owner spec: 50)")
+    ap.add_argument("--random-count", type=int, default=20,
+                    help="new random topics per run (Dec 22 owner spec: 20)")
     ap.add_argument("--reupdate-count", type=int, default=40,
                     help="how many thin topics to re-enrich per run (default: 40)")
     ap.add_argument("--reupdate-workers", type=int, default=4,
@@ -839,8 +839,8 @@ def main():
         except Exception as e:
             print(f"  ✗ re-update: {str(e)[:120]}")
 
-    # Feature 11 — 50 random topics per run (Dec 21 owner spec: 50, not 100,
-    # so all 16 AI keys cover everything without rate-limit storms)
+    # Feature 11 — 20 random topics per run (Dec 22 owner spec: 50 -> 20 so the
+    # re-update pass gets the bulk of the 6-hour window for 700-word upgrades)
     random_topics = []
     if not args.skip_random:
         try:

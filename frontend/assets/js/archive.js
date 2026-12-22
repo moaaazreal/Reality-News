@@ -142,28 +142,33 @@ document.addEventListener("DOMContentLoaded", () => {
     return wrap.outerHTML;
   }
 
-  /* ===== archive index ===== */
+  /* ===== archive index (Dec 22 owner spec: 10 topics + View All, live
+     on-page search — NO separate search page navigation) ===== */
   if (page === "archive-index") {
+    /* expose the keyword-queue flow so any archive page can reuse it
+       (fixes the old RN_ARC ReferenceError on the search page too) */
+    window.RN_ARC = { queueMissingKeyword };
+
     getIndex().then((idx) => {
       const topics = idx.topics && idx.topics.length ? idx.topics : C.ARCHIVE_TOPICS;
       const years = idx.years || [];
       const decades = idx.decades || [];
       const events = idx.events || [];
-
-      $("arch-search").addEventListener("submit", (e) => {
-        e.preventDefault();
-        location.href = "search.html?q=" + encodeURIComponent($("arch-q").value);
-      });
-
       const st = idx.stats;
-      $("arch-topics").innerHTML =
-        (st ? '<div class="context-box" style="margin-bottom:14px"><b>📊 Archive coverage:</b> ' +
-          st.enriched_700w + " of " + st.topics + " topics fully enriched (700+ words) · avg " +
-          st.avg_words + " words/topic · " + st.timeline_events + " timeline events · " +
-          Number(st.total_words || 0).toLocaleString() + " total words</div>" : "") +
-        topics.map((t) =>
-        '<a class="topic-chip" href="topic.html?slug=' + encodeURIComponent(t.slug) + '">' + U.esc(t.name) +
-        "<small>" + U.esc(t.overview ? "Encyclopedia entry" : "Historical topic") + "</small></a>").join("");
+
+      /* hero stats chips */
+      if (st) $("arch-stats").innerHTML =
+        '<span class="stat-chip">📚 <b>' + (st.topics || topics.length) + '</b> topics</span>' +
+        '<span class="stat-chip">✅ <b>' + (st.enriched_700w || 0) + '</b> fully enriched</span>' +
+        '<span class="stat-chip">🗓 <b>' + (st.timeline_events || 0) + '</b> timeline events</span>' +
+        '<span class="stat-chip">✍️ <b>' + Number(st.total_words || 0).toLocaleString() + '</b> words</span>';
+
+      /* featured: ONLY 10 topic cards (full list lives on topics.html) */
+      $("arch-topics").innerHTML = topics.slice(0, 10).map((t) =>
+        '<a class="arch-topic-card" href="topic.html?slug=' + encodeURIComponent(t.slug) + '">' +
+        '<h3>' + U.esc(t.name) + '</h3>' +
+        '<p>' + U.esc(t.overview || "Encyclopedia entry") + '</p>' +
+        '<span class="open">Read Topic →</span></a>').join("");
 
       $("arch-years").innerHTML = years.length ?
         years.map((y) => '<a class="year-chip" href="year.html?y=' + encodeURIComponent(y.year) + '">' + y.year +
@@ -180,6 +185,68 @@ document.addEventListener("DOMContentLoaded", () => {
           '<h3 class="card-title"><a href="event.html?slug=' + encodeURIComponent(e.slug) + '">' + U.esc(e.title) + "</a></h3>" +
           '<p class="card-summary">' + U.esc(e.description || "") + "</p></div></div>").join("") + "</div>"
         : '<div class="empty-state">Historical events are being discovered — available soon.</div>';
+
+      /* live on-page search: typing filters archive right here — no navigation */
+      const resultsEl = $("arch-search-results"), mainEl = $("arch-main");
+      const body = $("arch-search-body"), title = $("arch-search-title");
+      let tmr = null;
+
+      const showDefault = () => {
+        resultsEl.hidden = true; mainEl.hidden = false;
+        $("arch-q").value = "";
+      };
+      $("arch-search-clear").addEventListener("click", showDefault);
+
+      const topicCard = (t) =>
+        '<div class="card"><div class="card-body"><div class="card-meta"><span class="badge cat">Topic</span></div>' +
+        '<h3 class="card-title"><a href="topic.html?slug=' + encodeURIComponent(t.slug) + '">' + U.esc(t.name) + "</a></h3>" +
+        '<p class="card-summary">' + U.esc(t.overview || "") + "</p>" +
+        '<div class="card-actions"><a class="chip-btn" href="topic.html?slug=' + encodeURIComponent(t.slug) + '">Open Topic →</a></div></div></div>';
+
+      const eventRow = (e) =>
+        '<div class="row-item"><div class="card-body"><div class="card-meta"><span class="badge cat">' + U.esc(e.date || "Historical") + "</span></div>" +
+        '<h3 class="card-title"><a href="event.html?slug=' + encodeURIComponent(e.slug) + '">' + U.esc(e.title) + "</a></h3>" +
+        '<p class="card-summary">' + U.esc(e.description || "") + "</p>" +
+        '<div class="card-actions"><a class="chip-btn" href="event.html?slug=' + encodeURIComponent(e.slug) + '">Open Event →</a></div></div></div>';
+
+      const doSearch = async (raw) => {
+        const q = String(raw || "").trim().toLowerCase();
+        if (q.length < 2) return showDefault();
+        mainEl.hidden = true; resultsEl.hidden = false;
+        title.textContent = 'Search — "' + q + '"';
+        body.innerHTML = '<div class="empty-state"><div class="icon">🔎</div><h3>Searching the archive…</h3></div>';
+
+        const thits = topics.filter((t) =>
+          (t.name + " " + (t.overview || "")).toLowerCase().includes(q));
+        const hits = events.filter((e) =>
+          (e.title + " " + (e.description || "") + " " + (e.date || "")).toLowerCase().includes(q));
+        const total = thits.length + hits.length;
+
+        if (!total) {
+          body.innerHTML = '<div class="result-count">0 historical records found</div>' +
+            await window.RN_ARC.queueMissingKeyword(q);
+          return;
+        }
+        body.innerHTML =
+          '<div class="result-count"><b>' + total + '</b> historical records found — ' +
+          thits.length + ' topics · ' + hits.length + ' events</div>' +
+          (thits.length ?
+            '<div class="section-head"><h2>📚 Encyclopedia Topics (' + thits.length + ')</h2></div>' +
+            '<div class="grid grid-3">' + thits.slice(0, 12).map(topicCard).join("") + "</div>" : "") +
+          (hits.length ?
+            '<div class="section-head" style="margin-top:16px"><h2>🗓 Historical Events (' + hits.length + ')</h2></div>' +
+            '<div class="row-list">' + hits.slice(0, 20).map(eventRow).join("") + "</div>" : "");
+      };
+
+      $("arch-q").addEventListener("input", (e) => {
+        clearTimeout(tmr);
+        tmr = setTimeout(() => doSearch(e.target.value), 280);
+      });
+      $("arch-search").addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearTimeout(tmr);
+        doSearch($("arch-q").value);
+      });
     });
   }
 
