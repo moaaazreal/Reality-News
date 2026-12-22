@@ -1,24 +1,89 @@
 {
  "slug": "xerox-parc",
  "title": "Xerox PARC",
- "date": "1979",
+ "date": "2023",
  "location": "Global",
- "description": "Xerox PARC (Palo Alto Research Center) was the birthplace of numerous modern computing technologies that fundamentally shaped the digital age. Despite operating as a corporate research lab, its visionary engineers pioneered concepts like the graphical user interface (GUI), computer networking, laser printing, and object-oriented programming.",
+ "description": "Xerox PARC (Palo Alto Research Center) is a legendary research and development company that pioneered many of the foundational technologies of modern computing. Established in 1970 by Xerox Corporation, PARC is globally renowned for inventing personal computing, graphical user interfaces, the computer mouse, Ethernet, and laser printing.",
  "timeline": [
   {
-   "date": "1970",
+   "date": "1970-07",
    "title": "Establishment of PARC",
-   "description": "Xerox established the research facility to pivot the office equipment company toward 'the architecture of information'."
+   "description": "Xerox Corporation officially founds the Palo Alto Research Center under the leadership of George Pake to explore advanced information technology."
+  },
+  {
+   "date": "1972",
+   "title": "Invention of Ethernet",
+   "description": "Bob Metcalfe and David Boggs invent Ethernet, a local area network protocol that allows computers to communicate efficiently over cables."
   },
   {
    "date": "1973",
-   "title": "The Xerox Alto",
-   "description": "PARC researchers developed the Alto, the first computer designed to support an operating system based on a graphical user interface using a mouse."
+   "title": "Creation of the Xerox Alto",
+   "description": "PARC engineers complete the Xerox Alto, the world's first personal computer featuring a graphical user interface and a bit-mapped display."
+  },
+  {
+   "date": "1973",
+   "title": "Development of Smalltalk",
+   "description": "Alan Kay and his research group develop Smalltalk, pioneering object-oriented programming and heavily influencing modern software design."
+  },
+  {
+   "date": "1974",
+   "title": "Invention of Bravo",
+   "description": "Charles Simonyi and Butler Lampson create Bravo, the first WYSIWYG (What You See Is What You Get) text editor."
+  },
+  {
+   "date": "1975",
+   "title": "Laser Printing Commercialization",
+   "description": "Xerox introduces the 9700 electronic printing system, utilizing laser printing technology invented and developed by PARC researcher Gary Starkweather."
+  },
+  {
+   "date": "1976",
+   "title": "Interpress and Document Architecture",
+   "description": "PARC researchers develop advanced page description languages and document architectures that foreshadow modern digital publishing."
   },
   {
    "date": "1979",
-   "title": "The Historic Visit",
-   "description": "Apple co-founder Steve Jobs toured PARC, leading directly to the commercial adaptation of GUI technology in the Apple Lisa and Macintosh."
+   "title": "The Historic Apple Visit",
+   "description": "Steve Jobs and a team of Apple engineers visit PARC and observe the Alto's graphical user interface and mouse, inspiring the Apple Lisa and Macintosh."
+  },
+  {
+   "date": "1980",
+   "title": "Formation of Systems Development Foundation",
+   "description": "PARC helps seed academic artificial intelligence and cognitive science research through collaborative funding initiatives."
+  },
+  {
+   "date": "1981",
+   "title": "Introduction of Xerox Star",
+   "description": "Xerox launches the 8010 Star Information System, the first commercial workstation to integrate many PARC innovations, though it suffers from poor sales."
+  },
+  {
+   "date": "1985",
+   "title": "Shift Toward Ubiquitous Computing",
+   "description": "Researcher Mark Weiser begins pioneering 'ubiquitous computing,' conceptualizing a world where computers are seamlessly embedded in everyday objects."
+  },
+  {
+   "date": "1991",
+   "title": "Creation of the LiveBoard",
+   "description": "PARC introduces the LiveBoard, an early large-format interactive touch screen for collaborative meetings and presentations."
+  },
+  {
+   "date": "1995",
+   "title": "Pioneering Smart Dust Concepts",
+   "description": "PARC researchers conceptualize 'Smart Dust,' tiny wireless microelectromechanical sensors that monitor environmental conditions."
+  },
+  {
+   "date": "2002",
+   "title": "Spin-off as Independent Subsidiary",
+   "description": "Xerox spins off PARC into an independent, wholly owned subsidiary, shifting its business model to provide open-innovation R&D services to external clients."
+  },
+  {
+   "date": "2010",
+   "title": "Expansion into Clean Tech",
+   "description": "PARC increasingly directs its research toward clean energy, advanced materials, and digital manufacturing technologies."
+  },
+  {
+   "date": "2023",
+   "title": "Acquisition by SRI International",
+   "description": "Xerox transfers ownership of PARC to SRI International, integrating the historic laboratory into SRI's non-profit research ecosystem."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

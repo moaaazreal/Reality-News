@@ -1,24 +1,84 @@
 {
  "slug": "apollo-11",
  "title": "Apollo 11",
- "date": "1969-07-24",
+ "date": "1972-12",
  "location": "Global",
- "description": "Apollo 11 was the historic American spaceflight that first landed humans on the Moon. Commander Neil Armstrong and Lunar Module Pilot Buzz Aldrin walked on the lunar surface while Command Module Pilot Michael Collins orbited above, fulfilling President John F. Kennedy's national goal before the end of the 1960s.",
+ "description": "Apollo 11 was the American spaceflight that first landed humans on the Moon on July 20, 1969, fulfilling President John F. Kennedy's national goal of reaching the lunar surface before the end of the 1960s. Commanded by Neil Armstrong, with Lunar Module Pilot Buzz Aldrin and Command Module Pilot Michael Collins, the historic mission marked a decisive victory for the United States in the Cold War Space Race.",
  "timeline": [
   {
+   "date": "1961-05",
+   "title": "Kennedy's Lunar Mandate",
+   "description": "President John F. Kennedy addresses Congress and commits the United States to landing a man on the Moon before the decade is out."
+  },
+  {
+   "date": "1961-07",
+   "title": "Formation of NASA's Apollo Program",
+   "description": "NASA formally organizes the Apollo project as a multi-phase human spaceflight program designed for lunar exploration."
+  },
+  {
+   "date": "1965-03",
+   "title": "Gemini 3 Flight",
+   "description": "The Gemini program begins crewed operations, testing orbital maneuvers and rendezvous techniques vital for Apollo."
+  },
+  {
+   "date": "1967-01",
+   "title": "Apollo 1 Tragedy",
+   "description": "A cabin fire during a launch rehearsal kills astronauts Grissom, White, and Chaffee, prompting a major safety redesign."
+  },
+  {
+   "date": "1967-11",
+   "title": "Saturn V First Uncrewed Flight",
+   "description": "Apollo 4 successfully demonstrates the power and structural integrity of the massive three-stage Saturn V launch vehicle."
+  },
+  {
+   "date": "1968-10",
+   "title": "Apollo 7 Crewed Earth Orbit",
+   "description": "The first crewed Apollo mission successfully tests the Command and Service Module in Earth orbit."
+  },
+  {
+   "date": "1968-12",
+   "title": "Apollo 8 Lunar Orbit",
+   "description": "Frank Borman, James Lovell, and William Anders become the first humans to orbit the Moon, broadcasting Christmas Eve greetings."
+  },
+  {
+   "date": "1969-03",
+   "title": "Apollo 9 Lunar Module Testing",
+   "description": "The crew tests the Lunar Module in Earth orbit, completing the final major hardware checkout before a landing attempt."
+  },
+  {
+   "date": "1969-05",
+   "title": "Apollo 10 Dress Rehearsal",
+   "description": "Thomas Stafford and John Young fly the Lunar Module to within 15 kilometers of the lunar surface in a full dry run."
+  },
+  {
    "date": "1969-07-16",
-   "title": "Launch",
-   "description": "The Saturn V rocket lifted off from launch pad 39A carrying three astronauts toward the Moon."
+   "title": "Launch from Kennedy Space Center",
+   "description": "Apollo 11 lifts off atop a Saturn V rocket from launch pad 39A with astronauts Armstrong, Aldrin, and Collins aboard."
+  },
+  {
+   "date": "1969-07-19",
+   "title": "Lunar Orbit Insertion",
+   "description": "The spacecraft successfully fires its service propulsion system engine to enter into an orbit around the Moon."
   },
   {
    "date": "1969-07-20",
-   "title": "Lunar Landing",
-   "description": "The lunar module 'Eagle' successfully touched down in the Sea of Tranquility."
+   "title": "Lunar Landing at Tranquility Base",
+   "description": "The Lunar Module Eagle lands on the Moon; hours later, Armstrong and Aldrin walk on the lunar surface."
+  },
+  {
+   "date": "1969-07-21",
+   "title": "Lunar Liftoff",
+   "description": "The ascent stage of the Eagle lifts off from the lunar surface to rendezvous with the orbiting Command Module Columbia."
   },
   {
    "date": "1969-07-24",
-   "title": "Successful Splashdown",
-   "description": "The command module safely splashed down in the Pacific Ocean, concluding the historic mission."
+   "title": "Splashdown in the Pacific Ocean",
+   "description": "The Apollo 11 command module splashes down safely in the Pacific Ocean, successfully concluding the historic mission."
+  },
+  {
+   "date": "1972-12",
+   "title": "Conclusion of Apollo Program",
+   "description": "Apollo 17 completes the final lunar landing mission of the Apollo program, closing an era of crewed lunar exploration."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

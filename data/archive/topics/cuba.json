@@ -1,10 +1,183 @@
 {
  "slug": "cuba",
  "name": "Cuba",
- "overview": "Cuba has evolved from a Spanish colony to an independent republic, experiencing significant political shifts including the 1959 revolution that brought Fidel Castro to power. Its strategic location has made it central to Cold War tensions.",
- "introduction": "Cuba has evolved from a Spanish colony to an independent republic, experiencing significant political shifts including the 1959 revolution that brought Fidel Castro to power. Its strategic location has made it central to Cold War tensions.",
- "timeline": [],
- "key_dates": [],
+ "overview": "Cuba is an archipelago in the Caribbean Sea comprising the main island of Cuba, the Isle of Youth, and several adjacent islets. Known for its rich cultural heritage, strategic geopolitical position, and complex political history, it is the largest island nation in the Caribbean.",
+ "introduction": "Cuba, officially the Republic of Cuba, is situated in the northern Caribbean where the Caribbean Sea, the Gulf of Mexico, and the Atlantic Ocean meet. The island's geography has historically positioned it as a crucial crossroads for maritime trade and colonial expansion in the Americas. Before the arrival of Europeans, Cuba was inhabited by indigenous peoples, including the Ciboney, Guanahatabey, and Taíno. Following Christopher Columbus's landfall in 1492, the island became a Spanish colony, enduring centuries of colonial rule that profoundly shaped its demographics, language, and cultural identity.\n\nThe colonial economy underwent dramatic shifts, transitioning from indigenous extraction to a plantation-based system heavily reliant on the transatlantic slave trade and sugar production. By the late 19th century, deep-seated resentment against Spanish colonial administration culminated in the Cuban War of Independence, which eventually drew in the United States following the sinking of the USS Maine in 1898. The subsequent Spanish-American War resulted in the end of Spanish rule and the establishment of a U.S. military administration, leading to formal independence in 1902, though under heavy U.S. political and economic influence as codified in the Platt Amendment.\n\nThe mid-20th century was defined by political instability, corruption, and authoritarian governance, most notably under the regime of Fulgencio Batista. This climate fueled a revolutionary movement led by Fidel Castro, Ernesto \"Che\" Guevara, and others, which successfully overthrew Batista on January 1, 1959. The new government rapidly transformed Cuba into a Marxist-Leninist state, aligning closely with the Soviet Union. This ideological shift triggered a severe deterioration in relations with the United States, culminating in the U.S. trade embargo, the failed Bay of Pigs invasion, and the harrowing Cuban Missile Crisis of 1962, which brought the world to the brink of nuclear war.",
+ "timeline": [
+  {
+   "date": "1492-10-27",
+   "title": "Arrival of Christopher Columbus",
+   "description": "Christopher Columbus sighted the northern coast of Cuba during his first voyage to the Americas, claiming the island for Spain."
+  },
+  {
+   "date": "1511",
+   "title": "Spanish Colonization Begins",
+   "description": "Spanish conquistador Diego Velázquez de Cuéllar established the first Spanish settlement at Baracoa, beginning the systematic colonization of the island."
+  },
+  {
+   "date": "1762",
+   "title": "British Capture of Havana",
+   "description": "British forces captured Havana during the Seven Years' War, opening the city to international trade before returning it to Spain the following year."
+  },
+  {
+   "date": "1868-10",
+   "title": "Ten Years' War Begins",
+   "description": "Sugar planter Carlos Manuel de Céspedes issued the Grito de Yara, initiating the first major war for Cuban independence against Spanish colonial rule."
+  },
+  {
+   "date": "1895-02",
+   "title": "Cuban War of Independence",
+   "description": "Led by figures including José Martí and Máximo Gómez, nationalists resumed the armed struggle for independence from Spain."
+  },
+  {
+   "date": "1898-04",
+   "title": "Spanish-American War",
+   "description": "Following the explosion of the USS Maine in Havana harbor, the United States intervened in the Cuban conflict, leading to the defeat of Spain."
+  },
+  {
+   "date": "1902-05",
+   "title": "Republic of Cuba Established",
+   "description": "The United States granted formal independence to Cuba, though the Platt Amendment maintained significant U.S. intervention rights in Cuban affairs."
+  },
+  {
+   "date": "1933-08",
+   "title": "The Revolt of the Sergeants",
+   "description": "A military coup led by Sergeant Fulgencio Batista overthrew the provisional government, ushering in decades of volatile domestic politics."
+  },
+  {
+   "date": "1953-07-26",
+   "title": "Moncada Barracks Attack",
+   "description": "Fidel Castro led an unsuccessful armed assault on the Moncada military barracks, launching the revolutionary movement that eventually ousted Batista."
+  },
+  {
+   "date": "1959-01-01",
+   "title": "Triumph of the Cuban Revolution",
+   "description": "Fidel Castro's revolutionary forces entered Havana after Fulgencio Batista fled the country, establishing a revolutionary government."
+  },
+  {
+   "date": "1961-04",
+   "title": "Bay of Pigs Invasion",
+   "description": "A CIA-sponsored paramilitary force of Cuban exiles landed on the southern coast of Cuba in a failed attempt to overthrow Fidel Castro's government."
+  },
+  {
+   "date": "1962-10",
+   "title": "Cuban Missile Crisis",
+   "description": "The discovery of Soviet nuclear missiles deployed in Cuba sparked a 13-day confrontation between the United States and the Soviet Union."
+  },
+  {
+   "date": "1975-11",
+   "title": "Intervention in Angola",
+   "description": "Cuba deployed tens of thousands of troops to Angola to support the MPLA government against South African-backed forces, marking a major foreign policy initiative."
+  },
+  {
+   "date": "1991-12",
+   "title": "Start of the Special Period",
+   "description": "The dissolution of the Soviet Union eliminated Cuba's primary economic subsidies, triggering a profound economic crisis known as the Special Period in Time of Peace."
+  },
+  {
+   "date": "1994-08",
+   "title": "The Balseros Crisis",
+   "description": "A severe economic crisis and domestic unrest prompted tens of thousands of Cubans to flee the island on makeshift rafts toward the United States."
+  },
+  {
+   "date": "2008-02",
+   "title": "Raúl Castro Assumes Presidency",
+   "description": "Following Fidel Castro's retirement due to declining health, his brother Raúl Castro was officially elected president by the National Assembly."
+  },
+  {
+   "date": "2014-12",
+   "title": "Cuban Thaw Announced",
+   "description": "U.S. President Barack Obama and Cuban President Raúl Castro announced the resumption of diplomatic relations after over five decades of hostility."
+  },
+  {
+   "date": "2018-04",
+   "title": "End of Castro Presidency",
+   "description": "Miguel Díaz-Canel succeeded Raúl Castro as president, marking the first time in nearly 60 years that a Castro did not hold the nation's highest state office."
+  },
+  {
+   "date": "2021-07",
+   "title": "Historic Anti-Government Protests",
+   "description": "Widespread public protests broke out across Cuba, fueled by economic hardship, shortages of food and medicine, and public frustration with the government."
+  }
+ ],
+ "key_dates": [
+  {
+   "date": "1492-10-27",
+   "event": "Arrival of Christopher Columbus"
+  },
+  {
+   "date": "1511",
+   "event": "Spanish Colonization Begins"
+  },
+  {
+   "date": "1762",
+   "event": "British Capture of Havana"
+  },
+  {
+   "date": "1868-10",
+   "event": "Ten Years' War Begins"
+  },
+  {
+   "date": "1895-02",
+   "event": "Cuban War of Independence"
+  },
+  {
+   "date": "1898-04",
+   "event": "Spanish-American War"
+  },
+  {
+   "date": "1902-05",
+   "event": "Republic of Cuba Established"
+  },
+  {
+   "date": "1933-08",
+   "event": "The Revolt of the Sergeants"
+  },
+  {
+   "date": "1953-07-26",
+   "event": "Moncada Barracks Attack"
+  },
+  {
+   "date": "1959-01-01",
+   "event": "Triumph of the Cuban Revolution"
+  },
+  {
+   "date": "1961-04",
+   "event": "Bay of Pigs Invasion"
+  },
+  {
+   "date": "1962-10",
+   "event": "Cuban Missile Crisis"
+  },
+  {
+   "date": "1975-11",
+   "event": "Intervention in Angola"
+  },
+  {
+   "date": "1991-12",
+   "event": "Start of the Special Period"
+  },
+  {
+   "date": "1994-08",
+   "event": "The Balseros Crisis"
+  },
+  {
+   "date": "2008-02",
+   "event": "Raúl Castro Assumes Presidency"
+  },
+  {
+   "date": "2014-12",
+   "event": "Cuban Thaw Announced"
+  },
+  {
+   "date": "2018-04",
+   "event": "End of Castro Presidency"
+  },
+  {
+   "date": "2021-07",
+   "event": "Historic Anti-Government Protests"
+  }
+ ],
  "recent_articles": [
   {
    "title": "US Sanctions Cuban Bank Linked to Iran",
@@ -182,5 +355,45 @@
    "image": "https://static.arynews.tv/zip-archives/wp-content/uploads/2026/11/WHO-.jpg"
   }
  ],
- "source": "GDELT DOC 2.0 + Reality News topic registry"
+ "source": "GDELT DOC 2.0 + Reality News topic registry",
+ "history": "Cuba's historical trajectory is broadly divided into pre-Columbian, Spanish colonial, republican, and socialist eras. The Spanish colonial period was marked by harsh subjugation of indigenous populations and the importation of hundreds of thousands of African enslaved laborers to work the lucrative sugar and tobacco plantations. The 19th century witnessed persistent independence movements, notably the Ten Years' War (1868–1878) and the final War of Independence initiated in 1895 by figures like José Martí. Following the U.S. intervention of 1898, Cuba experienced a turbulent republican era characterized by economic dependency on sugar exports, profound social disparities, and repeated political interventions by the United States.\n\nThe triumph of the 1959 revolution marked a profound rupture. Fidel Castro nationalized private property, instituted sweeping agrarian reforms, and established a centralized planned economy, while developing extensive universal healthcare and education systems that gained international acclaim. The collapse of the Soviet Union in 1991 plunged Cuba into the 'Special Period,' a severe economic crisis that forced the government to introduce limited market reforms, tourism, and foreign investment. In the 21st century, leadership transitioned from Fidel Castro to his brother Raúl Castro in 2008, and subsequently to Miguel Díaz-Canel in 2018, marking the first time in decades that a leader outside the Castro family held the presidency. Despite ongoing economic challenges, domestic dissent, and persistent U.S. sanctions, Cuba maintains a distinctive global presence through medical diplomacy, cultural exports, and its enduring socialist framework.",
+ "significance": "Cuba holds profound geopolitical, cultural, and historical significance as the only communist state in the Western Hemisphere and a persistent symbol of anti-imperialist resistance. Its cultural footprint—encompassing world-renowned music, literature, dance, and visual arts—extends far beyond its shores, deeply influencing global culture. Furthermore, Cuba's unique socio-economic model, universal healthcare system, and international medical missions have made it a focal point in global debates regarding state-planned development, human rights, and the efficacy of economic sanctions.",
+ "key_events": [
+  {
+   "title": "The Cuban War of Independence",
+   "date": "1895-1898",
+   "description": "A nationalist struggle against Spanish colonial rule organized by revolutionary intellectuals like José Martí. The conflict ultimately drew in the United States, concluding Spanish hegemony in the Western Hemisphere."
+  },
+  {
+   "title": "The Cuban Revolution",
+   "date": "1953-1959",
+   "description": "A guerrilla campaign led by Fidel Castro and the 26th of July Movement that successfully toppled the dictatorship of Fulgencio Batista. The movement subsequently transformed Cuba into a socialist state aligned with the Soviet bloc."
+  },
+  {
+   "title": "The Cuban Missile Crisis",
+   "date": "1962",
+   "description": "A critical Cold War confrontation sparked by the secret placement of Soviet nuclear missiles in Cuba. The standoff brought the two superpowers to the brink of nuclear conflict before being resolved through diplomatic compromise."
+  },
+  {
+   "title": "The Special Period",
+   "date": "1991-2000",
+   "description": "An intense economic depression triggered by the collapse of the Soviet Union and Eastern Bloc trading partners. Cuba endured severe resource shortages while implementing emergency survival measures and limited market openings."
+  },
+  {
+   "title": "The Cuban Thaw",
+   "date": "2014-2016",
+   "description": "A major diplomatic rapprochement between the United States and Cuba brokered under Presidents Barack Obama and Raúl Castro. The initiative led to restored diplomatic ties and a relaxation of travel and remittance restrictions."
+  }
+ ],
+ "related_topics": [
+  "Fidel Castro",
+  "Spanish-American War",
+  "Cold War",
+  "History of the Caribbean",
+  "Che Guevara"
+ ],
+ "word_count": 1323,
+ "timeline_events": 19,
+ "research_status": "complete",
+ "updated_at": "2026-12-22T15:02:45Z"
 }

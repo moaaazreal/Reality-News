@@ -1,24 +1,99 @@
 {
  "slug": "the-napoleonic-wars",
  "title": "The Napoleonic Wars",
- "date": "1815",
+ "date": "1815-11",
  "location": "Global",
- "description": "A series of major conflicts pitting the French Empire against various European coalitions. These wars fundamentally reshaped European borders and spread the ideals of the French Revolution across the continent.",
+ "description": "The Napoleonic Wars were a series of global conflicts fought between the French Empire under Napoleon Bonaparte and a shifting series of European coalitions from 1803 to 1815. Building upon the unrest of the French Revolutionary Wars, the conflict reshaped the political landscape of Europe, spread liberal legal reforms through the Napoleonic Code, and cemented British naval supremacy.",
  "timeline": [
   {
-   "date": "1805",
+   "date": "1803-05",
+   "title": "Resumption of War",
+   "description": "The fragile Peace of Amiens collapses, and Great Britain formally declares war on France, reigniting hostilities."
+  },
+  {
+   "date": "1804-12",
+   "title": "Coronation of Napoleon",
+   "description": "Napoleon Bonaparte is crowned Emperor of the French at Notre-Dame Cathedral, establishing the First French Empire."
+  },
+  {
+   "date": "1805-10",
    "title": "Battle of Trafalgar",
-   "description": "British naval victory that ensured British supremacy at sea."
+   "description": "The British Royal Navy decisively defeats the combined French and Spanish fleets, securing unchallenged British naval supremacy."
   },
   {
-   "date": "1812",
-   "title": "French Invasion of Russia",
-   "description": "A disastrous campaign that decimated Napoleon's Grande Armée."
+   "date": "1805-12",
+   "title": "Battle of Austerlitz",
+   "description": "Napoleon achieves his tactical masterpiece, defeating the combined armies of Russia and Austria, leading to the collapse of the Third Coalition."
   },
   {
-   "date": "1815",
+   "date": "1806-07",
+   "title": "War of the Fourth Coalition",
+   "description": "Napoleon crushes the Prussian army at Jena-Auerstedt and subsequently defeats Russian forces, leading to the Treaties of Tilsit."
+  },
+  {
+   "date": "1806-11",
+   "title": "The Continental System",
+   "description": "Napoleon issues the Berlin Decree, establishing a large-scale embargo aimed at paralyzing Great Britain's economy."
+  },
+  {
+   "date": "1808-05",
+   "title": "Peninsular War Begins",
+   "description": "French occupation of Spain sparks a bloody, protracted guerrilla war supported by British forces under Arthur Wellesley."
+  },
+  {
+   "date": "1809-05",
+   "title": "Battle of Aspern-Essling",
+   "description": "Napoleon suffers a rare personal tactical check against Austrian forces led by Archduke Charles, though he secures victory months later at Wagram."
+  },
+  {
+   "date": "1812-06",
+   "title": "Invasion of Russia",
+   "description": "The Grande Armée crosses the Niemen River to invade Russia, initiating a catastrophic campaign defined by harsh winters and guerrilla harassment."
+  },
+  {
+   "date": "1812-09",
+   "title": "Battle of Borodino",
+   "description": "A fiercely contested and exceptionally bloody battle opens the road to Moscow for Napoleon's depleted forces."
+  },
+  {
+   "date": "1812-10",
+   "title": "French Retreat from Moscow",
+   "description": "Facing a burned city and severe winter conditions, Napoleon orders a disastrous retreat from Moscow that annihilates the bulk of his army."
+  },
+  {
+   "date": "1813-10",
+   "title": "Battle of the Nations",
+   "description": "Coalition forces decisively defeat Napoleon at Leipzig, effectively ending French control over Germany."
+  },
+  {
+   "date": "1814-03",
+   "title": "Fall of Paris",
+   "description": "Allied coalition armies capture Paris, prompting the Senate to depose the Emperor."
+  },
+  {
+   "date": "1814-04",
+   "title": "First Abdication and Exile",
+   "description": "Napoleon abdicates unconditionally and is exiled to the Mediterranean island of Elba, while the Bourbon monarchy is restored in France."
+  },
+  {
+   "date": "1815-03",
+   "title": "The Hundred Days",
+   "description": "Napoleon escapes from Elba, lands in France, marches on Paris, and reclaims power, prompting the formation of the Seventh Coalition."
+  },
+  {
+   "date": "1815-06",
    "title": "Battle of Waterloo",
-   "description": "The final defeat of Napoleon, leading to his permanent exile."
+   "description": "An Anglo-Allied and Prussian army under Wellington and Blücher decisively defeats Napoleon in his final engagement."
+  },
+  {
+   "date": "1815-10",
+   "title": "Exile to Saint Helena",
+   "description": "A defeated Napoleon is permanently exiled to the remote South Atlantic island of Saint Helena, where he dies in 1821."
+  },
+  {
+   "date": "1815-11",
+   "title": "Congress of Vienna Concludes",
+   "description": "European powers finalize the postwar territorial settlement, restoring the traditional balance of power across the continent."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

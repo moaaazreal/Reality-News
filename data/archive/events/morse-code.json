@@ -1,34 +1,99 @@
 {
  "slug": "morse-code",
  "title": "Morse Code",
- "date": "1940s",
+ "date": "2015",
  "location": "Global",
- "description": "Morse Code revolutionized long‑distance communication by encoding letters and numbers into a series of dots and dashes transmitted via telegraph, laying the foundation for modern digital communication.",
+ "description": "Morse code is a telecommunication method developed in the 1830s and 1840s that encodes text characters as standardized sequences of two signal durations, called dots and dashes. It revolutionized long-distance communication by enabling rapid message transmission over electrical telegraph wires and later via radio waves.",
  "timeline": [
   {
-   "date": "1830",
-   "title": "Development begins",
-   "description": "Morse and Vail began experimenting with a simple code to represent letters with dots and dashes."
+   "date": "1836",
+   "title": "Initial Conception",
+   "description": "Samuel Morse developed the preliminary concept for an electromagnetic recording telegraph and a rudimentary numerical code dictionary."
   },
   {
-   "date": "1835",
-   "title": "First demonstration",
-   "description": "Morse transmitted the message \"What hath God wrought?\" from Washington to Baltimore, proving the viability of electrical telegraphy."
+   "date": "1837-09",
+   "title": "Partnership with Alfred Vail",
+   "description": "Alfred Vail joined Morse, providing critical mechanical expertise and financial backing while helping refine the telegraph apparatus."
   },
   {
-   "date": "1844",
-   "title": "Commercial telegraph line",
-   "description": "The first commercial line opened between New York and Boston, expanding telegraph use to business and news."
+   "date": "1838",
+   "title": "Alphanumeric Code Development",
+   "description": "Vail analyzed letter frequencies in print shops to formulate the dot-dash alphanumeric character set that became American Morse code."
   },
   {
-   "date": "1880",
-   "title": "ITU standardization",
-   "description": "The International Telecommunication Union standardized Morse Code for international use."
+   "date": "1843",
+   "title": "Congressional Funding",
+   "description": "The United States Congress appropriated thirty thousand dollars to fund the construction of an experimental telegraph line between Washington and Baltimore."
   },
   {
-   "date": "1940s",
-   "title": "World War II usage",
-   "description": "Morse Code was extensively employed for military radio communications and navigation."
+   "date": "1844-05",
+   "title": "First Public Message",
+   "description": "Samuel Morse transmitted the historic message 'What hath God wrought?' from the Supreme Court chamber to Baltimore."
+  },
+  {
+   "date": "1851",
+   "title": "Continental Morse Adoption",
+   "description": "European nations agreed upon the Continental Morse code variant at a conference in Vienna to better handle long-distance submarine cables."
+  },
+  {
+   "date": "1861",
+   "title": "Transcontinental Telegraph",
+   "description": "Completion of the First Transcontinental Telegraph line united the American East and West coasts via Morse code, ending the Pony Express."
+  },
+  {
+   "date": "1865",
+   "title": "International Telegraph Union",
+   "description": "The International Telegraph Conference in Paris officially standardized Continental Morse code for international telegram traffic."
+  },
+  {
+   "date": "1895",
+   "title": "Wireless Telegraphy Breakthrough",
+   "description": "Guglielmo Marconi successfully transmitted wireless Morse code signals over short distances, initiating the radio era."
+  },
+  {
+   "date": "1899",
+   "title": "Maritime Wireless Demonstration",
+   "description": "Marconi's wireless equipment facilitated communication for lightships and shore stations, proving Morse code's maritime value."
+  },
+  {
+   "date": "1906",
+   "title": "Berlin Radiotelegraphic Convention",
+   "description": "An international conference established the SOS distress signal (... --- ...) as the universal maritime standard."
+  },
+  {
+   "date": "1912-04",
+   "title": "Titanic Disaster",
+   "description": "Operators on the RMS Titanic utilized wireless Morse code to transmit distress calls, saving hundreds of lives."
+  },
+  {
+   "date": "1914",
+   "title": "World War I Military Communications",
+   "description": "Both Allied and Central powers heavily deployed mobile telegraph and wireless Morse units for tactical battlefield communication."
+  },
+  {
+   "date": "1939",
+   "title": "World War II Intelligence Operations",
+   "description": "Enigma intercepts and clandestine resistance operations relied extensively on high-speed Morse code operators."
+  },
+  {
+   "date": "1951",
+   "title": "International Morse Code Revision",
+   "description": "The International Telecommunication Union introduced minor updates to the character set to accommodate punctuation and non-English letters."
+  },
+  {
+   "date": "1999",
+   "title": "End of Commercial Maritime Morse",
+   "description": "Global Maritime Distress and Safety System implementation formally replaced Morse code with automated satellite and digital radio distress systems."
+  },
+  {
+   "date": "2007",
+   "title": "End of Amateur Licensing Requirement",
+   "description": "The United States Federal Communications Commission eliminated the Morse code testing requirement for amateur radio operator license applicants."
+  },
+  {
+   "date": "2015",
+   "title": "Modern Survival and Heritage",
+   "description": "Morse code survived primarily through military special operations backup training, assistive technology, and amateur radio enthusiasts."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

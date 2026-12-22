@@ -1,24 +1,84 @@
 {
  "slug": "mosaic-web-browser",
  "title": "mosaic-web-browser",
- "date": "1997-01",
+ "date": "1999-01",
  "location": "Global",
- "description": "Mosaic is widely credited as the software that popularized the World Wide Web by introducing a user-friendly graphical interface capable of displaying images inline with text, rather than as separate downloads. Its widespread success catalyzed the commercialization of the internet and directly inspired the creation of Netscape Navigator.",
+ "description": "NCSA Mosaic is widely celebrated as the graphical web browser that popularized the World Wide Web in the early 1990s. Developed at the National Center for Supercomputing Applications, it transformed the internet from a text-heavy academic tool into a rich, accessible medium for the general public.",
  "timeline": [
   {
-   "date": "1993-01",
-   "title": "Initial Release",
-   "description": "NCSA Mosaic version 1.0 for the X Window System is released to the public, quickly gaining traction in academic and research settings."
+   "date": "1992-12",
+   "title": "Development Begins",
+   "description": "Marc Andreessen and Eric Bina begin development on a new graphical web browser at the National Center for Supercomputing Applications (NCSA)."
   },
   {
-   "date": "1993-11",
-   "title": "Version 2.0 and Porting",
-   "description": "Updated versions with enhanced features are released for Microsoft Windows and Macintosh platforms, driving exponential adoption."
+   "date": "1993-01",
+   "title": "X Window System Release",
+   "description": "The first official version of NCSA Mosaic for Unix X Window systems is released to the public."
+  },
+  {
+   "date": "1993-02",
+   "title": "Image Tag Proposal",
+   "description": "Marc Andreessen proposes the <img> tag, enabling images to be displayed inline with text rather than in separate windows."
+  },
+  {
+   "date": "1993-03",
+   "title": "Macintosh Port Released",
+   "description": "NCSA releases a version of Mosaic tailored for Apple Macintosh computers, expanding its user base."
+  },
+  {
+   "date": "1993-05",
+   "title": "First Web Statistics Surge",
+   "description": "Reports highlight massive traffic growth driven by Mosaic, signaling the beginning of the web boom."
+  },
+  {
+   "date": "1993-07",
+   "title": "Microsoft Windows Version",
+   "description": "The release of Mosaic for Microsoft Windows brings the graphical web to the vast majority of personal computers."
+  },
+  {
+   "date": "1993-09",
+   "title": "Commercial Licensing Begins",
+   "description": "NCSA begins licensing Mosaic technology to commercial entities, including Spyglass and O'Reilly & Associates."
+  },
+  {
+   "date": "1994-04",
+   "title": "Founding of Mosaic Communications",
+   "description": "Marc Andreessen leaves NCSA and co-founds Mosaic Communications Corporation with Jim Clark, later renaming it Netscape."
+  },
+  {
+   "date": "1994-08",
+   "title": "Spyglass Licensing Deal",
+   "description": "Spyglass licenses Mosaic technology to Microsoft, which becomes the foundation for Internet Explorer."
+  },
+  {
+   "date": "1994-10",
+   "title": "Netscape Navigator Release",
+   "description": "Netscape releases its flagship browser, vastly improving upon Mosaic's speed and feature set."
+  },
+  {
+   "date": "1995-08",
+   "title": "Internet Explorer Launch",
+   "description": "Microsoft releases Internet Explorer 1.0, built upon the licensed Spyglass Mosaic codebase."
+  },
+  {
+   "date": "1995-10",
+   "title": "NCSA Transfers Rights",
+   "description": "NCSA transfers commercial development rights of Mosaic to Spyglass, Inc."
   },
   {
    "date": "1997-01",
-   "title": "Discontinuation",
-   "description": "NCSA officially ends development and support for Mosaic as commercial browsers come to dominate the market."
+   "title": "Declining Relevance",
+   "description": "Netscape Navigator and Microsoft Internet Explorer dominate the market, marginalizing NCSA Mosaic."
+  },
+  {
+   "date": "1997-03",
+   "title": "End of NCSA Support",
+   "description": "NCSA officially ends development and support for its Mosaic web browser project."
+  },
+  {
+   "date": "1999-01",
+   "title": "Open Source Experiment",
+   "description": "Portions of Mosaic are released under open-source licenses, though interest remains primarily historical."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

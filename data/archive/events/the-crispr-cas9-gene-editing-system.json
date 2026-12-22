@@ -1,24 +1,84 @@
 {
  "slug": "the-crispr-cas9-gene-editing-system",
  "title": "The CRISPR-Cas9 Gene Editing System",
- "date": "2020",
+ "date": "2023",
  "location": "Global",
- "description": "A revolutionary tool that allows scientists to precisely edit DNA sequences within living organisms. It has transformed genetic research and opened new possibilities for treating hereditary diseases.",
+ "description": "The CRISPR-Cas9 gene editing system is a revolutionary molecular technology adapted from natural bacterial immune systems that allows researchers to precisely alter DNA sequences and modify gene function. Its development transformed biological research, offering unprecedented precision, speed, and affordability in genetic engineering.",
  "timeline": [
   {
+   "date": "1987",
+   "title": "Discovery of Unusual Repeats",
+   "description": "Researchers in Japan serendipitously identify unusual interspersed repetitive DNA sequences while cloning the gene for alkaline phosphatase in Escherichia coli."
+  },
+  {
+   "date": "2002",
+   "title": "Coinage of the Term CRISPR",
+   "description": "Ruud Jansen and colleagues propose the standardized acronym CRISPR to describe the clustered regularly interspaced short palindromic repeats found in prokaryotes."
+  },
+  {
+   "date": "2005",
+   "title": "Hypothesis of Adaptive Immunity",
+   "description": "Francisco Mojica and independent researchers publish papers proposing that CRISPR loci function as an adaptive immune system against viruses and plasmids."
+  },
+  {
+   "date": "2007",
+   "title": "Experimental Proof of Immunity",
+   "description": "Philippe Horvath and industrial researchers at Danisco demonstrate experimentally that bacteria acquire virus resistance by integrating phage DNA into CRISPR arrays."
+  },
+  {
+   "date": "2008",
+   "title": "Discovery of CRISPR RNA Biogenesis",
+   "description": "John van der Oost and other groups show that CRISPR arrays are transcribed into small RNAs that guide Cas proteins to target foreign DNA."
+  },
+  {
+   "date": "2010",
+   "title": "Identification of Cas9 Cleavage",
+   "description": "Moine Sylvain and collaborators characterize the Cas9 enzyme as a dual-RNA-guided DNA endonuclease capable of cleaving target sequences."
+  },
+  {
    "date": "2012",
-   "title": "Initial Breakthrough",
-   "description": "Publication of the method to program Cas9 to cut specific DNA sequences."
+   "title": "In Vitro Reprogramming Breakthrough",
+   "description": "Emmanuelle Charpentier and Jennifer Doudna publish a landmark study demonstrating that Cas9 can be programmed with a single guide RNA to cut specific DNA sequences in vitro."
   },
   {
    "date": "2013",
-   "title": "Human Cell Application",
-   "description": "First successful application of CRISPR in human and mouse cell cultures."
+   "title": "Mammalian Genome Editing",
+   "description": "Independent research teams led by Feng Zhang and George Church successfully demonstrate targeted genome editing using CRISPR-Cas9 in human and mouse cells."
+  },
+  {
+   "date": "2014",
+   "title": "First High-Resolution Crystal Structure",
+   "description": "Structural biologists publish the atomic structure of Cas9 bound to guide RNA and target DNA, illuminating the molecular mechanism of recognition and cleavage."
+  },
+  {
+   "date": "2015",
+   "title": "Development of Base Editing",
+   "description": "Researchers begin engineering Cas9 variants and fusion proteins capable of converting single DNA base pairs without inducing double-stranded breaks."
+  },
+  {
+   "date": "2016",
+   "title": "Prime Editing Concept Emerges",
+   "description": "Scientists pioneer prime editing techniques, allowing search-and-replace genetic updates with even greater precision and fewer byproducts."
+  },
+  {
+   "date": "2017",
+   "title": "Epigenetic Regulation via CRISPR",
+   "description": "Cas9 is successfully repurposed to modulate gene expression without altering the underlying DNA sequence by fusing it to epigenetic effectors."
+  },
+  {
+   "date": "2018",
+   "title": "Human Germline Controversy",
+   "description": "He Jiankui announces the birth of gene-edited human infants using CRISPR, sparking global ethical condemnation and calls for strict moratoria."
   },
   {
    "date": "2020",
-   "title": "Nobel Prize Recognition",
-   "description": "Doudna and Charpentier awarded the Nobel Prize in Chemistry."
+   "title": "Nobel Prize in Chemistry",
+   "description": "Emmanuelle Charpentier and Jennifer Doudna are awarded the Nobel Prize in Chemistry for the development of the CRISPR-Cas9 genome editing method."
+  },
+  {
+   "date": "2023",
+   "title": "First Regulatory Approvals",
+   "description": "Regulatory agencies approve the first CRISPR-based therapies for clinical use to treat sickle cell disease and transfusion-dependent beta-thalassemia."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

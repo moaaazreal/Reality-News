@@ -1,39 +1,99 @@
 {
  "slug": "the-telegraph",
  "title": "The Telegraph",
- "date": "1880",
+ "date": "2013",
  "location": "Global",
- "description": "The telegraph revolutionized long‑distance communication by transmitting electrical signals over wires, enabling near‑instantaneous messaging across continents. It laid the groundwork for modern telecommunications and played a pivotal role in news dissemination, military strategy, and commerce.",
+ "description": "The telegraph is a revolutionary telecommunications system that enabled the rapid transmission of text messages over long distances using electrical signals. Developed in the 1830s and 1840s, it fundamentally transformed global commerce, journalism, diplomacy, and interpersonal communication by decoupling message speed from physical transportation.",
  "timeline": [
   {
+   "date": "1809",
+   "title": "Sömmerring Electrochemical Telegraph",
+   "description": "German physician Samuel Thomas von Sömmerring constructed an electrochemical telegraph using 35 wires for letters and numbers."
+  },
+  {
+   "date": "1833",
+   "title": "Gauss and Weber Telegraph",
+   "description": "Carl Friedrich Gauss and Wilhelm Weber installed a functional electromagnetic telegraph connecting a physics laboratory to an astronomical observatory in Göttingen."
+  },
+  {
    "date": "1837",
-   "title": "Public demonstration",
-   "description": "Wheatstone and Cooke demonstrate the first practical telegraph system in London."
+   "title": "Cooke and Wheatstone Patent",
+   "description": "William Fothergill Cooke and Charles Wheatstone patented the first commercial electrical telegraph system in Great Britain."
   },
   {
    "date": "1838",
-   "title": "First commercial line",
-   "description": "The first commercial telegraph line opens between Liverpool and Manchester."
+   "title": "Demonstration of Morse Code",
+   "description": "Samuel Morse successfully demonstrated his prototype telegraph and binary signaling code to the public in Morristown, New Jersey."
   },
   {
    "date": "1844",
-   "title": "Morse’s telegraph in the US",
-   "description": "Samuel Morse introduces his single‑wire telegraph system, expanding trans‑national communication."
+   "title": "First Public Telegraph Line",
+   "description": "The first official telegraph message, 'What hath God wrought!', was transmitted by Morse from Washington, D.C., to Baltimore, Maryland."
+  },
+  {
+   "date": "1851",
+   "title": "Submarine Cable Across English Channel",
+   "description": "A copper wire armored in gutta-percha was successfully laid across the English Channel, connecting Dover and Calais."
   },
   {
    "date": "1858",
-   "title": "Trans‑Atlantic cable laid",
-   "description": "The first successful trans‑Atlantic telegraph cable connects Europe and North America."
+   "title": "First Transatlantic Cable",
+   "description": "The first transatlantic telegraph cable was laid, allowing brief communication between Queen Victoria and U.S. President James Buchanan before failing weeks later."
+  },
+  {
+   "date": "1861",
+   "title": "First Transcontinental Telegraph Line",
+   "description": "Western Union completed the first transcontinental telegraph line in the United States, linking the Atlantic and Pacific coasts."
   },
   {
    "date": "1866",
-   "title": "Global network completion",
-   "description": "Telegraph networks extend worldwide, linking major capitals and facilitating global trade."
+   "title": "Permanent Transatlantic Cable",
+   "description": "The SS Great Eastern successfully laid a durable transatlantic telegraph cable, establishing reliable permanent communication between Europe and North America."
   },
   {
-   "date": "1880",
-   "title": "Standardized codes adopted",
-   "description": "The International Telegraph Union adopts standardized telegraph codes, improving international communication."
+   "date": "1874",
+   "title": "Quadruplex Telegraph",
+   "description": "Thomas Edison patented the quadruplex telegraph, which allowed four simultaneous messages to be sent over a single wire."
+  },
+  {
+   "date": "1876",
+   "title": "Invention of the Telephone",
+   "description": "Alexander Graham Bell patented the telephone, introducing a rival technology capable of transmitting the human voice directly over electrical wires."
+  },
+  {
+   "date": "1884",
+   "title": "Baudot Multiplex System",
+   "description": "Émile Baudot's multiplex printing telegraph system was widely adopted, greatly increasing message transmission efficiency in Europe."
+  },
+  {
+   "date": "1901",
+   "title": "First Transatlantic Wireless Signal",
+   "description": "Guglielmo Marconi transmitted the first wireless telegraph signal across the Atlantic Ocean, challenging the dominance of physical cables."
+  },
+  {
+   "date": "1914",
+   "title": "World War I Communications",
+   "description": "Submarine and land telegraph networks played a crucial role in the strategic deployment and coordination of military forces during World War I."
+  },
+  {
+   "date": "1930",
+   "title": "Peak of Telegraph Traffic",
+   "description": "Global telegraph traffic reached its historical peak, serving as the primary medium for urgent commercial and personal messages."
+  },
+  {
+   "date": "1983",
+   "title": "Western Union Phase-Out Begins",
+   "description": "Western Union discontinued its famous telegram service for domestic delivery in the United States, reflecting the rise of telex and fax."
+  },
+  {
+   "date": "2006",
+   "title": "End of Western Union Telegrams",
+   "description": "Western Union officially discontinued all telegram and commercial messaging services worldwide."
+  },
+  {
+   "date": "2013",
+   "title": "Final National Telegram Service",
+   "description": "India, home to the world's last major state-operated telegram network, sent its final telegram, officially closing an era."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

@@ -1,19 +1,64 @@
 {
  "slug": "venera-7",
  "title": "Venera 7",
- "date": "1970-12-15",
+ "date": "1975",
  "location": "Global",
- "description": "Venera 7 achieved a major milestone in space exploration by successfully landing on the surface of Venus and transmitting data back to Earth. Despite enduring extreme atmospheric pressure and scorching temperatures that caused the probe to fail shortly after touchdowm, it provided humanity with its first successful telemetry from another planet's surface.",
+ "description": "Venera 7 was a Soviet unmanned space probe designed to explore the planet Venus, notable for achieving the first successful soft landing on another planet and transmitting data back from its surface. Launched in August 1970, the spacecraft withstood extreme atmospheric pressures and temperatures to deliver humanity's first direct measurements from the Venusian surface.",
  "timeline": [
   {
+   "date": "1969-01",
+   "title": "Program Authorization",
+   "description": "Soviet space planners authorize the development of a new generation of heavily reinforced Venus landers."
+  },
+  {
    "date": "1970-08-17",
-   "title": "Launch",
-   "description": "The Soviet interplanetary probe begins its journey toward Venus."
+   "title": "Launch of Venera 7",
+   "description": "The spacecraft is successfully launched from the Baikonur Cosmodrome toward Venus using a Molniya-M booster."
+  },
+  {
+   "date": "1970-11-17",
+   "title": "Mid-Course Correction",
+   "description": "A successful trajectory correction maneuver is executed to ensure precise arrival at the target planet."
   },
   {
    "date": "1970-12-15",
-   "title": "Historic Landing",
-   "description": "Venera 7 successfully touches down on Venus and transmits surface data for 23 minutes."
+   "title": "Atmospheric Entry",
+   "description": "The descent capsule separates from the orbital bus and enters the Venusian atmosphere at high velocity."
+  },
+  {
+   "date": "1970-12-15",
+   "title": "Parachute Deployment",
+   "description": "The parachute system deploys in the upper atmosphere to decelerate the probe through the thick clouds."
+  },
+  {
+   "date": "1970-12-15",
+   "title": "Surface Touchdown",
+   "description": "The probe impacts the surface of Venus on the night side after a partial parachute failure accelerated its final descent."
+  },
+  {
+   "date": "1970-12-15",
+   "title": "First Surface Transmission",
+   "description": "Venera 7 begins transmitting data from the surface of Venus, achieving a major space exploration milestone."
+  },
+  {
+   "date": "1970-12-15",
+   "title": "Signal Loss",
+   "description": "Transmissions cease as internal instrumentation succumbs to the extreme 475-degree Celsius surface heat."
+  },
+  {
+   "date": "1971-01",
+   "title": "Data Verification",
+   "description": "Soviet scientists complete the analysis of the returned telemetry, confirming surface pressure and temperature."
+  },
+  {
+   "date": "1972",
+   "title": "Successor Planning",
+   "description": "Lessons learned from Venera 7 directly influence the engineering of the improved Venera 8 mission."
+  },
+  {
+   "date": "1975",
+   "title": "Venera 9 Launch",
+   "description": "Building on Venera 7's thermal design, successor missions achieve the first surface photographs of Venus."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

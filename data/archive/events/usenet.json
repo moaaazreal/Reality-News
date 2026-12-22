@@ -1,24 +1,84 @@
 {
  "slug": "usenet",
  "title": "usENET",
- "date": "1993-01",
+ "date": "2020",
  "location": "Global",
- "description": "USENET is a worldwide distributed discussion system that predates the modern World Wide Web, allowing users to read and post messages categorized into hierarchical newsgroups. It laid foundational groundwork for online community interaction, content moderation, and distributed network architecture.",
+ "description": "Usenet is a worldwide distributed discussion system that originated in 1979, operating alongside the early development of the Internet. It established foundational concepts for online communities, threaded conversations, and distributed data replication.",
  "timeline": [
   {
-   "date": "1979-10",
-   "title": "Conception and Shell Scripts",
-   "description": "Truscott and Ellis develop shell scripts to exchange news and messages between Duke University and the University of North Carolina."
+   "date": "1979-07",
+   "title": "Conception at Duke University",
+   "description": "Tom Truscott and Jim Ellis conceive of a Unix-to-Unix network to share news and discussion."
   },
   {
-   "date": "1980-02",
-   "title": "Public Release",
-   "description": "The network is publicly deployed over UUCP, rapidly expanding to connect academic and research institutions globally."
+   "date": "1980",
+   "title": "First Public Deployment",
+   "description": "The initial Usenet network goes live, connecting a small number of participating universities via UUCP."
   },
   {
-   "date": "1993-01",
-   "title": "Eternal September",
-   "description": "AOL provides widespread access to USENET, overwhelming traditional academic norms and permanently changing the culture of the platform."
+   "date": "1981",
+   "title": "First Usenet Map",
+   "description": "The first graphical map of the Usenet topology is published, documenting rapid network growth."
+  },
+  {
+   "date": "1984",
+   "title": "Introduction of NNTP",
+   "description": "The Network News Transfer Protocol (RFC 977) is proposed to transport Usenet news over TCP/IP internet connections."
+  },
+  {
+   "date": "1986",
+   "title": "The Great Renaming Begins",
+   "description": "A massive restructuring effort begins to organize cluttered newsgroups into standardized hierarchies like comp, sci, and rec."
+  },
+  {
+   "date": "1987",
+   "title": "Creation of the alt Hierarchy",
+   "description": "The unmoderated \"alt.\" hierarchy is established, allowing anyone to create new newsgroups without administrative approval."
+  },
+  {
+   "date": "1988",
+   "title": "First Graphical Usenet Clients",
+   "description": "Software developers begin introducing graphical interface clients for workstations, expanding accessibility."
+  },
+  {
+   "date": "1990",
+   "title": "Google Groups Ancestor (Deja News)",
+   "description": "Early web-to-Usenet gateways emerge, foreshadowing web-based archiving and search."
+  },
+  {
+   "date": "1993",
+   "title": "The Eternal September",
+   "description": "A massive influx of new users from AOL and commercial ISPs overwhelms traditional Usenet culture and norms."
+  },
+  {
+   "date": "1994",
+   "title": "Green Card Lawyer Spam",
+   "description": "Lawyers Laurence Canter and Martha Siegel execute the first widespread commercial Usenet spam campaign."
+  },
+  {
+   "date": "1995",
+   "title": "Rise of Binary Encoding",
+   "description": "The use of MIME and UUencoding increases dramatically to share images, audio, and software files."
+  },
+  {
+   "date": "2001",
+   "title": "Google Acquires Deja News Archive",
+   "description": "Google purchases the extensive Usenet archive, integrating decades of historical discussions into Google Groups."
+  },
+  {
+   "date": "2005",
+   "title": "Introduction of NZB Files",
+   "description": "Specialized XML-based NZB index files transform how users locate and download binary files from Usenet servers."
+  },
+  {
+   "date": "2010",
+   "title": "ISPs Drop Free Feeds",
+   "description": "Major commercial internet service providers discontinue free Usenet server access due to declining demand and storage costs."
+  },
+  {
+   "date": "2020",
+   "title": "Niche Archive Preservation",
+   "description": "Voluntary digital preservation projects actively archive remaining historical Usenet logs for historical research."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

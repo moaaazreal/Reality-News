@@ -3,22 +3,87 @@
  "title": "The Hundred Years' War",
  "date": "1453",
  "location": "Global",
- "description": "A series of intermittent conflicts between the kingdoms of England and France over the right to rule the French throne. It fundamentally transformed military tactics and fostered early national identities in both countries.",
+ "description": "The Hundred Years' War was a protracted series of armed conflicts fought between the kingdoms of England and France from 1337 to 1453 for control of the French throne. Characterized by shifting alliances, technological innovations in warfare, and devastating social upheaval, it ultimately resulted in the expulsion of the English from almost all continental French territory.",
  "timeline": [
   {
+   "date": "1328",
+   "title": "Death of Charles IV",
+   "description": "The death of the last direct Capetian king of France sparks a succession crisis resolved in favor of Philip VI."
+  },
+  {
    "date": "1337",
-   "title": "Outbreak of War",
-   "description": "Edward III of England claims the French throne, initiating hostilities."
+   "title": "Outbreak of Hostilities",
+   "description": "King Edward III of England formally challenges Philip VI's claim and asserts his own right to the French throne."
+  },
+  {
+   "date": "1340",
+   "title": "Battle of Sluys",
+   "description": "The English fleet destroys the French navy, securing command of the English Channel for the early war."
+  },
+  {
+   "date": "1346",
+   "title": "Battle of Crécy",
+   "description": "English longbowmen decimate the French feudal cavalry in a decisive tactical victory for Edward III."
+  },
+  {
+   "date": "1348",
+   "title": "Onset of the Black Death",
+   "description": "The pandemic devastates the populations of both England and France, temporarily halting major military campaigns."
+  },
+  {
+   "date": "1356",
+   "title": "Battle of Poitiers",
+   "description": "The Black Prince captures King John II of France, plunging the French kingdom into severe internal political chaos."
+  },
+  {
+   "date": "1360",
+   "title": "Treaty of Brétigny",
+   "description": "Edward III renounces his claim to the French throne in exchange for full sovereignty over expanded territories in Aquitaine."
+  },
+  {
+   "date": "1369",
+   "title": "Resumption of War",
+   "description": "King Charles V of France repudiates the Treaty of Brétigny, beginning the Caroline phase of the conflict."
+  },
+  {
+   "date": "1389",
+   "title": "Truce of Leulinghem",
+   "description": "A long-term truce is established between Richard II of England and Charles VI of France, bringing a temporary halt to fighting."
   },
   {
    "date": "1415",
    "title": "Battle of Agincourt",
-   "description": "A decisive English victory led by Henry V using the longbow."
+   "description": "King Henry V achieves a legendary victory against a numerically superior French force, reviving English ambitions."
+  },
+  {
+   "date": "1420",
+   "title": "Treaty of Troyes",
+   "description": "Henry V is recognized as heir to the French throne and regent, attempting to unite the two crowns permanently."
+  },
+  {
+   "date": "1429",
+   "title": "Siege of Orléans",
+   "description": "Joan of Arc inspires French forces to lift the English siege, marking a crucial turning point in the war's momentum."
+  },
+  {
+   "date": "1431",
+   "title": "Execution of Joan of Arc",
+   "description": "Captured by Burgundians and sold to the English, Joan of Arc is tried and burned at the stake for heresy in Rouen."
+  },
+  {
+   "date": "1435",
+   "title": "Congress of Arras",
+   "description": "Burgundy abandons its alliance with England and reconciles with King Charles VII of France."
+  },
+  {
+   "date": "1450",
+   "title": "Battle of Formigny",
+   "description": "French artillery decisively defeats the English forces, leading to the rapid reconquest of Normandy."
   },
   {
    "date": "1453",
-   "title": "Fall of Bordeaux",
-   "description": "The French reclaim the last English stronghold, effectively ending the war."
+   "title": "Battle of Castillon",
+   "description": "The final battle of the war results in a French victory, ending English rule in Gascony and concluding the conflict."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

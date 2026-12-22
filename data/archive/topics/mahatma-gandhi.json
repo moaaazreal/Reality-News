@@ -3,41 +3,204 @@
  "name": "Mahatma Gandhi",
  "type": "person",
  "origin": "Born in Porbandar, Gujarat, India, on October 2, 1869; emerged as a prominent anti-colonial nationalist in the early 20th century.",
- "overview": "Mohandas Karamchand Gandhi, commonly known as Mahatma Gandhi, was an Indian lawyer, anti-colonial nationalist, and political ethicist. He employed nonviolent resistance to lead the successful campaign for India's independence from British rule, inspiring movements for civil rights and freedom across the world. His philosophy of 'Satyagraha' (truth-force) emphasized mass civil disobedience rooted in total nonviolence.",
- "introduction": "Mohandas Karamchand Gandhi, commonly known as Mahatma Gandhi, was an Indian lawyer, anti-colonial nationalist, and political ethicist. He employed nonviolent resistance to lead the successful campaign for India's independence from British rule, inspiring movements for civil rights and freedom across the world. His philosophy of 'Satyagraha' (truth-force) emphasized mass civil disobedience rooted in total nonviolence.",
+ "overview": "Mohandas Karamchand Gandhi, widely known as Mahatma Gandhi, was an Indian lawyer, anti-colonial nationalist, and political ethicist who employed successful resistance campaigns against British rule. His philosophy of nonviolent protest, known as *satyagraha*, deeply influenced movements for civil rights and freedom across the world.",
+ "introduction": "Mohandas Karamchand Gandhi was born on October 2, 1869, in Porbandar, a coastal town in the Kathiawar Agency of the British Indian Empire. Raised in a Modh Bania family rooted in Jain-influenced Vaishnavism, young Mohandas was deeply shaped by values of vegetarianism, self-restraint, and religious tolerance. In 1888, he traveled to London to study law at the Inner Temple, returning to India in 1891 after being called to the bar. Finding limited success practicing law in Bombay and Rajkot, he accepted an offer in 1893 to represent an Indian merchant firm in Natal, South Africa.\n\nHis twenty-one-year stay in South Africa proved to be a profound turning point in his life and political philosophy. Confronted daily by pervasive racial discrimination and institutionalized segregation against Indian immigrants, Gandhi experienced firsthand the indignities of white colonial dominance. He organized the Indian community, founded the Natal Indian Congress in 1894, and developed the doctrine of *satyagraha*—insistence on truth, coupled with disciplined, nonviolent resistance—to challenge discriminatory laws. During this period, he transformed his personal lifestyle, embracing voluntary poverty, chastity (*brahmacharya*), and communal living, while refining the tactics of mass mobilization and civil disobedience that would later define his career.\n\nReturning to India in 1915, Gandhi quickly emerged as a preeminent figure in the Indian National Congress. He championed causes of peasant welfare, indigenous textile production (*khadi*), and the abolition of untouchability, referring to marginalized communities as Harijans. Through landmark campaigns such as the Non-Cooperation Movement of 1920–1922, the Salt March of 1930, and the Quit India Movement of 1942, he mobilized millions of ordinary Indians against British colonial authority. Despite his lifelong dedication to Hindu-Muslim unity, the partition of India in 1947 brought immense communal violence that deeply grieved him. Gandhi was assassinated on January 30, 1948, by a Hindu nationalist, leaving behind a legacy that continues to inspire global struggles for justice and peace.",
  "timeline": [
   {
-   "date": "1915-01",
+   "date": "1869-10-02",
+   "title": "Birth",
+   "description": "Mohandas Karamchand Gandhi is born in Porbandar, Kathiawar Agency, British India."
+  },
+  {
+   "date": "1888",
+   "title": "Departure for London",
+   "description": "Gandhi travels to London to study law at the Inner Temple."
+  },
+  {
+   "date": "1891",
    "title": "Return to India",
-   "description": "Gandhi returns to India after two decades in South Africa, where he first developed his theories of civil disobedience."
+   "description": "He is called to the bar and returns to India to begin a legal career."
   },
   {
-   "date": "1930-03",
+   "date": "1893",
+   "title": "Arrival in South Africa",
+   "description": "Gandhi moves to South Africa to work on a legal case, encountering severe racial discrimination."
+  },
+  {
+   "date": "1894",
+   "title": "Natal Indian Congress",
+   "description": "He founds the Natal Indian Congress to fight for the rights of Indians in South Africa."
+  },
+  {
+   "date": "1906",
+   "title": "First Satyagraha Campaign",
+   "description": "Gandhi organizes his first major nonviolent resistance campaign against the Transvaal Asiatic Registration Act."
+  },
+  {
+   "date": "1915",
+   "title": "Return to India",
+   "description": "Gandhi returns permanently to India, establishing ashrams and engaging in regional agrarian struggles."
+  },
+  {
+   "date": "1919",
+   "title": "Rowlatt Acts and Jallianwala Bagh",
+   "description": "He organizes protests against the repressive Rowlatt Acts, followed by nationwide outrage over the Amritsar massacre."
+  },
+  {
+   "date": "1920",
+   "title": "Non-Cooperation Movement",
+   "description": "Gandhi launches the nationwide Non-Cooperation Movement under the banner of the Indian National Congress."
+  },
+  {
+   "date": "1922",
+   "title": "Suspension of Non-Cooperation",
+   "description": "Following violent clashes at Chauri Chaura, Gandhi suspends the movement and is subsequently imprisoned for sedition."
+  },
+  {
+   "date": "1930",
    "title": "The Salt March",
-   "description": "Gandhi leads a 240-mile march to the sea in protest of the British salt monopoly, galvanizing the Indian independence movement."
+   "description": "Gandhi leads the historic 240-mile Salt March to Dandi to defy the British salt tax."
   },
   {
-   "date": "1947-08",
-   "title": "Indian Independence",
-   "description": "India achieves independence from British rule, though it is accompanied by the painful partition of the subcontinent."
+   "date": "1931",
+   "title": "Gandhi-Irwin Pact",
+   "description": "He signs the Gandhi-Irwin Pact and attends the Second Round Table Conference in London as the sole Congress representative."
+  },
+  {
+   "date": "1932",
+   "title": "Fast unto Death",
+   "description": "Gandhi fasts in prison to protest the Communal Award, leading to the Poona Pact regarding representation for depressed classes."
+  },
+  {
+   "date": "1942",
+   "title": "Quit India Movement",
+   "description": "Gandhi issues the 'Do or Die' call for an immediate British withdrawal during the Quit India Movement."
+  },
+  {
+   "date": "1947",
+   "title": "Independence and Partition",
+   "description": "India achieves independence amidst the traumatic partition of the subcontinent, which Gandhi mourns."
+  },
+  {
+   "date": "1948-01-30",
+   "title": "Assassination",
+   "description": "Gandhi is assassinated in New Delhi by Nathuram Godse, a Hindu nationalist."
   }
  ],
  "key_dates": [
   {
-   "date": "1915-01",
+   "date": "1869-10-02",
+   "event": "Birth"
+  },
+  {
+   "date": "1888",
+   "event": "Departure for London"
+  },
+  {
+   "date": "1891",
    "event": "Return to India"
   },
   {
-   "date": "1930-03",
+   "date": "1893",
+   "event": "Arrival in South Africa"
+  },
+  {
+   "date": "1894",
+   "event": "Natal Indian Congress"
+  },
+  {
+   "date": "1906",
+   "event": "First Satyagraha Campaign"
+  },
+  {
+   "date": "1915",
+   "event": "Return to India"
+  },
+  {
+   "date": "1919",
+   "event": "Rowlatt Acts and Jallianwala Bagh"
+  },
+  {
+   "date": "1920",
+   "event": "Non-Cooperation Movement"
+  },
+  {
+   "date": "1922",
+   "event": "Suspension of Non-Cooperation"
+  },
+  {
+   "date": "1930",
    "event": "The Salt March"
   },
   {
-   "date": "1947-08",
-   "event": "Indian Independence"
+   "date": "1931",
+   "event": "Gandhi-Irwin Pact"
+  },
+  {
+   "date": "1932",
+   "event": "Fast unto Death"
+  },
+  {
+   "date": "1942",
+   "event": "Quit India Movement"
+  },
+  {
+   "date": "1947",
+   "event": "Independence and Partition"
+  },
+  {
+   "date": "1948-01-30",
+   "event": "Assassination"
   }
  ],
  "recent_articles": [],
  "source": "AI discovery engine (random topics pass)",
  "image": "https://f005.backblazeb2.com/file/RealityNews/news-images/36de996c7082f85bbee054c1d2a2cb1967977efe.jpg?Authorization=3_20261217075952_3002bdfa2413c4c694818586_208350c69683f5ebdb37b8f3da3f5674a1b79153_005_20261224075952_0000_dnld",
- "image_attribution": "Unknown authorUnknown author / Public domain / Wikimedia Commons"
+ "image_attribution": "Unknown authorUnknown author / Public domain / Wikimedia Commons",
+ "history": "Gandhi's historical trajectory shifted decisively with his entry into Indian nationalist politics following World War I. Assuming leadership of the Indian National Congress in the early 1920s, he restructured the party into a mass organization capable of challenging the British Raj through peaceful non-cooperation rather than elite petitioning or violent insurrection. His campaigns linked high-level constitutional demands with grassroots economic issues, notably the promotion of the *charkha* (spinning wheel) as a symbol of self-reliance and anti-colonial resistance.\n\nThe apex of his civil disobedience campaigns occurred in 1930 with the Salt March, a 240-mile trek to the Arabian Sea to protest the British salt monopoly. This action galvanized international attention and demonstrated the profound moral power of nonviolent mass action. Throughout the 1930s and 1940s, Gandhi navigated complex negotiations with the British government, including participation in the Round Table Conferences and opposition to separate electorates that divided the Hindu electorate along caste lines. As World War II concluded, mounting religious polarization culminated in the tragic partition of the subcontinent in 1947. Gandhi spent his final months desperately trying to quell communal riots in Bengal and Delhi, refusing political office while working tirelessly for peace until his death.",
+ "significance": "Mahatma Gandhi's legacy endures as one of the most influential political philosophies of the twentieth century. His development of *satyagraha* provided a practical framework for challenging oppression without replicating its violence, directly inspiring global figures such as Martin Luther King Jr., Nelson Mandela, and César Chávez. Today, Gandhi remains a universal symbol of peace, moral integrity, and civil resistance, even as contemporary evaluations critically examine certain aspects of his early writings and his complex positions on caste and race.",
+ "key_events": [
+  {
+   "title": "Development of Satyagraha in South Africa",
+   "date": "1906-1914",
+   "description": "During his years in South Africa, Gandhi formulated his philosophy of nonviolent civil resistance. He organized strikes, boycotts, and marches to protest discriminatory laws targeting Indian immigrants."
+  },
+  {
+   "title": "The Non-Cooperation Movement",
+   "date": "1920-1922",
+   "description": "Gandhi united the Indian National Congress around a strategy of boycotting British goods, institutions, and titles. This campaign marked the transition of the Indian independence movement into a mass-based struggle."
+  },
+  {
+   "title": "The Salt March",
+   "date": "1930",
+   "description": "To protest the British salt monopoly, Gandhi and his followers marched to the sea to make their own salt. The campaign captured global attention and demonstrated the power of symbolic civil disobedience."
+  },
+  {
+   "title": "The Poona Pact",
+   "date": "1932",
+   "description": "Gandhi undertook a fast unto death in jail opposing separate electorates for untouchables, resulting in an agreement with B. R. Ambedkar that reserved electoral seats for depressed classes within the Hindu electorate."
+  },
+  {
+   "title": "The Quit India Movement",
+   "date": "1942",
+   "description": "Amidst World War II, Gandhi demanded an orderly British withdrawal from India. The resulting mass arrests and protests pushed the colonial administration toward eventual decolonization."
+  },
+  {
+   "title": "Assassination and Martyrdom",
+   "date": "1948",
+   "description": "Gandhi was shot and killed by Nathuram Godse while walking to a prayer meeting in Delhi. His death elicited worldwide mourning and cemented his status as a global symbol of peace."
+  }
+ ],
+ "related_topics": [
+  "Indian Independence Movement",
+  "Indian National Congress",
+  "Satyagraha",
+  "Salt March",
+  "B. R. Ambedkar",
+  "Nonviolence"
+ ],
+ "word_count": 1132,
+ "timeline_events": 16,
+ "research_status": "complete",
+ "updated_at": "2026-12-22T15:17:54Z"
 }

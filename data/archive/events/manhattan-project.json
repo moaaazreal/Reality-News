@@ -1,34 +1,94 @@
 {
  "slug": "manhattan-project",
  "title": "Manhattan Project",
- "date": "1945-08-09",
+ "date": "1947-01",
  "location": "Global",
- "description": "The Manhattan Project was a clandestine effort during World II to develop the first nuclear weapons. It brought together leading scientists from the United States, United Kingdom, and Canada, culminating in the Trinity test and the bombings of Hiroshima and Nagasaki.",
+ "description": "The Manhattan Project was a massive, highly classified wartime research and development undertaking led by the United States, in collaboration with the United Kingdom and Canada, that successfully produced the world's first nuclear weapons during World War II. Directed by Major General Leslie Groves and scientifically led at Los Alamos by J. Robert Oppenheimer, the program fundamentally altered global military strategy, international diplomacy, and the course of modern physics.",
  "timeline": [
   {
-   "date": "1942",
-   "title": "Project established",
-   "description": "U.S. Army Corps of Engineers formally created the project under General Groves."
+   "date": "1939-08",
+   "title": "Einstein-Szilard Letter",
+   "description": "Leo Szilard and Eugene Wigner drafted a letter signed by Albert Einstein warning President Roosevelt of the potential for Nazi atomic weapons and urging U.S. research."
   },
   {
-   "date": "1943",
-   "title": "Los Alamos Laboratory founded",
-   "description": "Oppenheimer selected Los Alamos as the primary research site."
+   "date": "1939-10",
+   "title": "Advisory Committee on Uranium",
+   "description": "President Roosevelt established the Advisory Committee on Uranium under Lyman Briggs to evaluate the military potential of nuclear fission."
   },
   {
-   "date": "1945-07-16",
-   "title": "Trinity test",
-   "description": "First successful detonation of an atomic bomb in New Mexico."
+   "date": "1940-02",
+   "title": "First Fission Reaction in the Americas",
+   "description": "Enrico Fermi and a team of Columbia University professors verified Hahn and Strassmann's work by creating the first nuclear fission reaction in the Western Hemisphere."
   },
   {
-   "date": "1945-08-06",
-   "title": "Hiroshima",
-   "description": "First use of a nuclear weapon against a city."
+   "date": "1941-03",
+   "title": "Frisch-Peierls Memorandum",
+   "description": "British researchers Otto Frisch and Rudolf Peierls calculated that the critical mass of uranium-235 was small enough to be carried by a bomber, transforming weapon feasibility."
   },
   {
-   "date": "1945-08-09",
-   "title": "Nagasaki",
-   "description": "Second nuclear attack on Japan."
+   "date": "1941-06",
+   "title": "Office of Scientific Research and Development",
+   "description": "The OSRD was established under Vannevar Bush to coordinate scientific research, absorbing the Uranium Committee and accelerating engineering efforts."
+  },
+  {
+   "date": "1942-06",
+   "title": "S-1 Executive Committee",
+   "description": "Control over the uranium program was transferred to the Army Corps of Engineers, creating the S-1 Executive Committee to oversee large-scale development."
+  },
+  {
+   "date": "1942-09",
+   "title": "Appointment of General Groves",
+   "description": "Major General Leslie Groves was appointed to direct the entire atomic weapon development program, rapidly securing land and resources."
+  },
+  {
+   "date": "1942-12",
+   "title": "Chicago Pile-1",
+   "description": "Enrico Fermi and his team achieved the world's first artificial self-sustaining nuclear chain reaction underneath the stands of Stagg Field at the University of Chicago."
+  },
+  {
+   "date": "1942-11",
+   "title": "Establishment of Los Alamos Laboratory",
+   "description": "J. Robert Oppenheimer and General Groves selected an isolated site in New Mexico, designated Project Y, to serve as the central weapon design laboratory."
+  },
+  {
+   "date": "1943-02",
+   "title": "B Reactor Construction Begins",
+   "description": "Construction began on the revolutionary B Reactor at the Hanford Engineer Works in Washington to produce industrial quantities of plutonium."
+  },
+  {
+   "date": "1943-03",
+   "title": "Oak Ridge Enrichment Plants",
+   "description": "Construction ramped up at the Clinton Engineer Works in Tennessee for electromagnetic and gaseous diffusion uranium enrichment plants."
+  },
+  {
+   "date": "1943-12",
+   "title": "Arrival of British Mission",
+   "description": "Prominent British and European scientists arrived at Los Alamos to integrate their expertise into the American research effort."
+  },
+  {
+   "date": "1944-07",
+   "title": "Redesign for Implosion",
+   "description": "Discovery that reactor-produced plutonium contained high levels of spontaneous fission forced Los Alamos to abandon the gun-type plutonium design in favor of the complex implosion method."
+  },
+  {
+   "date": "1945-07",
+   "title": "Trinity Test",
+   "description": "The world's first nuclear device, an implosion-type plutonium bomb, was successfully detonated at the White Sands Proving Ground in New Mexico."
+  },
+  {
+   "date": "1945-08",
+   "title": "Atomic Bombings of Hiroshima and Nagasaki",
+   "description": "The 'Little Boy' uranium bomb was dropped on Hiroshima and the 'Fat Man' plutonium bomb on Nagasaki, precipitating the surrender of Japan."
+  },
+  {
+   "date": "1946-07",
+   "title": "Operation Crossroads",
+   "description": "The Manhattan Project conducted a series of nuclear weapon tests at Bikini Atoll to evaluate the effects of atomic bombs on naval warships."
+  },
+  {
+   "date": "1947-01",
+   "title": "Transfer to Atomic Energy Commission",
+   "description": "The Manhattan Project was officially abolished, transferring its facilities, research, and weapon stockpile to the civilian United States Atomic Energy Commission."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

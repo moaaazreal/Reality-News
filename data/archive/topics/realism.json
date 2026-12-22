@@ -3,41 +3,181 @@
  "name": "Realism",
  "type": "word",
  "origin": "Emerging in France during the 1850s as a reaction against the emotionalism and exoticism of Romanticism.",
- "overview": "Realism was a prominent literary and artistic movement that sought to represent familiar things as they are, focusing on everyday, middle- and lower-class life without idealization. Authors and artists prioritized plausible plots, gritty social commentary, and psychological authenticity over sensationalism or heroic tropes. This movement paved the way for modern narrative techniques and heavily influenced subsequent developments in journalism and modern fiction.",
- "introduction": "Realism was a prominent literary and artistic movement that sought to represent familiar things as they are, focusing on everyday, middle- and lower-class life without idealization. Authors and artists prioritized plausible plots, gritty social commentary, and psychological authenticity over sensationalism or heroic tropes. This movement paved the way for modern narrative techniques and heavily influenced subsequent developments in journalism and modern fiction.",
+ "overview": "Realism is a multifaceted concept spanning philosophy, art, and literature, characterized by a fundamental commitment to representing things as they actually exist rather than as ideals, abstractions, or illusions. Originating from ancient philosophical debates over the nature of universals, the term evolved to describe movements in 19th-century literature and visual arts that rejected romanticism in favor of unvarnished truth.",
+ "introduction": "Etymologically rooted in the Latin word *res*, meaning 'thing' or 'matter', realism describes an attitude, method, or philosophical stance that prioritizes empirical reality, observable facts, and practical conditions over imagination, idealism, or impractical visions. In philosophy, realism primarily refers to the ontological view that objects, physical laws, and abstract entities exist independently of human perception, language, or conceptual frameworks. This stands in contrast to idealism and constructivism, which argue that reality is fundamentally mental or socially constructed.\n\nIn the visual arts and literature, realism emerged as a distinct, self-conscious movement during the mid-19th century, particularly in France, as a direct reaction against the emotionalism, exoticism, and dramatic grandiosity of Romanticism. Artists and writers such as Gustave Courbet, Honoré Daumier, Gustave Flaubert, and Leo Tolstoy sought to depict everyday life, working-class environments, and contemporary social realities with fidelity and precision. They refused to sanitize human suffering or romanticize poverty, choosing instead to focus on ordinary subjects and unvarnished truths, which often challenged prevailing bourgeois sensibilities and official academic standards.\n\nBeyond aesthetics and metaphysics, realism has served as the dominant paradigm in international relations theory since the 20th century. Political realism, associated with thinkers from Thucydides and Niccolò Machiavelli to Hans Morgenthau and Kenneth Waltz, posits that international politics is primarily driven by state survival, power competition, and national self-interest in an anarchic global system. Across all these domains, realism retains its core imperative: a steadfast refusal to look away from hard facts in favor of comforting illusions.",
  "timeline": [
   {
+   "date": "-350",
+   "title": "Aristotelian Empiricism",
+   "description": "Aristotle establishes early foundations of observational realism by emphasizing the study of the physical world through sensory experience."
+  },
+  {
+   "date": "1100",
+   "title": "Problem of Universals",
+   "description": "Medieval scholastic philosophers vigorously debate medieval realism, concerning the objective reality of universal concepts."
+  },
+  {
+   "date": "1532",
+   "title": "Publication of The Prince",
+   "description": "Niccolò Machiavelli writes a foundational text of political realism, analyzing power dynamics as they are rather than how they ought to be."
+  },
+  {
    "date": "1850",
-   "title": "Rise of the Movement",
-   "description": "French artists and writers like Gustave Courbet and Honoré Daumier champion everyday subjects."
+   "title": "Rise of French Realist Art",
+   "description": "Gustave Courbet and other painters champion the depiction of ordinary laborers and everyday scenes, breaking with academic historical painting."
   },
   {
    "date": "1857",
-   "title": "Madame Bovary Published",
-   "description": "Gustave Flaubert publishes his landmark realist novel, cementing the movement's literary prestige."
+   "title": "Publication of Madame Bovary",
+   "description": "Gustave Flaubert publishes his landmark realist novel, employing precise, objective prose to expose provincial bourgeois life."
   },
   {
-   "date": "1885",
-   "title": "Peak and Evolution",
-   "description": "Realism branches into regionalism and naturalism, shaping global literature into the 20th century."
+   "date": "1865",
+   "title": "Publication of War and Peace",
+   "description": "Leo Tolstoy begins serializing his monumental realist epic, exploring human psychology and historical determinism during the Napoleonic Wars."
+  },
+  {
+   "date": "1879",
+   "title": "Publication of A Doll's House",
+   "description": "Henrik Ibsen pioneers modern social realism in theater by confronting the oppressive domestic norms of 19th-century marriage."
+  },
+  {
+   "date": "1914",
+   "title": "Outbreak of World War I",
+   "description": "The catastrophic global conflict shatters romantic notions of nationalism, accelerating a skeptical, hard-headed approach to statecraft."
+  },
+  {
+   "date": "1939",
+   "title": "Publication of The Twenty Years' Crisis",
+   "description": "E.H. Carr publishes his seminal critique of utopian internationalism, establishing the framework for modern political realism."
+  },
+  {
+   "date": "1948",
+   "title": "Publication of Politics Among Nations",
+   "description": "Hans Morgenthau articulates the definitive principles of classical political realism in international relations."
+  },
+  {
+   "date": "1960",
+   "title": "Rise of Neorealism in International Relations",
+   "description": "Scholars begin formulating structural realist theories that attribute state behavior primarily to the anarchic structure of the international system."
+  },
+  {
+   "date": "1975",
+   "title": "Post-Positivist Debates in Philosophy",
+   "description": "Philosophers of science vigorously debate scientific realism against instrumentalist and anti-realist challenges."
+  },
+  {
+   "date": "1991",
+   "title": "End of the Cold War",
+   "description": "The collapse of the Soviet Union sparks intense re-evaluations of realist theories of deterrence and bipolar stability."
+  },
+  {
+   "date": "2010",
+   "title": "Digital Age Realism",
+   "description": "Discussions on realism adapt to digital environments, addressing misinformation, virtual simulation, and deepfakes."
+  },
+  {
+   "date": "2024",
+   "title": "Contemporary Security Realism",
+   "description": "Global geopolitical tensions reinforce the enduring relevance of classical security and power-politics realism in international affairs."
   }
  ],
  "key_dates": [
   {
+   "date": "-350",
+   "event": "Aristotelian Empiricism"
+  },
+  {
+   "date": "1100",
+   "event": "Problem of Universals"
+  },
+  {
+   "date": "1532",
+   "event": "Publication of The Prince"
+  },
+  {
    "date": "1850",
-   "event": "Rise of the Movement"
+   "event": "Rise of French Realist Art"
   },
   {
    "date": "1857",
-   "event": "Madame Bovary Published"
+   "event": "Publication of Madame Bovary"
   },
   {
-   "date": "1885",
-   "event": "Peak and Evolution"
+   "date": "1865",
+   "event": "Publication of War and Peace"
+  },
+  {
+   "date": "1879",
+   "event": "Publication of A Doll's House"
+  },
+  {
+   "date": "1914",
+   "event": "Outbreak of World War I"
+  },
+  {
+   "date": "1939",
+   "event": "Publication of The Twenty Years' Crisis"
+  },
+  {
+   "date": "1948",
+   "event": "Publication of Politics Among Nations"
+  },
+  {
+   "date": "1960",
+   "event": "Rise of Neorealism in International Relations"
+  },
+  {
+   "date": "1975",
+   "event": "Post-Positivist Debates in Philosophy"
+  },
+  {
+   "date": "1991",
+   "event": "End of the Cold War"
+  },
+  {
+   "date": "2010",
+   "event": "Digital Age Realism"
+  },
+  {
+   "date": "2024",
+   "event": "Contemporary Security Realism"
   }
  ],
  "recent_articles": [],
  "source": "AI discovery engine (random topics pass)",
  "image": "https://f005.backblazeb2.com/file/RealityNews/news-images/05b3c8d107d32316d4ae4323f2127dfdd1f20ef7.jpg?Authorization=3_20261217075952_3002bdfa2413c4c694818586_208350c69683f5ebdb37b8f3da3f5674a1b79153_005_20261224075952_0000_dnld",
- "image_attribution": "Various newspapers in Chicago, Illinois, U.S., in 1918 / Public domain / Wikimedia Commons"
+ "image_attribution": "Various newspapers in Chicago, Illinois, U.S., in 1918 / Public domain / Wikimedia Commons",
+ "history": "The history of realism begins in classical antiquity with the epistemological and ontological debates of Greek philosophy, particularly the contrast between Plato's theory of ideal forms and Aristotle's empirical observation of the natural world. Medieval scholasticism inherited this framework, sparking the foundational philosophical dispute known as the problem of universals, where philosophical realists maintained that universal concepts possess an objective existence independent of the human mind. \n\nThe modern concept of realism took definitive shape in the 19th century amidst the sweeping social, industrial, and political upheavals of the Industrial Revolution. Disillusioned by the dashed democratic hopes of the 1848 revolutions and the harsh realities of urban industrial labor, European artists and novelists turned away from historical escapism and romantic fantasy. In France, the painter Gustave Courbet famously declared that he could not paint an angel because he had never seen one, setting a programmatic standard for artistic truth. Concurrently, the rise of photography provided a powerful mechanical incentive for painters to abandon neoclassical illusionism in favor of capturing unfiltered contemporary existence.\n\nBy the 20th century, the realist impulse expanded dramatically into geopolitical theory in response to the catastrophic failures of interwar idealism and the League of Nations. Classical political realism emerged as a rigorous intellectual framework to explain the outbreak of World War II and the dynamics of the Cold War. In contemporary discourse, realism continues to evolve, adapting to new challenges in philosophy of science, digital media representation, and global security analysis.",
+ "significance": "Realism remains a foundational pillar of modern thought, shaping how humanity evaluates scientific progress, interprets international crises, and produces cultural artifacts. In philosophy, scientific realism underpins the credibility of empirical research by asserting that theories successfully approximate an objective physical reality. In global affairs, realist paradigms continue to guide strategic planning and foreign policy, providing vital analytical tools for understanding conflict, deterrence, and the limits of international law. Culturally, the legacy of realist literature and art endures in contemporary journalism, documentary filmmaking, and social-issue narratives, reminding society of the enduring value of empirical honesty and empathetic engagement with lived human experiences.",
+ "key_events": [
+  {
+   "title": "The 19th-Century Artistic Revolution",
+   "date": "1850-1860",
+   "description": "Painters and writers across Europe reject romantic idealism in favor of uncompromising depictions of contemporary social conditions. This movement establishes realism as a conscious, organized aesthetic stance against bourgeois hypocrisy."
+  },
+  {
+   "title": "The Formulation of Political Realism",
+   "date": "1939-1948",
+   "description": "In the shadow of global war, scholars such as E.H. Carr and Hans Morgenthau systematically build the realist school of international relations. They emphasize national interest, power distribution, and the immutable constraints of international anarchy."
+  },
+  {
+   "title": "The Scientific Realism Debates",
+   "date": "1970-1985",
+   "description": "Philosophers of science engage in fierce debates over whether scientific theories provide true descriptions of unobservable entities like electrons and quarks. This solidifies scientific realism as a central pillar of modern epistemology."
+  }
+ ],
+ "related_topics": [
+  "Naturalism (literature)",
+  "Idealism",
+  "Political Realism (international relations)",
+  "Empiricism",
+  "Gustave Courbet"
+ ],
+ "word_count": 1088,
+ "timeline_events": 15,
+ "research_status": "complete",
+ "updated_at": "2026-12-22T15:17:55Z",
+ "knowledge_sources": [],
+ "attribution": "Contains content synthesized with knowledge from Wikipedia/Wikidata — CC BY-SA"
 }

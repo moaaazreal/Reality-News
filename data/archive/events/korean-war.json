@@ -1,34 +1,104 @@
 {
  "slug": "korean-war",
  "title": "Korean War",
- "date": "1954",
+ "date": "1954-04",
  "location": "Global",
- "description": "The Korean War involved United Nations forces, primarily the United States, defending South Korea against North Korean and Chinese troops. The war ended with an armistice in 1953, leaving the Korean Peninsula divided and setting the stage for ongoing tensions.",
+ "description": "The Korean War (1950–1953) was a military conflict between South Korea, supported by the United Nations, and North Korea, backed by China and the Soviet Union. It resulted from the Cold War division of the Korean Peninsula and established an enduring military stalemate along the Demilitarized Zone.",
  "timeline": [
   {
+   "date": "1945-08",
+   "title": "Division of Korea",
+   "description": "Following Japan's surrender in World War II, the Korean Peninsula is divided into Soviet and American occupation zones along the 38th parallel."
+  },
+  {
+   "date": "1948-08",
+   "title": "Establishment of South Korea",
+   "description": "The Republic of Korea is officially established in the south under the leadership of President Syngman Rhee."
+  },
+  {
+   "date": "1948-09",
+   "title": "Establishment of North Korea",
+   "description": "The Democratic People's Republic of Korea is proclaimed in the north, headed by Premier Kim Il-sung."
+  },
+  {
+   "date": "1949-06",
+   "title": "Withdrawal of Superpower Troops",
+   "description": "United States and Soviet combat forces complete their withdrawal from the Korean Peninsula, leaving behind rival Korean regimes."
+  },
+  {
    "date": "1950-06-25",
-   "title": "North Korea Invades",
-   "description": "The North crosses the 38th parallel, igniting the conflict."
+   "title": "North Korean Invasion",
+   "description": "North Korean forces cross the 38th parallel, launching a full-scale invasion of South Korea and sparking the war."
+  },
+  {
+   "date": "1950-06-27",
+   "title": "UN Security Council Resolution 83",
+   "description": "The UN Security Council recommends that member states provide military assistance to help South Korea repel the invasion."
+  },
+  {
+   "date": "1950-07",
+   "title": "Pusan Perimeter Defense",
+   "description": "UN and South Korean forces make a desperate final defensive stand around the southeastern port city of Pusan."
+  },
+  {
+   "date": "1950-09-15",
+   "title": "Incheon Landing",
+   "description": "UN forces under General Douglas MacArthur execute a brilliant amphibious landing behind enemy lines at Incheon."
+  },
+  {
+   "date": "1950-09-28",
+   "title": "Recapture of Seoul",
+   "description": "UN forces liberate the South Korean capital of Seoul, severing North Korean supply lines."
   },
   {
    "date": "1950-10",
-   "title": "UN Forces Enter",
-   "description": "The United Nations, led by the U.S., intervenes to support South Korea."
+   "title": "Chinese Intervention",
+   "description": "Hundreds of thousands of Chinese People's Volunteer Army troops secretly cross the Yalu River to rescue North Korea."
+  },
+  {
+   "date": "1950-11",
+   "title": "Battle of Chosin Reservoir",
+   "description": "UN forces execute a grueling winter fighting withdrawal after being surrounded by overwhelming Chinese forces."
+  },
+  {
+   "date": "1951-01",
+   "title": "Second Capture of Seoul",
+   "description": "Chinese and North Korean forces capture Seoul for a second time during their winter offensive."
+  },
+  {
+   "date": "1951-03",
+   "title": "UN Counteroffensive",
+   "description": "UN forces launch Operation Ripper, recapturing Seoul and pushing the front lines back north of the 38th parallel."
+  },
+  {
+   "date": "1951-04",
+   "title": "Dismissal of General MacArthur",
+   "description": "President Harry S. Truman relieves General Douglas MacArthur of command due to insubordination regarding war policy."
   },
   {
    "date": "1951-07",
-   "title": "Chinese Intervention",
-   "description": "Chinese troops enter the war, pushing UN forces back."
+   "title": "Armistice Talks Begin",
+   "description": "Cease-fire negotiations officially begin at Kaesong and are later moved to Panmunjom."
+  },
+  {
+   "date": "1951-10",
+   "title": "Stalemate and Trench Warfare",
+   "description": "The conflict settles into a static war of attrition along fortified hill positions resembling World War I."
+  },
+  {
+   "date": "1952-11",
+   "title": "Election of Dwight D. Eisenhower",
+   "description": "US President-elect Eisenhower campaigns on a promise to go to Korea and bring an honorable end to the war."
   },
   {
    "date": "1953-07-27",
-   "title": "Armistice Signed",
-   "description": "An armistice halts hostilities, establishing the Demilitarized Zone (DMZ)."
+   "title": "Armistice Agreement Signed",
+   "description": "Military commanders sign an armistice at Panmunjom, halting open hostilities and establishing the Demilitarized Zone."
   },
   {
-   "date": "1954",
-   "title": "DMZ Established",
-   "description": "The DMZ solidifies the division, becoming one of the most heavily fortified borders in the world."
+   "date": "1954-04",
+   "title": "Geneva Conference",
+   "description": "International diplomats meet to negotiate a permanent peace for Korea, but the conference ends without a peace treaty."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

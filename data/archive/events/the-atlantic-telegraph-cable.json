@@ -1,24 +1,94 @@
 {
  "slug": "the-atlantic-telegraph-cable",
  "title": "The Atlantic Telegraph Cable",
- "date": "1866-07",
+ "date": "2020",
  "location": "Global",
- "description": "The Atlantic Telegraph Cable established the first successful permanent telecommunication link across the Atlantic Ocean, drastically cutting communication time between Europe and North America. Prior to the cable, messages took weeks to cross the ocean via steamship; the new telegraph reduced this to a matter of minutes. This engineering marvel laid the foundational infrastructure for globalized modern communications and geopolitics.",
+ "description": "The Atlantic Telegraph Cable was the first successful undersea telecommunications link between North America and Europe. It revolutionized global diplomacy, commerce, and news dissemination by reducing communication time from weeks to minutes.",
  "timeline": [
   {
-   "date": "1858-08",
-   "title": "Initial Laying and Short-Lived Success",
-   "description": "The first cable is laid by USS Niagara and HMS Agamemnon, but fails after just three weeks due to excessive voltage."
+   "date": "1837",
+   "title": "Cooke and Wheatstone Patent",
+   "description": "The first commercial electrical telegraph is patented in England, establishing the technology that would eventually go undersea."
   },
   {
-   "date": "1865-07",
-   "title": "SS Great Eastern Expedition",
-   "description": "An attempt using the massive steamship SS Great Eastern breaks midway, forcing a suspension of the project until the following year."
+   "date": "1842",
+   "title": "First Submarine Cable",
+   "description": "A successful telegraph cable is laid across the English Channel, proving the feasibility of undersea transmission."
+  },
+  {
+   "date": "1854",
+   "title": "Cyrus Field's Vision",
+   "description": "American businessman Cyrus West Field begins organizing the Atlantic Telegraph Company to link Ireland and Newfoundland."
+  },
+  {
+   "date": "1857",
+   "title": "First Transatlantic Attempt",
+   "description": "The first attempt to lay a cable across the Atlantic fails when the cable snaps and is lost in the deep ocean."
+  },
+  {
+   "date": "1858-08",
+   "title": "The 1858 Connection",
+   "description": "A cable is successfully laid and a message is sent between Queen Victoria and President James Buchanan."
+  },
+  {
+   "date": "1858-09",
+   "title": "First Cable Failure",
+   "description": "Due to excessive voltage and poor insulation, the 1858 cable ceases to function after only a few weeks."
+  },
+  {
+   "date": "1865",
+   "title": "Third Attempt Failure",
+   "description": "A new attempt to lay a cable fails when the line breaks during deployment, though it is later recovered."
   },
   {
    "date": "1866-07",
-   "title": "Permanent Connection Established",
-   "description": "A new cable is successfully laid by the SS Great Eastern, providing rapid, reliable transatlantic telegraph service."
+   "title": "The Great Eastern Success",
+   "description": "The SS Great Eastern successfully lays a durable cable, establishing a permanent communication link."
+  },
+  {
+   "date": "1866-08",
+   "title": "Recovery of 1865 Cable",
+   "description": "The SS Great Eastern locates the lost 1865 cable and splices it, creating a second functional line."
+  },
+  {
+   "date": "1870",
+   "title": "Expansion of Networks",
+   "description": "Multiple cables are laid to increase capacity and reliability between Europe and North America."
+  },
+  {
+   "date": "1880",
+   "title": "Introduction of Siphon Cables",
+   "description": "Improvements in cable armoring and insulation allow for deeper and more durable installations."
+  },
+  {
+   "date": "1920",
+   "title": "Radio Telegraphy Competition",
+   "description": "Wireless radio communication begins to compete with cables for long-distance messaging."
+  },
+  {
+   "date": "1956",
+   "title": "TAT-1 Deployment",
+   "description": "The first transatlantic telephone cable is laid, allowing direct voice calls without radio interference."
+  },
+  {
+   "date": "1988",
+   "title": "TAT-8 Fiber Optics",
+   "description": "The first transatlantic fiber-optic cable is commissioned, replacing electrical signals with light pulses."
+  },
+  {
+   "date": "2000",
+   "title": "High-Capacity Broadband",
+   "description": "New generation cables like TAT-14 are deployed to handle the explosion of internet traffic."
+  },
+  {
+   "date": "2010",
+   "title": "Google and Microsoft Investment",
+   "description": "Private tech giants begin investing in their own proprietary submarine cable networks."
+  },
+  {
+   "date": "2020",
+   "title": "Modern Hyper-Scale Cables",
+   "description": "Deployment of cables like Dunant and Amitie provides terabits of capacity per second across the Atlantic."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

@@ -3,68 +3,214 @@
  "name": "Capitalism",
  "type": "word",
  "origin": "The term first appeared in English in the early 18th century, derived from the Italian word 'capitalismo' describing the accumulation of capital.",
- "overview": "Capitalism is an economic system characterized by private ownership of production means, market-based allocation of resources, and profit-driven enterprise. It has evolved through phases such as mercantilism, industrial capitalism, and neoliberal reforms.",
- "introduction": "Capitalism is an economic system characterized by private ownership of production means, market-based allocation of resources, and profit-driven enterprise. It has evolved through phases such as mercantilism, industrial capitalism, and neoliberal reforms.",
+ "overview": "Capitalism is an economic and social system characterized by private ownership of the means of production, the creation of goods and services for profit, and competitive markets. Over centuries, it evolved from early merchant trade and agrarian changes into the dominant global economic paradigm of the modern era.",
+ "introduction": "Capitalism as a concept and practice traces its roots to the gradual disintegration of European feudalism during the late Middle Ages and the Renaissance. As trade routes expanded globally through maritime exploration, merchant capitalism emerged, driven by the accumulation of capital, the monetization of economies, and the establishment of chartered trading companies like the Dutch and British East India companies. This early phase laid the financial and infrastructural foundations for subsequent commercial integration across continents.\n\nThe system underwent a profound transformation with the Industrial Revolution in the 18th and 19th centuries, shifting the primary source of wealth generation from commerce and agriculture to industrial manufacturing, mechanized production, and wage labor. Classical economists such as Adam Smith provided the theoretical framework for this transformation, arguing that self-interested economic behavior within competitive markets could generate general societal wealth through an 'invisible hand.' Concurrently, the system drew intense scrutiny and critique from thinkers like Karl Marx, who highlighted the exploitative dynamics between capital owners and wage laborers.\n\nIn the 20th and 21st centuries, capitalism experienced severe systemic crises, notably the Great Depression, which prompted significant state intervention and the rise of Keynesian economics to manage business cycles and mitigate social inequality. The late 20th century witnessed a resurgence of market-oriented policies, often termed neoliberalism, alongside rapid globalization and the rise of digital and financial capitalism. Today, the system remains the primary engine of global economic growth while continuously grappling with challenges related to wealth inequality, labor rights, and environmental sustainability.",
  "timeline": [
   {
-   "date": "1600s",
-   "title": "Mercantilism dominant",
-   "description": "Early capitalist practices centered on colonial trade and state-supported monopolies."
+   "date": "1602",
+   "title": "Founding of the Dutch East India Company",
+   "description": "The establishment of the Vereenigde Oostindische Compagnie introduced permanent joint-stock ownership and publicly traded shares, marking a cornerstone for modern corporate capitalism."
   },
   {
-   "date": "1760s",
-   "title": "Industrial Revolution",
-   "description": "Mass production and factory systems accelerate capitalist growth."
+   "date": "1776",
+   "title": "Publication of 'The Wealth of Nations'",
+   "description": "Adam Smith published his seminal work outlining classical economic theory, division of labor, and the self-regulating nature of competitive markets."
+  },
+  {
+   "date": "1784",
+   "title": "Improvement of the Steam Engine",
+   "description": "James Watt's refined steam engine catalyzed the Industrial Revolution by providing a reliable, centralized power source for mechanized manufacturing."
   },
   {
    "date": "1848",
-   "title": "Karl Marx publishes 'Das Kapital'",
-   "description": "Critical analysis of capitalist production and exploitation."
+   "title": "Publication of 'The Communist Manifesto'",
+   "description": "Karl Marx and Friedrich Engels published their critique of industrial capitalism, highlighting class struggle and predicting the systemic collapse of the bourgeoisie."
   },
   {
-   "date": "1930s",
-   "title": "New Deal reforms in the US",
-   "description": "Government intervention seeks to stabilize the capitalist economy after the Great Depression."
+   "date": "1867",
+   "title": "Publication of 'Das Kapital'",
+   "description": "Karl Marx released the first volume of his exhaustive critique of political economy, analyzing the mechanics of surplus value and commodity fetishism."
   },
   {
-   "date": "1970s",
-   "title": "Rise of neoliberalism",
-   "description": "Policies emphasizing deregulation, privatization, and free trade reshape capitalism."
+   "date": "1913",
+   "title": "Establishment of the Federal Reserve",
+   "description": "The United States created its central banking system to manage monetary policy and mitigate the frequency of severe financial panics."
+  },
+  {
+   "date": "1929",
+   "title": "The Wall Street Crash",
+   "description": "A catastrophic collapse of stock prices in the United States triggered the Great Depression, exposing deep systemic vulnerabilities in global financial markets."
+  },
+  {
+   "date": "1936",
+   "title": "Publication of Keynes's 'General Theory'",
+   "description": "John Maynard Keynes published his influential work advocating for active government intervention to manage aggregate demand and stabilize economic cycles."
+  },
+  {
+   "date": "1944",
+   "title": "Bretton Woods Conference",
+   "description": "Allied nations established the International Monetary Fund and the World Bank, laying the institutional groundwork for postwar international monetary cooperation and capitalist expansion."
+  },
+  {
+   "date": "1973",
+   "title": "The Oil Crisis",
+   "description": "OPEC oil embargoes triggered widespread stagflation, challenging Keynesian economic orthodoxy and setting the stage for neoliberal policy shifts."
+  },
+  {
+   "date": "1979",
+   "title": "Volcker Shock",
+   "description": "Federal Reserve Chairman Paul Volcker raised interest rates significantly to combat inflation, anchoring modern monetary policy around price stability."
+  },
+  {
+   "date": "1980",
+   "title": "Rise of Neoliberal Governance",
+   "description": "The elections of Margaret Thatcher in the UK and Ronald Reagan in the US ushered in an era of deregulation, privatization, and tax cuts."
+  },
+  {
+   "date": "1991",
+   "title": "Dissolution of the Soviet Union",
+   "description": "The collapse of the USSR effectively ended the Cold War division between command economies and capitalist systems, establishing capitalism globally."
+  },
+  {
+   "date": "1995",
+   "title": "Establishment of the World Trade Organization",
+   "description": "The WTO was formed to oversee and liberalize international trade agreements, accelerating the pace of economic globalization."
+  },
+  {
+   "date": "2001",
+   "title": "China Joins the WTO",
+   "description": "China's integration into the global trading system accelerated its transition toward state-directed capitalism and transformed global manufacturing."
   },
   {
    "date": "2008",
-   "title": "Global financial crisis",
-   "description": "Collapse of major financial institutions exposes systemic risks in capitalist markets."
+   "title": "Global Financial Crisis",
+   "description": "The collapse of the US subprime mortgage market triggered the worst global recession since the Great Depression, prompting massive government bailouts."
+  },
+  {
+   "date": "2020",
+   "title": "COVID-19 Economic Interventions",
+   "description": "Governments worldwide deployed unprecedented fiscal stimulus packages to sustain businesses and households during pandemic-related lockdowns."
   }
  ],
  "key_dates": [
   {
-   "date": "1600s",
-   "event": "Mercantilism dominant"
+   "date": "1602",
+   "event": "Founding of the Dutch East India Company"
   },
   {
-   "date": "1760s",
-   "event": "Industrial Revolution"
+   "date": "1776",
+   "event": "Publication of 'The Wealth of Nations'"
+  },
+  {
+   "date": "1784",
+   "event": "Improvement of the Steam Engine"
   },
   {
    "date": "1848",
-   "event": "Karl Marx publishes 'Das Kapital'"
+   "event": "Publication of 'The Communist Manifesto'"
   },
   {
-   "date": "1930s",
-   "event": "New Deal reforms in the US"
+   "date": "1867",
+   "event": "Publication of 'Das Kapital'"
   },
   {
-   "date": "1970s",
-   "event": "Rise of neoliberalism"
+   "date": "1913",
+   "event": "Establishment of the Federal Reserve"
+  },
+  {
+   "date": "1929",
+   "event": "The Wall Street Crash"
+  },
+  {
+   "date": "1936",
+   "event": "Publication of Keynes's 'General Theory'"
+  },
+  {
+   "date": "1944",
+   "event": "Bretton Woods Conference"
+  },
+  {
+   "date": "1973",
+   "event": "The Oil Crisis"
+  },
+  {
+   "date": "1979",
+   "event": "Volcker Shock"
+  },
+  {
+   "date": "1980",
+   "event": "Rise of Neoliberal Governance"
+  },
+  {
+   "date": "1991",
+   "event": "Dissolution of the Soviet Union"
+  },
+  {
+   "date": "1995",
+   "event": "Establishment of the World Trade Organization"
+  },
+  {
+   "date": "2001",
+   "event": "China Joins the WTO"
   },
   {
    "date": "2008",
-   "event": "Global financial crisis"
+   "event": "Global Financial Crisis"
+  },
+  {
+   "date": "2020",
+   "event": "COVID-19 Economic Interventions"
   }
  ],
  "recent_articles": [],
  "source": "AI discovery engine (random topics pass)",
  "image": "https://f005.backblazeb2.com/file/RealityNews/news-images/99e91ef22b1b0e5b5249220492b6457027ea695e.jpg?Authorization=3_20261220184840_146ba57d5bb36afb8d7064d0_99fb16f20d6ff8b3c23b054d4464fed1681889b5_005_20261227184840_0000_dnld",
- "image_attribution": "IWW / Public domain / Wikimedia Commons"
+ "image_attribution": "IWW / Public domain / Wikimedia Commons",
+ "history": "The historical trajectory of capitalism spans several distinct phases, beginning with commercial capitalism in early modern Europe, where merchant guilds and banking families in Italy and the Low Countries accumulated vast fortunes. The Age of Discovery accelerated this process by integrating global trade networks, fueled by silver extraction, the transatlantic slave trade, and mercantilist colonial policies.\n\nThe Industrial Revolution of the late 18th century marked the dawn of industrial capitalism. Steam power, factory organization, and technological innovations drastically increased productivity while giving rise to a new industrial working class. The concentration of capital in private hands led to intense social upheavals, prompting the formation of labor unions and socialist political movements demanding regulatory protections.\n\nBy the 20th century, industrial capitalism evolved into corporate and financial capitalism, characterized by the dominance of joint-stock corporations, monopolies, and global financial markets. The devastating economic collapse of 1929 demonstrated the vulnerabilities of unregulated markets, leading to the establishment of the welfare state and regulatory frameworks across Western democracies. The collapse of the Soviet Union in 1991 further consolidated capitalism's global reach, paving the way for contemporary hyper-globalization, digital platforms, and complex financial instruments that continue to shape the modern geopolitical landscape.",
+ "significance": "Capitalism matters profoundly today because it remains the foundational architecture of the global economy, influencing virtually every aspect of modern life, from labor markets and consumer behavior to technological innovation and geopolitical power dynamics. Its capacity for generating wealth, driving technological progress, and lifting millions out of absolute poverty is widely recognized by economists. However, contemporary debates surrounding capitalism focus heavily on persistent economic inequality, systemic financial instability, and the urgent need to address externalities such as climate change and resource depletion, ensuring its ongoing evolution in the 21st century.",
+ "key_events": [
+  {
+   "title": "The Industrial Revolution",
+   "date": "1760-1840",
+   "description": "This era transformed agrarian economies into industrial powerhouses through mechanization and factory production. It established wage labor as the primary mode of employment and created modern industrial capitalism."
+  },
+  {
+   "title": "Classical Economics and Free Markets",
+   "date": "1776",
+   "description": "Adam Smith's 'The Wealth of Nations' provided the intellectual scaffolding for free-market capitalism. It argued against mercantilist restrictions in favor of trade liberalization and market competition."
+  },
+  {
+   "title": "The Great Depression and Keynesianism",
+   "date": "1929-1939",
+   "description": "The severe economic downturn discredited laissez-faire doctrines and inspired Keynesian economics. Governments began actively managing demand through fiscal and monetary policies to smooth out market downturns."
+  },
+  {
+   "title": "Post-War Globalization and Bretton Woods",
+   "date": "1944",
+   "description": "The Bretton Woods conference established institutions like the IMF and World Bank to regulate international finance and trade. This framework fostered decades of stable Western economic growth."
+  },
+  {
+   "title": "The Neoliberal Shift",
+   "date": "1979-1989",
+   "description": "Faced with stagflation, Western nations embraced deregulation, privatization, and free-market policies. This shift dismantled many post-war welfare state controls and energized global financial markets."
+  },
+  {
+   "title": "The 2008 Financial Crisis",
+   "date": "2008",
+   "description": "Unchecked financial deregulation and risky mortgage lending triggered a near-collapse of the global banking system. The crisis sparked renewed debates over systemic risk, corporate accountability, and state intervention."
+  }
+ ],
+ "related_topics": [
+  "Industrial Revolution",
+  "Socialism",
+  "Keynesian Economics",
+  "Globalization",
+  "Mercantilism"
+ ],
+ "word_count": 1204,
+ "timeline_events": 17,
+ "research_status": "complete",
+ "updated_at": "2026-12-22T15:12:51Z",
+ "knowledge_sources": [],
+ "attribution": "Contains content synthesized with knowledge from Wikipedia/Wikidata — CC BY-SA"
 }

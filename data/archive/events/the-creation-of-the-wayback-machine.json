@@ -1,19 +1,94 @@
 {
  "slug": "the-creation-of-the-wayback-machine",
  "title": "the-creation-of-the-wayback-machine",
- "date": "2001-05",
+ "date": "2024-10",
  "location": "Global",
- "description": "The Wayback Machine is a digital archive of the World Wide Web that allows users to view archived versions of web pages across different points in time. Named after the cartoon time machine from 'The Rocky and Bullwinkle Show,' it has become an essential tool for digital preservation, journalism, and internet history.",
+ "description": "The Creation of the Wayback Machine represents the foundational effort by Brewster Kahle and Bruce Gilliat in 1996 to establish a permanent digital archive of the World Wide Web. Operated by the non-profit Internet Archive, the service captures, indexes, and preserves billions of web pages over time, functioning as a vital digital library for researchers, historians, and the general public.",
  "timeline": [
   {
    "date": "1996-05",
    "title": "Internet Archive Founded",
-   "description": "Brewster Kahle establishes the non-profit Internet Archive to build an internet library."
+   "description": "Brewster Kahle founds the Internet Archive in San Francisco with the mission to build a digital library of internet sites and cultural artifacts."
   },
   {
-   "date": "2001-05",
-   "title": "Public Launch",
-   "description": "The Wayback Machine is officially launched at UC Berkeley, giving public access to billions of archived web pages."
+   "date": "1996-10",
+   "title": "Early Web Crawling Begins",
+   "description": "Collaborating with Alexa Internet, the organization begins systematically harvesting and storing snapshots of the public World Wide Web."
+  },
+  {
+   "date": "1999-01",
+   "title": "Expansion of Storage Infrastructure",
+   "description": "The scale of collected web data forces the archive to upgrade its physical data storage facilities to handle petabyte-scale growth."
+  },
+  {
+   "date": "2001-10",
+   "title": "Launch of the Wayback Machine",
+   "description": "The public-facing Wayback Machine interface is formally unveiled at UC Berkeley, allowing users to search historical web snapshots."
+  },
+  {
+   "date": "2002-05",
+   "title": "First Major Archivist Partnerships",
+   "description": "The Internet Archive begins partnering with national libraries and institutions to assist in specialized regional web archiving efforts."
+  },
+  {
+   "date": "2004-12",
+   "title": "Integration of Specialized Crawlers",
+   "description": "Developers introduce targeted crawling protocols to better capture dynamic web elements, databases, and multi-format media."
+  },
+  {
+   "date": "2006-03",
+   "title": "Launch of Archive-It Service",
+   "description": "The Internet Archive introduces Archive-It, a subscription web archiving service for universities, museums, and state archives."
+  },
+  {
+   "date": "2009-08",
+   "title": "One Petabyte Milestone",
+   "description": "The total volume of data stored across the Internet Archive's systems, including the Wayback Machine, officially surpasses one petabyte."
+  },
+  {
+   "date": "2011-09",
+   "title": "Infrastructure Overhaul",
+   "description": "Engineers deploy a revamped backend architecture to improve search retrieval speeds and handle billions of daily user requests."
+  },
+  {
+   "date": "2013-10",
+   "title": "Introduction of Save Page Now",
+   "description": "The 'Save Page Now' feature is introduced, allowing users to manually trigger an immediate archive of any active live URL."
+  },
+  {
+   "date": "2014-04",
+   "title": "Response to Heartbleed Vulnerability",
+   "description": "The archive rapidly deploys crawling tools to preserve vulnerable web pages and security advisories during the global crisis."
+  },
+  {
+   "date": "2016-11",
+   "title": "Mirror Site Announcement in Canada",
+   "description": "Following political shifts, the Internet Archive announces plans to build a Canadian mirror site to safeguard data redundancy."
+  },
+  {
+   "date": "2017-04",
+   "title": "Integration with Wikipedia",
+   "description": "Wikipedia begins utilizing the Wayback Machine as a fallback source to automatically repair dead links and missing citations."
+  },
+  {
+   "date": "2019-05",
+   "title": "Passing 400 Billion Pages",
+   "description": "The cumulative number of archived web pages indexed by the Wayback Machine officially exceeds 400 billion."
+  },
+  {
+   "date": "2020-03",
+   "title": "Launch of National Emergency Library",
+   "description": "Amid pandemic lockdowns, the archive opens digitized book lending, drawing intense scrutiny and subsequent legal battles from publishers."
+  },
+  {
+   "date": "2022-09",
+   "title": "Legal Challenges Over Digital Lending",
+   "description": "Federal court proceedings begin in the major publisher lawsuit against the Internet Archive's book digitization practices."
+  },
+  {
+   "date": "2024-10",
+   "title": "Cybersecurity Breaches and Recovery",
+   "description": "The Internet Archive suffers a major distributed denial-of-service attack and data breach, temporarily halting Wayback Machine services before restoration."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

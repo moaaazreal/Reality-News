@@ -1,19 +1,99 @@
 {
  "slug": "packet-switching",
  "title": "Packet Switching",
- "date": "1969",
+ "date": "2020",
  "location": "Global",
- "description": "A method of grouping data into packets to be transmitted across a digital network. This fundamental technology enabled the creation of the ARPANET and eventually the modern internet.",
+ "description": "Packet switching is a digital networking communications method that groups all transmitted data into suitably sized blocks called packets, which are routed across a network independently. This foundational technology underpins the modern internet, replacing traditional circuit-switched telephone networks with a more efficient, decentralized approach.",
  "timeline": [
   {
-   "date": "1961",
-   "title": "Conceptualization",
-   "description": "Paul Baran publishes papers on distributed adaptive message switching for survivable networks."
+   "date": "1961-07",
+   "title": "First Publication on Packet Networks",
+   "description": "Leonard Kleinrock published his doctoral thesis at MIT, establishing the theoretical queuing-theory foundations for packet-switched data networks."
   },
   {
-   "date": "1969",
-   "title": "ARPANET Launch",
-   "description": "The first successful message is sent between computers using packet switching technology."
+   "date": "1964",
+   "title": "RAND Corporation Distributed Communications Research",
+   "description": "Paul Baran published his landmark reports on distributed digital communication networks designed to survive military attacks using message blocks."
+  },
+  {
+   "date": "1965",
+   "title": "NPL Packet Switching Concept",
+   "description": "Donald Davies at the United Kingdom's National Physical Laboratory independently developed a packet-switching network design and introduced the term 'packet'."
+  },
+  {
+   "date": "1967",
+   "title": "ARPANET Design Symposium",
+   "description": "Lawrence Roberts presented the initial architectural plan for the ARPANET at the ACM Symposium on Operating Systems Principles."
+  },
+  {
+   "date": "1969-10",
+   "title": "First ARPANET Message",
+   "description": "The ARPANET successfully transmitted its first message between nodes at UCLA and the Stanford Research Institute, marking the birth of operational packet switching."
+  },
+  {
+   "date": "1970",
+   "title": "ALOHAnet Deployment",
+   "description": "Norman Abramson and colleagues at the University of Hawaii launched ALOHAnet, demonstrating packet switching over wireless radio frequencies."
+  },
+  {
+   "date": "1972",
+   "title": "International Conference on Computer Communication",
+   "description": "The ARPANET was publicly demonstrated for the first time by Kahn and Roberts, connecting 40 different nodes and proving the viability of packet switching."
+  },
+  {
+   "date": "1973",
+   "title": "Invention of Ethernet",
+   "description": "Bob Metcalfe invented Ethernet at Xerox PARC, applying packet-switching principles to local area networks using coaxial cable."
+  },
+  {
+   "date": "1974",
+   "title": "Publication of TCP Specification",
+   "description": "Vint Cerf and Bob Kahn published their seminal paper detailing Transmission Control Protocol, establishing a standard for internetworking packet networks."
+  },
+  {
+   "date": "1976",
+   "title": "X.25 Standard Approval",
+   "description": "The International Telegraph and Telephone Consultative Committee approved the X.25 recommendation, standardizing public packet-switched data networks for commercial use."
+  },
+  {
+   "date": "1983-01",
+   "title": "ARPANET Adopts TCP/IP",
+   "description": "The ARPANET officially switched its core networking protocols to TCP/IP, unifying disparate packet networks into the nascent global internet."
+  },
+  {
+   "date": "1988",
+   "title": "NSFNET Backbone Upgrade",
+   "description": "The National Science Foundation upgraded the NSFNET backbone to T1 speeds, significantly expanding the high-speed packet-switched academic research network."
+  },
+  {
+   "date": "1991",
+   "title": "Commercialization of the Internet",
+   "description": "The National Science Foundation lifted restrictions on commercial traffic over the NSFNET backbone, allowing commercial packet-switched internet service providers to flourish."
+  },
+  {
+   "date": "1993",
+   "title": "Introduction of CIDR",
+   "description": "Classless Inter-Domain Routing was introduced to combat IPv4 address exhaustion and improve packet routing efficiency across the global internet."
+  },
+  {
+   "date": "1995",
+   "title": "ATM and Frame Relay Expansion",
+   "description": "Asynchronous Transfer Mode (ATM) and Frame Relay technologies gained widespread enterprise adoption for high-speed WAN packet and cell switching."
+  },
+  {
+   "date": "2000",
+   "title": "Rise of Multiprotocol Label Switching",
+   "description": "MPLS became widely deployed by telecommunication carriers to accelerate and engineer packet traffic paths across IP backbones."
+  },
+  {
+   "date": "2010",
+   "title": "Transition to Software-Defined Networking",
+   "description": "Software-Defined Networking (SDN) emerged, decoupling packet-forwarding hardware from network routing control planes to increase flexibility."
+  },
+  {
+   "date": "2020",
+   "title": "Global Pandemic Traffic Surge",
+   "description": "Global packet-switched networks successfully handled unprecedented remote-work and streaming traffic surges during the COVID-19 pandemic."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

@@ -1,46 +1,172 @@
 {
  "slug": "technology-evolution",
  "name": "Technology Evolution",
- "overview": "The evolution of computing and consumer technology — mainframes to mobile to AI.",
- "introduction": "The evolution of computing and consumer technology — mainframes to mobile to AI.",
+ "overview": "Technology evolution encompasses the continuous development, refinement, and societal integration of tools, techniques, and systems from prehistoric innovations to the modern digital era. It charts humanity's journey from basic material manipulation to complex, interconnected global information networks.",
+ "introduction": "The history of technology evolution is inextricably linked to the history of humanity itself. From the earliest hominids shaping stone into crude hand axes, technological advancement has been driven by the fundamental imperative to solve environmental challenges, improve survival odds, and increase efficiency. Early innovations were characterized by the mastery of basic physical forces—most notably fire, which provided warmth, protection, and a means to cook food, fundamentally altering human biology and social structures. As hunter-gatherer societies transitioned into settled agricultural communities during the Neolithic Revolution, technological focus shifted toward domestication, irrigation, and rudimentary metallurgy, laying the groundwork for complex civilizations.\n\nThe pace of technological change accelerated dramatically with the advent of recorded history and the development of writing systems, which allowed empirical knowledge to be accumulated, verified, and transmitted across generations. Ancient societies achieved remarkable feats of engineering, architecture, and mathematics, yet technological progress often remained localized and heavily dependent on human or animal muscle. The Middle Ages introduced incremental improvements in agriculture, such as the heavy plow and crop rotation, alongside mechanical innovations like waterwheels and windmills that harnessed natural energy sources on a larger scale.\n\nThe modern trajectory of technology was fundamentally reshaped by the Industrial Revolution, beginning in Great Britain in the 18th century. The invention of the steam engine and the mechanization of textile production substituted animal and human labor with fossil-fueled machinery, triggering massive urbanization and economic restructuring. This era demonstrated the exponential nature of technological growth, wherein one invention—such as the Bessemer process for mass-producing steel or the development of electrical generators—created the infrastructure necessary for subsequent waves of innovation, leading directly into the information age and the current era of artificial intelligence and biotechnology.",
  "timeline": [
   {
+   "date": "-2600000",
+   "title": "Oldowan Stone Tools",
+   "description": "Early hominids begin manufacturing the earliest known stone tools, marking the dawn of systematic technology."
+  },
+  {
+   "date": "-400000",
+   "title": "Controlled Use of Fire",
+   "description": "Hominids master the controlled use of fire, providing warmth, security, and altered dietary capabilities."
+  },
+  {
+   "date": "-10000",
+   "title": "The Neolithic Revolution",
+   "description": "Human societies transition from nomadic hunter-gatherer groups to settled agricultural communities, inventing farming tools and pottery."
+  },
+  {
+   "date": "-3500",
+   "title": "Invention of the Wheel and Writing",
+   "description": "Sumerians invent the wheel for transportation and pottery, alongside cuneiform writing, enabling recorded history and complex administration."
+  },
+  {
+   "date": "1440",
+   "title": "Gutenberg Printing Press",
+   "description": "Johannes Gutenberg invents the movable-type printing press, democratizing knowledge and accelerating the spread of information across Europe."
+  },
+  {
+   "date": "1712",
+   "title": "Newcomen Steam Engine",
+   "description": "Thomas Newcomen builds the first practical steam engine, initiating humanity's transition to fossil-fueled mechanical power."
+  },
+  {
+   "date": "1804",
+   "title": "First Steam Locomotive",
+   "description": "Richard Trevithick builds the first full-scale working railway steam locomotive, revolutionizing transportation and trade."
+  },
+  {
+   "date": "1876",
+   "title": "Invention of the Telephone",
+   "description": "Alexander Graham Bell is awarded the first patent for the electric telephone, transforming long-distance human communication."
+  },
+  {
+   "date": "1879",
+   "title": "Practical Incandescent Light Bulb",
+   "description": "Thomas Edison and his team develop a commercially viable incandescent electric lamp, paving the way for widespread electrification."
+  },
+  {
+   "date": "1903",
+   "title": "Wright Brothers' First Flight",
+   "description": "Orville and Wilbur Wright achieve the first successful powered, sustained, and controlled airplane flight."
+  },
+  {
+   "date": "1947",
+   "title": "Invention of the Transistor",
+   "description": "John Bardeen, Walter Brattain, and William Shockley invent the transistor at Bell Labs, replacing bulky vacuum tubes."
+  },
+  {
+   "date": "1957",
+   "title": "Launch of Sputnik 1",
+   "description": "The Soviet Union launches the first artificial Earth satellite, igniting the Space Age and accelerating aerospace technology."
+  },
+  {
+   "date": "1969",
+   "title": "Creation of ARPANET",
+   "description": "The United States Department of Defense establishes ARPANET, laying the foundational packet-switching architecture for the modern Internet."
+  },
+  {
    "date": "1971",
-   "title": "Intel 4004",
-   "description": "The first commercial microprocessor."
+   "title": "Intel 4004 Microprocessor",
+   "description": "Intel releases the 4004, the world's first commercially available microprocessor, enabling the personal computer revolution."
   },
   {
-   "date": "1981",
-   "title": "IBM PC",
-   "description": "Personal computing goes mainstream."
+   "date": "1989",
+   "title": "Invention of the World Wide Web",
+   "description": "Tim Berners-Lee invents the World Wide Web at CERN, making the Internet accessible to the general public through graphical browsers."
   },
   {
-   "date": "1995",
-   "title": "Windows 95",
-   "description": "The GUI era accelerates."
+   "date": "1991",
+   "title": "Commercialization of the Internet",
+   "description": "The National Science Foundation lifts restrictions on commercial use of the Internet, sparking a global digital economy."
   },
   {
-   "date": "2010",
-   "title": "Mobile-first world",
-   "description": "Smartphones surpass PC sales."
+   "date": "2007",
+   "title": "Introduction of the Smartphone",
+   "description": "Apple releases the iPhone, popularizing modern capacitive touchscreens and mobile computing ecosystems."
+  },
+  {
+   "date": "2012",
+   "title": "Deep Learning Breakthrough",
+   "description": "AlexNet wins the ImageNet competition using deep convolutional neural networks, sparking the modern artificial intelligence boom."
   }
  ],
  "key_dates": [
   {
+   "date": "-2600000",
+   "event": "Oldowan Stone Tools"
+  },
+  {
+   "date": "-400000",
+   "event": "Controlled Use of Fire"
+  },
+  {
+   "date": "-10000",
+   "event": "The Neolithic Revolution"
+  },
+  {
+   "date": "-3500",
+   "event": "Invention of the Wheel and Writing"
+  },
+  {
+   "date": "1440",
+   "event": "Gutenberg Printing Press"
+  },
+  {
+   "date": "1712",
+   "event": "Newcomen Steam Engine"
+  },
+  {
+   "date": "1804",
+   "event": "First Steam Locomotive"
+  },
+  {
+   "date": "1876",
+   "event": "Invention of the Telephone"
+  },
+  {
+   "date": "1879",
+   "event": "Practical Incandescent Light Bulb"
+  },
+  {
+   "date": "1903",
+   "event": "Wright Brothers' First Flight"
+  },
+  {
+   "date": "1947",
+   "event": "Invention of the Transistor"
+  },
+  {
+   "date": "1957",
+   "event": "Launch of Sputnik 1"
+  },
+  {
+   "date": "1969",
+   "event": "Creation of ARPANET"
+  },
+  {
    "date": "1971",
-   "event": "Intel 4004"
+   "event": "Intel 4004 Microprocessor"
   },
   {
-   "date": "1981",
-   "event": "IBM PC"
+   "date": "1989",
+   "event": "Invention of the World Wide Web"
   },
   {
-   "date": "1995",
-   "event": "Windows 95"
+   "date": "1991",
+   "event": "Commercialization of the Internet"
   },
   {
-   "date": "2010",
-   "event": "Mobile-first world"
+   "date": "2007",
+   "event": "Introduction of the Smartphone"
+  },
+  {
+   "date": "2012",
+   "event": "Deep Learning Breakthrough"
   }
  ],
  "recent_articles": [
@@ -220,5 +346,45 @@
    "image": "https://i2-prod.bristolpost.co.uk/news/uk-world-news/article11178062.ece/ALTERNATES/s1200/1_image-37.png"
   }
  ],
- "source": "GDELT DOC 2.0 + Reality News topic registry"
+ "source": "GDELT DOC 2.0 + Reality News topic registry",
+ "history": "Following the Industrial Revolution, the late 19th and early 20th centuries witnessed a paradigm shift toward electrical and chemical technologies, bringing about widespread electrification, telecommunications via the telegraph and telephone, and internal combustion engines. The mid-20th century introduced the atomic age and, more importantly, the birth of computing with the invention of the transistor and the microprocessor. These foundational breakthroughs transitioned society from the mechanical era to the information age. The latter half of the 20th century saw the creation of ARPANET—the precursor to the Internet—and the rapid consumerization of personal computers, which decentralized access to information. In the 21st century, technology evolution has been defined by hyper-connectivity, cloud computing, mobile devices, and the rapid ascent of machine learning and artificial intelligence, fundamentally transforming global communication, commerce, and scientific research.",
+ "significance": "Technology evolution is the primary engine of modern human civilization, shaping global economic structures, geopolitical power dynamics, and daily human existence. While technological advancements have eradicated numerous diseases, democratized access to information, and vastly increased productivity, they have also introduced profound challenges, including environmental degradation, nuclear proliferation, economic displacement through automation, and complex ethical dilemmas regarding privacy and artificial intelligence. Understanding the trajectory of technological evolution is crucial for anticipating future disruptions and guiding policy to ensure that innovation aligns with human well-being and planetary sustainability.",
+ "key_events": [
+  {
+   "title": "The Neolithic Agricultural Transition",
+   "date": "-10000",
+   "description": "The shift from nomadic foraging to settled farming required entirely new categories of technology, including plows, irrigation systems, and grain storage. This technological leap supported higher population densities and the rise of the first urban civilizations."
+  },
+  {
+   "title": "The Industrial Revolution",
+   "date": "1760-1840",
+   "description": "Driven by the steam engine and mechanized manufacturing, this era fundamentally altered human labor and social organization. It replaced muscle power with machine power and initiated exponential rates of resource consumption and economic growth."
+  },
+  {
+   "title": "The Electrical Age",
+   "date": "Late 19th Century",
+   "description": "The harnessing of electricity for lighting, power transmission, and telecommunications reshaped urban and rural life. It created entirely new industries and extended the productive hours of human society beyond daylight."
+  },
+  {
+   "title": "The Semiconductor Revolution",
+   "date": "1947",
+   "description": "The invention of the transistor and subsequent integrated circuits made electronic devices smaller, cheaper, and vastly more powerful. This technological foundation enabled the entire digital and computing age."
+  },
+  {
+   "title": "The Information Age and the Internet",
+   "date": "1969-1991",
+   "description": "The convergence of computing and telecommunications created global data networks. This era democratized access to information and laid the groundwork for modern digital globalization."
+  }
+ ],
+ "related_topics": [
+  "Industrial Revolution",
+  "History of Computing",
+  "Artificial Intelligence",
+  "Information Age",
+  "Biotechnology"
+ ],
+ "word_count": 1085,
+ "timeline_events": 18,
+ "research_status": "complete",
+ "updated_at": "2026-12-22T15:03:00Z"
 }

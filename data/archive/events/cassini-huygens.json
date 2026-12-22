@@ -1,24 +1,109 @@
 {
  "slug": "cassini-huygens",
  "title": "Cassini-Huygens",
- "date": "2005-01",
+ "date": "2017-09",
  "location": "Global",
- "description": "A flagship-class robotic spacecraft mission that studied the planet Saturn and its system, including its rings and natural satellites, for over a decade. It carried the Huygens probe, which successfully landed on Saturn's largest moon, Titan, providing humanity's first-ever glimpse of an alien surface in the outer solar system.",
+ "description": "The Cassini-Huygens mission was a cooperative flagship project between NASA, the European Space Agency, and the Italian Space Agency to study the Saturnian system. Launched in 1997, the spacecraft revolutionized our understanding of Saturn, its complex ring system, and its diverse moons before executing a planned fiery demise in Saturn's atmosphere in 2017.",
  "timeline": [
   {
+   "date": "1982-06",
+   "title": "Joint Science Working Group",
+   "description": "NASA and the European Science Foundation form a joint working group to study potential future missions to Saturn and Titan."
+  },
+  {
+   "date": "1989-11",
+   "title": "Mission Approval",
+   "description": "The mission concept gains official approval and funding momentum within NASA and the European Space Agency."
+  },
+  {
    "date": "1997-10",
-   "title": "Launch from Earth",
-   "description": "The spacecraft begins its long interplanetary journey, utilizing multiple gravity assists from Venus and Jupiter."
+   "title": "Spacecraft Launch",
+   "description": "Cassini-Huygens lifts off successfully from Cape Canaveral Air Force Station aboard a Titan IVB/Centaur rocket."
+  },
+  {
+   "date": "1998-04",
+   "title": "First Venus Flyby",
+   "description": "The spacecraft executes its first gravity-assist flyby of Venus to gain orbital momentum."
+  },
+  {
+   "date": "1999-06",
+   "title": "Second Venus Flyby",
+   "description": "A second flyby of Venus provides an additional velocity boost toward the outer solar system."
+  },
+  {
+   "date": "1999-08",
+   "title": "Earth Gravity Assist",
+   "description": "Cassini-Huygens swings past Earth, successfully testing its instruments and adjusting its trajectory."
+  },
+  {
+   "date": "2000-12",
+   "title": "Jupiter Flyby",
+   "description": "The spacecraft performs a distant flyby of Jupiter, capturing detailed scientific data and imagery while receiving its final gravity assist."
+  },
+  {
+   "date": "2004-06",
+   "title": "Phoebe Flyby",
+   "description": "Cassini passes close to the irregular outer moon Phoebe, returning the first high-resolution images of its heavily cratered surface."
   },
   {
    "date": "2004-07",
-   "title": "Saturn Orbital Insertion",
-   "description": "Cassini successfully fires its main engine to enter into orbit around Saturn, beginning its primary science phase."
+   "title": "Saturn Orbit Insertion",
+   "description": "The spacecraft successfully fires its main engine to brake into orbit around Saturn, becoming the first human-made satellite of the planet."
+  },
+  {
+   "date": "2004-10",
+   "title": "Titan Flyby",
+   "description": "Cassini performs its first targeted flyby of Saturn's largest moon, Titan, utilizing radar to map its obscured surface."
   },
   {
    "date": "2005-01",
    "title": "Huygens Titan Landing",
-   "description": "The Huygens probe separates from Cassini and successfully lands on Titan, sending back unprecedented atmospheric and surface data."
+   "description": "The ESA-built Huygens probe separates from the orbiter and successfully lands on the surface of Titan, sending back historic data."
+  },
+  {
+   "date": "2005-11",
+   "title": "Enceladus Geysers Discovery",
+   "description": "Cassini discovers active ice-and-gas geysers erupting from the south polar region of the small moon Enceladus."
+  },
+  {
+   "date": "2006-06",
+   "title": "Hydrocarbon Lakes Confirmed",
+   "description": "Radar data confirms the presence of liquid hydrocarbon lakes and seas near Titan's north pole."
+  },
+  {
+   "date": "2008-07",
+   "title": "Primary Mission Concluded",
+   "description": "Cassini successfully completes its four-year primary science mission, having met all primary objectives."
+  },
+  {
+   "date": "2008-10",
+   "title": "Equinox Mission Begins",
+   "description": "The first mission extension begins, allowing scientists to study Saturn's equinox and associated ring phenomena."
+  },
+  {
+   "date": "2010-02",
+   "title": "Solstice Mission Begins",
+   "description": "NASA approves a second major mission extension, named the Solstice Mission, to study Saturn through its northern summer."
+  },
+  {
+   "date": "2010-12",
+   "title": "Saturn Storm Observation",
+   "description": "Cassini observes and monitors a massive planet-encircling storm that erupts in Saturn's northern hemisphere."
+  },
+  {
+   "date": "2015-10",
+   "title": "Enceladus Deep Dive",
+   "description": "Cassini performs a dramatic close flyby through the plume of Enceladus, sampling organic molecules and hydrothermal activity."
+  },
+  {
+   "date": "2017-04",
+   "title": "Grand Finale Commences",
+   "description": "The spacecraft begins its daring final phase, diving repeatedly through the 2,400-kilometer gap between Saturn and its rings."
+  },
+  {
+   "date": "2017-09",
+   "title": "Mission End",
+   "description": "Cassini plunges into Saturn's upper atmosphere, intentionally burning up to prevent contamination of potentially habitable moons."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

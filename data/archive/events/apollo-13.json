@@ -1,29 +1,99 @@
 {
  "slug": "apollo-13",
  "title": "Apollo 13",
- "date": "2000-10-31",
+ "date": "1995-06",
  "location": "Global",
- "description": "Apollo 13 was intended to land on the Moon but suffered an onboard explosion that forced the crew to abort the mission. The crew's safe return showcased ingenuity in crisis management and highlighted the challenges of space travel.",
+ "description": "Apollo 13 was the seventh crewed mission in the United States Apollo space program and the third intended to land on the Moon. Launched on April 11, 1970, the mission was aborted after an onboard oxygen tank exploded two days into flight, transforming a scientific expedition into a desperate survival operation that safely returned the crew to Earth on April 17, 1970.",
  "timeline": [
   {
+   "date": "1961-05-25",
+   "title": "Kennedy's Moon Challenge",
+   "description": "U.S. President John F. Kennedy addresses Congress, committing the nation to landing an astronaut on the Moon before the end of the decade."
+  },
+  {
+   "date": "1965-06",
+   "title": "Mission Control Center Opens",
+   "description": "The Manned Spacecraft Center in Houston opens its newly established Mission Control Center, designed under the leadership of Christopher C. Kraft Jr."
+  },
+  {
+   "date": "1969-07-20",
+   "title": "Apollo 11 Moon Landing",
+   "description": "Neil Armstrong and Buzz Aldrin land on the lunar surface, successfully fulfilling President Kennedy's national goal."
+  },
+  {
+   "date": "1969-11",
+   "title": "Apollo 12 Mission",
+   "description": "Apollo 12 achieves a precise lunar landing near the Surveyor 3 probe, proving advanced targeting capabilities."
+  },
+  {
+   "date": "1970-03",
+   "title": "Crew Assignment and Changes",
+   "description": "Jim Lovell, Jack Swigert, and Fred Haise are finalized as the prime crew, with Swigert replacing an exposed Ken Mattingly days before launch."
+  },
+  {
    "date": "1970-04-11",
-   "title": "Launch",
-   "description": "The spacecraft launched carrying astronauts Jim Lovell, Jack Swigert, and Fred Haise."
+   "title": "Launch from Kennedy Space Center",
+   "description": "Apollo 13 lifts off successfully from Launch Complex 39A at the Kennedy Space Center in Florida."
   },
   {
    "date": "1970-04-13",
    "title": "Oxygen Tank Explosion",
-   "description": "An accident crippled the service module, forcing a return to Earth."
+   "description": "A routine stir of cryogenic oxygen tank number two ignites damaged insulation, causing an explosion that cripples the Service Module."
+  },
+  {
+   "date": "1970-04-13",
+   "title": "Adoption of the LM Lifeboat",
+   "description": "Realizing the Command Module is dying, the crew shuts down its systems and transfers into the Lunar Module Aquarius to use it as a lifeboat."
+  },
+  {
+   "date": "1970-04-14",
+   "title": "PC+2 Burn",
+   "description": "Mission Control directs the crew to execute a crucial engine burn using the Lunar Module descent propulsion system to set a free-return trajectory back toward Earth."
+  },
+  {
+   "date": "1970-04-15",
+   "title": "Carbon Dioxide Crisis",
+   "description": "Carbon dioxide levels in the Lunar Module rise dangerously high, prompting engineers on Earth to design a makeshift adapter for the Command Module's square scrubbers."
+  },
+  {
+   "date": "1970-04-16",
+   "title": "Midcourse Correction Burn",
+   "description": "The crew successfully performs a manual burn using the Lunar Module guidance system to fine-tune their atmospheric entry corridor."
   },
   {
    "date": "1970-04-17",
-   "title": "Safe Return",
-   "description": "The crew splashed down in the Pacific, completing a near‑miss mission."
+   "title": "Service Module Jettison",
+   "description": "The severely damaged Service Module is jettisoned into space, allowing the astronauts to photograph its missing panel for the first time."
   },
   {
-   "date": "2000-10-31",
-   "title": "Documentary Release",
-   "description": "The film \"Apollo 13\" popularized the mission’s story worldwide."
+   "date": "1970-04-17",
+   "title": "Lunar Module Jettison",
+   "description": "After transferring back into the revived Command Module Odyssey, the crew jettisons the faithful Lunar Module Aquarius just hours before reentry."
+  },
+  {
+   "date": "1970-04-17",
+   "title": "Safe Splashdown",
+   "description": "Apollo 13 splashes down safely in the South Pacific Ocean near American Samoa, retrieved by the USS Iwo Jima."
+  },
+  {
+   "date": "1970-04-20",
+   "title": "Review Board Formed",
+   "description": "NASA establishes an independent review board to investigate the root causes of the oxygen tank explosion."
+  },
+  {
+   "date": "1971-01",
+   "title": "Apollo 14 Launch",
+   "description": "NASA launches Apollo 14 with redesigned oxygen tanks incorporating safety modifications recommended by the Apollo 13 review board."
+  },
+  {
+   "date": "1994-01",
+   "title": "Publication of Lost Moon",
+   "description": "Jim Lovell and Jeffrey Kluger publish *Lost Moon: The Perilous Voyage of Apollo 13*, detailing the inside story of the mission."
+  },
+  {
+   "date": "1995-06",
+   "title": "Release of Apollo 13 Film",
+   "description": "Director Ron Howard releases the film adaptation *Apollo 13*, starring Tom Hanks, bringing renewed global attention to the historical event."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

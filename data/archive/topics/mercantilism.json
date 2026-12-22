@@ -3,41 +3,181 @@
  "name": "Mercantilism",
  "type": "word",
  "origin": "Developed in Europe between the 16th and 18th centuries, primarily championed by French minister Jean-Baptiste Colbert.",
- "overview": "An economic system based on the belief that a nation's wealth is measured by its accumulation of gold and silver. It emphasized maximizing exports and minimizing imports through protectionist tariffs and colonial exploitation.",
- "introduction": "An economic system based on the belief that a nation's wealth is measured by its accumulation of gold and silver. It emphasized maximizing exports and minimizing imports through protectionist tariffs and colonial exploitation.",
+ "overview": "Mercantilism is an economic theory and system that emerged in early modern Europe, prioritizing state power through a favorable balance of trade and the accumulation of precious metals. Operating on the zero-sum assumption that global wealth was fixed, nations utilized heavy protectionism, colonial exploitation, and state monopolies to strengthen their geopolitical dominance.",
+ "introduction": "Mercantilism dominated Western European economic thought and policy from approximately the 16th through the late 18th centuries. The core premise of the doctrine was that the economic well-being of a nation—and its global power—was directly tied to its supply of capital, specifically gold and silver bullion. Unlike modern economic systems that emphasize mutual gains from international trade and consumer welfare, mercantilists viewed commerce as a form of warfare carried out by peaceful means. Because the total volume of world trade was treated as finite, a nation could only increase its wealth at the expense of rival powers. To secure a continuous influx of bullion, governments actively intervened in the economy to achieve a favorable balance of trade, ensuring that the value of national exports consistently exceeded the cost of imports.\n\nTo achieve this favorable balance, European states implemented an intricate network of protectionist measures. Governments erected high tariff walls against foreign manufactured goods, subsidized domestic industries, and granted exclusive trading monopolies to chartered corporations, such as the British and Dutch East India companies. Colonies played an indispensable role in the mercantilist framework. They served dual purposes as captive markets for manufactured goods exported by the mother country and as protected reservoirs of cheap raw materials, agricultural commodities, and precious metals. Under strict navigation acts and colonial trade restrictions, colonies were typically forbidden from trading directly with foreign nations or developing local manufacturing industries that might compete with domestic producers in the metropole.\n\nBy the mid-to-late 18th century, mercantilism faced mounting intellectual and practical challenges. The burgeoning Industrial Revolution, coupled with the intellectual awakening of the Enlightenment, exposed the structural inefficiencies and internal contradictions of heavy state regulation. Critics argued that wealth was not merely bullion, but rather the productive capacity of a nation's labor and capital. The publication of Adam Smith's seminal work, 'The Wealth of Nations,' in 1776 provided a devastating critique of mercantilist dogmas, laying the theoretical foundation for classical economics, free trade, and laissez-faire principles.",
  "timeline": [
   {
-   "date": "1500",
-   "title": "Rise of Nation-States",
-   "description": "Centralized monarchies begin implementing trade regulations to increase state power."
+   "date": "1492",
+   "title": "Voyages of Columbus",
+   "description": "Christopher Columbus's expedition opens the Americas to European exploration, initiating an era of bullion extraction and colonial empire-building."
+  },
+  {
+   "date": "1516",
+   "title": "Rise of Spanish Bullionism",
+   "description": "Spain begins heavily accumulating American gold and silver, establishing the early bullionist phase of European mercantilism."
+  },
+  {
+   "date": "1600",
+   "title": "Chartering of the East India Company",
+   "description": "Queen Elizabeth I grants a royal charter to the English East India Company, establishing state-backed commercial monopolies."
+  },
+  {
+   "date": "1602",
+   "title": "Foundation of the Dutch East India Company",
+   "description": "The Dutch Republic charters the VOC, revolutionizing corporate finance and colonial trade dominance in Asia."
   },
   {
    "date": "1651",
-   "title": "Navigation Act",
-   "description": "England restricts colonial trade to English ships to ensure a trade surplus."
+   "title": "Passage of the English Navigation Act",
+   "description": "The English Parliament passes the first Navigation Act, restricting colonial trade to English ships and dealing a blow to Dutch carriers."
+  },
+  {
+   "date": "1665",
+   "title": "Colbertism in France",
+   "description": "Jean-Baptiste Colbert initiates a systematic state-directed industrial and protectionist program under Louis XIV."
+  },
+  {
+   "date": "1700",
+   "title": "Peak of the Triangular Trade",
+   "description": "Transatlantic trade networks solidify, binding European manufactured goods, African slave labor, and American plantation commodities into a mercantilist grid."
+  },
+  {
+   "date": "1750",
+   "title": "Iron Act Passed",
+   "description": "The British Parliament prohibits the construction of new iron mills in the American colonies to protect domestic British manufacturers."
   },
   {
    "date": "1776",
-   "title": "The Wealth of Nations",
-   "description": "Adam Smith publishes his critique, leading to the decline of mercantilism in favor of free trade."
+   "title": "Publication of The Wealth of Nations",
+   "description": "Adam Smith publishes his foundational critique of mercantilism, advocating for free markets and division of labor."
+  },
+  {
+   "date": "1789",
+   "title": "French Revolution",
+   "description": "The upheaval in France dismantles many remaining feudal and mercantilist corporate privileges."
+  },
+  {
+   "date": "1815",
+   "title": "Corn Laws Enacted",
+   "description": "Britain passes protective tariffs on imported grain, representing a late mercantilist effort to protect domestic agriculture."
+  },
+  {
+   "date": "1846",
+   "title": "Repeal of the Corn Laws",
+   "description": "Britain abolishes the Corn Laws, marking a decisive shift away from mercantilist protectionism toward free trade."
+  },
+  {
+   "date": "1860",
+   "title": "Cobden-Chevalier Treaty",
+   "description": "An Anglo-French free trade agreement drastically lowers tariffs, signaling a mid-19th-century retreat from mercantilist policies."
+  },
+  {
+   "date": "1930",
+   "title": "Smoot-Hawley Tariff Act",
+   "description": "The United States enacts high protective tariffs during the Great Depression, prompting retaliatory measures reminiscent of neo-mercantilism."
+  },
+  {
+   "date": "1947",
+   "title": "General Agreement on Tariffs and Trade (GATT)",
+   "description": "Post-war nations establish GATT to reduce tariffs and promote multilateral, non-discriminatory international trade."
   }
  ],
  "key_dates": [
   {
-   "date": "1500",
-   "event": "Rise of Nation-States"
+   "date": "1492",
+   "event": "Voyages of Columbus"
+  },
+  {
+   "date": "1516",
+   "event": "Rise of Spanish Bullionism"
+  },
+  {
+   "date": "1600",
+   "event": "Chartering of the East India Company"
+  },
+  {
+   "date": "1602",
+   "event": "Foundation of the Dutch East India Company"
   },
   {
    "date": "1651",
-   "event": "Navigation Act"
+   "event": "Passage of the English Navigation Act"
+  },
+  {
+   "date": "1665",
+   "event": "Colbertism in France"
+  },
+  {
+   "date": "1700",
+   "event": "Peak of the Triangular Trade"
+  },
+  {
+   "date": "1750",
+   "event": "Iron Act Passed"
   },
   {
    "date": "1776",
-   "event": "The Wealth of Nations"
+   "event": "Publication of The Wealth of Nations"
+  },
+  {
+   "date": "1789",
+   "event": "French Revolution"
+  },
+  {
+   "date": "1815",
+   "event": "Corn Laws Enacted"
+  },
+  {
+   "date": "1846",
+   "event": "Repeal of the Corn Laws"
+  },
+  {
+   "date": "1860",
+   "event": "Cobden-Chevalier Treaty"
+  },
+  {
+   "date": "1930",
+   "event": "Smoot-Hawley Tariff Act"
+  },
+  {
+   "date": "1947",
+   "event": "General Agreement on Tariffs and Trade (GATT)"
   }
  ],
  "recent_articles": [],
  "source": "AI discovery engine (random topics pass)",
  "image": "https://f005.backblazeb2.com/file/RealityNews/news-images/8aa2d5699a290f217c405b69978775066c75d190.jpg?Authorization=3_20261215151306_58bc959d049da9a387351c85_5b42ff28c1f490f17143548f779165138f25bf7e_005_20261222151306_0000_dnld",
- "image_attribution": "Claude Lorrain / Public domain / Wikimedia Commons"
+ "image_attribution": "Claude Lorrain / Public domain / Wikimedia Commons",
+ "history": "The genesis of mercantilism coincided with the decline of feudalism and the rise of centralized nation-states in Western Europe during the 15th and 16th centuries. Monarchies required vast financial resources to maintain professional standing armies, build formidable navies, and administer centralized bureaucracies, making the accumulation of bullion an urgent political necessity. Spain and Portugal were early pioneers, using wealth extracted from the Americas to finance their global ambitions, though heavy reliance on imported gold ultimately caused severe domestic inflation.\n\nDuring the 17th century, mercantilism reached its systematic peak, most notably in France under Jean-Baptiste Colbert, the finance minister to King Louis XIV. Colbertism—a rigorous variant of mercantilism—focused on state-directed manufacturing, strict quality controls, and the expansion of the French colonial empire to rival the Dutch and English. Simultaneously, England enacted the Navigation Acts of 1651 and subsequent decades, systematically using naval power to monopolize colonial commerce and challenge Dutch commercial dominance. This era witnessed relentless trade wars and naval conflicts directly tied to mercantilist rivalries.\n\nAs the 18th century progressed, the system faced growing strain. Smuggling undermined colonial trade monopolies, and colonial grievances over restrictive economic policies eventually contributed to major geopolitical ruptures, most notably the American Revolution. Concurrently, new economic theories emerged. Physiocrats in France and classical economists in Britain argued that market forces, guided by an 'invisible hand,' allocated resources far more efficiently than royal decrees or protective tariffs. By the 19th century, industrializing nations dismantled their old mercantilist architectures in favor of free trade, though protectionist revivals would reappear during economic crises.",
+ "significance": "While classical liberalism largely discredited mercantilism as an economic doctrine by the 19th century, its core philosophies continue to exert influence on modern economic policy and international relations. Concepts such as export-led growth, strategic trade policies, trade surpluses, and currency manipulation bear strong conceptual resemblances to mercantilist strategies. In contemporary geopolitical discourse, elements of neo-mercantilism surface frequently during trade disputes, tariff wars, and debates over national sovereignty, supply chain security, and industrial policy, demonstrating that the tension between state power and global commerce remains enduringly relevant.",
+ "key_events": [
+  {
+   "title": "The Navigation Acts",
+   "date": "1651-1696",
+   "description": "A series of laws passed by the English Parliament designed to regulate colonial trade and ensure that shipping and commerce enriched England directly, directly challenging Dutch maritime supremacy."
+  },
+  {
+   "title": "Colbert's Industrial Reforms",
+   "date": "1665-1683",
+   "description": "Jean-Baptiste Colbert restructured French finances, established royal manufactories, subsidized exports, and heavily taxed foreign goods to maximize national power and bullion reserves."
+  },
+  {
+   "title": "The Critique by Adam Smith",
+   "date": "1776",
+   "description": "Adam Smith comprehensively dismantled mercantilist theory in 'The Wealth of Nations,' arguing that consumption rather than production or bullion accumulation is the sole end of economic life."
+  }
+ ],
+ "related_topics": [
+  "Protectionism",
+  "Colonialism",
+  "Adam Smith",
+  "Balance of trade",
+  "Physiocracy"
+ ],
+ "word_count": 1135,
+ "timeline_events": 15,
+ "research_status": "complete",
+ "updated_at": "2026-12-22T15:06:25Z",
+ "knowledge_sources": [],
+ "attribution": "Contains content synthesized with knowledge from Wikipedia/Wikidata — CC BY-SA"
 }

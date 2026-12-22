@@ -1,24 +1,104 @@
 {
  "slug": "the-invention-of-world-wide-web",
  "title": "The Invention of World Wide Web",
- "date": "1993-04",
+ "date": "2019-03",
  "location": "Global",
- "description": "The World Wide Web is an information system where documents and other web resources are identified by Uniform Resource Locators and can be accessed via the Internet. By combining hypertext with the internet, Berners-Lee revolutionized global communication, commerce, and access to information, transforming human society in the digital age.",
+ "description": "The World Wide Web is an information system where documents and other web resources are identified by Uniform Resource Locators, interlinked by hypertext, and accessible over the Internet. Invented in 1989 by British scientist Tim Berners-Lee at CERN, it fundamentally transformed human communication, commerce, and culture.",
  "timeline": [
   {
    "date": "1989-03",
-   "title": "First Proposal",
-   "description": "Tim Berners-Lee submitted his proposal titled 'Information Management: A Proposal' to his management at CERN."
+   "title": "Initial Proposal",
+   "description": "Tim Berners-Lee writes his initial proposal at CERN entitled 'Information Management: A Proposal,' laying the conceptual groundwork for a global hypertext system."
+  },
+  {
+   "date": "1990-11",
+   "title": "Project Named 'World Wide Web'",
+   "description": "Berners-Lee and Robert Cailliau formalize the project scope, settling on the name 'World Wide Web' after rejecting alternatives like Information Mesh and Mine of Information."
+  },
+  {
+   "date": "1990-12",
+   "title": "First Browser and Server",
+   "description": "Berners-Lee builds the first web browser (WorldWideWeb) and web server on a NeXT computer at CERN, successfully demonstrating the retrieval of a web page."
   },
   {
    "date": "1991-08",
-   "title": "Public Availability",
-   "description": "The World Wide Web project debuted on the public internet, allowing external users to access the world's first website and web server."
+   "title": "Public Availability on Usenet",
+   "description": "Berners-Lee posts a summary of the World Wide Web project to the alt.hypertext Usenet newsgroup, effectively releasing the technology to the global internet community."
+  },
+  {
+   "date": "1991-12",
+   "title": "First Web Server Outside Europe",
+   "description": "The Stanford Linear Accelerator Center (SLAC) in the United States installs the first web server outside of Europe, expanding the geographical reach of the fledgling Web."
   },
   {
    "date": "1993-04",
-   "title": "Domain Released to Public Domain",
-   "description": "CERN announced that the World Wide Web software would be free for anyone to use, fueling explosive global growth and adoption."
+   "title": "CERN Releases Web Technology into Public Domain",
+   "description": "CERN declares that the World Wide Web source code and protocols will be free to use with no royalties, ensuring unrestricted global adoption and growth."
+  },
+  {
+   "date": "1993-04",
+   "title": "Release of NCSA Mosaic",
+   "description": "The National Center for Supercomputing Applications releases Mosaic, a graphical web browser that popularizes the Web by displaying images inline with text."
+  },
+  {
+   "date": "1994-04",
+   "title": "First International WWW Conference",
+   "description": "The First International World Wide Web Conference is held at CERN in Geneva, Switzerland, bringing together developers and researchers to shape the future of the medium."
+  },
+  {
+   "date": "1994-10",
+   "title": "Establishment of W3C",
+   "description": "Tim Berners-Lee founds the World Wide Web Consortium (W3C) at the Massachusetts Institute of Technology to develop open standards and guide the Web's long-term evolution."
+  },
+  {
+   "date": "1994-12",
+   "title": "Netscape Navigator Popularity",
+   "description": "Netscape Navigator gains massive commercial traction, accelerating the adoption of commercial web browsing and sparking the initial dot-com boom."
+  },
+  {
+   "date": "1995-08",
+   "title": "Netscape IPO",
+   "description": "Netscape Communications Corporation launches its initial public offering, marking a watershed moment that triggers the explosive commercialization of the internet."
+  },
+  {
+   "date": "1996-12",
+   "title": "CSS Level 1 Recommendation",
+   "description": "The W3C publishes the first Cascading Style Sheets (CSS) recommendation, separating document content from visual presentation on web pages."
+  },
+  {
+   "date": "1998-09",
+   "title": "Founding of Google",
+   "description": "Google Inc. is officially incorporated, introducing a revolutionary search algorithm that profoundly changes how users navigate and discover content on the Web."
+  },
+  {
+   "date": "2000-03",
+   "title": "Dot-Com Bubble Peak",
+   "description": "The dot-com bubble reaches its peak before market valuations correct sharply, resulting in the failure of numerous speculative internet startups."
+  },
+  {
+   "date": "2001-01",
+   "title": "Launch of Wikipedia",
+   "description": "Wikipedia launches, demonstrating the immense collaborative potential of early Web 2.0 technologies and crowdsourced encyclopedia creation."
+  },
+  {
+   "date": "2004-02",
+   "title": "Rise of Social Networking",
+   "description": "The founding and rapid expansion of platforms like Facebook herald the shift toward dynamic, user-generated content and highly interconnected social media ecosystems."
+  },
+  {
+   "date": "2008-09",
+   "title": "Release of Google Chrome",
+   "description": "Google releases the Chrome web browser, which eventually captures dominant market share and drives significant performance and security improvements in web standards."
+  },
+  {
+   "date": "2014-10",
+   "title": "HTML5 Recommendation",
+   "description": "The W3C finalizes the HTML5 specification, establishing native multimedia support and advanced application capabilities directly within web browsers without plug-ins."
+  },
+  {
+   "date": "2019-03",
+   "title": "Thirtieth Anniversary of the Web",
+   "description": "The world celebrates 30 years since Tim Berners-Lee's original proposal, prompting widespread global discussions regarding privacy, decentralization, and the future of the internet."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

@@ -1,29 +1,94 @@
 {
  "slug": "rosetta-space-mission",
  "title": "Rosetta Space Mission",
- "date": "2016-09-30",
+ "date": "2016-09",
  "location": "Global",
- "description": "The Rosetta mission aimed to study comet 67P/Churyumov‑Gerasimenko up close, providing unprecedented insights into cometary composition and the early solar system. Its lander, Philae, made the first soft landing on a comet surface in 2014.",
+ "description": "The Rosetta space mission was an unprecedented planetary exploration endeavor by the European Space Agency designed to rendezvous with, orbit, and land a probe on a comet. Launched in 2004, the mission culminated in the historic landing of the Philae lander on Comet 67P/Churyumov-Gerasimenko in 2014, providing unprecedented insights into the origins of the solar system.",
  "timeline": [
   {
-   "date": "2004-03-02",
-   "title": "Launch",
-   "description": "Rosetta launched from Kourou, French Guiana, on a 3‑stage Ariane 5 rocket."
+   "date": "1993-11",
+   "title": "Mission Approval",
+   "description": "The European Space Agency formally approves Rosetta as a cornerstone mission within its Horizon 2000 long-term scientific program."
   },
   {
-   "date": "2014-07-12",
-   "title": "Comet Encounter",
-   "description": "Rosetta reached comet 67P, beginning detailed observations of its coma and nucleus."
+   "date": "2002-12",
+   "title": "Launch Delay",
+   "description": "An Ariane 5 rocket failure forces the postponement of the original January 2003 launch toward Comet Wirtanen."
   },
   {
-   "date": "2014-11-12",
+   "date": "2003-05",
+   "title": "New Target Selected",
+   "description": "ESA officially selects Comet 67P/Churyumov-Gerasimenko as the new destination for the rescheduled mission."
+  },
+  {
+   "date": "2004-03",
+   "title": "Successful Launch",
+   "description": "Rosetta lifts off aboard an Ariane 5 rocket from Kourou, French Guiana, beginning its long journey."
+  },
+  {
+   "date": "2005-03",
+   "title": "First Earth Flyby",
+   "description": "The spacecraft completes its first gravity assist maneuver around Earth to gain velocity toward the inner solar system."
+  },
+  {
+   "date": "2007-02",
+   "title": "Mars Flyby",
+   "description": "Rosetta executes a close flyby of Mars, utilizing the red planet's gravity and capturing scientific observations."
+  },
+  {
+   "date": "2007-11",
+   "title": "Second Earth Flyby",
+   "description": "A second Earth gravity assist further increases the spacecraft's orbital energy."
+  },
+  {
+   "date": "2009-11",
+   "title": "Third Earth Flyby",
+   "description": "The final Earth gravity assist provides the ultimate trajectory adjustment needed for the deep-space transfer orbit."
+  },
+  {
+   "date": "2010-07",
+   "title": "Asteroid Lutetia Flyby",
+   "description": "Rosetta images the large main-belt asteroid 21 Lutetia, gathering valuable mineralogical and morphological data."
+  },
+  {
+   "date": "2011-06",
+   "title": "Deep Space Hibernation",
+   "description": "The spacecraft is placed into an automated deep-space sleep mode as it travels far from the Sun."
+  },
+  {
+   "date": "2014-01",
+   "title": "Wake-up Signal",
+   "description": "Rosetta successfully awakens from hibernation and transmits a signal back to mission control at ESA."
+  },
+  {
+   "date": "2014-05",
+   "title": "Trajectory Correction",
+   "description": "A series of major thruster burns successfully matches the spacecraft's velocity with that of Comet 67P."
+  },
+  {
+   "date": "2014-08",
+   "title": "Rendezvous and Arrival",
+   "description": "Rosetta arrives at Comet 67P, revealing the distinctive bi-lobed structure of the nucleus from close proximity."
+  },
+  {
+   "date": "2014-11",
    "title": "Philae Landing",
-   "description": "The Philae lander touched down on the comet, transmitting data about its surface and composition."
+   "description": "The Philae lander separates from Rosetta and touches down on the comet surface, marking a historic spaceflight first."
   },
   {
-   "date": "2016-09-30",
-   "title": "Mission End",
-   "description": "Rosetta performed a controlled impact on the comet to end the mission after 12 years of study."
+   "date": "2015-08",
+   "title": "Perihelion Passage",
+   "description": "Comet 67P reaches its closest point to the Sun, triggering intense outgassing and dramatic surface activity observed by Rosetta."
+  },
+  {
+   "date": "2015-12",
+   "title": "Philae Communications End",
+   "description": "Attempts to re-establish contact with the Philae lander are permanently suspended as opportunities wane."
+  },
+  {
+   "date": "2016-09",
+   "title": "Mission Conclusion",
+   "description": "The Rosetta orbiter is intentionally commanded to crash-land onto the surface of Comet 67P, ending operations."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

@@ -1,24 +1,99 @@
 {
  "slug": "the-steam-engine",
  "title": "The Steam Engine",
- "date": "1804",
+ "date": "2020",
  "location": "Global",
- "description": "A heat engine that performs mechanical work using steam as its working fluid. It served as the primary catalyst for the Industrial Revolution by powering factories and locomotives.",
+ "description": "The steam engine is a heat engine that performs mechanical work using steam as its working fluid, serving as the primary prime mover of the Industrial Revolution. Its development evolved from ancient pneumatic curiosities to early atmospheric drainage pumps, culminating in high-pressure power sources that reshaped global manufacturing and transportation.",
  "timeline": [
   {
+   "date": "0060",
+   "title": "Invention of the Aeolipile",
+   "description": "Hero of Alexandria describes the aeolipile, an early steam-powered reaction device that served as a philosophical novelty rather than a practical tool."
+  },
+  {
+   "date": "1606",
+   "title": "First Recorded Steam Pump Patent",
+   "description": "Spanish inventor Jerónimo de Ayanz y Beaumont receives a patent for a steam-powered device used to drain mines."
+  },
+  {
+   "date": "1698",
+   "title": "Savery's Miner's Friend",
+   "description": "Thomas Savery patents a steam-powered pump called 'The Miner's Friend,' which uses steam pressure and condensation to lift water, though it lacks moving pistons."
+  },
+  {
    "date": "1712",
-   "title": "Newcomen Engine",
-   "description": "First practical atmospheric steam engine used for pumping water from mines."
+   "title": "Newcomen Atmospheric Engine",
+   "description": "Thomas Newcomen erects the first commercially successful atmospheric steam engine, effectively utilizing a piston and cylinder to pump water out of coal mines."
+  },
+  {
+   "date": "1765",
+   "title": "James Watt Conceives the Separate Condenser",
+   "description": "While repairing a Newcomen engine model, James Watt realizes that keeping the cylinder hot by adding a separate condensing chamber will drastically reduce fuel waste."
   },
   {
    "date": "1769",
-   "title": "Watt's Separate Condenser",
-   "description": "James Watt patents a design that vastly increases fuel efficiency."
+   "title": "Watt Patents the Separate Condenser",
+   "description": "James Watt secures his foundational patent for improvements on the steam engine, marking a turning point in thermodynamic efficiency."
+  },
+  {
+   "date": "1776",
+   "title": "Commercial Introduction of Watt Engines",
+   "description": "The first commercial Watt steam engines are successfully installed and operated in industrial settings, proving vastly more fuel-efficient than Newcomen designs."
+  },
+  {
+   "date": "1781",
+   "title": "Rotary Motion Patent",
+   "description": "James Watt patents the sun-and-planet gear system, enabling steam engines to produce rotary motion and drive factory machinery directly."
   },
   {
    "date": "1804",
    "title": "First Steam Locomotive",
-   "description": "Richard Trevithick creates the first high-pressure steam engine on rails."
+   "description": "Richard Trevithick builds and successfully tests the first full-scale working railway steam locomotive in Wales, demonstrating high-pressure steam viability."
+  },
+  {
+   "date": "1807",
+   "title": "Commercial Steamboat Service",
+   "description": "Robert Fulton’s steamboat, later known as the Clermont, begins regular passenger service on the Hudson River, revolutionizing water transport."
+  },
+  {
+   "date": "1814",
+   "title": "George Stephenson's Blücher",
+   "description": "George Stephenson constructs his first locomotive, laying the technical foundation for the future development of public railway systems."
+  },
+  {
+   "date": "1825",
+   "title": "Opening of the Stockton and Darlington Railway",
+   "description": "The world's first public railway to use steam locomotives opens, signaling the dawn of the railway age."
+  },
+  {
+   "date": "1829",
+   "title": "The Rainhill Trials",
+   "description": "Stephenson's locomotive 'Rocket' wins the Rainhill Trials, establishing the definitive design template for 19th-century steam locomotives."
+  },
+  {
+   "date": "1848",
+   "title": "Peak of Stationary Beam Engines",
+   "description": "Large Cornish beam engines reach their peak technical refinement for deep-mine drainage before being gradually replaced by centrifugal pumps."
+  },
+  {
+   "date": "1884",
+   "title": "Invention of the Steam Turbine",
+   "description": "Charles Parsons invents the modern steam turbine, allowing for high-speed generation of electricity and propulsion of large naval vessels."
+  },
+  {
+   "date": "1900",
+   "title": "Dominance of Reciprocating Steam in Industry",
+   "description": "Reciprocating steam engines reach their maximum size and deployment in factories and ships worldwide before facing displacement by electricity and oil."
+  },
+  {
+   "date": "1950",
+   "title": "Decline of Steam Locomotives",
+   "description": "Major railway networks globally begin phasing out steam locomotives in favor of diesel-electric and electric locomotives due to higher operating efficiencies."
+  },
+  {
+   "date": "2020",
+   "title": "Modern Power Generation Role",
+   "description": "Steam turbines continue to generate the vast majority of global electricity by converting thermal energy from coal, gas, and nuclear power."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

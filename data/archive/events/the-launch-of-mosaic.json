@@ -1,24 +1,84 @@
 {
  "slug": "the-launch-of-mosaic",
  "title": "the-launch-of-mosaic",
- "date": "1994-04",
+ "date": "2003-01",
  "location": "Global",
- "description": "Mosaic was the first graphical web browser to achieve widespread public popularity, effectively bridging the gap between academia and the general public. By allowing images to be embedded directly inline with text rather than displayed in a separate window, it transformed the World Wide Web into a vibrant, multimedia medium and catalyzed the dot-com boom.",
+ "description": "The launch of the Mosaic web browser in 1993 revolutionized the internet by introducing a graphical interface capable of displaying images inline with text, transforming the World Wide Web from a text-heavy academic tool into a vibrant medium for the general public. Developed at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign, Mosaic served as the direct technological ancestor to both Netscape Navigator and Microsoft Internet Explorer.",
  "timeline": [
   {
-   "date": "1993-01",
-   "title": "Initial Release",
-   "description": "Marc Andreessen and Eric Bina release the X Window System version of Mosaic, igniting immediate interest in the tech community."
+   "date": "1990-12",
+   "title": "World Wide Web Invented",
+   "description": "Tim Berners-Lee develops the World Wide Web at CERN, introducing the first web server and text-based browser."
   },
   {
-   "date": "1993-11",
-   "title": "Version 1.0 Released",
-   "description": "Stable versions for Microsoft Windows and Macintosh are released, making the browser accessible to everyday computer users."
+   "date": "1991-03",
+   "title": "Release of ViolaWWW",
+   "description": "Pei Wei releases ViolaWWW, an early graphical web browser for Unix that introduces stylesheet concepts."
+  },
+  {
+   "date": "1992-12",
+   "title": "Mosaic Development Begins",
+   "description": "Marc Andreessen and Eric Bina begin writing the code for NCSA Mosaic at the University of Illinois."
+  },
+  {
+   "date": "1993-01",
+   "title": "Initial Unix Release",
+   "description": "NCSA releases the first official version of Mosaic for X Window System Unix workstations."
+  },
+  {
+   "date": "1993-03",
+   "title": "Inline Images Proposal",
+   "description": "Marc Andreessen formally proposes the HTML IMG tag, cementing inline image support in the browser."
+  },
+  {
+   "date": "1993-05",
+   "title": "Macintosh Port Released",
+   "description": "The NCSA team releases a version of Mosaic tailored for Apple Macintosh computers."
+  },
+  {
+   "date": "1993-07",
+   "title": "Windows Port Released",
+   "description": "Mosaic for Microsoft Windows is launched, enabling millions of PC users to access the World Wide Web."
+  },
+  {
+   "date": "1993-09",
+   "title": "Exponential Traffic Growth",
+   "description": "NSFNET statistics show massive surges in web traffic directly attributed to the adoption of Mosaic."
   },
   {
    "date": "1994-04",
-   "title": "Netscape Formation",
-   "description": "Andreessen leaves NCSA to co-found Netscape Communications, creating a commercial successor that dominates the late 1990s browser wars."
+   "title": "Netscape Founded",
+   "description": "Marc Andreessen and Jim Clark found Mosaic Communications Corporation to build a commercial browser."
+  },
+  {
+   "date": "1994-10",
+   "title": "Release of Netscape Navigator",
+   "description": "The company releases Netscape Navigator, superseding Mosaic in performance and market share."
+  },
+  {
+   "date": "1994-11",
+   "title": "Name Change to Netscape",
+   "description": "Following trademark disputes with NCSA, Mosaic Communications officially renames itself Netscape Communications."
+  },
+  {
+   "date": "1994-12",
+   "title": "Spyglass Licensing Agreement",
+   "description": "Spyglass licenses NCSA Mosaic technology to Microsoft for integration into upcoming operating systems."
+  },
+  {
+   "date": "1995-08",
+   "title": "Internet Explorer Launch",
+   "description": "Microsoft launches Internet Explorer 1, built using technology licensed from Spyglass and NCSA Mosaic."
+  },
+  {
+   "date": "1997-01",
+   "title": "NCSA Mosaic Discontinued",
+   "description": "NCSA formally ends development and support for its pioneering browser software."
+  },
+  {
+   "date": "2003-01",
+   "title": "Tenth Anniversary Recognition",
+   "description": "Industry retrospectives mark the decade since Mosaic's launch, celebrating its role in creating the modern web."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

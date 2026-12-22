@@ -3,95 +3,238 @@
  "name": "Apple Inc.",
  "type": "organization",
  "origin": "Founded by Steve Jobs, Steve Wozniak, and Ronald Wayne on April 1, 1976, in Cupertino, California.",
- "overview": "Apple Inc. began as a computer manufacturer and evolved into a global technology conglomerate, shaping personal computing, digital media, and mobile communication. Its innovations—from the Macintosh to the iPhone—have redefined consumer expectations and industry standards.",
- "introduction": "Apple Inc. began as a computer manufacturer and evolved into a global technology conglomerate, shaping personal computing, digital media, and mobile communication. Its innovations—from the Macintosh to the iPhone—have redefined consumer expectations and industry standards.",
+ "overview": "Apple Inc. is an American multinational technology corporation headquartered in Cupertino, California, that designs, manufactures, and markets consumer electronics, computer software, and online services. Founded in 1976 by Steve Jobs, Steve Wozniak, and Ronald Wayne, Apple has grown from a pioneering personal computer startup into one of the world's most valuable and influential enterprises.",
+ "introduction": "Apple Computer Company was established as a partnership on April 1, 1976, by Steve Jobs, Steve Wozniak, and Ronald Wayne to market Wozniak's hand-built Apple I computer. The enterprise was formally incorporated as Apple Computer, Inc. on January 3, 1977, with crucial funding and business mentorship provided by multi-millionaire investor Mike Markkula. The subsequent launch of the Apple II computer later that year positioned the firm as a foundational pillar of the personal computer revolution, forming part of the influential '1977 Trinity' alongside the Commodore PET and TRS-80. Throughout the late 1970s and early 1980s, Apple experienced rapid expansion, driven largely by the commercial success of the Apple II and its adoption of early productivity software such as the VisiCalc spreadsheet.\n\nIn December 1980, Apple completed a highly successful initial public offering (IPO) on the Nasdaq stock exchange, generating more capital than any public offering since Ford Motor Company in 1956 and minting numerous employee millionaires. Following visits to Xerox PARC in 1979, Jobs and his engineering teams spearheaded the development of advanced graphical user interface technologies, culminating in the introduction of the commercially unsuccessful Lisa in 1983 and the groundbreaking Macintosh in 1984. However, internal corporate power struggles and intense competition in the mid-1980s led to Steve Jobs' departure from the company in 1985, after which Apple struggled through a turbulent period of declining market share and financial losses against cheaper IBM-compatible personal computers running Microsoft Windows.\n\nThe trajectory of the company transformed dramatically in 1997 when Apple acquired NeXT, bringing Steve Jobs back into leadership. Under his guidance, Apple revitalized its brand through iconic industrial design, the launch of the iMac, the introduction of the iPod and iTunes ecosystem, and the opening of the Apple Store retail chain. The debut of the iPhone in 2007 shifted the company's strategic focus toward mobile computing and consumer electronics, leading to the corporate name change to Apple Inc. Following Jobs' passing in 2011, long-time chief operating officer Tim Cook assumed the role of chief executive officer, guiding Apple to unprecedented financial milestones, including becoming the first publicly traded United States corporation to surpass a $1 trillion market capitalization in 2018 and scaling past a valuation of $5 trillion by late 2025.",
  "timeline": [
   {
-   "date": "1976",
-   "title": "Founding",
-   "description": "Apple Computer, Inc. is incorporated by Jobs, Wozniak, and Wayne."
+   "date": "1976-04",
+   "title": "Apple Computer Company Founded",
+   "description": "Steve Jobs, Steve Wozniak, and Ronald Wayne established Apple Computer Company as a partnership in California to market the Apple I."
   },
   {
-   "date": "1977",
-   "title": "Apple II release",
-   "description": "Apple introduces the Apple II, a mass‑market personal computer."
+   "date": "1977-01",
+   "title": "Corporate Incorporation",
+   "description": "The partnership was formally incorporated as Apple Computer, Inc. with financial backing and business guidance from Mike Markkula."
   },
   {
-   "date": "1984",
-   "title": "Macintosh launch",
-   "description": "Apple launches the Macintosh, pioneering graphical user interfaces."
+   "date": "1977-04",
+   "title": "Introduction of the Apple II",
+   "description": "Apple unveiled the Apple II at the West Coast Computer Faire, creating one of the first mass-produced, highly successful personal computers featuring color graphics."
   },
   {
-   "date": "1997",
-   "title": "Jobs returns",
-   "description": "Steve Jobs returns as interim CEO, steering Apple toward profitability."
+   "date": "1980-12",
+   "title": "Initial Public Offering (IPO)",
+   "description": "Apple went public on the Nasdaq stock exchange, raising over $100 million in the largest IPO since Ford Motor Company's 1956 offering."
   },
   {
-   "date": "2001",
-   "title": "iPod launch",
-   "description": "Apple releases the iPod, revolutionizing portable music."
+   "date": "1984-01",
+   "title": "Launch of the Macintosh",
+   "description": "Apple introduced the Macintosh computer during a famous Super Bowl commercial, popularizing graphical user interfaces and mouse navigation for the consumer market."
   },
   {
-   "date": "2007",
-   "title": "iPhone debut",
-   "description": "Apple introduces the iPhone, merging phone, internet, and media."
+   "date": "1985-09",
+   "title": "Departure of Steve Jobs",
+   "description": "Following severe internal corporate conflicts with CEO John Sculley and the board of directors, Steve Jobs resigned from Apple to found NeXT."
   },
   {
-   "date": "2011",
-   "title": "iPad launch",
-   "description": "Apple releases the iPad, creating a new tablet market."
+   "date": "1997-12",
+   "title": "NeXT Acquisition and Jobs' Return",
+   "description": "Facing severe financial losses and struggling operating system projects, Apple acquired NeXT, bringing Steve Jobs back to the company as an advisor."
   },
   {
-   "date": "2018",
-   "title": "$1 trillion market cap",
-   "description": "Apple becomes the first U.S. company to reach a market valuation of $1 trillion."
+   "date": "1998-08",
+   "title": "Release of the iMac",
+   "description": "Apple introduced the all-in-one iMac G3, which became an immediate commercial success and signaled the beginning of the company's financial recovery."
   },
   {
-   "date": "2020",
-   "title": "World’s most valuable",
-   "description": "Apple surpasses other companies as the world’s most valuable publicly traded company."
+   "date": "2001-05",
+   "title": "Opening of Apple Retail Stores",
+   "description": "Apple opened its first retail brick-and-mortar stores in Tysons Corner, Virginia, and Glendale, California, revolutionizing consumer electronics retail."
+  },
+  {
+   "date": "2001-10",
+   "title": "Introduction of the iPod",
+   "description": "Apple launched the original iPod portable digital music player, fundamentally transforming the consumer electronics and music industries."
+  },
+  {
+   "date": "2003-04",
+   "title": "Launch of the iTunes Store",
+   "description": "Apple opened the iTunes Music Store, providing legal digital music downloads and reshaping online media distribution."
+  },
+  {
+   "date": "2007-01",
+   "title": "Unveiling of the iPhone",
+   "description": "Steve Jobs announced the original iPhone at Macworld, officially changing the company's name to Apple Inc. and pioneering the modern smartphone era."
+  },
+  {
+   "date": "2008-07",
+   "title": "Launch of the App Store",
+   "description": "Apple opened the App Store for iOS devices, creating a massive new marketplace for third-party mobile applications."
+  },
+  {
+   "date": "2010-04",
+   "title": "Introduction of the iPad",
+   "description": "Apple launched the original iPad tablet computer, establishing an entirely new category of mobile computing devices."
+  },
+  {
+   "date": "2011-08",
+   "title": "Steve Jobs Resigns as CEO",
+   "description": "Amid declining health, Steve Jobs resigned as chief executive officer and was succeeded by Tim Cook, passing away later that same year."
+  },
+  {
+   "date": "2014-04",
+   "title": "Introduction of the Apple Watch",
+   "description": "Apple expanded its wearable ecosystem by introducing the Apple Watch, which quickly became the world's best-selling smartwatch."
+  },
+  {
+   "date": "2018-08",
+   "title": "Surpassing $1 Trillion Valuation",
+   "description": "Apple became the first publicly traded United States company to reach a market capitalization of $1 trillion."
+  },
+  {
+   "date": "2020-06",
+   "title": "Announcement of Apple Silicon",
+   "description": "Apple announced its transition away from Intel processors to custom in-house ARM-based Apple silicon chips for its Mac lineup."
+  },
+  {
+   "date": "2024-06",
+   "title": "Introduction of Apple Intelligence",
+   "description": "Apple unveiled its artificial intelligence framework, Apple Intelligence, integrated deeply across iOS, iPadOS, and macOS."
+  },
+  {
+   "date": "2025-11",
+   "title": "Market Capitalization Milestone",
+   "description": "Apple's valuation surpassed $5 trillion, maintaining its status as one of the most valuable corporations in global history."
   }
  ],
  "key_dates": [
   {
-   "date": "1976",
-   "event": "Founding"
+   "date": "1976-04",
+   "event": "Apple Computer Company Founded"
   },
   {
-   "date": "1977",
-   "event": "Apple II release"
+   "date": "1977-01",
+   "event": "Corporate Incorporation"
   },
   {
-   "date": "1984",
-   "event": "Macintosh launch"
+   "date": "1977-04",
+   "event": "Introduction of the Apple II"
   },
   {
-   "date": "1997",
-   "event": "Jobs returns"
+   "date": "1980-12",
+   "event": "Initial Public Offering (IPO)"
   },
   {
-   "date": "2001",
-   "event": "iPod launch"
+   "date": "1984-01",
+   "event": "Launch of the Macintosh"
   },
   {
-   "date": "2007",
-   "event": "iPhone debut"
+   "date": "1985-09",
+   "event": "Departure of Steve Jobs"
   },
   {
-   "date": "2011",
-   "event": "iPad launch"
+   "date": "1997-12",
+   "event": "NeXT Acquisition and Jobs' Return"
   },
   {
-   "date": "2018",
-   "event": "$1 trillion market cap"
+   "date": "1998-08",
+   "event": "Release of the iMac"
   },
   {
-   "date": "2020",
-   "event": "World’s most valuable"
+   "date": "2001-05",
+   "event": "Opening of Apple Retail Stores"
+  },
+  {
+   "date": "2001-10",
+   "event": "Introduction of the iPod"
+  },
+  {
+   "date": "2003-04",
+   "event": "Launch of the iTunes Store"
+  },
+  {
+   "date": "2007-01",
+   "event": "Unveiling of the iPhone"
+  },
+  {
+   "date": "2008-07",
+   "event": "Launch of the App Store"
+  },
+  {
+   "date": "2010-04",
+   "event": "Introduction of the iPad"
+  },
+  {
+   "date": "2011-08",
+   "event": "Steve Jobs Resigns as CEO"
+  },
+  {
+   "date": "2014-04",
+   "event": "Introduction of the Apple Watch"
+  },
+  {
+   "date": "2018-08",
+   "event": "Surpassing $1 Trillion Valuation"
+  },
+  {
+   "date": "2020-06",
+   "event": "Announcement of Apple Silicon"
+  },
+  {
+   "date": "2024-06",
+   "event": "Introduction of Apple Intelligence"
+  },
+  {
+   "date": "2025-11",
+   "event": "Market Capitalization Milestone"
   }
  ],
  "recent_articles": [],
  "source": "AI discovery engine (random topics pass)",
  "image": "https://f005.backblazeb2.com/file/RealityNews/news-images/b6d45e159f61738c4fe99e72232e16e54fcb5041.jpg?Authorization=3_20261213233925_72aa34b0a28f02c685cd4309_fc75316e0afe82369c2eb20693766e5dd7b190c8_005_20261220233925_0000_dnld",
- "image_attribution": "Joe Ravi (Shutterstock iStock Dreamstime) / CC BY-SA 3.0 / Wikimedia Commons"
+ "image_attribution": "Joe Ravi (Shutterstock iStock Dreamstime) / CC BY-SA 3.0 / Wikimedia Commons",
+ "history": "Apple's historical evolution is characterized by periods of brilliant innovation, near-collapse, and triumphant reinvention. The early era (1976–1985) was defined by the garage origins of the Apple I and the mainstream breakthrough of the Apple II, which established personal computing as a viable consumer market. This foundational phase culminated in the introduction of the Macintosh in 1984, which popularized the graphical user interface. However, bitter internal feuds resulted in Jobs exiting the firm in 1985, leaving Apple to navigate the 1990s without clear visionary leadership.\n\nDuring the 1990s, Apple suffered severe commercial decline as inexpensive Wintel (Windows-Intel) PC clones captured the vast majority of the personal computer market. By 1997, the company faced bankruptcy and dwindling cash reserves, prompting the pivotal acquisition of NeXT Computer and the reinstatement of Steve Jobs. Jobs immediately streamlined Apple's sprawling product lines, instituted strict design standards, and forged a cooperative truce with Microsoft. The launch of the iMac in 1998 signaled a financial turnaround.\n\nThe 2000s and 2010s marked Apple's transformation into a dominant consumer electronics titan. The introduction of the iPod in 2001 and the iTunes Store upended the music industry, while the unveiling of the iPhone in 2007 redefined global telecommunications and mobile computing. Following the introduction of the iPad in 2010 and the Apple Watch in 2014, Apple diversified its revenue streams by expanding heavily into software, subscription services, and digital media platforms. In the modern era, under Tim Cook, Apple has focused on sustainability, silicon chip development (such as the M-series Apple silicon), and privacy services, cementing its status as a cornerstone of the global technology economy.",
+ "significance": "Apple Inc. holds a profoundly transformative status in modern technological, economic, and cultural history. As a pioneer of personal computing, digital music distribution, mobile telephony, and tablet computing, the company has repeatedly redefined how humanity interacts with information and technology. Apple's relentless emphasis on industrial design, hardware-software integration, and user-centric experience established new benchmarks across consumer electronics. Economically, Apple's staggering market valuation, massive cash reserves, and global supply chain make it a bellwether for the international economy. Furthermore, its ecosystem of devices and services influences contemporary digital culture, software development standards, and corporate governance.",
+ "key_events": [
+  {
+   "title": "Founding and Apple I Launch",
+   "date": "1976-04",
+   "description": "Steve Jobs, Steve Wozniak, and Ronald Wayne established Apple Computer Company. Wozniak designed the Apple I, which was demonstrated at the Homebrew Computer Club and sold as a pre-assembled motherboard."
+  },
+  {
+   "title": "The Apple II and 1980 IPO",
+   "date": "1980-12",
+   "description": "The Apple II became a massive commercial success, driving rapid corporate expansion. In December 1980, Apple went public on the Nasdaq, raising over $100 million in a historic initial public offering."
+  },
+  {
+   "title": "Macintosh Launch and Jobs' Departure",
+   "date": "1984-01",
+   "description": "Apple introduced the Macintosh computer, popularizing graphical user interfaces. Following internal power struggles, Steve Jobs departed the company in 1985, leading to a decade of declining fortunes."
+  },
+  {
+   "title": "NeXT Acquisition and Return of Jobs",
+   "date": "1997-12",
+   "description": "Facing impending financial insolvency, Apple acquired NeXT and brought Steve Jobs back into leadership. This pivotal move paved the way for the iMac, OS X, and Apple's ultimate market resurgence."
+  },
+  {
+   "title": "Introduction of the iPhone",
+   "date": "2007-01",
+   "description": "Steve Jobs unveiled the iPhone, shifting Apple's strategic emphasis toward mobile consumer electronics and permanently altering the telecommunications and computing landscapes."
+  }
+ ],
+ "related_topics": [
+  "Steve Jobs",
+  "Steve Wozniak",
+  "NeXT",
+  "Microsoft Corporation",
+  "Personal computer"
+ ],
+ "word_count": 1445,
+ "timeline_events": 20,
+ "research_status": "complete",
+ "updated_at": "2026-12-22T15:19:37Z",
+ "knowledge_sources": [
+  "https://en.wikipedia.org/wiki/Apple_Inc."
+ ],
+ "attribution": "Contains content synthesized with knowledge from Wikipedia/Wikidata — CC BY-SA"
 }

@@ -1,24 +1,109 @@
 {
  "slug": "discovery-of-the-cosmic-microwave-background",
  "title": "Discovery of the Cosmic Microwave Background",
- "date": "1978",
+ "date": "2024",
  "location": "Global",
- "description": "The detection of the Cosmic Microwave Background (CMB) provided the definitive observational evidence for the Big Bang theory by revealing the faint, ancient remnant radiation of the early universe. Penzias and Wilson detected an unexplained persistent background noise in their horn antenna, which was soon identified by Princeton theorists as photons left over from the universe's fiery creation.",
+ "description": "The discovery of the Cosmic Microwave Background (CMB) in 1965 by Arno Penzias and Robert Wilson provided the foundational observational proof for the Big Bang theory. This accidental detection of ancient thermal radiation remaining from the early universe transformed cosmology from a speculative branch of theoretical physics into a precision science.",
  "timeline": [
   {
-   "date": "1964-05",
-   "title": "Accidental Detection",
-   "description": "Penzias and Wilson discover an isotropic 3-Kelvin microwave signal that cannot be eliminated or attributed to terrestrial sources."
+   "date": "1948",
+   "title": "Prediction of Primordial Radiation",
+   "description": "Ralph Alpher, Hans Bethe, and George Gamow publish the 'alpha-beta-gamma' paper, predicting that the expanding universe should contain residual background radiation."
+  },
+  {
+   "date": "1953",
+   "title": "Refinement of Temperature Estimate",
+   "description": "George Gamow and Ralph Alpher calculate that the leftover thermal radiation should have cooled to roughly 5 Kelvin."
+  },
+  {
+   "date": "1964",
+   "title": "Bell Labs Horn Antenna Construction",
+   "description": "Arno Penzias and Robert Wilson begin operating a sensitive horn antenna at Holmdel, New Jersey, initially for Project Echo satellite communications."
+  },
+  {
+   "date": "1965-05",
+   "title": "Serendipitous Discovery",
+   "description": "Penzias and Wilson identify an isotropic microwave noise source that cannot be accounted for by instrumental noise or terrestrial interference."
   },
   {
    "date": "1965-07",
-   "title": "Astrophysical Confirmation",
-   "description": "A companion paper published in the Astrophysical Journal interprets the signal as the remnant thermal radiation from the Big Bang."
+   "title": "Astrophysical Journal Publication",
+   "description": "Penzias and Wilson publish their discovery alongside a companion theoretical paper by Robert Dicke, Jim Peebles, P.G. Roll, and David Wilkinson interpreting the signal."
   },
   {
-   "date": "1978",
+   "date": "1970",
+   "title": "Early Spectrum Confirmations",
+   "description": "Various rocket and high-altitude balloon experiments begin testing different parts of the microwave spectrum to verify blackbody characteristics."
+  },
+  {
+   "date": "1977",
+   "title": "First Measurement of CMB Dipole",
+   "description": "Early airborne experiments detect a Doppler dipole anisotropy, revealing the motion of the solar system relative to the cosmic rest frame."
+  },
+  {
+   "date": "1983",
+   "title": "Soviet RELIKT-1 Mission",
+   "description": "The Soviet Union launches the RELIKT-1 satellite to search for anisotropies in the cosmic microwave background."
+  },
+  {
+   "date": "1989-11",
+   "title": "Launch of COBE",
+   "description": "NASA launches the Cosmic Background Explorer (COBE) satellite to measure the diffuse infrared and microwave radiation from the early universe."
+  },
+  {
+   "date": "1990",
+   "title": "COBE Blackbody Confirmation",
+   "description": "John Mather and the COBE team announce that the CMB spectrum is a near-perfect blackbody, definitively sealing the Big Bang model."
+  },
+  {
+   "date": "1992",
+   "title": "Discovery of CMB Anisotropies",
+   "description": "George Smoot announces that COBE has detected tiny temperature fluctuations in the CMB, validating theories of structure formation."
+  },
+  {
+   "date": "1998",
+   "title": "BOOMERANG Balloon Experiment",
+   "description": "The BOOMERANG balloon-borne telescope makes high-resolution maps of CMB polarization and temperature anisotropies over Antarctica."
+  },
+  {
+   "date": "2000",
+   "title": "Determination of Spatial Curvature",
+   "description": "Data from balloon experiments like BOOMERANG and MAXIMA confirm that the universe is spatially flat."
+  },
+  {
+   "date": "2001-06",
+   "title": "Launch of WMAP",
+   "description": "NASA launches the Wilkinson Microwave Anisotropy Probe to map the CMB with vastly superior resolution and sensitivity."
+  },
+  {
+   "date": "2003",
+   "title": "WMAP First-Year Results",
+   "description": "WMAP releases its first-year data, providing precise values for the age, composition, and geometry of the universe."
+  },
+  {
+   "date": "2006",
    "title": "Nobel Prize in Physics",
-   "description": "Penzias and Wilson are awarded the Nobel Prize in Physics for their accidental discovery that revolutionized cosmology."
+   "description": "John Mather and George Smoot are awarded the Nobel Prize in Physics for their work on COBE and the discovery of blackbody form and anisotropies."
+  },
+  {
+   "date": "2009-05",
+   "title": "Launch of Planck Satellite",
+   "description": "The European Space Agency launches the Planck space observatory to map the CMB with the highest possible angular resolution."
+  },
+  {
+   "date": "2013",
+   "title": "Planck Legacy Data Release",
+   "description": "Planck releases its all-sky map, refining cosmological parameters and revealing unexpected anomalies in the CMB distribution."
+  },
+  {
+   "date": "2018",
+   "title": "Final Planck Data Analysis",
+   "description": "ESA releases the final legacy archive of Planck data, concluding the primary era of high-precision temperature anisotropy mapping."
+  },
+  {
+   "date": "2024",
+   "title": "Ongoing Ground-Based Searches",
+   "description": "Modern observatories like the Simons Observatory and CMB-S4 continue pushing toward the detection of primordial B-mode polarization."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

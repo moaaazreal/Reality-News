@@ -1,19 +1,89 @@
 {
  "slug": "the-mechanical-television",
  "title": "The Mechanical Television",
- "date": "1928",
+ "date": "1937",
  "location": "Global",
- "description": "The mechanical television represented the foundational stepping stone of electronic visual broadcasting, utilizing rotating disks (Nipkow disks) to scan and display images. Although quickly superseded by all-electronic systems in the 1930s, Baird's apparatus proved that visual transmission over long distances was technically feasible.",
+ "description": "The mechanical television was an early television technology that utilized mechanical scanning devices, such as rotating perforated disks, to capture and display moving images. Flourishing primarily during the 1920s and early 1930s, it was eventually superseded by all-electronic television systems which offered superior resolution, brightness, and reliability.",
  "timeline": [
   {
-   "date": "1926-01",
+   "date": "1884",
+   "title": "Nipkow Disk Patented",
+   "description": "German inventor Paul Nipkow patents the spiral-perforated scanning disk, establishing the fundamental geometric principle of image scanning used in mechanical television."
+  },
+  {
+   "date": "1897",
+   "title": "Cathode-Ray Tube Invented",
+   "description": "Karl Ferdinand Braun invents the cathode-ray tube, which would eventually eclipse mechanical systems to become the basis of electronic television."
+  },
+  {
+   "date": "1907",
+   "title": "Rosing's CRT Receiver",
+   "description": "Russian scientist Boris Rosing combines a mechanical camera drum with a cathode-ray tube receiver, creating an early hybrid television system."
+  },
+  {
+   "date": "1925",
    "title": "First Public Demonstration",
-   "description": "John Logie Baird successfully transmits moving television images to members of the Royal Institution in London."
+   "description": "John Logie Baird gives the world's first public demonstration of a working mechanical television system transmitting moving images in London."
+  },
+  {
+   "date": "1925",
+   "title": "Jenkins' Radiovision",
+   "description": "Charles Francis Jenkins demonstrates the transmission of silhouette motion pictures over radio waves in Washington, D.C."
+  },
+  {
+   "date": "1926",
+   "title": "Baird's Royal Institution Demonstration",
+   "description": "Baird successfully transmits halftone images with tonal gradations to members of the Royal Institution in London."
   },
   {
    "date": "1928",
-   "title": "Transatlantic Broadcast",
-   "description": "Baird's company successfully transmits a television signal across the Atlantic Ocean from London to Hartsdale, New York."
+   "title": "First Television Station (W3XK)",
+   "description": "Charles Francis Jenkins launches station W3XK in Maryland, broadcasting regular mechanical television schedules to the public."
+  },
+  {
+   "date": "1928",
+   "title": "Baird Transatlantic Transmission",
+   "description": "John Logie Baird successfully transmits television signals across the Atlantic Ocean from London to Hartsdale, New York."
+  },
+  {
+   "date": "1929",
+   "title": "BBC Regular Experimental Broadcasts",
+   "description": "The British Broadcasting Corporation begins regular experimental television broadcasts using the Baird 30-line mechanical system."
+  },
+  {
+   "date": "1930",
+   "title": "First Synchronized Sound and Vision",
+   "description": "Baird and the BBC broadcast a play, 'The Man with the Flower in His Mouth,' with synchronized sound and picture."
+  },
+  {
+   "date": "1931",
+   "title": "Empire State Building Transmissions",
+   "description": "The Jenkins Television Corporation begins experimental mechanical broadcasts from the newly constructed Empire State Building."
+  },
+  {
+   "date": "1932",
+   "title": "Baird Ultor System",
+   "description": "Baird shifts focus to ultra-short wave transmissions, increasing line resolution but facing mounting pressure from electronic rivals."
+  },
+  {
+   "date": "1934",
+   "title": "German Olympic Broadcasts",
+   "description": "Post-office-backed mechanical television systems are used to broadcast footage of the Berlin region to public viewing parlors."
+  },
+  {
+   "date": "1935",
+   "title": "BBC Television Advisory Committee Report",
+   "description": "The committee recommends adopting a high-definition electronic system, effectively spelling the end for mechanical broadcasting in the UK."
+  },
+  {
+   "date": "1936",
+   "title": "Launch of Electronic TV Rivalry",
+   "description": "The BBC officially launches the world's first regular high-definition public television service using electronic scanning, rendering mechanical systems obsolete."
+  },
+  {
+   "date": "1937",
+   "title": "End of Baird 30-Line Service",
+   "description": "The BBC terminates its experimental 30-line mechanical television transmissions, concluding the era of operational mechanical broadcasting."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

@@ -1,19 +1,59 @@
 {
  "slug": "the-morris-worm",
  "title": "The Morris Worm",
- "date": "1988-11",
+ "date": "2013-11",
  "location": "Global",
- "description": "The Morris Worm was one of the first computer worms distributed via the internet and the first to gain significant mainstream media attention. It exploited vulnerabilities in Unix systems to replicate itself, eventually infecting thousands of computers and causing widespread service disruptions. The incident led to the formation of the first Computer Emergency Response Team (CERT) to handle internet security threats.",
+ "description": "The Morris Worm, launched on November 2, 1988, was one of the first computer worms distributed via the Internet and the first to gain significant mainstream media attention. Created by Cornell University graduate student Robert Tappan Morris, it exploited vulnerabilities in Unix systems to spread rapidly, crippling thousands of computers and exposing the vulnerability of early network infrastructure.",
  "timeline": [
   {
    "date": "1988-11",
    "title": "Release of the Worm",
-   "description": "Robert Tappan Morris launched the worm from MIT, intending to gauge the size of the internet, but a flaw in its replication code caused it to overwhelm systems."
+   "description": "Robert Tappan Morris launches the self-replicating worm from an MIT terminal, accidentally triggering a massive denial-of-service condition across early Internet networks."
   },
   {
    "date": "1988-11",
-   "title": "Creation of CERT",
-   "description": "Following the attack, DARPA established the Computer Emergency Response Team at Carnegie Mellon University to coordinate responses to future security incidents."
+   "title": "Rapid Network Infection",
+   "description": "Within hours, the worm infects thousands of systems via vulnerabilities in finger, sendmail, and weak passwords, causing widespread system crashes."
+  },
+  {
+   "date": "1988-11",
+   "title": "Global Disconnection",
+   "description": "System administrators across universities and research labs disconnect their networks from the Internet to isolate and eradicate the worm code."
+  },
+  {
+   "date": "1988-11",
+   "title": "Purdue Analysis Distributed",
+   "description": "Computer scientist Gene Spafford publishes the first comprehensive technical analysis of the worm, helping administrators understand and patch their systems."
+  },
+  {
+   "date": "1988-12",
+   "title": "CERT Coordination Center Established",
+   "description": "Funded by DARPA, the CERT Coordination Center is established at Carnegie Mellon University to handle future computer security emergencies."
+  },
+  {
+   "date": "1989-07",
+   "title": "Federal Indictment",
+   "description": "A federal grand jury indicts Robert Tappan Morris under the Computer Fraud and Abuse Act of 1986."
+  },
+  {
+   "date": "1990-01",
+   "title": "Conviction and Sentencing",
+   "description": "Morris is convicted, receiving probation, community service, a fine, and restitution costs, marking the first major conviction under the 1986 Act."
+  },
+  {
+   "date": "1995-01",
+   "title": "Rise of Automated Defense Tools",
+   "description": "Following the lessons of the worm, the cybersecurity industry begins developing standardized intrusion detection systems and automated vulnerability scanners."
+  },
+  {
+   "date": "2008-11",
+   "title": "20th Anniversary Retrospective",
+   "description": "The cybersecurity community reflects on the evolution of malware and network defense two decades after the Morris Worm incident."
+  },
+  {
+   "date": "2013-11",
+   "title": "25th Anniversary Analyses",
+   "description": "Museums and technology archives celebrate the quarter-century mark by analyzing the original source code and its long-term impact on digital policy."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

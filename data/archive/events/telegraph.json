@@ -1,39 +1,84 @@
 {
  "slug": "telegraph",
  "title": "Telegraph",
- "date": "1930s",
+ "date": "2013",
  "location": "Global",
- "description": "The telegraph revolutionized long‑distance communication by transmitting coded messages via electrical signals over wires, dramatically reducing travel time for information. It laid the groundwork for subsequent communication technologies such as radio and the internet.",
+ "description": "The telegraph is a historic telecommunication system that revolutionized long-distance communication by transmitting text messages rapidly across vast geographic distances using electrical signals or visible systems. Emerging from early optical experiments, the electric telegraph became the foundation of modern global telecommunications.",
  "timeline": [
   {
+   "date": "1792",
+   "title": "Invention of the Optical Telegraph",
+   "description": "Claude Chappe established the first practical semaphore line in France, enabling rapid visual communication across long distances."
+  },
+  {
+   "date": "1809",
+   "title": "Soemmerring's Electrochemical Telegraph",
+   "description": "German inventor Samuel Thomas von Soemmerring built an early electrochemical telegraph using gold electrodes in water."
+  },
+  {
+   "date": "1833",
+   "title": "Gauss and Weber Telegraph",
+   "description": "Carl Friedrich Gauss and Wilhelm Weber installed a working electromagnetic telegraph connecting a physics laboratory to an observatory in Göttingen."
+  },
+  {
    "date": "1837",
-   "title": "First demonstration of the telegraph",
-   "description": "Morse successfully transmitted a simple message over a short distance."
+   "title": "Cooke and Wheatstone Patent",
+   "description": "William Fothergill Cooke and Charles Wheatstone patented the first commercial electric telegraph system in Britain, utilizing multiple needle indicators."
+  },
+  {
+   "date": "1838",
+   "title": "Public Demonstration of Morse Code",
+   "description": "Samuel Morse successfully demonstrated his electromagnetic telegraph and associated dot-dash code publicly in Morristown, New Jersey."
   },
   {
    "date": "1844",
-   "title": "First commercial telegraph line",
-   "description": "A line between Washington, D.C., and Baltimore carried the first commercial message."
+   "title": "First U.S. Telegraph Line",
+   "description": "The first official long-distance electric telegraph line in the United States was completed between Washington, D.C., and Baltimore, Maryland."
   },
   {
-   "date": "1854",
-   "title": "First transatlantic telegraph cable",
-   "description": "A cable connected North America and Europe, enabling near‑instant communication across the Atlantic."
+   "date": "1851",
+   "title": "Submarine Cable Across the English Channel",
+   "description": "A copper wire armored cable successfully linked Dover, England, and Calais, France, establishing the first cross-national underwater telegraph link."
+  },
+  {
+   "date": "1858",
+   "title": "First Transatlantic Cable",
+   "description": "The first transatlantic telegraph cable was laid, enabling brief message exchanges between North America and Europe before failing weeks later."
+  },
+  {
+   "date": "1861",
+   "title": "First Transcontinental Telegraph in the U.S.",
+   "description": "Western Union completed the first transcontinental telegraph line, uniting the Atlantic and Pacific coasts of the United States and rendering the Pony Express obsolete."
   },
   {
    "date": "1866",
-   "title": "First telegraph system in the UK",
-   "description": "The British government established a national telegraph network."
+   "title": "Permanent Transatlantic Telegraph",
+   "description": "Using the improved SS Great Eastern, engineers successfully laid a durable and permanent transatlantic telegraph cable."
   },
   {
-   "date": "1901",
-   "title": "First wireless telegraphy",
-   "description": "Marconi’s wireless transmission transmitted signals without wires."
+   "date": "1874",
+   "title": "Baudot Code Invented",
+   "description": "Émile Baudot invented a multiplex telegraph system and a five-unit code, significantly increasing data transmission speeds over single wires."
   },
   {
-   "date": "1930s",
-   "title": "Decline with telephone",
-   "description": "The widespread adoption of the telephone reduced reliance on wired telegraphy."
+   "date": "1876",
+   "title": "Introduction of the Telephone",
+   "description": "Alexander Graham Bell patented the telephone, beginning a gradual technological shift away from telegraphy for voice and personal messaging."
+  },
+  {
+   "date": "1914",
+   "title": "Teletypewriter Networks",
+   "description": "Teletype machines began replacing manual Morse operators in major newsrooms and businesses, automating message printing."
+  },
+  {
+   "date": "2006",
+   "title": "Western Union Discontinues Telegrams",
+   "description": "Western Union officially discontinued its landmark telegram and commercial messaging services, concluding an era of consumer telegraphy."
+  },
+  {
+   "date": "2013",
+   "title": "End of India's Telegram Service",
+   "description": "India, home to the world's last major state-operated telegram network, officially sent its final telegram, marking a symbolic global milestone."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

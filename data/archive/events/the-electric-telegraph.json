@@ -1,24 +1,84 @@
 {
  "slug": "the-electric-telegraph",
  "title": "The Electric Telegraph",
- "date": "1858",
+ "date": "2006",
  "location": "Global",
- "description": "The first technology to allow near-instantaneous long-distance communication via electrical pulses. It revolutionized diplomacy, warfare, and journalism by decoupling communication from the speed of physical travel.",
+ "description": "The electric telegraph revolutionized long-distance communication in the 19th century by transmitting electrical signals over wire circuits. It laid the foundation for the modern telecommunications network and transformed global commerce, diplomacy, and news reporting.",
  "timeline": [
   {
+   "date": "1809",
+   "title": "Sömmerring Electrochemical Telegraph",
+   "description": "German inventor Samuel Thomas von Sömmerring built an early telegraph utilizing water electrolysis to indicate letters."
+  },
+  {
+   "date": "1833",
+   "title": "Gauss-Weber Telegraph",
+   "description": "Carl Friedrich Gauss and Wilhelm Weber installed a working electromagnetic telegraph system between a laboratory and observatory in Göttingen."
+  },
+  {
    "date": "1837",
-   "title": "First Commercial Patent",
-   "description": "Cooke and Wheatstone patent the first commercial telegraph system in England."
+   "title": "Cooke and Wheatstone Patent",
+   "description": "William Fothergill Cooke and Charles Wheatstone patented the first commercial electric telegraph system in the United Kingdom."
+  },
+  {
+   "date": "1838",
+   "title": "Public Demonstration of Morse System",
+   "description": "Samuel Morse successfully demonstrated his electrical telegraph apparatus utilizing a dot-and-dash encoding scheme."
+  },
+  {
+   "date": "1839",
+   "title": "Railway Telegraph Deployment",
+   "description": "The Cooke and Wheatstone telegraph was put into commercial operation along a stretch of the Great Western Railway."
   },
   {
    "date": "1844",
-   "title": "First Long-Distance Message",
-   "description": "Samuel Morse sends the first official message: 'What hath God wrought!' from DC to Baltimore."
+   "title": "Washington-Baltimore Line Opened",
+   "description": "The first official message, 'What hath God wrought?', was transmitted over an experimental line funded by the U.S. Congress."
+  },
+  {
+   "date": "1851",
+   "title": "Submarine Cable Across English Channel",
+   "description": "A copper wire armored cable successfully connected Dover, England, to Calais, France, under the English Channel."
   },
   {
    "date": "1858",
-   "title": "Transatlantic Cable",
-   "description": "The first telegraph cable is laid across the Atlantic Ocean, linking Europe and North America."
+   "title": "First Transatlantic Cable Laid",
+   "description": "The SS Niagara and HMS Agamemnon laid the first transatlantic cable, though it degraded and failed after just a few weeks of operation."
+  },
+  {
+   "date": "1861",
+   "title": "First Transcontinental Telegraph Line",
+   "description": "Western Union completed the first telegraph line spanning the North American continent, uniting the East and West Coasts."
+  },
+  {
+   "date": "1866",
+   "title": "Permanent Transatlantic Cable",
+   "description": "The SS Great Eastern successfully laid a durable transatlantic cable, establishing permanent telegraph communication between Europe and North America."
+  },
+  {
+   "date": "1870",
+   "title": "Indo-European Telegraph Line",
+   "description": "A massive overland telegraph line connecting London to Calcutta via Europe and Persia became fully operational."
+  },
+  {
+   "date": "1874",
+   "title": "Quadruplex Telegraph Invention",
+   "description": "Thomas Edison patented the quadruplex telegraph, allowing four separate messages to be sent simultaneously over a single wire."
+  },
+  {
+   "date": "1880",
+   "title": "Postal Telegraph Systems",
+   "description": "Many European governments integrated telegraph networks directly into their national postal systems for public utility."
+  },
+  {
+   "date": "1914",
+   "title": "Peak of Telegraph Networks",
+   "description": "Global telegraph infrastructure reached its zenith just prior to the outbreak of World War I, dominating long-distance communication."
+  },
+  {
+   "date": "2006",
+   "title": "Western Union Discontinues Telegrams",
+   "description": "Western Union officially discontinued its historical telegram and commercial messaging services, marking the end of an era."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

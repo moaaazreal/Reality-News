@@ -1,24 +1,94 @@
 {
  "slug": "arpanet",
  "title": "ARPANET",
- "date": "1983",
+ "date": "1990",
  "location": "Global",
- "description": "The Advanced Research Projects Agency Network (ARPANET) was the first wide-area packet-switching network with distributed control and one of the first networks to implement the TCP/IP protocol suite. It laid the technological foundation for the modern internet by enabling computers at different universities and research institutions to communicate seamlessly.",
+ "description": "The Advanced Research Projects Agency Network (ARPANET) was the first wide-area packet-switched network with distributed control, serving as the direct technical ancestor of the modern Internet. Established by the United States Department of Defense's Advanced Research Projects Agency in 1969, it pioneered foundational computer networking concepts including packet switching and the TCP/IP protocol suite.",
  "timeline": [
   {
+   "date": "1963-04",
+   "title": "Intergalactic Computer Network Concept",
+   "description": "J. C. R. Licklider circulated memoranda outlining his early vision of a globally interconnected computer network for universal resource sharing."
+  },
+  {
+   "date": "1966",
+   "title": "ARPANET Project Initiation",
+   "description": "Bob Taylor initiated the ARPANET project at ARPA to streamline communication and eliminate the need for multiple disparate computer terminals."
+  },
+  {
+   "date": "1967-10",
+   "title": "Presentation of Packet Switching",
+   "description": "ARPANET developers encountered Donald Davies' groundbreaking packet-switching concepts at the Symposium on Operating Systems Principles."
+  },
+  {
+   "date": "1969-04",
+   "title": "BBN Contract Award",
+   "description": "ARPA awarded the contract to build the network's Interface Message Processors (IMPs) to the engineering firm Bolt Beranek and Newman."
+  },
+  {
+   "date": "1969-09",
+   "title": "First IMP Installation at UCLA",
+   "description": "The very first Interface Message Processor was installed at the University of California, Los Angeles, marking the birth of the first node."
+  },
+  {
    "date": "1969-10",
-   "title": "First Message Sent",
-   "description": "Researchers at UCLA and Stanford University successfully transmit the login message 'LO'."
+   "title": "First Host-to-Host Message",
+   "description": "Researchers successfully transmitted the login command 'LO' from UCLA to the Stanford Research Institute before the system crashed."
+  },
+  {
+   "date": "1969-12",
+   "title": "Four-Node Network Operational",
+   "description": "The initial four-node network was fully established, connecting UCLA, Stanford Research Institute, UC Santa Barbara, and the University of Utah."
+  },
+  {
+   "date": "1970",
+   "title": "Network Control Program Implementation",
+   "description": "Graduate students including Steve Crocker and Jon Postel implemented the Network Control Program to govern host-to-host communications."
+  },
+  {
+   "date": "1971",
+   "title": "Network Declared Operational",
+   "description": "ARPANET was officially declared operational as user numbers grew and remote login capabilities stabilized."
+  },
+  {
+   "date": "1972",
+   "title": "Public Demonstration and Email",
+   "description": "Larry Roberts organized the first public demonstration of ARPANET at the International Conference on Computer Communications, highlighting early email capabilities."
   },
   {
    "date": "1973",
-   "title": "International Connections",
-   "description": "The network goes transatlantic, connecting nodes in Norway and the United Kingdom to the U.S. system."
+   "title": "First International Connections",
+   "description": "The network expanded internationally with satellite connections established to nodes in Norway and the United Kingdom."
   },
   {
-   "date": "1983",
-   "title": "Transition to TCP/IP",
-   "description": "ARPANET officially adopts the TCP/IP protocols, standardizing communication and enabling the creation of a network of networks."
+   "date": "1975",
+   "title": "Transfer to Defense Communications Agency",
+   "description": "Operational control of the mature ARPANET was officially transferred from ARPA to the Defense Communications Agency."
+  },
+  {
+   "date": "1978",
+   "title": "TCP Separation",
+   "description": "Bob Kahn and Vint Cerf refined the Transmission Control Program, splitting it into TCP and IP to better support internetworking across distinct systems."
+  },
+  {
+   "date": "1981",
+   "title": "Expansion via CSNET",
+   "description": "Access to ARPANET concepts expanded significantly when the National Science Foundation funded the Computer Science Network for non-ARPA universities."
+  },
+  {
+   "date": "1983-01",
+   "title": "Mandatory TCP/IP Cutover",
+   "description": "Version 4 of TCP/IP was installed across the entire ARPANET for production use, after the Department of Defense mandated it as a military standard."
+  },
+  {
+   "date": "1986",
+   "title": "NSFNET Integration",
+   "description": "The National Science Foundation launched NSFNET, interconnecting regional supercomputing centers and bridging broader academic networks with ARPANET architecture."
+  },
+  {
+   "date": "1990",
+   "title": "Formal Decommissioning",
+   "description": "ARPANET was formally decommissioned after commercial telecommunication networks and the burgeoning Internet assumed full responsibility for global networking."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

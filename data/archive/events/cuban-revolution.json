@@ -1,29 +1,134 @@
 {
  "slug": "cuban-revolution",
  "title": "Cuban Revolution",
- "date": "1962-10-24",
+ "date": "2024-01",
  "location": "Global",
- "description": "The Cuban Revolution was a guerrilla war that overthrew the authoritarian regime of Fulgencio Batista and established a socialist state under Fidel Castro. It reshaped Cuba's political landscape and had significant Cold War implications.",
+ "description": "The Cuban Revolution was an armed revolt led by Fidel Castro's 26th of July Movement that overthrew the regime of authoritarian President Fulgencio Batista on January 1, 1959. The revolution transformed Cuba into the first communist state in the Western Hemisphere and significantly altered Cold War geopolitics.",
  "timeline": [
   {
-   "date": "1953-07-26",
+   "date": "1952-03",
+   "title": "Batista Coup",
+   "description": "Fulgencio Batista overthrew President Carlos Prío Socarrás in a military coup, suspended the constitution, and canceled democratic elections."
+  },
+  {
+   "date": "1953-07",
    "title": "Moncada Barracks Attack",
-   "description": "First major assault by Castro's rebels, marking the start of organized resistance."
+   "description": "Fidel Castro led an unsuccessful armed assault on the Moncada military barracks, resulting in his imprisonment and the birth of the 26th of July Movement."
   },
   {
-   "date": "1956-08-14",
+   "date": "1955-05",
+   "title": "Release of Political Prisoners",
+   "description": "Facing public pressure, the Batista regime released Fidel Castro and other Moncada survivors, who subsequently fled to Mexico."
+  },
+  {
+   "date": "1956-12",
+   "title": "Granma Landing",
+   "description": "Eighty-two revolutionaries led by Fidel Castro landed on the Cuban coast aboard the yacht Granma to initiate guerrilla warfare."
+  },
+  {
+   "date": "1958-05",
+   "title": "Operation Verdad",
+   "description": "Batista launched a massive military offensive against rebel strongholds in the Sierra Maestra, which the rebels successfully repelled."
+  },
+  {
+   "date": "1958-12",
+   "title": "Battle of Santa Clara",
+   "description": "Rebel forces commanded by Che Guevara captured the strategic city of Santa Clara, severing the island's transportation routes."
+  },
+  {
+   "date": "1959-01",
+   "title": "Triumph of the Revolution",
+   "description": "Fulgencio Batista fled Cuba as rebel columns advanced, allowing Fidel Castro's forces to enter Havana and assume control."
+  },
+  {
+   "date": "1959-05",
+   "title": "Agrarian Reform Act",
+   "description": "The revolutionary government passed sweeping land reform legislation, expropriating large private estates and foreign-owned agricultural holdings."
+  },
+  {
+   "date": "1960-10",
+   "title": "Nationalization of Industry",
+   "description": "Cuba nationalized major American and domestic commercial enterprises, prompting the United States to impose an initial partial trade embargo."
+  },
+  {
+   "date": "1961-04",
    "title": "Bay of Pigs Invasion",
-   "description": "Failed U.S.-backed invasion by Cuban exiles, increasing Castro's domestic legitimacy."
+   "description": "A CIA-sponsored paramilitary force of Cuban exiles landed at the Bay of Pigs and was decisively defeated by Cuban armed forces within days."
   },
   {
-   "date": "1959-01-01",
-   "title": "Revolution Triumphs",
-   "description": "Batista flees; Castro assumes power, establishing the People's Republic of Cuba."
+   "date": "1961-12",
+   "title": "Declaration of Socialism",
+   "description": "Fidel Castro formally declared himself a Marxist-Leninist and proclaimed the socialist character of the Cuban Revolution."
   },
   {
-   "date": "1962-10-24",
+   "date": "1962-10",
    "title": "Cuban Missile Crisis",
-   "description": "Deployment of Soviet missiles in Cuba triggers a global nuclear standoff."
+   "description": "The discovery of Soviet nuclear missiles in Cuba sparked a tense thirteen-day standoff between the United States and the Soviet Union."
+  },
+  {
+   "date": "1965-10",
+   "title": "Formation of the Communist Party of Cuba",
+   "description": "The ruling political party was officially consolidated as the Communist Party of Cuba, with Fidel Castro as its first secretary."
+  },
+  {
+   "date": "1975-11",
+   "title": "Intervention in Angola",
+   "description": "Cuba deployed tens of thousands of troops to Angola to support the MPLA government against South African and rebel forces."
+  },
+  {
+   "date": "1980-04",
+   "title": "Mariel Boatlift",
+   "description": "An exodus of approximately 125,000 Cubans departed from the port of Mariel for the United States following an economic and social crisis."
+  },
+  {
+   "date": "1989-12",
+   "title": "Execution of Arnaldo Ochoa",
+   "description": "High-ranking military figures were tried and executed for treason and drug trafficking, tightening Castro's control over the armed forces."
+  },
+  {
+   "date": "1991-12",
+   "title": "Onset of the Special Period",
+   "description": "The collapse of the Soviet Union triggered a profound economic depression in Cuba characterized by severe fuel, food, and energy shortages."
+  },
+  {
+   "date": "1994-08",
+   "title": "Maleconazo Protests",
+   "description": "Anti-government street protests erupted in Havana, leading to a temporary surge in undocumented maritime migration to the United States."
+  },
+  {
+   "date": "2006-07",
+   "title": "Transfer of Power",
+   "description": "Fidel Castro temporarily delegated presidential duties to his brother Raúl Castro following major intestinal surgery."
+  },
+  {
+   "date": "2008-02",
+   "title": "Raúl Castro Assumes Presidency",
+   "description": "Raúl Castro was officially elected president by the National Assembly, initiating cautious economic and diplomatic reforms."
+  },
+  {
+   "date": "2014-12",
+   "title": "Cuban Thaw",
+   "description": "U.S. President Barack Obama and Raúl Castro announced the restoration of diplomatic relations and a relaxation of travel and trade restrictions."
+  },
+  {
+   "date": "2016-11",
+   "title": "Death of Fidel Castro",
+   "description": "Fidel Castro passed away at the age of 90, drawing international mourning and renewed debate over his historical legacy."
+  },
+  {
+   "date": "2018-04",
+   "title": "End of Castro Presidency",
+   "description": "Miguel Díaz-Canel succeeded Raúl Castro as president, marking the first time in six decades that a Castro was not head of state."
+  },
+  {
+   "date": "2021-07",
+   "title": "July 11 Protests",
+   "description": "Unprecedented anti-government protests broke out across Cuba over economic hardship, food shortages, and the government's COVID-19 response."
+  },
+  {
+   "date": "2024-01",
+   "title": "Ongoing Economic Crisis",
+   "description": "Cuba faced its worst economic downturn in decades, marked by severe inflation, blackouts, and heavy emigration."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

@@ -1,24 +1,94 @@
 {
  "slug": "voyager-interstellar-mission",
  "title": "voyager-interstellar-mission",
- "date": "2012-08",
+ "date": "2023-07",
  "location": "Global",
- "description": "The twin Voyager 1 and Voyager 2 probes were originally designed to study the outer gas giant planets, including Jupiter and Saturn. Decades later, both spacecraft defied their original lifespans to cross the heliopause, becoming the first human-made objects to enter interstellar space and sending back unprecedented data about the boundary of our solar system.",
+ "description": "The Voyager Interstellar Mission is an ongoing, extended operational phase of NASA's twin Voyager spacecraft to study the outer reaches of the solar system and interstellar space. Launched in 1977, both Voyager 1 and Voyager 2 have successfully crossed the heliopause, becoming the first human-made objects to enter the interstellar medium.",
  "timeline": [
   {
+   "date": "1972-07",
+   "title": "Project Approval",
+   "description": "NASA formally approved the Mariner Jupiter-Saturn project, which would later be renamed the Voyager program."
+  },
+  {
+   "date": "1977-08",
+   "title": "Voyager 2 Launch",
+   "description": "Voyager 2 lifted off from Cape Canaveral aboard a Titan IIIE-Centaur rocket on a trajectory designed to visit all four outer gas giant planets."
+  },
+  {
    "date": "1977-09",
-   "title": "Launch of Voyager 1",
-   "description": "Voyager 1 launches on a trajectory optimized for a close flyby of Saturn's moon Titan."
+   "title": "Voyager 1 Launch",
+   "description": "Voyager 1 was successfully launched on a faster trajectory optimized for close flybys of Jupiter and Saturn."
+  },
+  {
+   "date": "1979-03",
+   "title": "Jupiter Encounter",
+   "description": "Voyager 1 made its closest approach to Jupiter, discovering active volcanism on the moon Io and a faint planetary ring system."
+  },
+  {
+   "date": "1979-07",
+   "title": "Voyager 2 Jupiter Flyby",
+   "description": "Voyager 2 followed up with its own close encounter of Jupiter, capturing detailed images and atmospheric data."
+  },
+  {
+   "date": "1980-11",
+   "title": "Saturn Encounter",
+   "description": "Voyager 1 flew past Saturn and its largest moon, Titan, prompting a trajectory that precluded further planetary encounters in favor of heading north out of the solar system plane."
+  },
+  {
+   "date": "1981-08",
+   "title": "Voyager 2 Saturn Flyby",
+   "description": "Voyager 2 made its closest approach to Saturn before utilizing gravity assist to set a course for Uranus."
+  },
+  {
+   "date": "1986-01",
+   "title": "Uranus Flyby",
+   "description": "Voyager 2 executed the first and only close-up flyby of Uranus, discovering 10 new moons and a complex magnetic field."
   },
   {
    "date": "1989-08",
    "title": "Neptune Flyby",
-   "description": "Voyager 2 completes its historic encounter with Neptune, finishing the spacecraft's grand tour of the outer planets."
+   "description": "Voyager 2 completed the planetary phase of the Grand Tour with a flyby of Neptune and its moon Triton."
+  },
+  {
+   "date": "1990-02",
+   "title": "Pale Blue Dot Photograph",
+   "description": "At the request of Carl Sagan, Voyager 1 turned its camera back toward Earth to capture the iconic 'Pale Blue Dot' image from 4 billion miles away."
+  },
+  {
+   "date": "1998-02",
+   "title": "Most Distant Human-Made Object",
+   "description": "Voyager 1 surpassed Pioneer 10 to become the most distant human-made object in space, traveling at over 38,000 miles per hour."
+  },
+  {
+   "date": "2004-12",
+   "title": "Termination Shock Crossing",
+   "description": "Voyager 1 crossed the termination shock, the point where the solar wind slows down to subsonic speed relative to the interstellar medium."
+  },
+  {
+   "date": "2007-08",
+   "title": "Voyager 2 Termination Shock",
+   "description": "Voyager 2 crossed the termination shock in the opposite hemisphere of the heliosphere."
   },
   {
    "date": "2012-08",
-   "title": "Entering Interstellar Space",
-   "description": "Voyager 1 officially crosses the heliopause, entering the interstellar medium."
+   "title": "Heliopause Crossing (Voyager 1)",
+   "description": "Voyager 1 officially crossed the heliopause, entering the interstellar medium and making history as the first spacecraft to leave the heliosphere."
+  },
+  {
+   "date": "2018-11",
+   "title": "Heliopause Crossing (Voyager 2)",
+   "description": "Voyager 2 crossed the heliopause, providing scientists with a second point of data collection outside the solar wind boundary."
+  },
+  {
+   "date": "2020-10",
+   "title": "Deep Space Network Upgrade",
+   "description": "The massive DSS 43 radio antenna in Australia completed critical repairs, re-establishing two-way command capability with Voyager 2 after a months-long silence."
+  },
+  {
+   "date": "2023-07",
+   "title": "Telemetry Loss Scare",
+   "description": "A mistaken command caused Voyager 2's antenna to point away from Earth, temporarily severing communications before an automated routine corrected it."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

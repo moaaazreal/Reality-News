@@ -1,24 +1,64 @@
 {
  "slug": "turing-machine",
  "title": "Turing Machine",
- "date": "1950",
+ "date": "2020",
  "location": "Global",
- "description": "A mathematical model of computation that defines an abstract machine capable of simulating any computer algorithm. It serves as the foundational blueprint for the modern general-purpose computer.",
+ "description": "A Turing machine is a foundational mathematical model of computation introduced by Alan Turing in 1936 that manipulates symbols on a strip of tape according to a table of rules. Despite its minimalist design, the model is capable of implementing any computer algorithm, establishing the fundamental theoretical limits of mechanical computation.",
  "timeline": [
   {
    "date": "1936",
-   "title": "On Computable Numbers",
-   "description": "Turing publishes his theory on the universal machine."
+   "title": "Invention of the A-Machine",
+   "description": "Alan Turing publishes 'On Computable Numbers, with an Application to the Entscheidungsproblem', introducing the conceptual ancestor of the Turing machine."
   },
   {
-   "date": "1945",
-   "title": "ACE Design",
-   "description": "Turing designs the Automatic Computing Engine, one of the first stored-program computer designs."
+   "date": "1937",
+   "title": "Coining the Term",
+   "description": "Alonzo Church publishes a review of Turing's paper and introduces the term 'Turing machine' into mathematical literature."
+  },
+  {
+   "date": "1936",
+   "title": "Halting Problem Formulation",
+   "description": "Turing proves that a general algorithm to solve the halting problem for all possible program-input pairs cannot exist."
+  },
+  {
+   "date": "1943",
+   "title": "Universal Machine Realizations",
+   "description": "Theoretical work expands on the concept of the Universal Turing machine, which can simulate the behavior of any other Turing machine."
   },
   {
    "date": "1950",
-   "title": "The Turing Test",
-   "description": "Turing proposes a test for machine intelligence based on his computational theories."
+   "title": "Intelligent Machinery Essay",
+   "description": "Alan Turing publishes 'Intelligent Machinery', further clarifying the mechanical properties and operation of his computing model."
+  },
+  {
+   "date": "1958",
+   "title": "Computability Theory Formalization",
+   "description": "Martin Davis and other mathematicians solidify the connection between Turing machines and recursive function theory."
+  },
+  {
+   "date": "1965",
+   "title": "Computational Complexity Birth",
+   "description": "Juris Hartmanis and Richard E. Stearns establish time complexity classes using multi-tape Turing machines."
+  },
+  {
+   "date": "1971",
+   "title": "NP-Completeness",
+   "description": "Stephen Cook defines NP-completeness using polynomial-time Turing machine reductions, revolutionizing complexity theory."
+  },
+  {
+   "date": "1982",
+   "title": "Quantum Turing Machine",
+   "description": "David Deutsch proposes the quantum Turing machine, expanding the classical model into the realm of quantum mechanics."
+  },
+  {
+   "date": "2012",
+   "title": "Smallest Universal Turing Machine",
+   "description": "Researchers continue to explore minimal state-symbol configurations capable of universal computation, such as Terry Rogozhin's systems."
+  },
+  {
+   "date": "2020",
+   "title": "Modern Complexity Milestones",
+   "description": "Advanced computational proofs continue to rely on Turing machine abstractions to explore the limits of classical and quantum algorithms."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

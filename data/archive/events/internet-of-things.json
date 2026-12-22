@@ -1,34 +1,99 @@
 {
  "slug": "internet-of-things",
  "title": "Internet of Things",
- "date": "2017",
+ "date": "2023",
  "location": "Global",
- "description": "The Internet of Things (IoT) expands internet connectivity beyond computers and smartphones to everyday objects, enabling data exchange and automation. It has transformed industries from manufacturing to healthcare, driving efficiency and new business models.",
+ "description": "The Internet of Things (IoT) is a global network of physical objects embedded with sensors, software, and other technologies for the purpose of connecting and exchanging data with other devices and systems over the internet. Over the past four decades, it has evolved from academic concepts of smart appliances into a pervasive technological infrastructure reshaping industry, consumer electronics, and urban planning.",
  "timeline": [
   {
+   "date": "1982",
+   "title": "Carnegie Mellon Coke Machine",
+   "description": "Programmers connect a modified vending machine to the ARPANET to check inventory levels and whether drinks are cold, widely recognized as an early IoT precedent."
+  },
+  {
+   "date": "1990",
+   "title": "John Romkey's Toaster",
+   "description": "A toaster is successfully connected to the internet and controlled via an IP network during the Interop trade show."
+  },
+  {
+   "date": "1993",
+   "title": "Trojan Room Coffee Pot",
+   "description": "Researchers at Cambridge University create a live camera feed of a coffee pot to monitor its contents remotely, becoming an early web-cam IoT icon."
+  },
+  {
    "date": "1999",
-   "title": "Concept Coined",
-   "description": "Kevin Ashton introduces the term \"Internet of Things\" at MIT, outlining a vision for interconnected devices."
+   "title": "Coining of the Term",
+   "description": "Kevin Ashton officially coins the term 'Internet of Things' during a presentation at Procter & Gamble regarding RFID supply chain tracking."
+  },
+  {
+   "date": "2000",
+   "title": "LG Smart Refrigerator",
+   "description": "LG introduces the Internet DIOS, one of the first commercially available smart refrigerators equipped with a display and internet connectivity."
+  },
+  {
+   "date": "2003",
+   "title": "RFID Deployment by Wal-Mart",
+   "description": "Wal-Mart mandates that its top suppliers use RFID tags on pallets and cases to improve supply chain visibility, boosting industrial interest in tracking tech."
+  },
+  {
+   "date": "2005",
+   "title": "ITU Internet Report on IoT",
+   "description": "The International Telecommunication Union (ITU) publishes its first official report dedicated to the Internet of Things, formalizing global concepts."
   },
   {
    "date": "2008",
-   "title": "First Commercial IoT Device",
-   "description": "The first consumer IoT product, a smart thermostat, begins limited commercial deployment."
+   "title": "First IoT International Conference",
+   "description": "The first International Conference on the Internet of Things (IoT 2008) is held in Zurich, Switzerland, bringing academic researchers together."
+  },
+  {
+   "date": "2008-07",
+   "title": "Apple App Store Launch",
+   "description": "The launch of the App Store provides a centralized software ecosystem that eventually enables smartphones to serve as universal remote controls for IoT devices."
   },
   {
    "date": "2011",
-   "title": "Nest Thermostat Launched",
-   "description": "Google-backed Nest introduces a widely adopted smart thermostat, accelerating mainstream IoT adoption."
+   "title": "IPv6 Launch",
+   "description": "World IPv6 Day launches globally, officially marking the transition to an address space large enough to accommodate trillions of distinct IoT nodes."
   },
   {
-   "date": "2015",
-   "title": "Global IoT Market Surpasses $100B",
-   "description": "Industry reports estimate the IoT market value at over $100 billion, reflecting rapid growth."
+   "date": "2011",
+   "title": "Nest Learning Thermostat",
+   "description": "Nest Labs releases its Wi-Fi-enabled learning thermostat, catalyzing the modern consumer smart home market."
+  },
+  {
+   "date": "2012",
+   "title": "Raspberry Pi Release",
+   "description": "The Raspberry Pi single-board computer is released, democratizing hardware prototyping and accelerating hobbyist and educational IoT development."
+  },
+  {
+   "date": "2014",
+   "title": "Google Acquires Nest",
+   "description": "Google acquires Nest Labs for $3.2 billion, signaling major mainstream technology sector investment in the consumer Internet of Things."
+  },
+  {
+   "date": "2016",
+   "title": "Mirai Botnet Attack",
+   "description": "A massive distributed denial-of-service (DDoS) attack is launched using the Mirai botnet, primarily composed of compromised insecure IoT devices like cameras and routers."
   },
   {
    "date": "2017",
-   "title": "GDPR Impacts IoT Privacy",
-   "description": "The EU General Data Protection Regulation imposes strict privacy requirements on IoT data collection."
+   "title": "Amazon Echo and Voice Assistants",
+   "description": "Smart speakers powered by voice assistants like Alexa become mainstream hubs for controlling smart home IoT devices."
+  },
+  {
+   "date": "2019",
+   "title": "Global IoT Connections Surpass Non-IoT",
+   "description": "Cellular and general IoT connections globally cross a threshold, outnumbering non-IoT connections (like smartphones and PCs) for the first time."
+  },
+  {
+   "date": "2020",
+   "title": "Industrial IoT Expansion",
+   "description": "Accelerated by pandemic supply chain disruptions, Industrial IoT (IIoT) sensors and automation see widespread adoption in logistics and manufacturing."
+  },
+  {
+   "date": "2023",
+   "title": "Matter Standard Release",
+   "description": "The Connectivity Standards Alliance launches the Matter smart home interoperability standard, backed by major tech firms to unify fragmented ecosystems."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

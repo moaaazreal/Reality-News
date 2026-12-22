@@ -6,29 +6,99 @@
  "description": "From ARPANET to the global web — the network that reshaped communication, commerce and society.",
  "timeline": [
   {
-   "date": "1969",
-   "title": "ARPANET's first message",
-   "description": "The first nodes of ARPANET exchange data."
+   "date": "1969-10",
+   "title": "First ARPANET Connection",
+   "description": "The first successful message ('LO') is sent between computers at UCLA and the Stanford Research Institute, establishing the first operational node of the ARPANET."
   },
   {
-   "date": "1983",
-   "title": "TCP/IP adoption",
-   "description": "ARPANET switches to TCP/IP, the modern internet protocol."
+   "date": "1971",
+   "title": "Invention of Network Email",
+   "description": "Ray Tomlinson develops the first network email program, introducing the '@' symbol to route messages between different hosts on the ARPANET."
+  },
+  {
+   "date": "1973",
+   "title": "First International ARPANET Connection",
+   "description": "ARPANET connects internationally for the first time with nodes added in Norway (at NORSAR) and the United Kingdom (at University College London)."
+  },
+  {
+   "date": "1978",
+   "title": "First Unsolicited Commercial Email (Spam)",
+   "description": "Marketing representative Gary Thuerk sends the first mass unsolicited commercial email over ARPANET to roughly 400 potential clients."
+  },
+  {
+   "date": "1983-01",
+   "title": "Adoption of TCP/IP",
+   "description": "ARPANET officially adopts the Transmission Control Protocol and Internet Protocol (TCP/IP), creating a standardized method for distinct networks to intercommunicate."
+  },
+  {
+   "date": "1984",
+   "title": "Introduction of the Domain Name System (DNS)",
+   "description": "DNS is introduced to translate human-readable domain names into numerical IP addresses, replacing cumbersome host tables."
+  },
+  {
+   "date": "1988",
+   "title": "The Morris Worm",
+   "description": "Robert Tappan Morris releases the first computer worm distributed across the Internet, temporarily disabling approximately 10 percent of connected machines."
+  },
+  {
+   "date": "1989-03",
+   "title": "Invention of the World Wide Web",
+   "description": "Tim Berners-Lee submits his initial proposal for the World Wide Web to his supervisor at CERN, laying the groundwork for hypertext-based information sharing."
   },
   {
    "date": "1991",
-   "title": "World Wide Web goes public",
-   "description": "Tim Berners-Lee releases the WWW."
+   "title": "Public Availability of the World Wide Web",
+   "description": "The World Wide Web moves beyond CERN's internal network, becoming publicly accessible to the global internet community."
+  },
+  {
+   "date": "1993",
+   "title": "Release of Mosaic Web Browser",
+   "description": "The National Center for Supercomputing Applications releases the Mosaic web browser, popularizing graphical navigation of the World Wide Web."
+  },
+  {
+   "date": "1994",
+   "title": "Commercialization and Secure Browsing",
+   "description": "Netscape Navigator is released, and the introduction of SSL encryption paves the way for secure e-commerce transactions."
+  },
+  {
+   "date": "1995",
+   "title": "Launch of eBay and Amazon",
+   "description": "Major e-commerce platforms Amazon and eBay are founded, marking the beginning of online retail ecosystems."
+  },
+  {
+   "date": "1998",
+   "title": "Founding of Google",
+   "description": "Google is incorporated, eventually revolutionizing web search and online advertising."
+  },
+  {
+   "date": "2000",
+   "title": "Dot-Com Bubble Bursts",
+   "description": "Speculative stock market valuations of internet-based companies collapse, leading to a significant contraction in the tech sector."
+  },
+  {
+   "date": "2001",
+   "title": "Launch of Wikipedia",
+   "description": "Wikipedia is launched, embodying the collaborative, user-generated ethos of the emerging Web 2.0 era."
   },
   {
    "date": "2004",
-   "title": "Social media era",
-   "description": "Facebook launches, reshaping online interaction."
+   "title": "Rise of Social Media",
+   "description": "The founding of Facebook initiates a massive shift toward centralized social networking platforms and user-driven content ecosystems."
   },
   {
    "date": "2007",
-   "title": "Smartphone internet",
-   "description": "The iPhone puts the web in every pocket."
+   "title": "The Mobile Internet Era",
+   "description": "The introduction of the iPhone accelerates mobile internet adoption, transforming smartphones into primary internet access devices."
+  },
+  {
+   "date": "2010",
+   "title": "The Cloud Computing Shift",
+   "description": "Enterprise and consumer services increasingly migrate to cloud infrastructure providers, altering data storage and software delivery."
+  },
+  {
+   "date": "2016",
+   "title": "Global Internet Majority",
+   "description": "Global internet penetration surpasses 50 percent of the world's population, cementing its status as a planetary utility."
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",

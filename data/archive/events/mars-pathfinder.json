@@ -1,24 +1,84 @@
 {
  "slug": "mars-pathfinder",
  "title": "Mars Pathfinder",
- "date": "1997-09",
+ "date": "2004-01",
  "location": "Global",
- "description": "A mission designed to demonstrate a low-cost way to deliver a science payload to the Martian surface. It featured the first successful rover, Sojourner, to explore another planet.",
+ "description": "Mars Pathfinder was a NASA robotic spacecraft that successfully landed a base station and a small rover on the Martian surface in 1997. It served as a landmark demonstration of low-cost planetary exploration and revolutionized public engagement with space science through unprecedented internet distribution of its images.",
  "timeline": [
   {
-   "date": "1997-07",
-   "title": "Landing",
-   "description": "The lander touches down on Ares Vallis using a unique airbag system."
+   "date": "1993-10",
+   "title": "Project Authorization",
+   "description": "NASA officially authorized the Mars Pathfinder mission as part of the new low-cost Discovery Program."
   },
   {
-   "date": "1997-07",
+   "date": "1994-06",
+   "title": "Design Freeze",
+   "description": "Engineers finalized the core architecture, including the innovative airbag landing system and the *Sojourner* rover design."
+  },
+  {
+   "date": "1996-12-04",
+   "title": "Spacecraft Launch",
+   "description": "Mars Pathfinder lifted off successfully aboard a Delta II rocket from Cape Canaveral Air Force Station."
+  },
+  {
+   "date": "1997-01-17",
+   "title": "Trajectory Correction",
+   "description": "The spacecraft executed a flawless trajectory correction maneuver to adjust its course toward Mars."
+  },
+  {
+   "date": "1997-06-25",
+   "title": "Approach Phase Begins",
+   "description": "Instrument checks and final navigation preparations were initiated as the spacecraft neared the Red Planet."
+  },
+  {
+   "date": "1997-07-04",
+   "title": "Touchdown in Ares Vallis",
+   "description": "The spacecraft successfully landed on Mars using parachutes, retro-rockets, and air bags."
+  },
+  {
+   "date": "1997-07-04",
+   "title": "First Images Transmitted",
+   "description": "Hours after landing, the lander began transmitting the first panoramic images of the Martian surface."
+  },
+  {
+   "date": "1997-07-05",
    "title": "Sojourner Deployment",
-   "description": "The Sojourner rover is deployed to analyze the chemical composition of Martian rocks."
+   "description": "The *Sojourner* rover successfully rolled down its ramp onto the Martian soil, becoming the first wheeled vehicle on Mars."
   },
   {
-   "date": "1997-09",
-   "title": "Mission End",
-   "description": "Communication is lost with the lander after several months of successful data transmission."
+   "date": "1997-07-06",
+   "title": "First Rock Analysis",
+   "description": "The rover used its APXS instrument to analyze the elemental composition of a rock named Barnacle Bill."
+  },
+  {
+   "date": "1997-07-15",
+   "title": "Primary Mission Completion",
+   "description": "The spacecraft successfully completed all primary engineering and science objectives ahead of schedule."
+  },
+  {
+   "date": "1997-08-03",
+   "title": "Extended Mission Begins",
+   "description": "NASA officially authorized an extended mission phase to continue observations and rover traverses."
+  },
+  {
+   "date": "1997-08-25",
+   "title": "Final Rover Communication",
+   "description": "Sojourner completed its last operational commands, having far exceeded its seven-sol design life."
+  },
+  {
+   "date": "1997-09-27",
+   "title": "Final Transmission",
+   "description": "The lander transmitted its final data stream before communications ceased permanently due to battery failure."
+  },
+  {
+   "date": "1997-10-07",
+   "title": "Mission Officially Ended",
+   "description": "NASA formally declared an end to recovery efforts for the Mars Pathfinder mission."
+  },
+  {
+   "date": "2004-01",
+   "title": "Legacy Validation",
+   "description": "The airbag landing system proven by Pathfinder was successfully utilized by the Spirit and Opportunity rovers."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

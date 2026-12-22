@@ -1,24 +1,89 @@
 {
  "slug": "napster",
  "title": "Napster",
- "date": "2001-07",
+ "date": "2022-08",
  "location": "Global",
- "description": "Napster was a pioneering peer-to-peer (P2P) file sharing internet software that specialized in MP3 music distribution. It fundamentally disrupted the traditional music industry by enabling millions of users to easily download and share copyrighted songs for free, sparking massive legal battles over intellectual property.",
+ "description": "Napster was a pioneering peer-to-peer file sharing internet software that revolutionized the distribution of digital music in the late 1990s and early 2000s. Founded by Shawn Fanning and Sean Parker, the platform sparked widespread copyright infringement lawsuits from the music industry that ultimately reshaped modern digital media consumption.",
  "timeline": [
   {
+   "date": "1999-05",
+   "title": "Napster Founded",
+   "description": "Shawn Fanning and Sean Parker establish Napster as a peer-to-peer file sharing platform."
+  },
+  {
    "date": "1999-06",
-   "title": "Software Launch",
-   "description": "Shawn Fanning releases the Napster client to the public, rapidly growing a massive user base among college students."
+   "title": "Beta Launch",
+   "description": "The Napster software client is released for public testing, rapidly gaining traction among college students."
+  },
+  {
+   "date": "1999-12",
+   "title": "RIAA Lawsuit",
+   "description": "The Recording Industry Association of America files a copyright infringement lawsuit against Napster on behalf of major record labels."
   },
   {
    "date": "2000-04",
-   "title": "Metallica Lawsuit",
-   "description": "The heavy metal band Metallica files a high-profile lawsuit against Napster for copyright infringement and racketeering."
+   "title": "Metallica Files Suit",
+   "description": "Rock band Metallica files a high-profile lawsuit against Napster for copyright infringement and racketeering, submitting lists of users to ban."
+  },
+  {
+   "date": "2000-05",
+   "title": "Dr. Dre Joins Litigation",
+   "description": "Rapper Dr. Dre joins Metallica in legal action against Napster, leading to the blocking of thousands of additional user accounts."
+  },
+  {
+   "date": "2000-10",
+   "title": "Bertelsmann Partnership",
+   "description": "Napster secures a strategic investment and loan agreement from media giant BMG (Bertelsmann) to develop a legal subscription model."
+  },
+  {
+   "date": "2001-02",
+   "title": "Ninth Circuit Court Ruling",
+   "description": "The U.S. Court of Appeals for the Ninth Circuit rules that Napster must block copyrighted music from its network."
+  },
+  {
+   "date": "2001-03",
+   "title": "Filtering Implemented",
+   "description": "Napster implements copyright filters that drastically reduce the number of available songs on the network."
   },
   {
    "date": "2001-07",
-   "title": "Court-Ordered Shutdown",
-   "description": "Facing mounting legal pressure and preliminary injunctions, Napster is forced to shut down its original file-sharing network."
+   "title": "Network Shutdown",
+   "description": "Following strict federal injunctions, Napster takes its original peer-to-peer file-sharing service offline."
+  },
+  {
+   "date": "2002-05",
+   "title": "Bankruptcy Filing",
+   "description": "Napster files for Chapter 11 bankruptcy protection after a proposed acquisition by Bertelsmann is rejected by a bankruptcy judge."
+  },
+  {
+   "date": "2002-11",
+   "title": "Roxio Acquisition",
+   "description": "Software company Roxio acquires the assets and brand of Napster out of bankruptcy for approximately $5 million."
+  },
+  {
+   "date": "2003-10",
+   "title": "Relaunch as Legal Store",
+   "description": "Roxio launches Napster 2.0 as a legal, paid music download service, attempting to compete with Apple's iTunes."
+  },
+  {
+   "date": "2004-12",
+   "title": "Spin-off of Napster",
+   "description": "Roxio spins off its digital music operations into an independent publicly traded company named Napster, Inc."
+  },
+  {
+   "date": "2008-12",
+   "title": "Best Buy Acquisition",
+   "description": "Consumer electronics retailer Best Buy acquires Napster for $121 million to bolster its digital media strategy."
+  },
+  {
+   "date": "2011-10",
+   "title": "Merged with Rhapsody",
+   "description": "Music streaming service Rhapsody acquires Napster from Best Buy, eventually retiring the Rhapsody brand name globally in 2016."
+  },
+  {
+   "date": "2022-08",
+   "title": "Acquired by Infinite Reality",
+   "description": "Napster is acquired by a consortium led by investment firm Alden Global Capital and web3 ecosystem Infinite Reality."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

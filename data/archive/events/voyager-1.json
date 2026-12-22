@@ -1,24 +1,94 @@
 {
  "slug": "voyager-1",
  "title": "Voyager 1",
- "date": "2012-08",
+ "date": "2026-03",
  "location": "Global",
- "description": "The first man-made object to enter interstellar space. Its primary mission was to conduct close-up studies of Jupiter and Saturn and their moons.",
+ "description": "Voyager 1 is a robotic space probe launched by NASA on September 5, 1977, to study the outer Solar System and interstellar space. As the most distant human-made object from Earth, it became the first spacecraft to cross the heliopause and enter the interstellar medium.",
  "timeline": [
   {
-   "date": "1977-09",
-   "title": "Launch",
-   "description": "Voyager 1 departs Earth to explore the outer solar system."
+   "date": "1972-01",
+   "title": "Project Authorization",
+   "description": "NASA formally approved the Mariner Jupiter-Saturn 1977 project, which later evolved into the Voyager program."
   },
   {
-   "date": "1980-11",
+   "date": "1977-09-05",
+   "title": "Launch of Voyager 1",
+   "description": "Voyager 1 successfully lifted off from Cape Canaveral Air Force Station aboard a Titan IIIE-Centaur rocket."
+  },
+  {
+   "date": "1979-03-05",
+   "title": "Jupiter Flyby",
+   "description": "The spacecraft made its closest approach to Jupiter, providing detailed imagery of the planet and its moons."
+  },
+  {
+   "date": "1979-03",
+   "title": "Discovery of Io Volcanism",
+   "description": "Voyager 1 images revealed active volcanic plumes on Jupiter's moon Io, surprising the scientific community."
+  },
+  {
+   "date": "1980-11-12",
    "title": "Saturn Flyby",
-   "description": "The probe provides detailed images of Saturn's rings and discovers new moons."
+   "description": "Voyager 1 completed its closest approach to Saturn, observing its complex ring structures and atmosphere."
   },
   {
-   "date": "2012-08",
-   "title": "Interstellar Entry",
-   "description": "Voyager 1 officially crosses the heliopause, leaving the solar bubble."
+   "date": "1980-11-12",
+   "title": "Titan Encounter",
+   "description": "The spacecraft flew past Saturn's largest moon Titan, prioritizing atmospheric analysis over a trajectory toward Pluto."
+  },
+  {
+   "date": "1990-02-14",
+   "title": "Family Portrait of the Solar System",
+   "description": "At the request of Carl Sagan, Voyager 1 turned its camera back toward Earth to capture the iconic 'Pale Blue Dot' photograph."
+  },
+  {
+   "date": "1998-02-17",
+   "title": "Farthest Human-Made Object",
+   "description": "Voyager 1 surpassed Pioneer 10 to become the most distant human-made object in space from the Sun."
+  },
+  {
+   "date": "2004-12-16",
+   "title": "Termination Shock Crossing",
+   "description": "The probe crossed the termination shock, where the solar wind slows to subsonic speed relative to the interstellar medium."
+  },
+  {
+   "date": "2012-08-25",
+   "title": "Entry into Interstellar Space",
+   "description": "Voyager 1 crossed the heliopause, becoming the first spacecraft to enter the interstellar medium."
+  },
+  {
+   "date": "2014-12",
+   "title": "Coronal Mass Ejection Wave",
+   "description": "Data confirmed the probe was experiencing a third wave of solar coronal mass ejections, verifying its interstellar location."
+  },
+  {
+   "date": "2017-11",
+   "title": "Trajectory Correction Maneuver Thrusters Fired",
+   "description": "Engineers successfully fired the spacecraft's backup TCM thrusters for the first time in 37 years to adjust pointing."
+  },
+  {
+   "date": "2018-01",
+   "title": "Thruster Switch",
+   "description": "Mission controllers successfully switched back to a set of four trajectory correction thrusters after decades of dormancy."
+  },
+  {
+   "date": "2023-12",
+   "title": "Flight Data Subsystem Memory Issue",
+   "description": "Voyager 1 began transmitting repetitive binary code due to a failure in a single memory chip within the Flight Data Subsystem."
+  },
+  {
+   "date": "2024-04",
+   "title": "FDS Repair Successful",
+   "description": "NASA engineers successfully patched and relocated the corrupted FDS code, restoring readable science and engineering telemetry."
+  },
+  {
+   "date": "2025-05",
+   "title": "Power Management Adjustments",
+   "description": "Controllers turned off an engineering heater to conserve power as the RTG output continued its steady decline."
+  },
+  {
+   "date": "2026-03",
+   "title": "Interstellar Cruise Continues",
+   "description": "Voyager 1 continued its journey outward, operating with two active science instruments while communicating via the Deep Space Network."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

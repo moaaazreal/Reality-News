@@ -1,24 +1,94 @@
 {
  "slug": "voyager-1-interstellar-mission",
  "title": "voyager-1-interstellar-mission",
- "date": "2012-08",
+ "date": "2024-05",
  "location": "Global",
- "description": "Voyager 1 is a robotic space probe designed to study the outer solar system and eventually interstellar space. It became the first human-made object to enter the interstellar medium, carrying with it a Golden Record of human culture and sounds.",
+ "description": "Launched in September 1977, Voyager 1 is a robotic space probe designed to study the outer Solar System and subsequently explore interstellar space. In August 2012, it officially became the first human-made object to cross the heliopause and enter the interstellar medium.",
  "timeline": [
   {
-   "date": "1977-09",
-   "title": "Launch",
-   "description": "Lifted off aboard a Titan IIIE/Centaur rocket from Space Launch Complex 33 at Cape Canaveral."
+   "date": "1972-07",
+   "title": "Project Approval",
+   "description": "NASA officially approved the Mariner Jupiter-Saturn 77 project, which later became the Voyager program."
   },
   {
-   "date": "1979-03",
+   "date": "1977-09-05",
+   "title": "Launch of Voyager 1",
+   "description": "Voyager 1 was successfully launched aboard a Titan IIIE-Centaur rocket from Cape Canaveral, Florida."
+  },
+  {
+   "date": "1979-03-05",
    "title": "Jupiter Flyby",
-   "description": "Provided unprecedented detailed images of Jupiter and its moons, discovering active volcanism on Io."
+   "description": "Voyager 1 made its closest approach to Jupiter, discovering active volcanic activity on the moon Io."
   },
   {
-   "date": "2012-08",
-   "title": "Entered Interstellar Space",
-   "description": "Crossed the heliopause, officially becoming the first spacecraft to operate in interstellar space."
+   "date": "1980-11-12",
+   "title": "Saturn Flyby",
+   "description": "The spacecraft flew past Saturn and its moon Titan, redirecting its trajectory out of the solar system plane."
+  },
+  {
+   "date": "1990-02-14",
+   "title": "Pale Blue Dot Photograph",
+   "description": "At a distance of 6 billion kilometers, Voyager 1 turned its camera around to capture the final family portrait of the solar system."
+  },
+  {
+   "date": "1998-02-17",
+   "title": "Distance Record",
+   "description": "Voyager 1 surpassed Pioneer 10 to become the most distant human-made object in space."
+  },
+  {
+   "date": "2004-12-16",
+   "title": "Termination Shock Crossing",
+   "description": "Voyager 1 crossed the termination shock, where the solar wind slows down relative to the interstellar medium."
+  },
+  {
+   "date": "2012-08-25",
+   "title": "Heliopause Crossing",
+   "description": "Sensors recorded a dramatic drop in solar particles and a spike in galactic cosmic rays, marking the entry into interstellar space."
+  },
+  {
+   "date": "2013-09-12",
+   "title": "Interstellar Confirmation",
+   "description": "NASA officially confirmed that Voyager 1 had become the first spacecraft to enter the interstellar medium."
+  },
+  {
+   "date": "2014-12",
+   "title": "Thruster Burn Test",
+   "description": "Engineers successfully fired trajectory correction thrusters that had not been used in 37 years."
+  },
+  {
+   "date": "2017-11-28",
+   "title": "Attitude Control Thruster Switch",
+   "description": "Flight controllers successfully switched to backup attitude control thrusters to orient the spacecraft's antenna toward Earth."
+  },
+  {
+   "date": "2020-10-30",
+   "title": "Deep Space Maneuver",
+   "description": "A complex roll maneuver and thruster calibration was executed successfully at a distance of over 22 billion kilometers."
+  },
+  {
+   "date": "2022-05",
+   "title": "AIT Data Glitch Investigation",
+   "description": "Mission operators investigated an anomaly where the Attitude and Articulation Control System routed telemetry data through an inactive computer."
+  },
+  {
+   "date": "2023-07",
+   "title": "Signal Recovery After Tilt",
+   "description": "A misdirected antenna command caused a temporary loss of communications, which was successfully recovered using a blanket radio command."
+  },
+  {
+   "date": "2023-12",
+   "title": "Flight Data System Memory Issue",
+   "description": "Voyager 1 began transmitting repetitive nonsense data due to a failure in one of the Flight Data System's memory chips."
+  },
+  {
+   "date": "2024-04",
+   "title": "FDS Code Patch Success",
+   "description": "Engineers successfully relocated corrupted FDS code to other memory locations, restoring readable scientific and engineering data."
+  },
+  {
+   "date": "2024-05",
+   "title": "Science Instruments Resumed",
+   "description": "Following memory repairs, science data streams were fully recovered from two additional onboard instruments."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

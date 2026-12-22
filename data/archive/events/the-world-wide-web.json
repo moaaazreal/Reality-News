@@ -1,24 +1,84 @@
 {
  "slug": "the-world-wide-web",
  "title": "The World Wide Web",
- "date": "1993-04",
+ "date": "2019-03",
  "location": "Global",
- "description": "The World Wide Web is an information system where documents and other web resources are identified by Uniform Resource Locators, interlinked by hypertext, and can be accessed over the Internet. It fundamentally transformed global communication, commerce, and the dissemination of information, creating the modern digital age.",
+ "description": "The World Wide Web is an information system where documents and other web resources are identified by Uniform Resource Locators and may be accessed via the Internet. Invented by Tim Berners-Lee in 1989 at CERN, it revolutionized global communication, commerce, and culture by making information universally accessible through hyperlinked pages.",
  "timeline": [
   {
    "date": "1989-03",
-   "title": "First Proposal",
-   "description": "Tim Berners-Lee submitted his proposal for 'Information Management: A Proposal' to his management at CERN."
+   "title": "Proposal for the Web",
+   "description": "Tim Berners-Lee submits his initial proposal for a decentralized information management system to CERN management."
+  },
+  {
+   "date": "1990-11",
+   "title": "First Web Server and Browser",
+   "description": "Berners-Lee develops the first web server ('httpd') and the first web browser/editor ('WorldWideWeb') on a NeXT computer."
   },
   {
    "date": "1991-08",
-   "title": "Public Launch",
-   "description": "The World Wide Web project became publicly available on the Internet, as Berners-Lee posted a summary of the project to a newsgroup."
+   "title": "Public Availability",
+   "description": "The World Wide Web project is formally introduced to the wider internet community via Usenet newsgroups."
   },
   {
    "date": "1993-04",
-   "title": "CERN Releases Web into Public Domain",
-   "description": "CERN announced that the World Wide Web software would be free to use, ensuring its rapid and universal adoption."
+   "title": "CERN Royalty-Free Declaration",
+   "description": "CERN places the World Wide Web technology into the public domain, ensuring free, open access for all developers."
+  },
+  {
+   "date": "1993-01",
+   "title": "Release of Mosaic",
+   "description": "The National Center for Supercomputing Applications releases the Mosaic browser, popularizing graphical web browsing."
+  },
+  {
+   "date": "1994-10",
+   "title": "Founding of the W3C",
+   "description": "Tim Berners-Lee establishes the World Wide Web Consortium at MIT to develop interoperable web standards."
+  },
+  {
+   "date": "1994-12",
+   "title": "Netscape Navigator Launch",
+   "description": "Netscape Communications releases its flagship browser, accelerating the commercialization of the consumer web."
+  },
+  {
+   "date": "1995-08",
+   "title": "Netscape IPO",
+   "description": "Netscape goes public, sparking the dot-com boom and massive venture capital investment in web startups."
+  },
+  {
+   "date": "1998-09",
+   "title": "Founding of Google",
+   "description": "Google Inc. is incorporated, revolutionizing web search with its PageRank algorithm."
+  },
+  {
+   "date": "2001-01",
+   "title": "Launch of Wikipedia",
+   "description": "Wikipedia launches, demonstrating the collaborative power of user-generated content on the Web."
+  },
+  {
+   "date": "2004-02",
+   "title": "Rise of Social Networking",
+   "description": "The launch of Facebook marks a shift toward interactive, identity-driven social platforms on the Web."
+  },
+  {
+   "date": "2004-09",
+   "title": "Web 2.0 Conference",
+   "description": "The term 'Web 2.0' is popularized, signaling a transition to dynamic, user-generated web applications."
+  },
+  {
+   "date": "2007-06",
+   "title": "The Mobile Web Era",
+   "description": "The release of the iPhone brings full web browsing capabilities to consumer mobile devices."
+  },
+  {
+   "date": "2014-10",
+   "title": "HTML5 Standardization",
+   "description": "The W3C officially recommends HTML5 as a finalized standard, standardizing rich multimedia support without plugins."
+  },
+  {
+   "date": "2019-03",
+   "title": "30th Anniversary",
+   "description": "The Web celebrates its 30th anniversary, prompting global discussions on privacy, security, and digital rights."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

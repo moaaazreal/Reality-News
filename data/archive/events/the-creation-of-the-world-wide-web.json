@@ -1,29 +1,99 @@
 {
  "slug": "the-creation-of-the-world-wide-web",
  "title": "The Creation of the World Wide Web",
- "date": "1994-10",
+ "date": "2019-03",
  "location": "Global",
- "description": "The World Wide Web is an information system where documents and other web resources are identified by Uniform Resource Locators and can be accessed via the Internet. By combining hypertext with the internet, Berners-Lee transformed how humanity shares information, giving birth to the modern digital age.",
+ "description": "The World Wide Web is an information system where documents and other web resources are identified by Uniform Resource Locators, interlinked by hypertext, and accessible over the Internet. Conceived by Tim Berners-Lee at CERN in 1989, it fundamentally transformed global communication, commerce, and culture.",
  "timeline": [
   {
    "date": "1989-03",
-   "title": "Proposal for Information Management",
-   "description": "Tim Berners-Lee submits his initial proposal for a global hypertext project to his management at CERN."
+   "title": "Initial Proposal",
+   "description": "Tim Berners-Lee writes his initial proposal for an information management system at CERN, laying the conceptual groundwork for the Web."
+  },
+  {
+   "date": "1990-11",
+   "title": "Formal Project Definition",
+   "description": "Berners-Lee and Robert Cailliau collaborate on a formal management proposal, formalizing the name 'WorldWideWeb' and defining key terms."
   },
   {
    "date": "1990-12",
    "title": "First Web Server and Browser",
-   "description": "Berners-Lee builds the first web server ('httpd') and the first web browser/editor ('WorldWideWeb')."
+   "description": "The first web server goes live at CERN, and Berners-Lee completes the first web browser and editor running on a NeXT computer."
+  },
+  {
+   "date": "1991-08",
+   "title": "Public Announcement",
+   "description": "Berners-Lee posts a summary of the World Wide Web project to the Usenet newsgroup alt.hypertext, introducing the technology to a broader technical audience."
+  },
+  {
+   "date": "1991-12",
+   "title": "First Web Server Outside Europe",
+   "description": "The Stanford Linear Accelerator Center (SLAC) installs the first web server outside of Europe, expanding the geographical reach of the nascent Web."
   },
   {
    "date": "1993-04",
-   "title": "Public Domain Release",
-   "description": "CERN places the World Wide Web technology into the public domain, ensuring royalty-free access and fueling global expansion."
+   "title": "Public Domain Declaration",
+   "description": "CERN releases the source code of the World Wide Web into the public domain, making it freely available to anyone without royalty fees."
+  },
+  {
+   "date": "1993-01",
+   "title": "Release of NCSA Mosaic",
+   "description": "The National Center for Supercomputing Applications releases Mosaic, a graphical web browser that popularizes the Web by displaying images inline with text."
+  },
+  {
+   "date": "1994-04",
+   "title": "First International WWW Conference",
+   "description": "The First International World Wide Web Conference is held at CERN in Geneva, bringing together developers, researchers, and early adopters."
   },
   {
    "date": "1994-10",
-   "title": "Founding of W3C",
-   "description": "The World Wide Web Consortium (W3C) is founded at MIT by Berners-Lee to lead the web to its full potential through standardized protocols."
+   "title": "Founding of the W3C",
+   "description": "Tim Berners-Lee founds the World Wide Web Consortium (W3C) at the Massachusetts Institute of Technology to develop open standards for the Web."
+  },
+  {
+   "date": "1994-12",
+   "title": "Netscape Navigator Release",
+   "description": "Netscape Communications Corporation releases Netscape Navigator, accelerating commercial adoption of the Web and initiating the commercial browser market."
+  },
+  {
+   "date": "1995-08",
+   "title": "Internet Explorer Launch",
+   "description": "Microsoft releases Internet Explorer 1, initiating the intense industry competition known as the 'Browser Wars'."
+  },
+  {
+   "date": "1996-01",
+   "title": "CSS Recommendation",
+   "description": "The W3C releases Cascading Style Sheets (CSS) Level 1 as a recommendation, providing a standardized method to style web documents."
+  },
+  {
+   "date": "1998-09",
+   "title": "Google Incorporation",
+   "description": "Google is incorporated, eventually transforming how users discover and navigate information on the World Wide Web."
+  },
+  {
+   "date": "2001-01",
+   "title": "Launch of Wikipedia",
+   "description": "Wikipedia launches, demonstrating the collaborative potential of Web-based encyclopedic knowledge creation."
+  },
+  {
+   "date": "2004-08",
+   "title": "Rise of Web 2.0",
+   "description": "The term Web 2.0 gains widespread currency, describing interactive web applications, social media platforms, and user-generated content."
+  },
+  {
+   "date": "2008-09",
+   "title": "Launch of Google Chrome",
+   "description": "Google releases the Chrome web browser, which eventually captures a dominant market share globally."
+  },
+  {
+   "date": "2014-10",
+   "title": "HTML5 Standardization",
+   "description": "The W3C publishes the final HTML5 Recommendation, solidifying a modern standard for structuring and presenting content on the Web."
+  },
+  {
+   "date": "2019-03",
+   "title": "30th Anniversary",
+   "description": "The global community celebrates the 30th anniversary of the Web's invention, prompting reflections on data privacy, decentralization, and digital rights."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

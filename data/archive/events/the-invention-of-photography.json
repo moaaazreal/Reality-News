@@ -1,24 +1,99 @@
 {
  "slug": "the-invention-of-photography",
  "title": "the-invention-of-photography",
- "date": "1888-06",
+ "date": "1975",
  "location": "Global",
- "description": "The invention of practical photography revolutionized how humanity captured, documented, and perceived reality. Moving from Niépce's initial heliographs to Daguerre's silver-plated copper sheets and Henry Fox Talbot's paper-based negative-positive process, photography democratized visual representation. It quickly evolved from a scientific novelty into an essential medium for journalism, art, and historical record-keeping.",
+ "description": "The invention of photography is a complex technological milestone spanning centuries of scientific inquiry into optics and chemistry, culminating in the first practical photographic processes in the 1830s. It fundamentally transformed human communication, art, and the documentation of history by enabling the mechanical fixation of optical images.",
  "timeline": [
   {
+   "date": "1015",
+   "title": "Ibn al-Haytham's Optics",
+   "description": "Arab polymath Ibn al-Haytham analyzes the camera obscura phenomenon in his Book of Optics, establishing the foundational optical principles for image projection."
+  },
+  {
+   "date": "1568",
+   "title": "Daniel Barbaro's Aperture",
+   "description": "Venetian writer Daniel Barbaro describes the use of a diaphragm and lens in a camera obscura to sharpen the projected image."
+  },
+  {
+   "date": "1727",
+   "title": "Johann Heinrich Schulze's Discovery",
+   "description": "German physicist Schulze discovers that silver salts darken when exposed to light, proving the chemical basis of light sensitivity."
+  },
+  {
+   "date": "1800",
+   "title": "Thomas Wedgwood's Experiments",
+   "description": "English experimenter Thomas Wedgwood uses silver nitrate to capture shadow profiles on paper, though he fails to fix the images permanently."
+  },
+  {
    "date": "1826",
-   "title": "First Permanent Photograph",
-   "description": "Joseph Nicéphore Niépce captured the view from his window at Le Gras using a bitumen-coated pewter plate."
+   "title": "Nicéphore Niépce's Heliography",
+   "description": "Niépce produces the world's first permanent photograph, known as 'View from the Window at Le Gras,' using bitumen of Judea."
   },
   {
-   "date": "1839-01",
-   "title": "The Daguerreotype Revealed",
-   "description": "The French Academy of Sciences announced Louis Daguerre's photographic process to the public."
+   "date": "1839",
+   "title": "Announcement of the Daguerreotype",
+   "description": "Louis Daguerre's photographic process is officially announced to the French Academy of Sciences, sparking a global sensation."
   },
   {
-   "date": "1888-06",
-   "title": "Introduction of the Kodak Camera",
-   "description": "George Eastman introduced the roll-film camera, making photography accessible to everyday consumers."
+   "date": "1839",
+   "title": "William Henry Fox Talbot's Calotype",
+   "description": "Talbot presents his negative-positive paper process, establishing the foundation for modern reproducible photography."
+  },
+  {
+   "date": "1839",
+   "title": "John Herschel's Fixing Agent",
+   "description": "Sir John Herschel discovers that sodium thiosulfate ('hypo') dissolves unexposed silver halides, successfully fixing photographic images."
+  },
+  {
+   "date": "1841",
+   "title": "Patent of the Calotype",
+   "description": "Talbot patents his calotype process in England, asserting strict commercial controls over early British photography."
+  },
+  {
+   "date": "1851",
+   "title": "Frederick Scott Archer's Collodion Process",
+   "description": "Archer introduces the wet-plate collodion process, combining high-resolution glass negatives with practical exposure times."
+  },
+  {
+   "date": "1861",
+   "title": "James Clerk Maxwell's Color Demo",
+   "description": "Maxwell demonstrates the principles of three-color additive photography by projecting three separate color-filtered plates."
+  },
+  {
+   "date": "1871",
+   "title": "Richard Leach Maddox's Gelatin Dry Plate",
+   "description": "Maddox invents the gelatin dry plate, freeing photographers from the cumbersome requirement of coating wet plates on location."
+  },
+  {
+   "date": "1888",
+   "title": "George Eastman's Kodak Camera",
+   "description": "Eastman introduces the lightweight Kodak camera loaded with flexible roll film, introducing consumer snapshot photography."
+  },
+  {
+   "date": "1907",
+   "title": "Autochrome Lumière",
+   "description": "The Lumière brothers introduce the Autochrome, the first commercially viable color photography process using dyed potato starch grains."
+  },
+  {
+   "date": "1935",
+   "title": "Kodachrome Introduction",
+   "description": "Eastman Kodak introduces Kodachrome film, providing professional-grade color transparency photography based on multi-layer emulsion technology."
+  },
+  {
+   "date": "1948",
+   "title": "Polaroid Land Camera",
+   "description": "Edwin Land introduces instant photography with the Polaroid Model 95, allowing pictures to be developed within minutes inside the camera."
+  },
+  {
+   "date": "1969",
+   "title": "Invention of the CCD Sensor",
+   "description": "Willard Boyle and George Smith invent the charge-coupled device (CCD) at Bell Labs, laying the groundwork for digital imaging sensors."
+  },
+  {
+   "date": "1975",
+   "title": "First Digital Camera Prototype",
+   "description": "Steve Sasson constructs the first digital camera at Eastman Kodak using a rudimentary CCD sensor, recording black-and-white images to a cassette tape."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

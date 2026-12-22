@@ -1,24 +1,84 @@
 {
  "slug": "xerox-alto",
  "title": "Xerox Alto",
- "date": "1981",
+ "date": "1999-10",
  "location": "Global",
- "description": "The Xerox Alto is widely recognized as the first computer designed from the ground up to support an individual user operating a graphical user interface (GUI). Although never commercially sold as a mass-market product, its innovative features—including the desktop metaphor, computer mouse, and bit-mapped display—directly inspired the design of the Apple Macintosh and Microsoft Windows.",
+ "description": "The Xerox Alto, developed at the Palo Alto Research Center (PARC) in 1973, is widely recognized as the first computer designed from the ground up to support an individual user utilizing a graphical user interface (GUI). Although never commercially sold as a standard office product, it established the foundational paradigm of modern personal computing through the integration of a mouse, bitmapped display, and local area networking.",
  "timeline": [
+  {
+   "date": "1972-11",
+   "title": "Alto Project Conception",
+   "description": "Researchers at Xerox PARC formulate the architectural requirements for a powerful, single-user desktop computer."
+  },
   {
    "date": "1973-03",
    "title": "First Alto Operational",
-   "description": "Engineers at Xerox PARC complete the first functional prototype of the Alto workstation."
+   "description": "Engineer Chuck Thacker and his team bring up the first functioning Xerox Alto prototype machine in Palo Alto."
   },
   {
-   "date": "1979",
-   "title": "The PARC Visit",
-   "description": "Apple co-founder Steve Jobs visits Xerox PARC, viewing the Alto's GUI and mouse, which profoundly influences the development of the Apple Lisa and Macintosh."
+   "date": "1973-05",
+   "title": "Ethernet Integration",
+   "description": "Robert Metcalfe and David Boggs connect early Alto workstations using their newly invented experimental Ethernet local area network."
   },
   {
-   "date": "1981",
-   "title": "Commercial Introduction",
-   "description": "Xerox officially markets the Alto II system primarily to businesses and research institutions, though at a prohibitive price point."
+   "date": "1974-06",
+   "title": "Development of Bravo",
+   "description": "Charles Simonyi completes Bravo, an advanced WYSIWYG text editor that introduces foundational document formatting concepts."
+  },
+  {
+   "date": "1975-01",
+   "title": "Smalltalk Environment Released",
+   "description": "Adele Goldberg and the Learning Research Group release the Smalltalk programming environment on the Alto, pioneering object-oriented programming."
+  },
+  {
+   "date": "1975-08",
+   "title": "Internal Deployment Expansion",
+   "description": "Xerox manufactures hundreds of Alto systems for internal use, creating the world's first integrated electronic office environment."
+  },
+  {
+   "date": "1976-04",
+   "title": "Laser Printing Integration",
+   "description": "Alto workstations are successfully linked to PARC-developed laser printers, establishing modern desktop publishing workflows."
+  },
+  {
+   "date": "1977-09",
+   "title": "Alto II Revision",
+   "description": "Xerox introduces minor hardware updates and manufacturing improvements, designating the revised units as Alto II."
+  },
+  {
+   "date": "1978-05",
+   "title": "University Grant Program",
+   "description": "Xerox donates Alto systems to select universities, including Stanford, MIT, and Carnegie Mellon, spreading GUI concepts into academia."
+  },
+  {
+   "date": "1979-12",
+   "title": "Apple Computer Visit",
+   "description": "Steve Jobs and a team of Apple engineers visit PARC, observing the Alto's graphical user interface and mouse operation."
+  },
+  {
+   "date": "1981-04",
+   "title": "Commercial Star Release",
+   "description": "Xerox introduces the Star 8010 workstation, incorporating many Alto-derived concepts into a high-priced commercial office system."
+  },
+  {
+   "date": "1983-01",
+   "title": "Apple Lisa Launch",
+   "description": "Apple releases the Lisa, heavily influenced by the GUI paradigms pioneered years earlier on the Xerox Alto."
+  },
+  {
+   "date": "1984-01",
+   "title": "Apple Macintosh Debut",
+   "description": "Apple launches the Macintosh, bringing mass-market commercial viability to the desktop computing paradigm established by the Alto."
+  },
+  {
+   "date": "1987-12",
+   "title": "Phase-out of Alto Systems",
+   "description": "Aging hardware and the dominance of newer commercial workstations lead to the systematic decommissioning of remaining active Alto computers."
+  },
+  {
+   "date": "1999-10",
+   "title": "ACM Software System Award",
+   "description": "The Association for Computing Machinery recognizes the Xerox Alto and its developers for pioneering personal computing."
   }
  ],
  "source": "AI discovery engine (random topics pass)",
