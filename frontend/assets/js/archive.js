@@ -252,7 +252,22 @@ document.addEventListener("DOMContentLoaded", () => {
             const zero = document.getElementById("arc-zero-box");
             if (zero) zero.remove();
             const slot = document.getElementById("arc-queue-slot");
-            if (slot) slot.innerHTML = await window.RN_ARC.queueMissingKeyword(q);
+            if (!slot) return;
+            /* never leave the button stuck on "Preparing…" — 15s cap + error UI */
+            let html = null;
+            try {
+              html = await Promise.race([
+                window.RN_ARC.queueMissingKeyword(q),
+                new Promise((res) => setTimeout(() => res(null), 15000)),
+              ]);
+            } catch (e) { html = null; }
+            if (html) { slot.innerHTML = html; return; }
+            slot.innerHTML = '<div class="empty-state"><div class="icon">⚠</div>' +
+              '<h3>Could not prepare the verification</h3>' +
+              '<p>Check your connection and try again.</p>' +
+              '<button class="btn primary" id="arc-queue-retry">↻ Try again</button></div>';
+            const retry = document.getElementById("arc-queue-retry");
+            if (retry) retry.onclick = () => { slot.innerHTML = ""; btn.onclick({}); };
           };
           return;
         }

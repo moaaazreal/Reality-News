@@ -1,14 +1,23 @@
 name: Live News + Archive
 
-# Single scheduled run does ALL work:
-# live news (fetch/AI/images/details/publish) + archive (GDELT/keyword queue)
-# Triggers: GitHub schedule (PRIMARY, every 4h) + manual workflow_dispatch.
+# Dec 22 owner schedule: 4 runs/day, ALTERNATING pipelines so API keys never
+# exhaust and each pipeline gets the FULL 4-hour window:
+#   PKT 00:00 (UTC 19) -> archive
+#   PKT 06:00 (UTC 01) -> live news
+#   PKT 12:00 (UTC 07) -> archive
+#   PKT 18:00 (UTC 13) -> live news
+# Manual workflow_dispatch defaults to BOTH (runs news + archive together).
 # (Vercel dispatcher/watchdog REMOVED Dec 2026 per owner decision — GitHub
 # scheduled workflow is now the only automated trigger.)
 
 on:
   workflow_dispatch:
     inputs:
+      run_kind:
+        description: "Which pipeline to run"
+        type: choice
+        options: [both, news, archive]
+        default: both
       reupdate_count:
         description: "Archive re-update: thin topics to upgrade this run (mass backfill: 500+)"
         required: false
@@ -26,10 +35,10 @@ on:
         type: boolean
         default: false
   schedule:
-    # every 4 hours ON THE HOUR, aligned to Pakistan midnight (owner decision):
-    # UTC 3,7,11,15,19,23 = PKT 00:00, 04:00, 08:00, 12:00, 16:00, 20:00
-    # This single run does ALL work: live news + archive + keyword queue.
-    - cron: "0 1-19/6 * * *"
+    # PKT 00:00 / 06:00 / 12:00 / 18:00 -> UTC 19 / 01 / 07 / 13
+    # Kind decided at runtime (see "Decide run kind" step): UTC 19+07 = archive,
+    # UTC 01+13 = news. Any other hour (delayed start) falls back to BOTH.
+    - cron: "0 19,1,7,13 * * *"
 
 permissions:
   contents: write
@@ -43,8 +52,9 @@ jobs:
     runs-on: ubuntu-latest
     # Dec 22 (owner): 360 min (6 hours) — full window for mass 700-word re-updates.
     # Details phase budget is 200 min (6 parallel workers cover ALL ~300 articles
-    # in one run); archive runs in the remaining tail.
-    timeout-minutes: 360
+    # Dec 22 (owner): 240 min (4 hours) — one pipeline per run gets the FULL
+    # window; no timeout fear since news and archive never share a run.
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -53,7 +63,24 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements.txt
       - run: pip install -r backend/requirements.txt
+      - name: Decide run kind (archive/news/both)
+        run: |
+          INPUT_KIND="${{ github.event.inputs.run_kind }}"
+          if [ -n "$INPUT_KIND" ] && [ "$INPUT_KIND" != "both" ]; then
+            echo "RUN_KIND=$INPUT_KIND" >> $GITHUB_ENV
+          else
+            H=$(date -u +%H)
+            if [ "$H" = "19" ] || [ "$H" = "07" ]; then
+              echo "RUN_KIND=archive" >> $GITHUB_ENV   # PKT 00:00 / 12:00
+            elif [ "$H" = "01" ] || [ "$H" = "13" ]; then
+              echo "RUN_KIND=news" >> $GITHUB_ENV      # PKT 06:00 / 18:00
+            else
+              echo "RUN_KIND=both" >> $GITHUB_ENV      # delayed start -> safe fallback
+            fi
+          fi
+          echo "RUN_KIND=$(grep -oP '(?<=RUN_KIND=).*' $GITHUB_ENV 2>/dev/null || echo both)"
       - name: Run Live News pipeline
+        if: env.RUN_KIND != 'archive'
         env:
           GROQ_API_KEY_1: ${{ secrets.GROQ_API_KEY_1 }}
           GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
@@ -87,7 +114,7 @@ jobs:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
         run: python backend/live/main.py
       - name: Run Archive pipeline (same 2-hourly cycle)
-        if: always()
+        if: env.RUN_KIND == 'archive' || env.RUN_KIND == 'both'
         env:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           TAVILY_API_KEY_2: ${{ secrets.TAVILY_API_KEY_2 }}
