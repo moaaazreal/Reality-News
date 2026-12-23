@@ -1,10 +1,86 @@
 {
  "slug": "transistor",
  "title": "transistor",
- "date": "",
+ "date": "2020",
  "location": "Global",
- "description": "The transistor is a foundational semiconductor device used to amplify or switch electrical signals and power, serving as the fundamental building block of modern electronics. Invented at Bell Labs in 1947, this breakthrough technology enabled the miniaturization and mass production of computers, communications equipment, and virtually all contemporary digital systems.",
- "timeline": [],
+ "description": "The transistor is a foundational semiconductor device used to amplify and switch electrical signals, serving as the essential building block of modern microelectronics. Invented at Bell Labs in 1947, it replaced fragile and power-hungry vacuum tubes, subsequently revolutionizing global computing and communication technologies.",
+ "timeline": [
+  {
+   "date": "1907",
+   "title": "Invention of the Thermionic Triode",
+   "description": "Lee de Forest invented the Audion vacuum tube, enabling electronic signal amplification and laying the groundwork for radio and telephony."
+  },
+  {
+   "date": "1925",
+   "title": "Lilienfeld Field-Effect Patent",
+   "description": "Physicist Julius Edgar Lilienfeld filed the first patent describing a solid-state field-effect amplifier, though a working device could not be built at the time."
+  },
+  {
+   "date": "1934",
+   "title": "Heil Solid-State Patent",
+   "description": "Inventor Oskar Heil patented a similar solid-state device in Europe, further establishing early theoretical concepts for field-effect control."
+  },
+  {
+   "date": "1947-12",
+   "title": "First Working Point-Contact Transistor",
+   "description": "John Bardeen and Walter Brattain successfully operated the first point-contact transistor at Bell Labs using germanium crystals."
+  },
+  {
+   "date": "1948-06",
+   "title": "Independent Transistron Development",
+   "description": "Physicists Herbert Mataré and Heinrich Welker independently invented a point-contact transistor in France, designated the transistron."
+  },
+  {
+   "date": "1948-06",
+   "title": "Junction Transistor Patent Application",
+   "description": "William Shockley applied for a patent on the bipolar junction transistor, providing a more stable and scalable design than point-contact variants."
+  },
+  {
+   "date": "1950-04",
+   "title": "Growth of Single-Crystal Germanium",
+   "description": "Bell Labs chemists Gordon Teal and Morgan Sparks successfully grew high-purity single-crystal germanium, enabling reliable junction transistor production."
+  },
+  {
+   "date": "1954-05",
+   "title": "First Silicon Transistor",
+   "description": "Texas Instruments announced the commercial production of the first silicon-based transistor, which could operate at higher temperatures than germanium."
+  },
+  {
+   "date": "1956",
+   "title": "Nobel Prize in Physics",
+   "description": "William Shockley, John Bardeen, and Walter Brattain were awarded the Nobel Prize in Physics for their pioneering research on semiconductors and the transistor effect."
+  },
+  {
+   "date": "1958",
+   "title": "Invention of the Integrated Circuit",
+   "description": "Jack Kilby at Texas Instruments built the first working integrated circuit, combining multiple transistors on a single piece of semiconductor material."
+  },
+  {
+   "date": "1960",
+   "title": "MOSFET Demonstration",
+   "description": "Mohamed Atalla and Dawon Kahng invented the metal–oxide–semiconductor field-effect transistor (MOSFET) at Bell Labs, revolutionizing microelectronics."
+  },
+  {
+   "date": "1965",
+   "title": "Formulation of Moore's Law",
+   "description": "Gordon Moore observed that the number of transistors on a microchip doubles roughly every two years, establishing a roadmap for semiconductor scaling."
+  },
+  {
+   "date": "1971",
+   "title": "Commercial Microprocessor",
+   "description": "Intel released the 4004, the first commercially available microprocessor, containing 2,300 transistors on a single chip."
+  },
+  {
+   "date": "2003",
+   "title": "Introduction of FinFET Technology",
+   "description": "Manufacturers began adopting three-dimensional FinFET architectures to continue transistor scaling as planar MOSFET dimensions approached physical limits."
+  },
+  {
+   "date": "2020",
+   "title": "GAAFET Nanosheet Adoption",
+   "description": "Semiconductor fabrication advanced toward Gate-All-Around Field-Effect Transistor (GAAFET) architectures to support sub-nanometer node production."
+  }
+ ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
  "related": []
 }

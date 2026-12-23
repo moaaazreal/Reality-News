@@ -1,10 +1,86 @@
 {
  "slug": "thirty-years-war",
  "title": "Thirty Years' War",
- "date": "",
+ "date": "1648",
  "location": "Global",
- "description": "The Thirty Years' War was a devastating series of conflicts fought primarily in Central Europe between 1618 and 1648, resulting in catastrophic loss of life and reshaping the political map of Europe. Triggered by religious and constitutional disputes within the Holy Roman Empire, the war expanded into a complex geopolitical struggle involving major European powers including Sweden, France, Spain, and the Dutch Republic.",
- "timeline": [],
+ "description": "The Thirty Years' War (1618–1648) was a devastating series of armed conflicts fought primarily in Central Europe, evolving from a domestic religious dispute in the Holy Roman Empire into a continental struggle for European hegemony. It resulted in catastrophic loss of life, widespread famine, and the restructuring of the European political order through the Peace of Westphalia.",
+ "timeline": [
+  {
+   "date": "1555",
+   "title": "Peace of Augsburg",
+   "description": "Established the principle of 'cuius regio, eius religio' (whose realm, his religion) within the Holy Roman Empire, temporarily easing religious tensions but ignoring Calvinism."
+  },
+  {
+   "date": "1608",
+   "title": "Formation of the Protestant Union",
+   "description": "A coalition of German Protestant states formed for mutual defense under the leadership of Frederick IV, Elector Palatine."
+  },
+  {
+   "date": "1609",
+   "title": "Formation of the Catholic League",
+   "description": "In response to the Protestant Union, Catholic German princes formed a rival defensive alliance led by Maximilian I, Duke of Bavaria."
+  },
+  {
+   "date": "1618-05",
+   "title": "Defenestration of Prague",
+   "description": "Protestant Bohemian nobles threw two imperial regents and their secretary out of a castle window in Prague, sparking the Bohemian revolt."
+  },
+  {
+   "date": "1619",
+   "title": "Accession of Ferdinand II",
+   "description": "Ferdinand II became Holy Roman Emperor, committed to rolling back Protestant gains and restoring Catholic dominance throughout the empire."
+  },
+  {
+   "date": "1620-11",
+   "title": "Battle of White Mountain",
+   "description": "Combined forces of the Catholic League and the Holy Roman Emperor decisively defeated the Bohemian Protestant army near Prague."
+  },
+  {
+   "date": "1625",
+   "title": "Danish Intervention",
+   "description": "King Christian IV of Denmark intervened in the war to protect German Protestants and expand Danish influence in northern Germany."
+  },
+  {
+   "date": "1629",
+   "title": "Edict of Restitution",
+   "description": "Emperor Ferdinand II issued an edict demanding the return of all church lands secularized since 1552 to Catholic control, alarming Protestants and moderate Catholics alike."
+  },
+  {
+   "date": "1630",
+   "title": "Swedish Landing in Pomerania",
+   "description": "King Gustavus Adolphus of Sweden landed his army in northern Germany, initiating the Swedish phase of the war to defend Protestantism and secure Swedish dominance in the Baltic."
+  },
+  {
+   "date": "1631-09",
+   "title": "Battle of Breitenfeld",
+   "description": "Gustavus Adolphus achieved a decisive victory over the Catholic League forces commanded by Tilly, marking the turning point for Protestant fortunes in the war."
+  },
+  {
+   "date": "1632-11",
+   "title": "Battle of Lützen",
+   "description": "Swedish forces defeated the imperial army under Wallenstein, but the Swedish King Gustavus Adolphus was killed in combat."
+  },
+  {
+   "date": "1634",
+   "title": "Assassination of Wallenstein and Battle of Nördlingen",
+   "description": "Emperor Ferdinand II had Wallenstein assassinated due to suspected treason, shortly before imperial and Spanish forces decisively defeated the Swedes at Nördlingen."
+  },
+  {
+   "date": "1635",
+   "title": "Peace of Prague and French Entry",
+   "description": "German states briefly attempted peace with the Peace of Prague, but Catholic France openly entered the war against the Habsburgs, initiating the most destructive phase of the conflict."
+  },
+  {
+   "date": "1642",
+   "title": "Battle of Rocroi",
+   "description": "A rising French army under the command of the young Duke of Enghien inflicted a crushing defeat on the legendary Spanish tercios, breaking Spanish military supremacy."
+  },
+  {
+   "date": "1648",
+   "title": "Peace of Westphalia",
+   "description": "A series of peace treaties signed in Münster and Osnabrück concluded the war, establishing the modern system of sovereign nation-states."
+  }
+ ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
  "related": []
 }

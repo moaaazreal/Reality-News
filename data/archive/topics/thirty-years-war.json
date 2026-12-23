@@ -1,10 +1,147 @@
 {
  "slug": "thirty-years-war",
  "name": "Thirty Years' War",
- "overview": "The Thirty Years' War was a devastating series of conflicts fought primarily in Central Europe between 1618 and 1648, resulting in catastrophic loss of life and reshaping the political map of Europe. Triggered by religious and constitutional disputes within the Holy Roman Empire, the war expanded into a complex geopolitical struggle involving major European powers including Sweden, France, Spain, and the Dutch Republic.",
- "introduction": "The Thirty Years' War was a devastating series of conflicts fought primarily in Central Europe between 1618 and 1648, resulting in catastrophic loss of life and reshaping the political map of Europe. Triggered by religious and constitutional disputes within the Holy Roman Empire, the war expanded into a complex geopolitical struggle involving major European powers including Sweden, France, Spain, and the Dutch Republic.",
- "timeline": [],
- "key_dates": [],
+ "overview": "The Thirty Years' War (1618–1648) was a devastating series of armed conflicts fought primarily in Central Europe, evolving from a domestic religious dispute in the Holy Roman Empire into a continental struggle for European hegemony. It resulted in catastrophic loss of life, widespread famine, and the restructuring of the European political order through the Peace of Westphalia.",
+ "introduction": "The Thirty Years' War stands as one of the most destructive and protracted conflicts in European history. Sparked in 1618 by tensions between Catholic and Protestant states within the Holy Roman Empire, the war quickly drew in major external powers including Sweden, France, Spain, and the Dutch Republic. What began as a constitutional and religious crisis within Bohemia metastasized into a generalized geopolitical struggle primarily fought on German soil, pitting the Habsburg dynasty against rival European monarchies.\n\nThe human and economic toll of the war was unprecedented for its time. Armies consisting largely of mercenaries crisscrossed Central Europe, living off the land through the policy of requisition, which devastated agricultural production, trade, and civilian populations. Historians estimate that various regions of the Holy Roman Empire lost between 20 and 40 percent of their total population due to direct combat, famine, and imported diseases such as typhus and the plague. The sheer scale of destruction left deep psychological and physical scars across the German lands that took generations to heal.\n\nUltimately, the war was brought to a close by the Peace of Westphalia in 1648. This monumental diplomatic settlement reshaped the European state system by introducing the concept of state sovereignty and the legal equality of sovereign states, regardless of their religious affiliation. By neutralizing the universalist aspirations of both the Holy Roman Emperor and the Papacy, the treaties laid foundational principles for modern international law and international relations, effectively concluding the era of major European wars of religion.",
+ "timeline": [
+  {
+   "date": "1555",
+   "title": "Peace of Augsburg",
+   "description": "Established the principle of 'cuius regio, eius religio' (whose realm, his religion) within the Holy Roman Empire, temporarily easing religious tensions but ignoring Calvinism."
+  },
+  {
+   "date": "1608",
+   "title": "Formation of the Protestant Union",
+   "description": "A coalition of German Protestant states formed for mutual defense under the leadership of Frederick IV, Elector Palatine."
+  },
+  {
+   "date": "1609",
+   "title": "Formation of the Catholic League",
+   "description": "In response to the Protestant Union, Catholic German princes formed a rival defensive alliance led by Maximilian I, Duke of Bavaria."
+  },
+  {
+   "date": "1618-05",
+   "title": "Defenestration of Prague",
+   "description": "Protestant Bohemian nobles threw two imperial regents and their secretary out of a castle window in Prague, sparking the Bohemian revolt."
+  },
+  {
+   "date": "1619",
+   "title": "Accession of Ferdinand II",
+   "description": "Ferdinand II became Holy Roman Emperor, committed to rolling back Protestant gains and restoring Catholic dominance throughout the empire."
+  },
+  {
+   "date": "1620-11",
+   "title": "Battle of White Mountain",
+   "description": "Combined forces of the Catholic League and the Holy Roman Emperor decisively defeated the Bohemian Protestant army near Prague."
+  },
+  {
+   "date": "1625",
+   "title": "Danish Intervention",
+   "description": "King Christian IV of Denmark intervened in the war to protect German Protestants and expand Danish influence in northern Germany."
+  },
+  {
+   "date": "1629",
+   "title": "Edict of Restitution",
+   "description": "Emperor Ferdinand II issued an edict demanding the return of all church lands secularized since 1552 to Catholic control, alarming Protestants and moderate Catholics alike."
+  },
+  {
+   "date": "1630",
+   "title": "Swedish Landing in Pomerania",
+   "description": "King Gustavus Adolphus of Sweden landed his army in northern Germany, initiating the Swedish phase of the war to defend Protestantism and secure Swedish dominance in the Baltic."
+  },
+  {
+   "date": "1631-09",
+   "title": "Battle of Breitenfeld",
+   "description": "Gustavus Adolphus achieved a decisive victory over the Catholic League forces commanded by Tilly, marking the turning point for Protestant fortunes in the war."
+  },
+  {
+   "date": "1632-11",
+   "title": "Battle of Lützen",
+   "description": "Swedish forces defeated the imperial army under Wallenstein, but the Swedish King Gustavus Adolphus was killed in combat."
+  },
+  {
+   "date": "1634",
+   "title": "Assassination of Wallenstein and Battle of Nördlingen",
+   "description": "Emperor Ferdinand II had Wallenstein assassinated due to suspected treason, shortly before imperial and Spanish forces decisively defeated the Swedes at Nördlingen."
+  },
+  {
+   "date": "1635",
+   "title": "Peace of Prague and French Entry",
+   "description": "German states briefly attempted peace with the Peace of Prague, but Catholic France openly entered the war against the Habsburgs, initiating the most destructive phase of the conflict."
+  },
+  {
+   "date": "1642",
+   "title": "Battle of Rocroi",
+   "description": "A rising French army under the command of the young Duke of Enghien inflicted a crushing defeat on the legendary Spanish tercios, breaking Spanish military supremacy."
+  },
+  {
+   "date": "1648",
+   "title": "Peace of Westphalia",
+   "description": "A series of peace treaties signed in Münster and Osnabrück concluded the war, establishing the modern system of sovereign nation-states."
+  }
+ ],
+ "key_dates": [
+  {
+   "date": "1555",
+   "event": "Peace of Augsburg"
+  },
+  {
+   "date": "1608",
+   "event": "Formation of the Protestant Union"
+  },
+  {
+   "date": "1609",
+   "event": "Formation of the Catholic League"
+  },
+  {
+   "date": "1618-05",
+   "event": "Defenestration of Prague"
+  },
+  {
+   "date": "1619",
+   "event": "Accession of Ferdinand II"
+  },
+  {
+   "date": "1620-11",
+   "event": "Battle of White Mountain"
+  },
+  {
+   "date": "1625",
+   "event": "Danish Intervention"
+  },
+  {
+   "date": "1629",
+   "event": "Edict of Restitution"
+  },
+  {
+   "date": "1630",
+   "event": "Swedish Landing in Pomerania"
+  },
+  {
+   "date": "1631-09",
+   "event": "Battle of Breitenfeld"
+  },
+  {
+   "date": "1632-11",
+   "event": "Battle of Lützen"
+  },
+  {
+   "date": "1634",
+   "event": "Assassination of Wallenstein and Battle of Nördlingen"
+  },
+  {
+   "date": "1635",
+   "event": "Peace of Prague and French Entry"
+  },
+  {
+   "date": "1642",
+   "event": "Battle of Rocroi"
+  },
+  {
+   "date": "1648",
+   "event": "Peace of Westphalia"
+  }
+ ],
  "recent_articles": [
   {
    "title": "30 Years of War , 30 Years of Impunity in DR Congo",
@@ -183,6 +320,78 @@
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
- "years": [],
- "decades": []
+ "years": [
+  1555,
+  1608,
+  1609,
+  1618,
+  1619,
+  1620,
+  1625,
+  1629,
+  1630,
+  1631,
+  1632,
+  1634,
+  1635,
+  1642,
+  1648
+ ],
+ "decades": [
+  "1550s",
+  "1600s",
+  "1610s",
+  "1620s",
+  "1630s",
+  "1640s"
+ ],
+ "history": "The origins of the Thirty Years' War are rooted in the fragile religious settlement established by the Peace of Augsburg in 1555, which failed to account for the growing influence of Calvinism alongside Lutheranism and Catholicism. The immediate catalyst occurred in Prague in 1618 when Protestant Bohemian nobles, protesting the anti-Protestant policies of the Catholic Habsburg King Ferdinand (soon to be Holy Roman Emperor Ferdinand II), famously threw imperial regents out of a castle window—an event known as the Defenestration of Prague. This initial Bohemian phase saw the defeat of the Protestant rebels at the Battle of White Mountain in 1620, leading to the brutal forcible re-Catholicization of Bohemia.\n\nAs imperial forces under the Catholic League crushed Protestant resistance in the empire, external Protestant powers intervened to check Habsburg expansion. King Christian IV of Denmark led an invasion in the Danish phase (1625–1629), but his forces were defeated by imperial armies commanded by Albrecht von Wallenstein and the Count of Tilly. Alarmed by unchecked Catholic dominance, King Gustavus Adolphus of Sweden entered the conflict in 1630 during the Swedish phase, transforming the war with innovative military tactics and securing crucial victories at Breitenfeld and Lützen, though he lost his life in the latter battle.\n\nIn the final major phase, the French-Swedish phase (1635–1648), Catholic France under the guidance of Cardinal Richelieu entered the war on the side of the Protestant powers. Richelieu's primary motivation was geopolitical rather than religious: to break the encirclement of France by Habsburg territories in Spain and the Holy Roman Empire. This prolonged the war of attrition until exhaustion, economic bankruptcy, and widespread mutinies forced all belligerents to negotiate. The resulting Peace of Westphalia in 1648 redrew the map of Europe, recognized the independence of the Dutch Republic and the Swiss Confederacy, and permanently institutionalized the principle of religious pluralism within the German states.",
+ "significance": "The legacy of the Thirty Years' War is profound, fundamentally shaping the modern world through the birth of the Westphalian sovereignty system. By establishing the principle that sovereign states possess exclusive authority over their domestic affairs and territory, free from external interference, the Peace of Westphalia created the structural foundation for contemporary international diplomacy and nation-states. Furthermore, the war effectively ended the bloody era of religious wars in Europe, paving the way for the secularization of statecraft and international relations. Today, the conflict serves as a historical touchstone for the dangers of state collapse, the catastrophic impact of protracted proxy warfare on civilian populations, and the critical importance of multilateral diplomatic frameworks in resolving complex geopolitical crises.",
+ "key_events": [
+  {
+   "title": "Defenestration of Prague",
+   "date": "1618-05",
+   "description": "Protestant nobles threw imperial representatives from a castle window in Prague. This act of defiance against Emperor Ferdinand II directly initiated the Thirty Years' War."
+  },
+  {
+   "title": "Battle of White Mountain",
+   "date": "1620-11",
+   "description": "Imperial and Catholic League forces routed the Bohemian rebels near Prague. The defeat crushed Bohemian independence and Protestantism in the region for centuries."
+  },
+  {
+   "title": "Battle of Breitenfeld",
+   "date": "1631-09",
+   "description": "Swedish King Gustavus Adolphus utilized mobile artillery and volley fire to defeat the Catholic League. It was the first major Protestant victory of the war."
+  },
+  {
+   "title": "Battle of Lützen",
+   "date": "1632-11",
+   "description": "Sweden won the tactical engagement against Wallenstein's forces, but the death of Gustavus Adolphus left the Protestant coalition without its charismatic leader."
+  },
+  {
+   "title": "French Intervention",
+   "date": "1635",
+   "description": "Cardinal Richelieu committed France to direct military intervention against the Habsburg powers. This shifted the war's primary dynamic from religion to a dynastic struggle for European dominance."
+  },
+  {
+   "title": "Peace of Westphalia",
+   "date": "1648",
+   "description": "A comprehensive diplomatic settlement ended the conflict across Europe. It enshrined state sovereignty, recognized Calvinism, and redefined the geopolitical boundaries of Central Europe."
+  }
+ ],
+ "related_topics": [
+  "Peace of Westphalia",
+  "Holy Roman Empire",
+  "Gustavus Adolphus of Sweden",
+  "Cardinal Richelieu",
+  "Eighty Years' War",
+  "Habsburg Monarchy"
+ ],
+ "word_count": 1305,
+ "timeline_events": 15,
+ "research_status": "complete",
+ "updated_at": "2026-12-23T16:17:37Z",
+ "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/3e8ae999e91845af3fe355126e8e841708f97c46.jpg?Authorization=3_20261223161738_2e7005db661415ed04d228b2_8e99b52fa409a25c3f5cae1670ec3ddbfafa8602_005_20261230161738_0000_dnld",
+ "image_key": "news-images/3e8ae999e91845af3fe355126e8e841708f97c46.jpg",
+ "image_attribution": "Thomas Kitchin / Public domain / Wikimedia Commons"
 }

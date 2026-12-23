@@ -6,29 +6,104 @@
  "description": "From ARPANET to the global web — the network that reshaped communication, commerce and society.",
  "timeline": [
   {
-   "date": "1969",
-   "title": "ARPANET's first message",
-   "description": "The first nodes of ARPANET exchange data."
+   "date": "1969-10",
+   "title": "First ARPANET Message",
+   "description": "The first successful message, 'LO', was sent between nodes at UCLA and Stanford Research Institute, marking the birth of ARPANET."
   },
   {
-   "date": "1983",
-   "title": "TCP/IP adoption",
-   "description": "ARPANET switches to TCP/IP, the modern internet protocol."
+   "date": "1971",
+   "title": "Inventing Network Email",
+   "description": "Computer engineer Ray Tomlinson developed the first network email program, introducing the '@' sign to route messages between different hosts."
   },
   {
-   "date": "1991",
-   "title": "World Wide Web goes public",
-   "description": "Tim Berners-Lee releases the WWW."
+   "date": "1973",
+   "title": "International Connections",
+   "description": "ARPANET expanded beyond U.S. borders with connections to University College London in England and Royal Radar Establishment in Norway."
   },
   {
-   "date": "2004",
-   "title": "Social media era",
-   "description": "Facebook launches, reshaping online interaction."
+   "date": "1974",
+   "title": "Proposing TCP",
+   "description": "Vint Cerf and Bob Kahn published a paper detailing Transmission Control Protocol (TCP), establishing the architecture for interconnecting packet-switched networks."
   },
   {
-   "date": "2007",
-   "title": "Smartphone internet",
-   "description": "The iPhone puts the web in every pocket."
+   "date": "1983-01",
+   "title": "Adoption of TCP/IP",
+   "description": "ARPANET officially adopted the TCP/IP protocol suite, creating a unified standard that enabled distinct networks to communicate as a single internet."
+  },
+  {
+   "date": "1984",
+   "title": "Introduction of the Domain Name System",
+   "description": "DNS was introduced to translate numerical IP addresses into human-readable domain names like .com, .org, and .edu."
+  },
+  {
+   "date": "1989-03",
+   "title": "Proposal of the World Wide Web",
+   "description": "Tim Berners-Lee submitted his proposal for the World Wide Web at CERN, aiming to manage information sharing across global research facilities."
+  },
+  {
+   "date": "1991-08",
+   "title": "The Web Goes Public",
+   "description": "Tim Berners-Lee released the World Wide Web project into the public domain, making web browsers and servers accessible to the general public."
+  },
+  {
+   "date": "1993",
+   "title": "Launch of Mosaic Browser",
+   "description": "The National Center for Supercomputing Applications (NCSA) released Mosaic, the first graphical web browser that popularized the web by displaying images inline with text."
+  },
+  {
+   "date": "1994",
+   "title": "Commercial E-Commerce Emerges",
+   "description": "Netscape released Navigator with SSL encryption, securing online transactions and paving the way for commercial e-commerce giants like Amazon and Netscape's own IPO."
+  },
+  {
+   "date": "1995-04",
+   "title": "Decommissioning of NSFNET",
+   "description": "The National Science Foundation decommissioned NSFNET, lifting restrictions on commercial traffic and fully privatizing the backbone of the Internet."
+  },
+  {
+   "date": "1998",
+   "title": "Founding of Google",
+   "description": "Larry Page and Sergey Brin founded Google, introducing a revolutionary search algorithm that would come to dominate web navigation."
+  },
+  {
+   "date": "2000-03",
+   "title": "Dot-Com Bubble Burst",
+   "description": "The speculative dot-com stock market bubble peaked and crashed, leading to the bankruptcy of numerous internet startups while strengthening foundational tech firms."
+  },
+  {
+   "date": "2001-01",
+   "title": "Launch of Wikipedia",
+   "description": "Jimmy Wales and Larry Sanger launched Wikipedia, demonstrating the immense potential of collaborative, crowdsourced knowledge generation."
+  },
+  {
+   "date": "2004-02",
+   "title": "Rise of Social Media",
+   "description": "Mark Zuckerberg launched Facebook at Harvard University, catalyzing a decade of social media expansion and shifts in digital identity."
+  },
+  {
+   "date": "2007-06",
+   "title": "The Smartphone Revolution",
+   "description": "Apple released the iPhone, initiating the shift toward mobile internet consumption and application-based digital ecosystems."
+  },
+  {
+   "date": "2010",
+   "title": "The Era of Cloud Computing",
+   "description": "Cloud infrastructure services, led by Amazon Web Services, matured and reshaped how companies hosted data and deployed applications."
+  },
+  {
+   "date": "2013",
+   "title": "Global Surveillance Revelations",
+   "description": "Whistleblower Edward Snowden leaked classified documents detailing mass global internet surveillance programs, sparking debates on privacy and encryption."
+  },
+  {
+   "date": "2015",
+   "title": "Net Neutrality Rules Established",
+   "description": "The U.S. Federal Communications Commission classified broadband providers as common carriers, enforcing strict net neutrality rules before later repeals."
+  },
+  {
+   "date": "2023",
+   "title": "Generative AI Integration",
+   "description": "The rapid public deployment of large language models and generative artificial intelligence fundamentally transformed search, content creation, and web interaction paradigms."
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
