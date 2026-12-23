@@ -190,10 +190,11 @@ const RN_UI = (() => {
   const BASE = location.pathname.indexOf("/archive/") !== -1 ? "../" : "";
   function page(p) { return BASE + p; }
 
-  /* Dec 23 archive-only redesign: the whole site IS the archive — no news nav */
+  /* Dec 23 archive-only redesign: the whole site IS the archive — no news nav.
+     REALIGORA = merged Events + Topics page (owner naming) */
   const NAV = [
-    ["index.html", "Home"], ["archive/topics.html", "Topics"],
-    ["archive/events.html", "Events"], ["archive/timelines.html", "Timelines"],
+    ["index.html", "Home"], ["archive/realigora.html", "REALIGORA"],
+    ["archive/timelines.html", "Timelines"],
     ["archive/years.html", "Years"], ["about.html", "About"]
   ];
 
@@ -235,10 +236,9 @@ const RN_UI = (() => {
         '<div class="footer-col"><a class="logo" href="' + page("index.html") + '" style="font-size:24px">REALITY <span>NEWS</span></a>' +
           '<p class="footer-about">A living history archive. Today\'s most significant news is selected by our history editor and written up as permanent records — topics, timelines, events, years and decades — to the 700-word deep standard.</p></div>' +
         '<div class="footer-col"><h4>Explore</h4><ul>' +
-          '<li><a href="' + page("archive/topics.html") + '">Topic Encyclopedia</a></li>' +
-          '<li><a href="' + page("archive/events.html") + '">Historical Events</a></li>' +
+          '<li><a href="' + page("archive/realigora.html") + '">REALIGORA — Events &amp; Topics</a></li>' +
           '<li><a href="' + page("archive/timelines.html") + '">Timelines</a></li>' +
-          '<li><a href="' + page("archive/years.html") + '">Years &amp; Decades</a></li>' +
+          '<li><a href="' + page("archive/years.html") + '">Years &amp; Decades (1700 → 2026)</a></li>' +
         "</ul></div>" +
         '<div class="footer-col"><h4>Reality</h4><ul>' +
           '<li><a href="' + page("about.html") + '">About Us</a></li><li><a href="' + page("editorial-policy.html") + '">Editorial Policy</a></li>' +

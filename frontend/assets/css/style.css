@@ -405,23 +405,23 @@ button { font-family: inherit; cursor: pointer; }
 .decade-card p { color: var(--text-2); font-size: 13.5px; margin-top: 6px; }
 
 /* ---------- Archive index polish (Dec 22) ---------- */
-#arch-search {
+#arch-search, #rig-filter-form {
   display: flex; max-width: 640px; margin: 26px auto 0;
   border: 2px solid var(--text); border-radius: 14px; overflow: hidden;
   background: var(--surface); box-shadow: 0 10px 28px rgba(0,0,0,.10);
   transition: border-color .15s ease;
 }
-#arch-search:focus-within { border-color: var(--accent); }
-#arch-search input {
+#arch-search:focus-within, #rig-filter-form:focus-within { border-color: var(--accent); }
+#arch-search input, #rig-filter-form input {
   flex: 1; border: none; outline: none; padding: 15px 20px;
   font-size: 15.5px; background: transparent; color: var(--text); font-family: inherit;
   min-width: 0;
 }
-#arch-search button {
+#arch-search button, #rig-filter-form button {
   background: var(--accent); color: #fff; border: none; padding: 0 26px;
   font-size: 15px; font-weight: 700; cursor: pointer; white-space: nowrap;
 }
-#arch-search button:hover { filter: brightness(1.08); }
+#arch-search button:hover, #rig-filter-form button:hover { filter: brightness(1.08); }
 
 .archive-stats { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 22px; }
 .archive-stats .stat-chip {
@@ -694,3 +694,11 @@ body[data-fontsize="xlarge"] { font-size: 19px; }
 .feed-card h3 { font-family: var(--font-head, inherit); font-size: 16.5px; line-height: 1.35; margin: 8px 0 6px; }
 .feed-card p { font-size: 13px; color: var(--text-2, #64748b); line-height: 1.5; margin: 0 0 8px; }
 .feed-card small { color: var(--text-3, #94a3b8); font-size: 11.5px; }
+
+/* ---------- Dec 23: years browser (grouped bands) + REALIGORA ---------- */
+.year-band { margin-bottom: 18px; }
+.year-band-label { font-family: var(--font-head, inherit); font-size: 18px; margin: 0 0 8px; color: var(--text); }
+.year-band-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.year-chip.dimmed { opacity: 0.42; }
+.decade-card.dimmed { opacity: 0.5; }
+.decade-card h3 small { font-weight: 600; }

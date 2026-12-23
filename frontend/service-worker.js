@@ -2,13 +2,14 @@
    Role: website shell + static asset cache + offline fallback.
    (News/archive data caching is IndexedDB's job — api.js) */
 
-const CACHE_NAME = "reality-news-shell-v1.4.9";
+const CACHE_NAME = "reality-news-shell-v1.5.0";
 /* Dec 23 archive-only redesign: shell = archive pages (+ old news URLs are
-   redirect stubs kept so cached clients don't break) */
+   redirect stubs kept so cached clients don't break). REALIGORA = merged
+   events+topics page. */
 const SHELL_ASSETS = [
   "./", "./index.html", "./offline.html", "./404.html",
-  "./archive/index.html", "./archive/topics.html", "./archive/topic.html",
-  "./archive/events.html", "./archive/event.html", "./archive/timelines.html",
+  "./archive/index.html", "./archive/realigora.html", "./archive/topic.html",
+  "./archive/event.html", "./archive/timelines.html",
   "./archive/timeline.html", "./archive/years.html", "./archive/year.html",
   "./archive/decade.html",
   "./about.html", "./contact.html", "./editorial-policy.html", "./privacy-policy.html",

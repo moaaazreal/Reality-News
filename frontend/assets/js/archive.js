@@ -180,11 +180,8 @@ document.addEventListener("DOMContentLoaded", () => {
         '<p>' + U.esc(t.overview || "Encyclopedia entry") + '</p>' +
         '<span class="open">Read Topic →</span></a>').join("");
 
-      $("arch-years").innerHTML = years.length ?
-        years.map((y) => '<a class="year-chip" href="' + LP + 'year.html?y=' + encodeURIComponent(y.year) + '">' + y.year +
-          "<small>" + (y.records || 0) + " records</small></a>").join("")
-        : '<div class="empty-state">Year archive records are being backfilled — available soon.</div>';
-
+      /* Dec 23: years are now 1700-2026 (300+) — too many for the index page;
+         the full grouped browser lives on years.html. Decades section below. */
       $("arch-decades").innerHTML = decades.length ?
         decades.map((d) => '<a class="decade-card" href="' + LP + 'decade.html?d=' + encodeURIComponent(d.decade) + '"><h3>' + U.esc(d.decade) + "</h3><p>" + U.esc(d.overview || "Decade overview") + "</p></a>").join("")
         : '<div class="empty-state">Decade pages are being backfilled.</div>';
@@ -331,17 +328,90 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ===== years / decades lists ===== */
+  /* ===== REALIGORA — merged events + topics page (Dec 23 owner rename) =====
+     Owner spec: ONE combined list, NO events/topics sub-divisions */
+  else if (page === "archive-realigora") {
+    getIndex().then((idx) => {
+      const topics = idx.topics && idx.topics.length ? idx.topics : C.ARCHIVE_TOPICS;
+      const events = idx.events || [];
+      const st = idx.stats;
+      if (st) $("rig-stats").innerHTML =
+        '<span class="stat-chip">📖 <b>' + (st.topics || topics.length) + '</b> topics</span>' +
+        '<span class="stat-chip">🗓 <b>' + (st.timeline_events || 0) + '</b> timeline events</span>' +
+        '<span class="stat-chip">✍️ <b>' + Number(st.total_words || 0).toLocaleString() + '</b> words</span>';
+
+      /* one unified record list — topics and events mixed, alphabetical */
+      const records = []
+        .concat(topics.map((t) => ({ kind: "topic", slug: t.slug, name: t.name,
+                                     desc: t.overview || "Encyclopedia entry",
+                                     years: t.years || [], date: "" })))
+        .concat(events.map((e) => ({ kind: "event", slug: e.slug, name: e.title,
+                                     desc: e.description || "", years: [], date: e.date || "" })))
+        .sort((a, b) => String(a.name).localeCompare(String(b.name)));
+
+      const recordCard = (r) =>
+        '<a class="arch-topic-card" href="' + r.kind + '.html?slug=' + encodeURIComponent(r.slug) + '">' +
+        '<span class="badge ' + (r.kind === "event" ? "breaking" : "cat") + '">' +
+        (r.kind === "event" ? "🗓 " + (r.date || "Event") : "📚 Topic") + "</span>" +
+        "<h3>" + U.esc(r.name) + "</h3>" +
+        "<p>" + U.esc(r.desc) + "</p>" +
+        '<span class="open">' + (r.kind === "event" ? "Open Event →" : "Read Topic →") + "</span></a>";
+
+      const render = (list, label) => {
+        $("rig-topics").innerHTML = list.length ? list.map(recordCard).join("")
+          : '<div class="empty-state"><div class="icon">🔍</div><h3>No records match</h3>' +
+            '<p>Try a different word, or add the topic to the research queue from the homepage search.</p></div>';
+        $("rig-count").textContent = list.length + " " + label;
+      };
+      render(records, "records in REALIGORA");
+
+      /* instant filter — name, description or year */
+      const doFilter = () => {
+        const q = ($("rig-filter").value || "").trim().toLowerCase();
+        if (!q) return render(records, "records in REALIGORA");
+        render(records.filter((r) =>
+          (r.name + " " + r.desc + " " + r.years.join(" ") + " " + r.date).toLowerCase().includes(q)),
+          'records matching "' + q + '"');
+      };
+      let rigTmr = null;
+      $("rig-filter").addEventListener("input", (e) => {
+        clearTimeout(rigTmr);
+        rigTmr = setTimeout(doFilter, 200);
+      });
+      $("rig-filter-form").addEventListener("submit", (e) => {
+        e.preventDefault(); clearTimeout(rigTmr); doFilter();
+      });
+    });
+  }
+
+  /* ===== years / decades lists (Dec 23: full 1700-2026 range) ===== */
   else if (page === "archive-years") {
     getIndex().then((idx) => {
       const years = idx.years || [];
-      $("years-grid").innerHTML = years.length ?
-        years.map((y) => '<a class="year-chip" href="year.html?y=' + y.year + '">' + y.year + "</a>").join("")
-        : '<div class="empty-state">Backfill in progress — year records available soon.</div>';
       const decades = idx.decades || [];
+      /* decades: cards with real record counts */
       $("decades-grid").innerHTML = decades.length ?
-        decades.map((d) => '<a class="decade-card" href="decade.html?d=' + encodeURIComponent(d.decade) + '"><h3>' + U.esc(d.decade) + "</h3><p>" + U.esc(d.overview || "") + "</p></a>").join("")
+        decades.map((d) =>
+          '<a class="decade-card' + (d.records ? "" : " dimmed") + '" href="decade.html?d=' + encodeURIComponent(d.decade) + '"><h3>' + U.esc(d.decade) +
+          '<small style="font-size:13px;font-weight:600;color:var(--text-2)"> · ' + (d.records || 0) + ' records</small></h3>' +
+          "<p>" + U.esc(d.overview || "") + "</p></a>").join("")
         : '<div class="empty-state">Decade records are being backfilled.</div>';
+      /* years: grouped by decade band so 300+ years stay navigable */
+      if (!years.length) {
+        $("years-grid").innerHTML = '<div class="empty-state">Backfill in progress — year records available soon.</div>';
+        return;
+      }
+      const bands = {};
+      years.forEach((y) => {
+        const b = Math.floor(y.year / 10) * 10;
+        (bands[b] = bands[b] || []).push(y);
+      });
+      $("years-grid").innerHTML = Object.keys(bands).sort((a, b) => b - a).map((b) =>
+        '<div class="year-band"><h3 class="year-band-label">' + b + 's</h3><div class="year-band-chips">' +
+        bands[b].map((y) =>
+          '<a class="year-chip' + (y.records ? "" : " dimmed") + '" href="year.html?y=' + y.year + '">' + y.year +
+          (y.records ? "<small>" + y.records + "</small>" : "") + "</a>").join("") +
+        "</div></div>").join("");
     });
   }
 
@@ -520,26 +590,38 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ===== year page ===== */
+  /* ===== year page (Dec 23: tagged topics + events) ===== */
   else if (page === "archive-year") {
     const y = U.qs("y");
     document.title = y + " — Reality News Archive";
     (async () => {
       const idx = await getIndex();
-      const yearData = (idx.years || []).find((x) => String(x.year) === String(y));
+      const tagged = (idx.topics || []).filter((t) =>
+        (t.years || []).map(String).includes(String(y)));
       const events = (idx.events || []).filter((e) => String(e.date || "").includes(String(y)));
-      $("year-head").innerHTML = "<h1>" + U.esc(y) + "</h1>" +
-        '<div class="event-meta"><span>' + (events.length || (yearData && yearData.records) || 0) + " available records</span></div>";
-      $("year-events").innerHTML = events.length ?
-        '<div class="row-list">' + events.map((e) =>
-          '<div class="row-item"><div class="card-body"><div class="card-meta"><span class="badge cat">' + U.esc(e.date || "") + "</span></div>" +
-          '<h3 class="card-title"><a href="event.html?slug=' + encodeURIComponent(e.slug) + '">' + U.esc(e.title) + "</a></h3>" +
-          '<p class="card-summary">' + U.esc(e.description || "") + "</p></div></div>").join("") + "</div>"
-        : '<div class="empty-state"><div class="icon">📅</div><h3>No records for ' + U.esc(y) + ' yet</h3><p>The year backfill pipeline will add records for this year soon.</p></div>';
+      $("year-head").innerHTML = '<div class="page-head"><div class="crumb"><a href="years.html">Archive</a> / Years</div>' +
+        "<h1>" + U.esc(y) + "</h1>" +
+        '<div class="event-meta"><span>' + (tagged.length + events.length) + " records from " + U.esc(y) + "</span></div></div>";
+      const topicCards = tagged.map((t) =>
+        '<a class="arch-topic-card" href="topic.html?slug=' + encodeURIComponent(t.slug) + '">' +
+        "<h3>" + U.esc(t.name) + "</h3><p>" + U.esc(t.overview || "Encyclopedia entry") + '</p><span class="open">Read Topic →</span></a>').join("");
+      const eventRows = events.map((e) =>
+        '<div class="row-item"><div class="card-body"><div class="card-meta"><span class="badge cat">' + U.esc(e.date || "") + "</span></div>" +
+        '<h3 class="card-title"><a href="event.html?slug=' + encodeURIComponent(e.slug) + '">' + U.esc(e.title) + "</a></h3>" +
+        '<p class="card-summary">' + U.esc(e.description || "") + "</p></div></div>").join("");
+      $("year-events").innerHTML =
+        (tagged.length ?
+          '<section class="section"><div class="section-head"><h2>📚 Topics touching ' + U.esc(y) + " (" + tagged.length + ')</h2></div>' +
+          '<div class="arch-topic-grid">' + topicCards + "</div></section>" : "") +
+        (events.length ?
+          '<section class="section"><div class="section-head"><h2>🗓 Events from ' + U.esc(y) + " (" + events.length + ')</h2></div>' +
+          '<div class="row-list">' + eventRows + "</div></section>" : "") +
+        (!tagged.length && !events.length ?
+          '<div class="empty-state"><div class="icon">📅</div><h3>No records for ' + U.esc(y) + ' yet</h3><p>As topics covering this year are enriched, they appear here automatically via year tags.</p></div>' : "");
     })();
   }
 
-  /* ===== decade page ===== */
+  /* ===== decade page (Dec 23: tagged topics + events) ===== */
   else if (page === "archive-decade") {
     const d = U.qs("d");
     document.title = d + " — Reality News Archive";
@@ -547,18 +629,29 @@ document.addEventListener("DOMContentLoaded", () => {
       const idx = await getIndex();
       const dec = (idx.decades || []).find((x) => x.decade === d);
       const yStart = parseInt(d, 10);
+      const tagged = (idx.topics || []).filter((t) =>
+        (t.decades || []).includes(d));
       const events = (idx.events || []).filter((e) => {
         const yr = parseInt(String(e.date || ""), 10);
         return !isNaN(yr) && yr >= yStart && yr < yStart + 10;
       });
+      const topicCards = tagged.map((t) =>
+        '<a class="arch-topic-card" href="topic.html?slug=' + encodeURIComponent(t.slug) + '">' +
+        "<h3>" + U.esc(t.name) + "</h3><p>" + U.esc(t.overview || "Encyclopedia entry") + '</p><span class="open">Read Topic →</span></a>').join("");
       $("decade-content").innerHTML =
         '<div class="page-head"><div class="crumb"><a href="years.html">Archive</a> / Decades</div><h1>The ' + U.esc(d) + "</h1>" +
-        '<p>' + U.esc((dec && dec.overview) || "Historical records and events from the " + d + ".") + "</p></div>" +
-        (events.length ? '<section class="section"><div class="section-head"><h2>Events from this decade</h2></div><div class="grid grid-3">' +
-          events.map((e) => '<div class="card"><div class="card-body"><div class="card-meta"><span class="badge cat">' + U.esc(e.date || "") + "</span></div>" +
+        '<p>' + U.esc((dec && dec.overview) || "Historical records and events from the " + d + ".") + "</p>" +
+        '<div class="event-meta"><span>' + (tagged.length + events.length) + " records from the " + U.esc(d) + "</span></div></div>" +
+        (tagged.length ?
+          '<section class="section"><div class="section-head"><h2>📚 Topics from the ' + U.esc(d) + " (" + tagged.length + ')</h2></div>' +
+          '<div class="arch-topic-grid">' + topicCards + "</div></section>" : "") +
+        (events.length ?
+          '<section class="section"><div class="section-head"><h2>🗓 Events from the ' + U.esc(d) + " (" + events.length + ')</h2></div>' +
+          '<div class="grid grid-3">' + events.map((e) => '<div class="card"><div class="card-body"><div class="card-meta"><span class="badge cat">' + U.esc(e.date || "") + "</span></div>" +
             '<h3 class="card-title"><a href="event.html?slug=' + encodeURIComponent(e.slug) + '">' + U.esc(e.title) + "</a></h3>" +
-            '<p class="card-summary">' + U.esc(e.description || "") + "</p></div></div>").join("") + "</div></section>"
-          : '<div class="empty-state"><div class="icon">🕰</div><h3>Records are being backfilled</h3><p>Records for this decade will be available soon.</p></div>');
+            '<p class="card-summary">' + U.esc(e.description || "") + "</p></div></div>").join("") + "</div></section>" : "") +
+        (!tagged.length && !events.length ?
+          '<div class="empty-state"><div class="icon">🕰</div><h3>Records are being backfilled</h3><p>Topics covering this decade will appear here automatically via decade tags.</p></div>' : "");
     })();
   }
 

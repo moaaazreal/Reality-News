@@ -377,6 +377,29 @@ def _slugify(name):
     return re.sub(r"[^a-z0-9]+", "-", (name or "").lower()).strip("-")[:60]
 
 
+def _topic_year_tags(tp):
+    """Dec 23 owner spec: EVERY topic gets year + decade tags so year/decade
+    pages can build real records. Years are mined from event_date, the
+    timeline entry dates and key_dates (4-digit years, 1500-2100)."""
+    import re as _re
+    years = set()
+    for src in ([tp.get("event_date")] +
+                [t.get("date", "") for t in (tp.get("timeline") or [])] +
+                [k.get("date", "") for k in (tp.get("key_dates") or [])] +
+                [d.get("date", "") for d in (tp.get("key_dates") or [])] +
+                [str(tp.get("event_date") or "")]):
+        if not src:
+            continue
+        for m in _re.finditer(r"\b(1[5-9]\d{2}|20[0-9]\d|2100)\b", str(src)):
+            years.add(int(m.group(1)))
+    if not years and tp.get("origin") == "news-selection":
+        # news stubs without a mined year get the current year (enrichment
+        # will fill the timeline and re-tag on the next publish pass)
+        years.add(datetime.now().year)
+    decades = sorted({(y // 10) * 10 for y in years})
+    return sorted(years), [f"{d}s" for d in decades]
+
+
 def random_topics_pass(fs, count=20, b2=None):
     """Feature 11 — discover NEW random topics with full detail + images.
     User keyword queue is processed separately BEFORE this (never mixed)."""
@@ -999,13 +1022,29 @@ def main():
           f"(registry+run: {len(topics)}, restored from files: {len(index_topics) - len(topics)})")
 
     os.makedirs(os.path.join(ARCHIVE_DIR, "events"), exist_ok=True)
+    # Dec 23: year/decade tag map for the extended index (1700 -> 2026)
+    tag_years, tag_decades = {}, {}
     for topic in index_topics:
         tpath = os.path.join(ARCHIVE_DIR, "topics", f"{topic['slug']}.json")
         if os.path.exists(tpath):
             with open(tpath, "r", encoding="utf-8") as f:
                 tdata = json.load(f)
-            timeline = tdata.get("timeline", [])
             source = tdata.get("source", "")
+            # Dec 23 owner spec: stamp year + decade tags on EVERY topic doc
+            # (Firestore + local) so year/decade pages build real records
+            yrs, decs = _topic_year_tags(tdata)
+            if yrs != tdata.get("years") or decs != tdata.get("decades"):
+                tdata["years"], tdata["decades"] = yrs, decs
+                try:
+                    with open(tpath, "w", encoding="utf-8") as f:
+                        json.dump(tdata, f, ensure_ascii=False, indent=1)
+                except Exception:
+                    pass
+            for y in yrs:
+                tag_years.setdefault(y, []).append(topic["slug"])
+            for dc in decs:
+                tag_decades.setdefault(dc, []).append(topic["slug"])
+            timeline = tdata.get("timeline", [])
         else:
             timeline = topic.get("timeline", [])
             source = "Reality News topic registry"
@@ -1027,16 +1066,38 @@ def main():
             fs.write_archive_doc("topic", topic["slug"], tdata)
 
     # Archive index
+    # Dec 23 owner spec: FULL range — decades from the 1700s, years from 1700,
+    # both ending at the current year, with REAL record counts from topic tags
     current_year = datetime.now().year
-    years = [{"year": y, "records": 0} for y in range(current_year, current_year - 6, -1)]
-    decades = [
-        {"decade": "2020s", "overview": "Pandemic recovery, AI revolution, climate action and shifting geopolitics."},
-        {"decade": "2010s", "overview": "Smartphone era, social media dominance, rise of streaming and data-driven politics."},
-        {"decade": "2000s", "overview": "Internet mainstreaming, war on terror, global financial crisis."},
-        {"decade": "1990s", "overview": "Post-Cold War order, world wide web, globalization acceleration."},
-        {"decade": "1980s", "overview": "Cold War endgame, computing revolution, economic liberalization."},
-        {"decade": "1970s", "overview": "Oil crises, détente, and the personal computer's birth."},
-    ]
+    decade_overviews = {
+        "2020s": "Pandemic recovery, AI revolution, climate action and shifting geopolitics.",
+        "2010s": "Smartphone era, social media dominance, rise of streaming and data-driven politics.",
+        "2000s": "Internet mainstreaming, war on terror, global financial crisis.",
+        "1990s": "Post-Cold War order, world wide web, globalization acceleration.",
+        "1980s": "Cold War endgame, computing revolution, economic liberalization.",
+        "1970s": "Oil crises, détente, and the personal computer's birth.",
+        "1960s": "Space race, decolonization, counterculture and the Cold War's peak.",
+        "1950s": "Post-war reconstruction, Korean War, television and the nuclear age.",
+        "1940s": "World War II, partition of India, founding of the United Nations.",
+        "1930s": "Great Depression, rise of totalitarianism, run-up to WWII.",
+        "1920s": "Roaring Twenties, League of Nations, radio and cinema boom.",
+        "1910s": "World War I, Russian Revolution, collapse of old empires.",
+        "1900s": "Industrial age at its peak, early flight, Boxer Rebellion.",
+        "1800s": "Industrial revolution spreads, colonial expansion, printing press era.",
+        "1700s": "Enlightenment, American and French revolutions, steam engine.",
+    }
+    years = [{"year": y, "records": len(tag_years.get(y, []))}
+             for y in range(1700, current_year + 1)]
+    decades = []
+    for d in range(1700, current_year + 1, 10):
+        dlabel = f"{d}s"
+        decades.append({
+            "decade": dlabel,
+            "overview": decade_overviews.get(dlabel,
+                "Historical records and events from the " + dlabel + "."),
+            "records": len(tag_decades.get(dlabel, [])),
+            "slugs": tag_decades.get(dlabel, [])[:80],
+        })
     os.makedirs(ARCHIVE_DIR, exist_ok=True)
     # Dec 21: archive coverage stats — surfaced on the archive index page
     stat_words, stat_enriched, stat_tl = 0, 0, 0
@@ -1061,11 +1122,23 @@ def main():
         "timeline_events": stat_tl,
         "reupdated_this_run": reupdated,
     }
+    # Dec 23: slug -> tags inverse map so index topic entries carry their
+    # year/decade tags (year.html / decade.html filter client-side)
+    slug_tags = {}
+    for y, sl in tag_years.items():
+        for s in sl:
+            slug_tags.setdefault(s, {"years": [], "decades": []})["years"].append(y)
+    for dc, sl in tag_decades.items():
+        for s in sl:
+            slug_tags.setdefault(s, {"years": [], "decades": []})["decades"].append(dc)
     index_payload = {
         "version": datetime.now(timezone.utc).strftime("%Y%m%d.%H%M"),
         "updated_at": _now(),
         "source_note": "Reality News Archive — sources: GDELT DOC 2.0, Reality News topic registry. Not a complete worldwide newspaper database; per-record source coverage preserved.",
-        "topics": [{"slug": t["slug"], "name": t["name"], "overview": t["overview"]} for t in index_topics],
+        "topics": [{"slug": t["slug"], "name": t["name"], "overview": t["overview"],
+                    "years": slug_tags.get(t["slug"], {}).get("years", []),
+                    "decades": slug_tags.get(t["slug"], {}).get("decades", [])}
+                   for t in index_topics],
         "years": years,
         "decades": decades,
         "events": [],  # synthetic per-topic events removed (owner decision) — real event clusters only
