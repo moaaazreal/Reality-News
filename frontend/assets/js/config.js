@@ -6,7 +6,7 @@
    - Local dev fallback: ./data JSON via serve.py */
 window.RN_CONFIG = {
   SITE_NAME: "Reality News",
-  TAGLINE: "Live News. Historical Knowledge.",
+  TAGLINE: "History in the Making.",
 
   /* Firebase — project: Reality News (public-safe web config) */
   FIREBASE: {

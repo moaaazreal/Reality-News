@@ -151,7 +151,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ===== archive index (Dec 22 owner spec: 10 topics + View All, live
      on-page search — NO separate search page navigation) ===== */
-  if (page === "archive-index") {
+  if (page === "archive-index" || page === "archive-home") {
+    /* archive-home = the site HOMEPAGE (Dec 23 archive-only redesign) — same
+       sections, but links are relative to the site root, not /archive/ */
+    const LP = page === "archive-home" ? "archive/" : "";
     /* expose the keyword-queue flow so any archive page can reuse it
        (fixes the old RN_ARC ReferenceError on the search page too) */
     window.RN_ARC = { queueMissingKeyword };
@@ -172,26 +175,51 @@ document.addEventListener("DOMContentLoaded", () => {
 
       /* featured: ONLY 10 topic cards (full list lives on topics.html) */
       $("arch-topics").innerHTML = topics.slice(0, 10).map((t) =>
-        '<a class="arch-topic-card" href="topic.html?slug=' + encodeURIComponent(t.slug) + '">' +
+        '<a class="arch-topic-card" href="' + LP + 'topic.html?slug=' + encodeURIComponent(t.slug) + '">' +
         '<h3>' + U.esc(t.name) + '</h3>' +
         '<p>' + U.esc(t.overview || "Encyclopedia entry") + '</p>' +
         '<span class="open">Read Topic →</span></a>').join("");
 
       $("arch-years").innerHTML = years.length ?
-        years.map((y) => '<a class="year-chip" href="year.html?y=' + encodeURIComponent(y.year) + '">' + y.year +
+        years.map((y) => '<a class="year-chip" href="' + LP + 'year.html?y=' + encodeURIComponent(y.year) + '">' + y.year +
           "<small>" + (y.records || 0) + " records</small></a>").join("")
         : '<div class="empty-state">Year archive records are being backfilled — available soon.</div>';
 
       $("arch-decades").innerHTML = decades.length ?
-        decades.map((d) => '<a class="decade-card" href="decade.html?d=' + encodeURIComponent(d.decade) + '"><h3>' + U.esc(d.decade) + "</h3><p>" + U.esc(d.overview || "Decade overview") + "</p></a>").join("")
+        decades.map((d) => '<a class="decade-card" href="' + LP + 'decade.html?d=' + encodeURIComponent(d.decade) + '"><h3>' + U.esc(d.decade) + "</h3><p>" + U.esc(d.overview || "Decade overview") + "</p></a>").join("")
         : '<div class="empty-state">Decade pages are being backfilled.</div>';
 
       $("arch-events").innerHTML = events.length ?
         '<div class="grid grid-3">' + events.slice(0, 6).map((e) =>
           '<div class="card"><div class="card-body"><div class="card-meta"><span class="badge cat">' + U.esc(e.date || "Historical") + "</span></div>" +
-          '<h3 class="card-title"><a href="event.html?slug=' + encodeURIComponent(e.slug) + '">' + U.esc(e.title) + "</a></h3>" +
+          '<h3 class="card-title"><a href="' + LP + 'event.html?slug=' + encodeURIComponent(e.slug) + '">' + U.esc(e.title) + "</a></h3>" +
           '<p class="card-summary">' + U.esc(e.description || "") + "</p></div></div>").join("") + "</div>"
         : '<div class="empty-state">Historical events are being discovered — available soon.</div>';
+
+      /* Dec 23 archive-only redesign: "From Today's News -> History" strip
+         (homepage only) — reads news_data/history_feed written by the feeder */
+      if (page === "archive-home") {
+        A.fsGet("news_data", "history_feed").then((feed) => {
+          const items = (feed && feed.items) || [];
+          const sec = $("feed-section");
+          if (!sec) return;
+          if (!items.length) return;
+          const catLabel = { "war-politics": "War & Politics", "disaster": "Disaster",
+            "science-tech": "Science & Tech", "economy": "Economy",
+            "culture": "Culture", "sports": "Sports" };
+          sec.hidden = false;
+          const note = $("feed-note");
+          if (note) note.textContent = feed.note ||
+            "Selected by the history editor from today's headlines. Full records appear once enrichment completes.";
+          $("feed-grid").innerHTML = items.map((it) =>
+            '<a class="feed-card" href="' + LP + 'topic.html?slug=' + encodeURIComponent(it.slug) + '">' +
+            '<span class="badge cat">' + U.esc(catLabel[it.category] || "History") + "</span>" +
+            "<h3>" + U.esc(it.title) + "</h3>" +
+            "<p>" + U.esc(it.why || "") + "</p>" +
+            (it.event_date ? "<small>📅 " + U.esc(it.event_date) + "</small>" : "") +
+            "</a>").join("");
+        }).catch(() => {});
+      }
 
       /* live on-page search: typing filters archive right here — no navigation.
          Dec 22 fix: stale-guard (only the LATEST keystroke renders) + the
@@ -209,15 +237,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const topicCard = (t) =>
         '<div class="card"><div class="card-body"><div class="card-meta"><span class="badge cat">Topic</span></div>' +
-        '<h3 class="card-title"><a href="topic.html?slug=' + encodeURIComponent(t.slug) + '">' + U.esc(t.name) + "</a></h3>" +
+        '<h3 class="card-title"><a href="' + LP + 'topic.html?slug=' + encodeURIComponent(t.slug) + '">' + U.esc(t.name) + "</a></h3>" +
         '<p class="card-summary">' + U.esc(t.overview || "") + "</p>" +
-        '<div class="card-actions"><a class="chip-btn" href="topic.html?slug=' + encodeURIComponent(t.slug) + '">Open Topic →</a></div></div></div>';
+        '<div class="card-actions"><a class="chip-btn" href="' + LP + 'topic.html?slug=' + encodeURIComponent(t.slug) + '">Open Topic →</a></div></div></div>';
 
       const eventRow = (e) =>
         '<div class="row-item"><div class="card-body"><div class="card-meta"><span class="badge cat">' + U.esc(e.date || "Historical") + "</span></div>" +
-        '<h3 class="card-title"><a href="event.html?slug=' + encodeURIComponent(e.slug) + '">' + U.esc(e.title) + "</a></h3>" +
+        '<h3 class="card-title"><a href="' + LP + 'event.html?slug=' + encodeURIComponent(e.slug) + '">' + U.esc(e.title) + "</a></h3>" +
         '<p class="card-summary">' + U.esc(e.description || "") + "</p>" +
-        '<div class="card-actions"><a class="chip-btn" href="event.html?slug=' + encodeURIComponent(e.slug) + '">Open Event →</a></div></div></div>';
+        '<div class="card-actions"><a class="chip-btn" href="' + LP + 'event.html?slug=' + encodeURIComponent(e.slug) + '">Open Event →</a></div></div></div>';
 
       const doSearch = async (raw) => {
         const q = String(raw || "").trim().toLowerCase();

@@ -190,13 +190,11 @@ const RN_UI = (() => {
   const BASE = location.pathname.indexOf("/archive/") !== -1 ? "../" : "";
   function page(p) { return BASE + p; }
 
+  /* Dec 23 archive-only redesign: the whole site IS the archive — no news nav */
   const NAV = [
-    ["index.html", "Home"], ["latest.html", "Latest"], ["breaking.html", "Breaking"],
-    ["category.html?cat=world", "World"], ["category.html?cat=pakistan", "Pakistan"],
-    ["category.html?cat=technology", "Tech"], ["category.html?cat=ai", "AI"],
-    ["category.html?cat=business", "Business"], ["category.html?cat=science", "Science"],
-    ["category.html?cat=sports", "Sports"], ["trending.html", "Trending"],
-    ["archive/index.html", "Archive"], ["search.html", "Search"]
+    ["index.html", "Home"], ["archive/topics.html", "Topics"],
+    ["archive/events.html", "Events"], ["archive/timelines.html", "Timelines"],
+    ["archive/years.html", "Years"], ["about.html", "About"]
   ];
 
   function isActive(href) {
@@ -213,7 +211,6 @@ const RN_UI = (() => {
     const cat = C.CATEGORIES;
     const onArchive = BASE !== "";
     el.innerHTML =
-      (onArchive ? '<div class="wrap" style="background:var(--accent,#1a3c6e);color:#fff;text-align:center;padding:7px 0;font-size:13px"><a href="' + page("index.html") + '" style="color:#fff;text-decoration:none;font-weight:600">← Back to Live News</a><span style="opacity:.75"> | You are viewing Reality News Archive</span></div>' : "") +
       '<div class="header-top"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;">' +
         '<a class="logo" href="' + page("index.html") + '">REALITY <span>NEWS</span><small>' + esc(C.TAGLINE) + "</small></a>" +
         '<div class="header-actions">' +
@@ -236,15 +233,12 @@ const RN_UI = (() => {
     el.innerHTML =
       '<div class="wrap"><div class="footer-grid">' +
         '<div class="footer-col"><a class="logo" href="' + page("index.html") + '" style="font-size:24px">REALITY <span>NEWS</span></a>' +
-          '<p class="footer-about">An independent digital news platform. Latest international and Pakistani news, breaking developments, and a historical archive of events, topics and timelines.</p></div>' +
-        '<div class="footer-col"><h4>Live News</h4><ul>' +
-          '<li><a href="' + page("digest.html") + '">Daily Digest</a></li>' +
-          cat.slice(0, 6).map((c) => '<li><a href="' + page("category.html?cat=" + c.id) + '">' + esc(c.name) + "</a></li>").join("") +
-        "</ul></div>" +
-        '<div class="footer-col"><h4>Archive</h4><ul>' +
-          '<li><a href="' + page("archive/index.html") + '">Archive Home</a></li><li><a href="' + page("archive/search.html") + '">Historical Search</a></li>' +
-          '<li><a href="' + page("archive/topics.html") + '">Topic Encyclopedia</a></li><li><a href="' + page("archive/years.html") + '">Years & Decades</a></li>' +
-          '<li><a href="' + page("archive/timelines.html") + '">Timelines</a></li><li><a href="' + page("archive/events.html") + '">Historical Events</a></li>' +
+          '<p class="footer-about">A living history archive. Today\'s most significant news is selected by our history editor and written up as permanent records — topics, timelines, events, years and decades — to the 700-word deep standard.</p></div>' +
+        '<div class="footer-col"><h4>Explore</h4><ul>' +
+          '<li><a href="' + page("archive/topics.html") + '">Topic Encyclopedia</a></li>' +
+          '<li><a href="' + page("archive/events.html") + '">Historical Events</a></li>' +
+          '<li><a href="' + page("archive/timelines.html") + '">Timelines</a></li>' +
+          '<li><a href="' + page("archive/years.html") + '">Years &amp; Decades</a></li>' +
         "</ul></div>" +
         '<div class="footer-col"><h4>Reality</h4><ul>' +
           '<li><a href="' + page("about.html") + '">About Us</a></li><li><a href="' + page("editorial-policy.html") + '">Editorial Policy</a></li>' +

@@ -3,37 +3,79 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reality News — Live News. Historical Knowledge.</title>
+<title>Reality News — History in the Making</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
-<meta name="description" content="Reality News — independent digital news platform. Latest international and Pakistani news, breaking developments, trending stories and a historical archive.">
+<meta name="description" content="Reality News — a living history archive. Today's most significant news becomes tomorrow's permanent historical records: topics, timelines, events, years and decades.">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body data-page="home">
+<body data-page="archive-home">
 <header id="site-header"></header>
-<div class="ticker-bar" id="breaking-ticker" style="display:none"></div>
+
+<div class="archive-hero"><div class="wrap">
+  <div class="crumb" style="color:var(--accent);font-weight:800;letter-spacing:2px;font-size:12px;text-transform:uppercase">Reality News · Living History Archive</div>
+  <h1>HISTORY <span style="color:var(--accent)">IN THE MAKING</span></h1>
+  <p>Today's most significant news becomes tomorrow's permanent historical record. Explore topics, timelines, events, years and decades — written to the 700-word deep standard.</p>
+  <form id="arch-search" autocomplete="off">
+    <input id="arch-q" type="search" placeholder="Search history — events, topics, years..." aria-label="Search archive">
+    <button type="submit" aria-label="Search">🔍 <span>Search</span></button>
+  </form>
+  <div class="archive-stats" id="arch-stats"></div>
+</div></div>
 
 <main class="wrap">
-  <div id="home-loading" class="loading-state">
-    <div class="spinner"></div>
-    <div class="state-title">Loading News for the First Time...</div>
-    <div class="state-sub">Fetching initial news data</div>
+  <!-- live on-page search results (no separate search page) -->
+  <div id="arch-search-results" hidden>
+    <div class="section-head arch-result-head">
+      <h2 id="arch-search-title">Search Results</h2>
+      <button class="btn" id="arch-search-clear">✕ Clear search</button>
+    </div>
+    <div id="arch-search-body"></div>
   </div>
-  <div id="home-status" class="result-count" style="text-align:center;margin:10px 0"></div>
-  <div id="home-content"></div>
+
+  <!-- default archive view -->
+  <div id="arch-main">
+    <!-- TODAY'S NEWS -> HISTORY strip (Dec 23 redesign) -->
+    <section class="section" id="feed-section" hidden>
+      <div class="section-head"><h2>🗞 From Today's News → History</h2></div>
+      <p class="feed-note" id="feed-note"></p>
+      <div class="feed-grid" id="feed-grid"></div>
+    </section>
+    <section class="section">
+      <div class="section-head"><h2>Popular Historical Topics</h2><a class="more" href="archive/topics.html">All Topics →</a></div>
+      <div class="arch-topic-grid" id="arch-topics"></div>
+      <div class="view-all-row"><a class="btn primary" href="archive/topics.html">📖 View All Topics</a></div>
+    </section>
+    <section class="section">
+      <div class="section-head"><h2>Explore by Year</h2><a class="more" href="archive/years.html">All Years →</a></div>
+      <div class="year-scroll" id="arch-years"></div>
+    </section>
+    <section class="section">
+      <div class="section-head"><h2>Explore by Decade</h2><a class="more" href="archive/years.html">All Decades →</a></div>
+      <div class="decade-grid" id="arch-decades"></div>
+    </section>
+    <div class="desktop-only" id="arch-ad"></div>
+    <section class="section">
+      <div class="section-head"><h2>Major Historical Events</h2><a class="more" href="archive/events.html">All Events →</a></div>
+      <div id="arch-events"></div>
+    </section>
+    <section class="section"><div class="section-head"><h2>Historical Timelines</h2><a class="more" href="archive/timelines.html">All Timelines →</a></div>
+      <div class="topic-grid" id="arch-timelines-list">
+        <a class="topic-chip" href="archive/timeline.html?slug=artificial-intelligence">AI Timeline<small>1943 → today</small></a>
+        <a class="topic-chip" href="archive/timeline.html?slug=space-exploration">Space Exploration<small>1957 → today</small></a>
+        <a class="topic-chip" href="archive/timeline.html?slug=internet-history">Internet History<small>1969 → today</small></a>
+        <a class="topic-chip" href="archive/timeline.html?slug=pakistan-history">Pakistan History<small>1947 → today</small></a>
+      </div></section>
+  </div>
 </main>
 
 <footer id="site-footer"></footer>
-<script src="assets/js/config.js"></script>
-<script src="assets/js/db.js"></script>
-<script src="assets/js/api.js"></script>
-<script src="assets/js/user.js"></script>
-<script src="assets/js/ui.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/config.js"></script><script src="assets/js/db.js"></script><script src="assets/js/api.js"></script><script src="assets/js/user.js"></script><script src="assets/js/ui.js"></script><script src="assets/js/archive.js"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{document.getElementById("arch-ad").innerHTML=RN_UI.adSlotHTML("b728","Advertisement")})</script>
 </body>
 </html>

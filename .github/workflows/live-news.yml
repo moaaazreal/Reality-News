@@ -1,23 +1,21 @@
-name: Live News + Archive
+name: Reality History Pipeline (news -> archive)
 
-# Dec 22 owner schedule: 4 runs/day, ALTERNATING pipelines so API keys never
-# exhaust and each pipeline gets the FULL 4-hour window:
-#   PKT 00:00 (UTC 19) -> archive
-#   PKT 06:00 (UTC 01) -> live news
-#   PKT 12:00 (UTC 07) -> archive
-#   PKT 18:00 (UTC 13) -> live news
-# Manual workflow_dispatch defaults to BOTH (runs news + archive together).
+# Dec 23 owner redesign — ARCHIVE-ONLY ERA. The site is a living history
+# archive; news is only raw material. Every scheduled run is now the SAME
+# unified pipeline (no more alternating kinds):
+#   1. FEEDER  (live/main.py): collect news -> dedupe -> HISTORY SELECTION
+#      (Groq + OpenRouter keys) -> queue selected stories (archive_news_queue)
+#      + publish news_data/history_feed for the homepage strip.
+#   2. ARCHIVE (archive/main.py): import candidates as stubs -> keyword queue
+#      -> Re-Update pass (thin stubs first) + random topics (50) — all
+#      enrichment on GEMINI keys (700-word deep standard) -> images + publish.
+# Schedule: PKT 00:00 / 06:00 / 12:00 / 18:00 (UTC 19, 01, 07, 13).
 # (Vercel dispatcher/watchdog REMOVED Dec 2026 per owner decision — GitHub
-# scheduled workflow is now the only automated trigger.)
+# scheduled workflow is the only automated trigger.)
 
 on:
   workflow_dispatch:
     inputs:
-      run_kind:
-        description: "Which pipeline to run"
-        type: choice
-        options: [both, news, archive]
-        default: both
       reupdate_count:
         description: "Archive re-update: thin topics to upgrade this run (mass backfill: 500+)"
         required: false
@@ -34,10 +32,12 @@ on:
         description: "Skip GDELT backfill"
         type: boolean
         default: false
+      skip_feeder:
+        description: "Skip the news feeder step (archive work only)"
+        type: boolean
+        default: false
   schedule:
     # PKT 00:00 / 06:00 / 12:00 / 18:00 -> UTC 19 / 01 / 07 / 13
-    # Kind decided at runtime (see "Decide run kind" step): UTC 19+07 = archive,
-    # UTC 01+13 = news. Any other hour (delayed start) falls back to BOTH.
     - cron: "0 19,1,7,13 * * *"
 
 permissions:
@@ -48,12 +48,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  live-news:
+  history:
     runs-on: ubuntu-latest
-    # Dec 22 (owner): 360 min (6 hours) — full window for mass 700-word re-updates.
-    # Details phase budget is 200 min (6 parallel workers cover ALL ~300 articles
-    # Dec 22 (owner): 240 min (4 hours) — one pipeline per run gets the FULL
-    # window; no timeout fear since news and archive never share a run.
+    # Owner: 4-hour window — the feeder is fast (collect+select ~40 min);
+    # the archive step owns the rest (enrichment + images + publish).
     timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
@@ -63,24 +61,10 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements.txt
       - run: pip install -r backend/requirements.txt
-      - name: Decide run kind (archive/news/both)
-        run: |
-          INPUT_KIND="${{ github.event.inputs.run_kind }}"
-          if [ -n "$INPUT_KIND" ] && [ "$INPUT_KIND" != "both" ]; then
-            echo "RUN_KIND=$INPUT_KIND" >> $GITHUB_ENV
-          else
-            H=$(date -u +%H)
-            if [ "$H" = "19" ] || [ "$H" = "07" ]; then
-              echo "RUN_KIND=archive" >> $GITHUB_ENV   # PKT 00:00 / 12:00
-            elif [ "$H" = "01" ] || [ "$H" = "13" ]; then
-              echo "RUN_KIND=news" >> $GITHUB_ENV      # PKT 06:00 / 18:00
-            else
-              echo "RUN_KIND=both" >> $GITHUB_ENV      # delayed start -> safe fallback
-            fi
-          fi
-          echo "RUN_KIND=$(grep -oP '(?<=RUN_KIND=).*' $GITHUB_ENV 2>/dev/null || echo both)"
-      - name: Run Live News pipeline
-        if: env.RUN_KIND != 'archive'
+
+      # ---------- STEP 1: NEWS FEEDER (collect + history selection) ----------
+      - name: News feeder (collect -> select historical stories)
+        if: github.event.inputs.skip_feeder != 'true'
         env:
           GROQ_API_KEY_1: ${{ secrets.GROQ_API_KEY_1 }}
           GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
@@ -90,48 +74,29 @@ jobs:
           OPENROUTER_API_KEY_2: ${{ secrets.OPENROUTER_API_KEY_2 }}
           OPENROUTER_API_KEY_3: ${{ secrets.OPENROUTER_API_KEY_3 }}
           OPENROUTER_API_KEY_4: ${{ secrets.OPENROUTER_API_KEY_4 }}
-          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
-          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
-          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
-          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
-          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
-          GEMINI_API_KEY_6: ${{ secrets.GEMINI_API_KEY_6 }}
-          GEMINI_API_KEY_7: ${{ secrets.GEMINI_API_KEY_7 }}
-          GEMINI_API_KEY_8: ${{ secrets.GEMINI_API_KEY_8 }}
           NEWSAPI_KEY: ${{ secrets.NEWSAPI_KEY }}
           APITUBE_KEY: ${{ secrets.APITUBE_KEY }}
           NEWSDATA_KEY: ${{ secrets.NEWDATA_KEY }}
           FREENEWSAPI_KEY: ${{ secrets.FREENEWSAPI_KEY }}
           WORLDNEWSAPI_KEY: ${{ secrets.WORLDNEWSAPI_KEY }}
-          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
-          TAVILY_API_KEY_2: ${{ secrets.TAVILY_API_KEY_2 }}
-          TAVILY_API_KEY_3: ${{ secrets.TAVILY_API_KEY_3 }}
-          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
           B2_KEY_ID: ${{ secrets.B2_KEY_ID }}
           B2_APP_KEY: ${{ secrets.B2_APP_KEY }}
           B2_BUCKET_NAME: ${{ secrets.B2_BUCKET_NAME }}
           B2_BUCKET_ID: ${{ secrets.B2_BUCKET_ID }}
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
-        run: python backend/live/main.py
-      - name: Run Archive pipeline (same 2-hourly cycle)
-        if: env.RUN_KIND == 'archive' || env.RUN_KIND == 'both'
+        run: python backend/live/main.py --max-candidates 10
+
+      # ---------- STEP 2: ARCHIVE (import + enrich + publish) ----------
+      - name: Archive pipeline (stubs -> 700-word records -> publish)
         env:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           TAVILY_API_KEY_2: ${{ secrets.TAVILY_API_KEY_2 }}
           TAVILY_API_KEY_3: ${{ secrets.TAVILY_API_KEY_3 }}
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
           # CRITICAL: without this, archive's Firestore client silently disables
-          # itself (fs.available=False) — random topics + topic refreshes never
-          # reach Firestore (24 topics lost to data-files-only on Dec 14).
+          # itself (fs.available=False) — imports + topics never reach Firestore.
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
-          B2_KEY_ID: ${{ secrets.B2_KEY_ID }}
-          B2_APP_KEY: ${{ secrets.B2_APP_KEY }}
-          B2_BUCKET_NAME: ${{ secrets.B2_BUCKET_NAME }}
-          B2_BUCKET_ID: ${{ secrets.B2_BUCKET_ID }}
-          GROQ_API_KEY_1: ${{ secrets.GROQ_API_KEY_1 }}
-          GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
-          GROQ_API_KEY_3: ${{ secrets.GROQ_API_KEY_3 }}
-          GROQ_API_KEY_4: ${{ secrets.GROQ_API_KEY_4 }}
+          # Dec 23 owner rule: ALL archive enrichment runs on GEMINI keys.
           GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
@@ -140,10 +105,10 @@ jobs:
           GEMINI_API_KEY_6: ${{ secrets.GEMINI_API_KEY_6 }}
           GEMINI_API_KEY_7: ${{ secrets.GEMINI_API_KEY_7 }}
           GEMINI_API_KEY_8: ${{ secrets.GEMINI_API_KEY_8 }}
-          OPENROUTER_API_KEY_1: ${{ secrets.OPENROUTER_API_KEY_1 }}
-          OPENROUTER_API_KEY_2: ${{ secrets.OPENROUTER_API_KEY_2 }}
-          OPENROUTER_API_KEY_3: ${{ secrets.OPENROUTER_API_KEY_3 }}
-          OPENROUTER_API_KEY_4: ${{ secrets.OPENROUTER_API_KEY_4 }}
+          B2_KEY_ID: ${{ secrets.B2_KEY_ID }}
+          B2_APP_KEY: ${{ secrets.B2_APP_KEY }}
+          B2_BUCKET_NAME: ${{ secrets.B2_BUCKET_NAME }}
+          B2_BUCKET_ID: ${{ secrets.B2_BUCKET_ID }}
           B2_ARCHIVE_KEY_ID: ${{ secrets.B2_ARCHIVE_KEY_ID }}
           B2_ARCHIVE_APP_KEY: ${{ secrets.B2_ARCHIVE_APP_KEY }}
           B2_ARCHIVE_BUCKET_NAME: ${{ secrets.B2_ARCHIVE_BUCKET_NAME }}
@@ -154,6 +119,7 @@ jobs:
           --reupdate-workers ${{ github.event.inputs.reupdate_workers || '4' }}
           ${{ github.event.inputs.skip_random == 'true' && '--skip-random' || '' }}
           ${{ github.event.inputs.skip_gdelt == 'true' && '--skip-gdelt' || '' }}
+
       - name: Commit data backup
         run: |
           git config user.name "reality-news-bot"

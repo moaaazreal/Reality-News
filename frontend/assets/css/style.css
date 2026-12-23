@@ -680,3 +680,17 @@ body[data-fontsize="xlarge"] { font-size: 19px; }
 }
 .rn-ab-card .rn-ab-btn:hover { filter: brightness(1.08); }
 .rn-ab-card .rn-ab-note { margin-top: 18px; font-size: 11.5px; color: var(--text-3, #94a3b8); }
+
+/* ---------- Dec 23 archive-only home: news->history feed strip ---------- */
+.feed-note { color: var(--text-2, #64748b); font-size: 13.5px; margin: -6px 0 14px; }
+.feed-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.feed-card {
+  display: block; background: var(--card, #fff); border: 1px solid var(--border, #e2e8f0);
+  border-left: 4px solid var(--accent, #c8102e); border-radius: 12px;
+  padding: 16px 16px 12px; text-decoration: none; color: var(--text, #1e293b);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.feed-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15,23,42,.12); }
+.feed-card h3 { font-family: var(--font-head, inherit); font-size: 16.5px; line-height: 1.35; margin: 8px 0 6px; }
+.feed-card p { font-size: 13px; color: var(--text-2, #64748b); line-height: 1.5; margin: 0 0 8px; }
+.feed-card small { color: var(--text-3, #94a3b8); font-size: 11.5px; }

@@ -352,21 +352,21 @@ def deep_enrich_topic(name, ttype, providers, context_text=None, canonical=None)
 
 
 def build_provider_sets(n_workers):
-    """One (gemini, groq, openrouter) trio per worker; each instance's key_idx
-    staggered so ALL 16 AI keys (8 gemini + 4 groq + 4 openrouter) share the
-    load instead of hammering key #1 until it rate-limits."""
-    from ai.processor import GeminiProvider, GroqProvider, OpenRouterProvider
+    """Dec 23 owner rule: ARCHIVE ka sara kaam GEMINI keys pe (8 keys).
+    (Groq/OpenRouter keys sirf news history-selection step ke liye hain —
+    live/news_history_feed.py). Each worker's key_idx staggered so all 8
+    Gemini keys share the load."""
+    from ai.processor import GeminiProvider
     sets = []
     for w in range(max(1, n_workers)):
         trio = []
-        for pos, P in enumerate((GeminiProvider, GroqProvider, OpenRouterProvider)):
-            try:
-                p = P()
-            except Exception:
-                continue
-            if p.available and p.keys:
-                p.key_idx = (w * 3 + pos) % len(p.keys)
-                trio.append(p)
+        try:
+            p = GeminiProvider()
+        except Exception:
+            p = None
+        if p and p.available and p.keys:
+            p.key_idx = w % len(p.keys)
+            trio.append(p)
         if trio:
             sets.append(trio)
     return sets
@@ -384,7 +384,7 @@ def random_topics_pass(fs, count=20, b2=None):
     import re as _re
     print(f"\n[Random Topics] generating {count} new archive topics (AI + images)...")
     try:
-        from ai.processor import GroqProvider, _is_english
+        from ai.processor import _is_english
         from live.image_fallback import find_commons_image, _category_query
         from storage.b2_client import B2Client
         from search.knowledge import knowledge_fetch
@@ -394,10 +394,10 @@ def random_topics_pass(fs, count=20, b2=None):
         print(f"  ✗ random topics setup failed: {e}")
         return []
 
-    # Provider pool with rotation: details phase may exhaust one provider's
-    # quota — random topics spread across ALL 3 providers (4 keys each).
-    from ai.processor import GeminiProvider, OpenRouterProvider
-    providers = [p for p in (GroqProvider(), GeminiProvider(), OpenRouterProvider()) if p.available]
+    # Dec 23 owner rule: random topics are archive work -> GEMINI keys only
+    # (rotation across all 8 Gemini keys).
+    from ai.processor import GeminiProvider
+    providers = [p for p in (GeminiProvider(),) if p.available]
     if not providers:
         print("  ✗ no AI providers — random topics skipped")
         return []
@@ -722,7 +722,7 @@ def process_keyword_queue(fs, max_keywords=3):
     the processed snapshot entries (new entries submitted mid-run are preserved)."""
     import hashlib
     from search.web_research import ResearchManager
-    from ai.processor import GroqProvider, GeminiProvider, OpenRouterProvider
+    from ai.processor import GeminiProvider  # Dec 23: archive work = Gemini keys only
 
     if not fs.available:
         print("  keyword queue: Firestore not configured — skipped")
@@ -737,7 +737,7 @@ def process_keyword_queue(fs, max_keywords=3):
     snapshot = [(d.id, d.to_dict()) for d in pending]
     print(f"  keyword queue: processing batch {batch_id} ({len(snapshot)} keywords)")
 
-    providers = [p for p in (GroqProvider(), GeminiProvider(), OpenRouterProvider()) if p.available]
+    providers = [p for p in (GeminiProvider(),) if p.available]
     research = ResearchManager()
     processed_ids = []
 
@@ -820,13 +820,81 @@ def process_keyword_queue(fs, max_keywords=3):
     return len(processed_ids)
 
 
+def import_news_candidates(fs, max_items=12):
+    """Dec 23 archive-only redesign: import stories selected by the news
+    feeder (live/news_history_feed.py) from the `archive_news_queue` collection
+    as THIN topic stubs. The Re-Update pass (thinnest-first) enriches them to
+    the 700-word deep standard in the SAME run with GEMINI keys.
+    Processed docs are deleted so a story is never imported twice."""
+    import hashlib
+    if not fs.available:
+        print("  news candidates: Firestore not configured — skipped")
+        return 0
+    try:
+        pending = fs.db.collection("archive_news_queue").where(
+            "status", "==", "pending").limit(max_items).get()
+    except Exception as e:
+        print(f"  ✗ news candidates read failed: {str(e)[:120]}")
+        return 0
+    pending = list(pending)
+    if not pending:
+        print("  news candidates: none pending")
+        return 0
+    print(f"  [News -> History] importing {len(pending)} selected stories as archive stubs")
+    tdir = os.path.join(ARCHIVE_DIR, "topics")
+    os.makedirs(tdir, exist_ok=True)
+    done_ids = []
+    for d in pending:
+        data = d.to_dict() or {}
+        title = (data.get("title") or "").strip()
+        if not title:
+            done_ids.append(d.id)
+            continue
+        try:
+            slug = _slugify(title) or ("news-" + hashlib.sha1(title.lower().encode()).hexdigest()[:10])
+            fp = os.path.join(tdir, slug + ".json")
+            if os.path.exists(fp):
+                done_ids.append(d.id)  # already in the archive (dedupe)
+                print(f"    - skip (exists): {title[:60]}")
+                continue
+            why = (data.get("why") or "").strip()
+            stub = {
+                "slug": slug, "name": title[:120], "type": "topic",
+                "overview": why or "Historical record generated from today's news — enrichment pending.",
+                "introduction": why or "Historical record generated from today's news — enrichment pending.",
+                "origin": "news-selection",
+                "category": (data.get("category") or "war-politics"),
+                "event_date": data.get("event_date", ""),
+                "source_headlines": data.get("source_headlines", [])[:5],
+                "timeline": [], "key_dates": [], "key_events": [],
+                "related_topics": [], "sources": [],
+                "source": "Reality News history selection (from today's news)",
+                "research_status": "pending",
+                "requested_keyword": title.lower(),
+                "created_at": _now(), "updated_at": _now(),
+            }
+            with open(fp, "w", encoding="utf-8") as f:
+                json.dump(stub, f, ensure_ascii=False, indent=1)
+            fs.write_archive_doc("topic", slug, stub)
+            done_ids.append(d.id)
+            print(f"    + stub created: {title[:60]} -> {slug}")
+        except Exception as e:
+            print(f"    x import failed ({title[:40]}): {str(e)[:100]}")
+    for doc_id in done_ids:
+        try:
+            fs.db.collection("archive_news_queue").document(doc_id).delete()
+        except Exception:
+            pass
+    return len(done_ids)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--topics", help="comma-separated slugs (default: all)")
     ap.add_argument("--skip-gdelt", action="store_true", help="skip GDELT backfill (queue processing only)")
     ap.add_argument("--skip-random", action="store_true", help="skip random-topics pass")
     ap.add_argument("--skip-reupdate", action="store_true", help="skip 700-word re-update pass")
-    ap.add_argument("--random-count", type=int, default=20,
+    ap.add_argument("--random-count", type=int, default=50,
                     help="new random topics per run (Dec 22 owner spec: 20)")
     ap.add_argument("--reupdate-count", type=int, default=40,
                     help="how many thin topics to re-enrich per run (default: 40)")
@@ -846,6 +914,14 @@ def main():
         process_keyword_queue(fs)
     except Exception as e:
         print(f"  ✗ keyword queue: {str(e)[:120]}")
+
+    # Dec 23 archive-only redesign: import today's historically-significant
+    # news (selected by the feeder via Groq/OpenRouter) as thin stubs BEFORE
+    # the re-update pass so they are enriched thinnest-first in this same run.
+    try:
+        import_news_candidates(fs)
+    except Exception as e:
+        print(f"  ✗ news candidates import: {str(e)[:120]}")
 
     # Dec 21 owner spec — priority order: (1) re-update EXISTING topics to the
     # 700-word deep standard, (2) then 50 fresh random topics per run.
