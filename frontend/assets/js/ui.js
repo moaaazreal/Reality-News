@@ -165,24 +165,8 @@ const RN_UI = (() => {
         });
       }
     } catch (e) { /* ad failure must never break the page */ }
-    /* Dec 22 owner: sticky corner ads — bottom-left + bottom-right (desktop
-       wide screens only, above the social bar). Correct unit dimensions:
-       both corners use the 160x300 banner. */
-    try {
-      if (!document.getElementById("rn-sticky-ad-left")) {
-        const mk = (id, cls, type) => {
-          const d = document.createElement("div");
-          d.id = id; d.className = cls;
-          d.innerHTML = '<div class="ad-label">Advertisement</div>' +
-            '<div data-rn-ad="' + type + '"></div>';
-          document.body.appendChild(d);
-        };
-        mk("rn-sticky-ad-left", "rn-sticky-ad rn-sticky-ad-left", "b300");
-        mk("rn-sticky-ad-right", "rn-sticky-ad rn-sticky-ad-right", "b300");
-        mountAdSlots(document.getElementById("rn-sticky-ad-left"));
-        mountAdSlots(document.getElementById("rn-sticky-ad-right"));
-      }
-    } catch (e) { /* never break the page */ }
+    /* Dec 23 owner: sticky corner ads REMOVED — banners now sit IN-FLOW
+       above the footer (see renderFooter pre-footer strip). */
   }
 
   /* ---------- header / footer ---------- */
@@ -231,7 +215,18 @@ const RN_UI = (() => {
     if (!el) return;
     const cat = C.CATEGORIES;
     const year = new Date().getFullYear();
+    /* Dec 23 owner: banner ads ABOVE the footer (not fixed at the bottom).
+       Wide desktops: 160x600 flanks + 728x90 centre; desktops: 728x90;
+       mobile: 160x300. All units are the owner's exact Adsterra codes. */
+    const preFooter =
+      '<div class="pre-footer-ads"><div class="wrap pre-footer-row">' +
+        '<div class="pf-side pf-left desktop-only-wide"><div data-rn-ad="b600"></div></div>' +
+        '<div class="pf-center"><div class="desktop-only"><div data-rn-ad="b728"></div></div>' +
+        '<div class="mobile-only"><div data-rn-ad="b300"></div></div></div>' +
+        '<div class="pf-side pf-right desktop-only-wide"><div data-rn-ad="b600"></div></div>' +
+      "</div></div>";
     el.innerHTML =
+      preFooter +
       '<div class="wrap"><div class="footer-grid">' +
         '<div class="footer-col"><a class="logo" href="' + page("index.html") + '" style="font-size:24px">REALITY <span>NEWS</span></a>' +
           '<p class="footer-about">A living history archive. Today\'s most significant news is selected by our history editor and written up as permanent records — topics, timelines, events, years and decades — to the 700-word deep standard.</p></div>' +

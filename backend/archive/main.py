@@ -377,6 +377,75 @@ def _slugify(name):
     return re.sub(r"[^a-z0-9]+", "-", (name or "").lower()).strip("-")[:60]
 
 
+def image_backfill_pass(fs, force=False, max_topics=None):
+    """Dec 23 owner spec: EVERY archive topic carries an image.
+    Walks all data/archive/topics/*.json; for each topic missing an image
+    (or ALL topics when force=True — e.g. after a bucket purge) fetches a
+    licence-checked Wikimedia Commons image, uploads it to the ARCHIVE bucket
+    and stamps image + attribution on the local file AND the Firestore doc."""
+    from live.image_fallback import find_commons_image, _category_query
+    from storage.b2_client import B2Client
+
+    tdir = os.path.join(ARCHIVE_DIR, "topics")
+    os.makedirs(tdir, exist_ok=True)
+    b2 = B2Client(role="archive")
+    if not b2.available:
+        print("  x image backfill: archive B2 not configured — skipped")
+        return 0
+    tok = b2.download_authorization()
+
+    targets, scanned = [], 0
+    for fn in sorted(os.listdir(tdir)):
+        if not fn.endswith(".json"):
+            continue
+        try:
+            tp = json.load(open(os.path.join(tdir, fn), encoding="utf-8"))
+        except Exception:
+            continue
+        scanned += 1
+        if force or not tp.get("image") or not str(tp.get("image")).startswith("http"):
+            targets.append((fn, tp))
+    if max_topics:
+        targets = targets[:max_topics]
+    if not targets:
+        print(f"  OK image backfill: all {scanned} topics already carry images")
+        return 0
+    print(f"\n[Images] attaching images to {len(targets)} of {scanned} topics...")
+
+    done, failed = 0, 0
+    for i, (fn, tp) in enumerate(targets, 1):
+        slug = tp.get("slug") or fn[:-5]
+        name = tp.get("name") or slug
+        try:
+            res = find_commons_image(name, fallback_query=_category_query(tp.get("category") or tp.get("type")))
+            if not res:
+                failed += 1
+                print(f"    - {i}/{len(targets)} {name[:50]}: no Commons result")
+                time.sleep(1)
+                continue
+            data, ext, attribution, _ = res
+            up = b2.upload_image(data, ext, f"image/{ext}")
+            if not up:
+                failed += 1
+                continue
+            tp["image"] = b2.image_url(up["key"], tok)
+            tp["image_key"] = up["key"]
+            tp["image_attribution"] = attribution
+            with open(os.path.join(tdir, fn), "w", encoding="utf-8") as f:
+                json.dump(tp, f, ensure_ascii=False, indent=1)
+            if fs.available:
+                fs.write_archive_doc("topic", slug, tp)
+            done += 1
+            if i % 20 == 0 or i == len(targets):
+                print(f"    ... {i}/{len(targets)} done ({done} attached, {failed} failed)")
+        except Exception as e:
+            failed += 1
+            print(f"    x {name[:50]}: {str(e)[:80]}")
+        time.sleep(1)  # Commons API courtesy
+    print(f"  OK image backfill complete: {done} attached, {failed} failed")
+    return done
+
+
 def _topic_year_tags(tp):
     """Dec 23 owner spec: EVERY topic gets year + decade tags so year/decade
     pages can build real records. Years are mined from event_date, the
@@ -923,6 +992,10 @@ def main():
                     help="how many thin topics to re-enrich per run (default: 40)")
     ap.add_argument("--reupdate-workers", type=int, default=4,
                     help="parallel re-update workers (default: 4; raise for mass backfills)")
+    ap.add_argument("--clear-buckets", action="store_true",
+                    help="ONE-OFF owner order: purge BOTH B2 buckets (news + archive) before anything else")
+    ap.add_argument("--image-force", action="store_true",
+                    help="re-fetch images for ALL topics (after a bucket purge), not just imageless ones")
     args = ap.parse_args()
 
     print("=" * 60)
@@ -931,6 +1004,20 @@ def main():
 
     from firebase.firestore_client import FirestoreWriter
     fs = FirestoreWriter()
+
+    # Dec 23 owner ORDER (--clear-buckets): purge BOTH B2 buckets first.
+    # ONE-OFF manual operation via workflow_dispatch — scheduled runs never
+    # pass this flag. After a purge, --image-force re-images every topic.
+    if args.clear_buckets:
+        print("\n[!] OWNER ORDER: clearing BOTH B2 buckets (news + archive)...")
+        try:
+            from storage.b2_client import B2Client
+            n1 = B2Client(role="news").purge_bucket()
+            print(f"  news bucket: deleted={n1.get('deleted', 0)} {n1.get('error', '')}")
+            n2 = B2Client(role="archive").purge_bucket()
+            print(f"  archive bucket: deleted={n2.get('deleted', 0)} {n2.get('error', '')}")
+        except Exception as e:
+            print(f"  ✗ bucket purge failed: {str(e)[:140]}")
 
     # hourly keyword queue processing FIRST (blueprint 14.4)
     try:
@@ -972,6 +1059,14 @@ def main():
 
     cp = load_checkpoint()
     events = []
+
+    # Dec 23 owner spec: EVERY topic carries an image. After GDELT/random
+    # created anything new, backfill missing images (force re-fetches ALL
+    # after a bucket purge). Runs before the index/tagging publish pass.
+    try:
+        image_backfill_pass(fs, force=args.image_force or args.clear_buckets)
+    except Exception as e:
+        print(f"  ✗ image backfill: {str(e)[:140]}")
 
     if not args.skip_gdelt:
         for i, topic in enumerate(topics, 1):

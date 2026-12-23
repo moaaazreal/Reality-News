@@ -157,6 +157,41 @@ class B2Client:
         except Exception as e:
             return {"total_bytes": 0, "objects": 0, "error": str(e)[:120]}
 
+    def purge_bucket(self):
+        """Dec 23 owner ORDER: clear this bucket completely (ONE-OFF manual
+        operation, run only via --clear-buckets). Deletes every file version.
+        Automatic pipelines must NEVER call this."""
+        if not self.available:
+            return {"deleted": 0, "error": "B2 not configured"}
+        try:
+            r = requests.get("https://api.backblazeb2.com/b2api/v3/b2_authorize_account",
+                             auth=(self.key_id, self.app_key), timeout=30).json()
+            tok = r["authorizationToken"]
+            api = r["apiInfo"]["storageApi"]["apiUrl"]
+            deleted, start = 0, None
+            while True:
+                params = {"bucketId": self.bucket_id, "maxFileCount": 1000}
+                if start:
+                    params["startFileName"] = start
+                resp = requests.get(f"{api}/b2api/v3/b2_list_file_names",
+                                    headers={"Authorization": tok}, params=params, timeout=30).json()
+                files = resp.get("files", [])
+                for f in files:
+                    try:
+                        requests.post(f"{api}/b2api/v3/b2_delete_file_version",
+                                      headers={"Authorization": tok},
+                                      json={"fileName": f["fileName"], "fileId": f["fileId"]},
+                                      timeout=30)
+                        deleted += 1
+                    except Exception:
+                        continue
+                start = resp.get("nextFileName")
+                if not start:
+                    break
+            return {"deleted": deleted}
+        except Exception as e:
+            return {"deleted": deleted if "deleted" in dir() else 0, "error": str(e)[:120]}
+
     def cleanup_old_images(self, live_articles, days=35):
         """Feature 9 — B2 storage management: delete images older than `days`,
         EXCEPT any still referenced by a current article. Returns a report."""

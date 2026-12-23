@@ -36,6 +36,14 @@ on:
         description: "Skip the news feeder step (archive work only)"
         type: boolean
         default: false
+      clear_buckets:
+        description: "ONE-OFF: purge BOTH B2 buckets first (owner order Dec 23)"
+        type: boolean
+        default: false
+      image_force:
+        description: "Re-fetch images for ALL topics (after a bucket purge)"
+        type: boolean
+        default: false
   schedule:
     # PKT 00:00 / 06:00 / 12:00 / 18:00 -> UTC 19 / 01 / 07 / 13
     - cron: "0 19,1,7,13 * * *"
@@ -64,7 +72,7 @@ jobs:
 
       # ---------- STEP 1: NEWS FEEDER (collect + history selection) ----------
       - name: News feeder (collect -> select historical stories)
-        if: github.event.inputs.skip_feeder != 'true'
+        if: github.event.inputs.skip_feeder != 'true' && github.event.inputs.clear_buckets != 'true'
         env:
           GROQ_API_KEY_1: ${{ secrets.GROQ_API_KEY_1 }}
           GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
@@ -119,6 +127,8 @@ jobs:
           --reupdate-workers ${{ github.event.inputs.reupdate_workers || '4' }}
           ${{ github.event.inputs.skip_random == 'true' && '--skip-random' || '' }}
           ${{ github.event.inputs.skip_gdelt == 'true' && '--skip-gdelt' || '' }}
+          ${{ github.event.inputs.clear_buckets == 'true' && '--clear-buckets' || '' }}
+          ${{ github.event.inputs.image_force == 'true' && '--image-force' || '' }}
 
       - name: Commit data backup
         run: |

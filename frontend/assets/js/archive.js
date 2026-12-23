@@ -537,6 +537,12 @@ document.addEventListener("DOMContentLoaded", () => {
           (t.research_status === "complete" ? ' · ✅ fully enriched' : t.research_status === "limited" ? ' · ◐ limited coverage' : "") + "</p>" : "") +
         (window.RN_USER ? '<button class="btn ' + (isFollowed ? "" : "primary") + '" id="follow-topic-btn">' +
           (isFollowed ? "✓ Following — Click to Unfollow" : "+ Follow This Topic") + "</button>" : "") + "</div>";
+      /* Dec 23: topic image (Commons/B2) right under the title — every
+         archive record carries an image per owner spec */
+      if (t.image && t.image.startsWith("http")) {
+        h += '<div class="topic-hero-img"><img src="' + U.esc(t.image) + '" alt="' + U.esc(t.name) + '" loading="lazy">' +
+          (t.image_attribution ? '<small>' + U.esc(t.image_attribution) + "</small>" : "") + "</div>";
+      }
       if (t.introduction) h += '<div class="context-box"><h3>📖 Historical Introduction</h3><p style="color:var(--text-2)">' + U.esc(t.introduction) + "</p></div>";
       /* Dec 21: deep-enrichment sections (700-word archive standard) */
       if (t.history) h += '<div class="context-box"><h3>🏛 Detailed History</h3><p style="color:var(--text-2)">' + U.esc(t.history) + "</p></div>";
@@ -554,23 +560,8 @@ document.addEventListener("DOMContentLoaded", () => {
           t.related_events.map((e) => '<div class="card"><div class="card-body"><div class="card-meta"><span class="badge cat">' + U.esc(e.date || "") + "</span></div>" +
             '<h3 class="card-title"><a href="event.html?slug=' + encodeURIComponent(e.slug) + '">' + U.esc(e.title) + "</a></h3></div></div>").join("") + "</div></section>";
       }
-      /* blueprint 15.3: cross-link live news ("Latest Developments" on archive pages) */
-      (async () => {
-        try {
-          const live = await A.load("news/latest.json");
-          const words = (t.name || "").toLowerCase().split(/\s+/).filter((w) => w.length > 3);
-          const matches = (live.articles || []).filter((a) => {
-            const hay = (a.title + " " + (a.summary || "") + " " + (a.event || "")).toLowerCase();
-            return words.some((w) => hay.includes(w));
-          }).slice(0, 4);
-          if (!matches.length) return;
-          const sec = document.createElement("section");
-          sec.className = "section";
-          sec.innerHTML = '<div class="section-head"><h2>⚡ Latest Developments (Live News)</h2></div>' +
-            '<div class="grid grid-4">' + matches.map((a) => U.cardHTML(a, { noSummary: true })).join("") + "</div>";
-          $("topic-content").appendChild(sec);
-        } catch (e) { /* cross-linking is best-effort */ }
-      })();
+      /* Dec 23 archive-only era: the old "Latest Developments (Live News)"
+         cross-link section REMOVED — news pages no longer exist. */
 
       h += '<div class="article-note">📚 Source references are preserved with each record. Reality News Archive does not claim to be a complete worldwide newspaper database.</div>';
       if (t.attribution) h += '<div class="muted small" style="margin-top:6px"> ℹ️ ' + U.esc(t.attribution) + '</div>';
