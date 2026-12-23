@@ -148,11 +148,13 @@ def knowledge_fetch(query):
     parts, urls = [], []
     word = (query or "").strip()
     if not word:
-        return {"found": False, "block": "", "urls": []}
+        return {"found": False, "block": "", "urls": [], "title": None}
+    canonical_title = None
     ex = wiki_extract(query=word)
     if ex:
         parts.append("Wikipedia — " + ex["title"] + ":\n" + ex["extract"])
         urls.append(ex["url"])
+        canonical_title = ex["title"]  # Dec 23 fix: canonical subject the query resolves to
     wd = wikidata_dates(query=word)
     if wd and (wd.get("description") or wd.get("dates")):
         seg = "Wikidata — " + (wd.get("description") or "")
@@ -167,6 +169,6 @@ def knowledge_fetch(query):
                 seg += " | word origin: " + dl["origin"]
             parts.append(seg)
     if not parts:
-        return {"found": False, "block": "", "urls": []}
+        return {"found": False, "block": "", "urls": [], "title": None}
     block = "\n\n".join(parts) + "\n\nATTRIBUTION: portions of this context come from Wikipedia/Wikidata (CC BY-SA)."
-    return {"found": True, "block": block[:9000], "urls": urls[:3]}
+    return {"found": True, "block": block[:9000], "urls": urls[:3], "title": canonical_title}

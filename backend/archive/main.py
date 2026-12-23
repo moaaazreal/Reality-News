@@ -289,7 +289,7 @@ def _count_topic_words(rec):
     return len(re.findall(r"\S+", " ".join(parts) + " " + tl + " " + ke))
 
 
-def deep_enrich_topic(name, ttype, providers, context_text=None):
+def deep_enrich_topic(name, ttype, providers, context_text=None, canonical=None):
     """Generate a 700+ word encyclopedia record with a broad timeline.
     Round-robins ALL provided provider instances (keys staggered across the
     16-key pool); one expansion retry if the first round comes back thin.
@@ -301,8 +301,18 @@ def deep_enrich_topic(name, ttype, providers, context_text=None):
         # knowledge + Tavily material, meeting the 700-word standard.
         context_block = ("\nRESEARCH MATERIAL (free knowledge sources + web research — "
                          "prefer well-established facts):\n" + context_text[:6000] + "\n")
+    canonical_block = ""
+    if canonical:
+        # Dec 23 fix (owner bug: 'fall of dakha' typo produced a Damascus record
+        # because unrelated research material leaked in). The query resolves to
+        # a canonical Wikipedia subject — the WHOLE record must be about it.
+        canonical_block = (
+            f"\nSUBJECT RULE (CRITICAL): the user query \"{name}\" resolves to the "
+            f"established historical subject \"{canonical}\". Build the ENTIRE record "
+            f"about \"{canonical}\" ONLY. Any research material about a different "
+            f"subject must be IGNORED completely.\n")
     prompt = TOPIC_DEEP_PROMPT.format(name=name, ttype=(ttype or "topic"),
-                                      context_block=context_block)
+                                      context_block=canonical_block + context_block)
     note = ""
     first_call = True
     for round_no in range(2):
@@ -742,6 +752,10 @@ def process_keyword_queue(fs, max_keywords=3):
             from search.knowledge import knowledge_fetch
             kb = knowledge_fetch(keyword)
             context_text = kb.get("block") or ""
+            # Dec 23 fix: canonical subject (e.g. 'fall of dakha' -> 'Pakistani
+            # Instrument of Surrender') — anchors the AI AND the dedupe slug so
+            # misspellings/variants merge into one record instead of drifting.
+            canonical = kb.get("title") or None
             # 2) Tavily web research SECOND (quota-backed, adds current context)
             res = research.research(f"history of {keyword}", priority=4, max_sources=3,
                                     advanced=False, extract=False)
@@ -750,12 +764,16 @@ def process_keyword_queue(fs, max_keywords=3):
             if sources_text:
                 context_text = (context_text + "\n\nWeb research:\n" + sources_text).strip()
             # 3) AI synthesizes the 700-word record with all knowledge in front
-            rec = deep_enrich_topic(keyword, "topic", providers, context_text=context_text or None)
+            rec = deep_enrich_topic(keyword, "topic", providers, context_text=context_text or None,
+                                    canonical=canonical)
             if not rec:
                 fs.db.collection("archive_search_queue").document(doc_id).update(
                     {"attempts": (data.get("attempts") or 0) + 1, "last_error": "ai-failed"})
                 continue
-            slug = "user-" + hashlib.sha1(keyword.lower().encode()).hexdigest()[:10]
+            # slug: canonical title first (variants dedupe), raw keyword fallback
+            slug_basis = (canonical or keyword).lower()
+            slug = "user-" + hashlib.sha1(slug_basis.encode()).hexdigest()[:10]
+            kw_list = [keyword.lower()] + ([canonical.lower()] if canonical and canonical.lower() != keyword.lower() else [])
             tl_src = rec.get("timeline") or []
             record = {
                 "slug": slug, "name": rec.get("name", keyword)[:120],
@@ -770,7 +788,7 @@ def process_keyword_queue(fs, max_keywords=3):
                 "word_count": rec.get("word_count", 0),
                 "timeline_events": rec.get("timeline_events", len(tl_src)),
                 "related_events": rec.get("key_events", []),
-                "recent_articles": [], "keywords": [keyword.lower()],
+                "recent_articles": [], "keywords": kw_list,
                 "sources": [s["url"] for s in res.get("sources", [])] + (kb.get("urls") or []),
                 "attribution": ("Contains content synthesized with knowledge from Wikipedia/Wikidata — CC BY-SA"
                                 if kb.get("found") else ""),
