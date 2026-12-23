@@ -314,19 +314,19 @@ def main():
     trending = select_trending(arts, settings.get("publish_limits", {}).get("trending", 12))
     print(f"  latest={len(arts)} breaking={len(breaking)} trending={len(trending)}")
 
-    # Feature 9 — B2 storage management: delete images older than 35 days
-    # (never deleting images still referenced by live articles) + storage report
+    # Dec 23 owner spec — NO AUTO-DELETE ANYMORE: both B2 buckets now serve
+    # the archive (news-derived historical records live there). NOTHING in
+    # news or archive buckets is ever deleted automatically. Report only.
     b2_report = {}
     try:
         from storage.b2_client import B2Client
         _b2 = B2Client()
         if _b2.available:
-            all_live = list(arts) + list(breaking) + list(trending)
-            b2_report = _b2.cleanup_old_images(all_live, days=35)
-            print(f"  B2 retention: deleted={b2_report.get('deleted')}, kept={b2_report.get('kept')}, "
-                  f"bucket={round(b2_report.get('total_bytes', 0) / 1e6, 1)}MB")
+            b2_report = _b2.storage_report()
+            print(f"  B2 storage report (no deletions): bucket={round(b2_report.get('total_bytes', 0) / 1e6, 1)}MB, "
+                  f"objects={b2_report.get('objects', '?')}")
     except Exception as e:
-        print(f"  ✗ B2 retention failed ({e})")
+        print(f"  ✗ B2 storage report failed ({e})")
 
     print("[6/8] Images for ALL published articles (B2 + Wikimedia Commons fallback)...")
     report_phase(5, "")

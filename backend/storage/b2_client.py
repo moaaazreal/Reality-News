@@ -129,6 +129,34 @@ class B2Client:
             return None
         return f"{auth_tok['download_url']}/file/{auth_tok['bucket']}/{key}?Authorization={auth_tok['token']}"
 
+    def storage_report(self):
+        """Dec 23 owner spec — NO AUTO-DELETE: report bucket size/objects only.
+        Nothing is ever deleted from the buckets automatically."""
+        if not self.available:
+            return {"total_bytes": 0, "objects": 0, "error": "B2 not configured"}
+        try:
+            r = requests.get("https://api.backblazeb2.com/b2api/v3/b2_authorize_account",
+                             auth=(self.key_id, self.app_key), timeout=30).json()
+            tok = r["authorizationToken"]
+            api = r["apiInfo"]["storageApi"]["apiUrl"]
+            total_bytes, objects = 0, 0
+            start = None
+            while True:
+                params = {"bucketId": self.bucket_id, "maxFileCount": 1000}
+                if start:
+                    params["startFileName"] = start
+                resp = requests.get(f"{api}/b2api/v3/b2_list_file_names",
+                                    headers={"Authorization": tok}, params=params, timeout=30).json()
+                for f in resp.get("files", []):
+                    total_bytes += f.get("size", 0)
+                    objects += 1
+                start = resp.get("nextFileName")
+                if not start:
+                    break
+            return {"total_bytes": total_bytes, "objects": objects}
+        except Exception as e:
+            return {"total_bytes": 0, "objects": 0, "error": str(e)[:120]}
+
     def cleanup_old_images(self, live_articles, days=35):
         """Feature 9 — B2 storage management: delete images older than `days`,
         EXCEPT any still referenced by a current article. Returns a report."""

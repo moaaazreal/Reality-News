@@ -253,6 +253,8 @@ document.addEventListener("DOMContentLoaded", () => {
         (art.image ? '<div class="article-img-wrap"><img src="' + U.esc(art.image) + '" alt="' + U.esc(art.title) + '" onerror="this.parentElement.style.display=\'none\'">' +
           (art.image_attribution ? '<div class="img-attribution">Image: ' + U.esc(art.image_attribution) + "</div>" : "") + "</div>" : "") +
         (art.summary ? '<div class="article-summary"><span class="ai-label">AI Summary</span>' + U.esc(art.summary) + "</div>" : "") +
+        /* Dec 22 owner: in-article ad — reading cut kar ke (after summary, before details) */
+        '<div class="article-inline-ad">' + U.adSlotHTML("native", "Sponsored") + "</div>" +
         '<div id="full-details" style="padding-bottom:20px"></div>' +
         '<div class="article-actions">' +
           '<button class="btn primary bm-btn" data-id="' + U.esc(art.id) + '" data-title="' + U.esc(art.title) + '">🔖 Bookmark</button>' +

@@ -165,6 +165,24 @@ const RN_UI = (() => {
         });
       }
     } catch (e) { /* ad failure must never break the page */ }
+    /* Dec 22 owner: sticky corner ads — bottom-left + bottom-right (desktop
+       wide screens only, above the social bar). Correct unit dimensions:
+       both corners use the 160x300 banner. */
+    try {
+      if (!document.getElementById("rn-sticky-ad-left")) {
+        const mk = (id, cls, type) => {
+          const d = document.createElement("div");
+          d.id = id; d.className = cls;
+          d.innerHTML = '<div class="ad-label">Advertisement</div>' +
+            '<div data-rn-ad="' + type + '"></div>';
+          document.body.appendChild(d);
+        };
+        mk("rn-sticky-ad-left", "rn-sticky-ad rn-sticky-ad-left", "b300");
+        mk("rn-sticky-ad-right", "rn-sticky-ad rn-sticky-ad-right", "b300");
+        mountAdSlots(document.getElementById("rn-sticky-ad-left"));
+        mountAdSlots(document.getElementById("rn-sticky-ad-right"));
+      }
+    } catch (e) { /* never break the page */ }
   }
 
   /* ---------- header / footer ---------- */
@@ -235,12 +253,9 @@ const RN_UI = (() => {
           '<li><a href="' + page("contact.html") + '">Contact</a></li>' +
         "</ul></div>" +
       "</div>" +
-      '<div class="footer-ads" style="margin-top:18px">' +
-          '<div class="desktop-only">' + adSlotHTML("b728", "Advertisement") + '</div>' +
-          '<div style="margin-top:12px">' + adSlotHTML("native", "Sponsored") + '</div>' +
-          '<div class="mobile-only" style="margin-top:12px">' + adSlotHTML("b300", "Advertisement") + '</div>' +
-        '</div>' +
-        '<div class="footer-bottom"><span>© ' + year + ' <a href="https://realitycorp.netlify.app" target="_blank" rel="noopener" style="color:var(--accent)">Developed by Reality Corporation</a> · Reality News</span>' +
+      /* Dec 22 owner: NO ads in the footer — ads live in-content, sticky
+         corners and the social bar instead */
+      '<div class="footer-bottom"><span>© ' + year + ' <a href="https://realitycorp.netlify.app" target="_blank" rel="noopener" style="color:var(--accent)">Developed by Reality Corporation</a> · Reality News</span>' +
       '<span>AI-assisted summaries are labelled. Always read the original publisher report.</span></div></div>';
   }
 

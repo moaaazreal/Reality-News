@@ -1,20 +1,24 @@
 /* Reality News — ad-shield.js
-   Adsterra Resilient Delivery & Anti-AdBlock (adapted from RealityJDE shield)
+   Adsterra Resilient Delivery & Anti-AdBlock (owner spec Dec 22)
 
-   1. mountAdSlots() injects the Adsterra scripts; this shield VERIFIES they
-      actually rendered (blocked slots stay empty), re-injects failures once,
-      runs a cosmetic-filter bait probe, and shows a DISMISSIBLE notice when
-      blocking is detected (blueprint 24.4: polite, dismissible, content stays
-      accessible — never a full-screen blocker).
-
-   2. Container ids stay neutral (no "ad" tokens) to dodge cosmetic filters.
+   DETECTION POLICY (fixes false positives — owner saw the notice with NO
+   blocker running):
+     - SLOW ad networks are NOT treated as blocking. Empty/slow slots are
+       silently re-injected; they NEVER trigger the notice.
+     - The notice fires ONLY on reliable signals:
+         a) cosmetic-filter bait probe: a bait div with real ad classnames
+            gets display:none / hidden  -> a blocker is definitely filtering,
+         b) a HARD script network error (onerror) loading the ad vendor
+            script  -> request was blocked at network level.
+   OWNER UI SPEC: when blocking is detected, show a LARGE centered modal,
+   page behind blurred, ONE option only: "Retry by reloading this page".
 */
 (function () {
   'use strict';
 
-  var RENDER_CHECK_MS = 3200;
+  var RENDER_CHECK_MS = 6000;   /* first re-inject sweep — generous, ads are slow */
+  var RENDER_CHECK_MS2 = 14000; /* second sweep */
   var blocked = false;
-  var noticed = false;
 
   var SLOTS = {
     b728: { key: 'eeee6242912a5c7dd29126479f86805e', w: 728, h: 90 },
@@ -30,7 +34,7 @@
     if (isAsync) s.async = true;
     s.setAttribute('data-cfasync', 'false');
     s.onload = function () { if (onLoad) onLoad(); };
-    s.onerror = function () { if (onError) onError(); markBlocked(); };
+    s.onerror = function () { if (onError) onError(); };
     (document.body || document.head).appendChild(s);
     return s;
   }
@@ -41,22 +45,15 @@
     return !slot.querySelector('iframe, img, ins, iframe[src], div[id^="container-"]');
   }
 
-  /* re-inject one banner slot (atOptions + loader) */
+  /* re-inject one banner slot (atOptions + loader) — SILENT: never triggers
+     the adblock modal on its own; slow networks are not blockers */
   function reinjectBanner(slot, type) {
     var conf = SLOTS[type];
     if (!conf || slot.dataset.shieldInjected) return;
     slot.dataset.shieldInjected = '1';
     try {
       window.atOptions = { 'key': conf.key, 'format': 'iframe', 'height': conf.h, 'width': conf.w, 'params': {} };
-      var s = document.createElement('script');
-      s.src = 'https://bicea.org/22/' + conf.key;
-      s.onload = function () {
-        setTimeout(function () {
-          if (slot.offsetHeight === 0 || !slot.querySelector('iframe')) markBlocked();
-        }, RENDER_CHECK_MS);
-      };
-      s.onerror = function () { markBlocked(); };
-      slot.appendChild(s);
+      injectScript('https://bicea.org/22/' + conf.key, false, null, null);
     } catch (e) { /* never break the page */ }
   }
 
@@ -75,9 +72,6 @@
         slot.appendChild(s);
       });
       Array.prototype.forEach.call(tpl.querySelectorAll('div'), function (dv) { slot.appendChild(dv); });
-      setTimeout(function () {
-        if (slot.offsetHeight === 0) markBlocked();
-      }, RENDER_CHECK_MS);
     } catch (e) { /* ignore */ }
   }
 
@@ -96,7 +90,7 @@
     });
   }
 
-  /* cosmetic-filter bait probe */
+  /* cosmetic-filter bait probe — the ONLY reliable passive signal */
   function installBaitProbe() {
     var bait = document.createElement('div');
     bait.className = 'adsbox ad-banner textads banner-ads banner_ads';
@@ -105,41 +99,44 @@
     bait.setAttribute('aria-hidden', 'true');
     document.body.appendChild(bait);
     setTimeout(function () {
+      var isHidden = false;
       try {
         var cs = window.getComputedStyle(bait);
-        if (cs.display === 'none' || cs.visibility === 'hidden' || bait.offsetHeight === 0) markBlocked();
+        isHidden = cs.display === 'none' || cs.visibility === 'hidden' ||
+                   bait.offsetWidth === 0 || bait.offsetHeight === 0;
       } catch (e) { /* ignore */ }
       if (bait.parentNode) bait.parentNode.removeChild(bait);
-    }, 1500);
+      if (isHidden) markBlocked();
+    }, 2500);
   }
 
   function markBlocked() {
     if (blocked) return;
     blocked = true;
-    setTimeout(triggerNotice, 1200);
+    setTimeout(triggerModal, 800);
   }
 
-  /* DISMISSIBLE polite notice (blueprint 24.4 — no forced blocking) */
-  function triggerNotice() {
-    if (noticed) return;
-    if (sessionStorage.getItem('rn_ab_notice')) return; // once per session
-    noticed = true;
-    sessionStorage.setItem('rn_ab_notice', '1');
-    var bar = document.createElement('div');
-    bar.id = 'rnAdblockNotice';
-    bar.setAttribute('role', 'status');
-    bar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:99999;' +
-      'background:var(--card,#fff);color:var(--text,#1e293b);border:1px solid var(--border,#e2e8f0);' +
-      'border-radius:12px;padding:12px 16px;max-width:520px;width:calc(100% - 24px);' +
-      'box-shadow:0 10px 30px -10px rgba(15,23,42,0.35);font-size:13.5px;line-height:1.55;';
-    bar.innerHTML =
-      '<b>Ad blocker detected</b> — Reality News is free and ads keep it that way. ' +
-      'Please disable your blocker on this site and reload. ' +
-      '<a href="javascript:void(0)" id="rnAbDismiss" style="font-weight:700;margin-left:6px">Dismiss</a>';
-    document.body.appendChild(bar);
-    var d = document.getElementById('rnAbDismiss');
-    if (d) d.addEventListener('click', function () { bar.remove(); });
-    setTimeout(function () { if (bar.parentNode) bar.remove(); }, 20000);
+  /* OWNER SPEC (Dec 22): large centered modal, page blurred behind,
+     ONE option only — reload. No dismiss. */
+  function triggerModal() {
+    if (document.getElementById('rnAdblockModal')) return;
+    var ov = document.createElement('div');
+    ov.id = 'rnAdblockModal';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.innerHTML =
+      '<div class="rn-ab-card">' +
+        '<div class="rn-ab-icon">🛡️</div>' +
+        '<h2>Ad Blocker Detected</h2>' +
+        '<p><b>Reality News is free — ads keep it that way.</b></p>' +
+        '<p class="rn-ab-sub">We noticed a blocker preventing advertisements from loading. ' +
+        'Please disable your ad blocker for this site, then reload the page to continue reading.</p>' +
+        '<button class="rn-ab-btn" id="rnAbReload">&#10227; Retry by reloading this page</button>' +
+        '<div class="rn-ab-note">realitynews — supported by advertising, free for readers</div>' +
+      '</div>';
+    document.body.appendChild(ov);
+    var b = document.getElementById('rnAbReload');
+    if (b) b.addEventListener('click', function () { location.reload(); });
   }
 
   function boot() {
@@ -148,9 +145,9 @@
     } else {
       installBaitProbe();
     }
-    // verify after mountAdSlots has run (main.js mounts on DOMContentLoaded)
+    // silent re-injection sweeps (never trigger the modal themselves)
     setTimeout(checkSlots, RENDER_CHECK_MS);
-    setTimeout(checkSlots, RENDER_CHECK_MS + 2500);
+    setTimeout(checkSlots, RENDER_CHECK_MS2);
   }
   boot();
 })();
