@@ -1,24 +1,84 @@
 {
  "slug": "the-wayback-machine",
  "title": "the-wayback-machine",
- "date": "2013-10",
+ "date": "2025-10",
  "location": "Global",
- "description": "The Wayback Machine is a digital archive of the World Wide Web, created to preserve the historical record of internet pages, multimedia, and software over time. By routinely crawling and indexing publicly available websites, it allows users to view archived versions of web pages across different points in history, essentially acting as a digital time capsule. It has become an indispensable tool for historians, journalists, legal researchers, and the general public to track the evolution of online culture, verify deleted information, and protect digital heritage.",
+ "description": "The Wayback Machine is a digital archive of the World Wide Web founded by the Internet Archive, enabling users to access historical versions of web pages across time. Since its public launch in October 2001, it has grown to encompass over one trillion web pages and petabytes of historical data, serving as a vital preservation tool for global internet history.",
  "timeline": [
   {
-   "date": "1996-05",
-   "title": "Internet Archive Founded",
-   "description": "Brewster Kahle establishes the non-profit Internet Archive in San Francisco with the goal of universal access to all knowledge."
+   "date": "1995-03",
+   "title": "First Archived Page",
+   "description": "The earliest known web page, a landing page for the BBC, is preserved by the underlying archiving system."
+  },
+  {
+   "date": "1996",
+   "title": "Internet Archive Caching Begins",
+   "description": "Brewster Kahle and Bruce Gilliat begin systematically storing snapshots of the World Wide Web on digital tape."
   },
   {
    "date": "2001-10",
-   "title": "Public Launch",
-   "description": "The Wayback Machine officially opens to the public, offering access to billions of archived web pages dating back to 1996."
+   "title": "Public Launch at UC Berkeley",
+   "description": "The Wayback Machine is formally unveiled to the general public, containing over 10 billion archived pages."
+  },
+  {
+   "date": "2005",
+   "title": "Launch of Archive-It.org",
+   "description": "The Internet Archive develops specialized software allowing institutions to voluntarily harvest and preserve digital collections."
+  },
+  {
+   "date": "2009-12",
+   "title": "Milestone Reached",
+   "description": "The total number of saved web pages surpasses 38.2 billion by the end of the year."
+  },
+  {
+   "date": "2009",
+   "title": "Infrastructure Migration",
+   "description": "The archive migrates its customized storage architecture to Sun Open Storage systems in California."
+  },
+  {
+   "date": "2011",
+   "title": "Interface Redesign",
+   "description": "A modernized version of the Wayback Machine is deployed, introducing calendar layouts and a top navigation toolbar."
   },
   {
    "date": "2013-10",
-   "title": "Save Page Now Feature",
-   "description": "A prominent archiving tool is introduced, enabling users to manually archive any live URL instantly to prevent link rot."
+   "title": "Introduction of Save Page Now",
+   "description": "A new feature allows any internet user to manually archive the contents of a specific URL and generate a permanent link."
+  },
+  {
+   "date": "2020-09",
+   "title": "Cloudflare Partnership",
+   "description": "The Internet Archive announces a collaboration with Cloudflare to automatically index websites via 'Always Online' services."
+  },
+  {
+   "date": "2020-10",
+   "title": "Fact-Checking Integration",
+   "description": "The Wayback Machine begins incorporating contextual fact-checking content alongside selected archived captures."
+  },
+  {
+   "date": "2021-05",
+   "title": "25th Anniversary and Wayforward Machine",
+   "description": "Celebrating the Internet Archive's milestone, the platform introduces speculative features looking forward to 2046."
+  },
+  {
+   "date": "2022-01",
+   "title": "Ad Server Blocking",
+   "description": "The platform disables the capture of known ad server domains to optimize storage and relevancy."
+  },
+  {
+   "date": "2025-05",
+   "title": "Archiving Disruptions",
+   "description": "Operational changes lead to an 87 percent drop in page captures among major news publications over several months."
+  },
+  {
+   "date": "2026-02",
+   "title": "Publisher Restrictions",
+   "description": "Prominent news organizations begin blocking the Wayback Machine due to emerging concerns surrounding artificial intelligence data scraping."
+  },
+  {
+   "date": "2025-10",
+   "title": "Trillion-Page Milestone",
+   "description": "The Wayback Machine officially surpasses one trillion archived web pages and over 99 petabytes of data stored."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

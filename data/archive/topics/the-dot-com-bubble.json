@@ -3,41 +3,234 @@
  "name": "The Dot-Com Bubble",
  "type": "event",
  "origin": "Originated globally in the late 1990s, peaking in March 2000, driven by rapid venture capital investment in early internet-based companies.",
- "overview": "The dot-com bubble was a historic stock market bubble and period of excessive speculation centered on internet startups in the late 20th century. Fueled by the widespread adoption of the World Wide Web, venture capitalists poured billions into untested 'dot-com' companies with little regard for profitability. The eventual market crash wiped out trillions in wealth, restructuring the technology sector and paving the way for the sustainable Web 2.0 era.",
- "introduction": "The dot-com bubble was a historic stock market bubble and period of excessive speculation centered on internet startups in the late 20th century. Fueled by the widespread adoption of the World Wide Web, venture capitalists poured billions into untested 'dot-com' companies with little regard for profitability. The eventual market crash wiped out trillions in wealth, restructuring the technology sector and paving the way for the sustainable Web 2.0 era.",
+ "overview": "The Dot-Com Bubble was a historic stock market surge and subsequent crash centered on internet-based companies between 1995 and 2002. Driven by venture capital and unbridled speculation, it reshaped the global economy and accelerated the deployment of digital infrastructure.",
+ "introduction": "The Dot-Com Bubble represents one of the most volatile periods in modern financial history, characterized by the rapid rise and catastrophic fall of internet-related startup companies during the late 1990s. As the World Wide Web transitioned from an academic network to a commercial medium, investors poured unprecedented sums into any enterprise with '.com' in its business plan, frequently regardless of revenue, profitability, or viable business models. Venture capitalists and retail investors alike chased the promise of a 'New Economy,' fueled by low interest rates, media hype, and soaring initial public offerings (IPOs) that routinely doubled or tripled in value on their first day of trading.\n\nAt the height of the mania in March 2000, the technology-heavy NASDAQ Composite index peaked at an intraday high of 5,048.62, representing a tenfold increase from its value just five years prior. Companies spent astronomical sums on Super Bowl advertisements and branding campaigns before ever turning a profit, often operating under the mantra 'get big fast.' However, as underlying financial realities caught up with market valuations—exacerbated by tightening monetary policy and the depletion of startup cash reserves—sentiment abruptly shifted. The ensuing sell-off erased trillions of dollars in market capitalization, bankrupting hundreds of high-profile dot-com enterprises and triggering a mild broader economic recession.\n\nDespite the devastating losses, the legacy of the dot-com era extends far beyond the financial wreckage. The massive influx of speculative capital during the boom years directly financed the physical buildout of global fiber-optic networks, server farms, and broadband infrastructure that laid the indispensable foundation for modern web commerce, cloud computing, and social media. Survivors of the crash, such as Amazon and eBay, matured into dominant global monopolies, proving that while the speculation was wildly premature, the internet revolution itself was profoundly real.",
  "timeline": [
+  {
+   "date": "1994-10",
+   "title": "Netscape Founded",
+   "description": "Marc Andreessen and Jim Clark found Netscape Communications, paving the way for commercial web browsing."
+  },
   {
    "date": "1995-08",
    "title": "Netscape IPO",
-   "description": "Netscape goes public with a wildly successful stock offering, sparking the initial frenzy of internet-based startup investments."
+   "description": "Netscape goes public, sparking a massive surge in investor interest for internet startup stocks."
+  },
+  {
+   "date": "1995-09",
+   "title": "eBay Founded",
+   "description": "Pierre Omidyar launches Auction Web, which later becomes the e-commerce giant eBay."
+  },
+  {
+   "date": "1997-05",
+   "title": "Amazon IPO",
+   "description": "Online bookseller Amazon.com completes its initial public offering at $18 per share."
+  },
+  {
+   "date": "1998-09",
+   "title": "Google Founded",
+   "description": "Larry Page and Sergey Brin incorporate Google, later becoming the dominant search engine of the internet age."
+  },
+  {
+   "date": "1999-01",
+   "title": "First Dot-Com Super Bowl",
+   "description": "A record number of internet startups purchase expensive television advertisements during Super Bowl XXXIII."
+  },
+  {
+   "date": "1999-08",
+   "title": "Pets.com Launch",
+   "description": "Online pet supply retailer Pets.com launches, eventually becoming a prime cultural symbol of dot-com excess."
+  },
+  {
+   "date": "1999-11",
+   "title": "Qualcomm Milestone",
+   "description": "Qualcomm shares surge, capturing the market enthusiasm for telecommunications and wireless data."
+  },
+  {
+   "date": "2000-01",
+   "title": "AOL Time Warner Merger",
+   "description": "AOL announces a historic $165 billion merger with Time Warner at the absolute peak of the market bubble."
   },
   {
    "date": "2000-03",
    "title": "NASDAQ Peak",
-   "description": "The NASDAQ Composite stock market index peaks at an all-time high of 5,048.62, driven by unsustainable valuations."
+   "description": "The NASDAQ Composite index reaches its all-time dot-com peak of 5,048.62 on March 10."
+  },
+  {
+   "date": "2000-03",
+   "title": "Barron's Warning Article",
+   "description": "Financial publication Barron's publishes 'Burning Up,' warning investors about cash-burning internet startups."
+  },
+  {
+   "date": "2000-04",
+   "title": "Microsoft Antitrust Ruling",
+   "description": "A federal judge rules that Microsoft violated antitrust laws, contributing to a broader technology stock sell-off."
+  },
+  {
+   "date": "2000-11",
+   "title": "Pets.com Liquidation",
+   "description": "Pets.com announces it is shutting down operations and liquidating just 268 days after its high-profile IPO."
+  },
+  {
+   "date": "2001-01",
+   "title": "Enron Scandal Unfolds",
+   "description": "Though separate from dot-coms, corporate accounting scandals compound market gloom in the technology sector."
+  },
+  {
+   "date": "2001-03",
+   "title": "Widespread Tech Layoffs",
+   "description": "Hundreds of defunct internet startups across Silicon Valley lay off workers and close their offices."
+  },
+  {
+   "date": "2001-09",
+   "title": "September 11 Attacks",
+   "description": "Terrorist attacks in the United States deepen an ongoing economic recession and prolong the tech bear market."
+  },
+  {
+   "date": "2002-07",
+   "title": "WorldCom Bankruptcy",
+   "description": "Telecommunications giant WorldCom files for bankruptcy in one of the largest corporate frauds in history."
   },
   {
    "date": "2002-10",
-   "title": "Market Trough",
-   "description": "The NASDAQ bottoms out, having lost nearly 78% of its peak value, leading to the bankruptcy of hundreds of high-profile dot-com companies."
+   "title": "NASDAQ Market Bottom",
+   "description": "The NASDAQ Composite index hits its bear market low of 1,114.11, down nearly 78% from its 2000 peak."
+  },
+  {
+   "date": "2004-08",
+   "title": "Google IPO",
+   "description": "Google goes public, signaling a renewed era of stable, profitable internet business models."
+  },
+  {
+   "date": "2008-11",
+   "title": "Post-Bubble Tech Maturity",
+   "description": "Surviving dot-com firms solidify their market dominance as Web 2.0 consumer applications emerge."
   }
  ],
  "key_dates": [
   {
+   "date": "1994-10",
+   "event": "Netscape Founded"
+  },
+  {
    "date": "1995-08",
    "event": "Netscape IPO"
+  },
+  {
+   "date": "1995-09",
+   "event": "eBay Founded"
+  },
+  {
+   "date": "1997-05",
+   "event": "Amazon IPO"
+  },
+  {
+   "date": "1998-09",
+   "event": "Google Founded"
+  },
+  {
+   "date": "1999-01",
+   "event": "First Dot-Com Super Bowl"
+  },
+  {
+   "date": "1999-08",
+   "event": "Pets.com Launch"
+  },
+  {
+   "date": "1999-11",
+   "event": "Qualcomm Milestone"
+  },
+  {
+   "date": "2000-01",
+   "event": "AOL Time Warner Merger"
   },
   {
    "date": "2000-03",
    "event": "NASDAQ Peak"
   },
   {
+   "date": "2000-03",
+   "event": "Barron's Warning Article"
+  },
+  {
+   "date": "2000-04",
+   "event": "Microsoft Antitrust Ruling"
+  },
+  {
+   "date": "2000-11",
+   "event": "Pets.com Liquidation"
+  },
+  {
+   "date": "2001-01",
+   "event": "Enron Scandal Unfolds"
+  },
+  {
+   "date": "2001-03",
+   "event": "Widespread Tech Layoffs"
+  },
+  {
+   "date": "2001-09",
+   "event": "September 11 Attacks"
+  },
+  {
+   "date": "2002-07",
+   "event": "WorldCom Bankruptcy"
+  },
+  {
    "date": "2002-10",
-   "event": "Market Trough"
+   "event": "NASDAQ Market Bottom"
+  },
+  {
+   "date": "2004-08",
+   "event": "Google IPO"
+  },
+  {
+   "date": "2008-11",
+   "event": "Post-Bubble Tech Maturity"
   }
  ],
  "recent_articles": [],
  "source": "AI discovery engine (random topics pass)",
  "image": "https://f005.backblazeb2.com/file/RealityNews/news-images/05b3c8d107d32316d4ae4323f2127dfdd1f20ef7.jpg?Authorization=3_20261216092237_ef7a8d384daff8af0a388e02_8877d3c1aad4a2597611a9e972ca3099f4e0580c_005_20261223092237_0000_dnld",
- "image_attribution": "Various newspapers in Chicago, Illinois, U.S., in 1918 / Public domain / Wikimedia Commons"
+ "image_attribution": "Various newspapers in Chicago, Illinois, U.S., in 1918 / Public domain / Wikimedia Commons",
+ "history": "The genesis of the dot-com phenomenon can be traced to the mid-1990s commercialization of the internet, catalyzed by the historic August 1995 IPO of Netscape Communications. Netscape's browser brought the World Wide Web to the general public, triggering a gold rush among entrepreneurs and investors who recognized the disruptive potential of digital networking. Throughout the late 1990s, the barrier to entry for tech startups plummeted as venture capital firms flooded Silicon Valley and other tech hubs with easy money.\n\nThe peak of the bubble occurred between 1999 and early 2000, marked by irrational exuberance where simply adding '.com' to a company's name or announcing an internet strategy sent stock prices skyrocketing. Day trading became a cultural phenomenon, and newly minted dot-com millionaires flaunted their paper wealth. The turning point arrived in March 2000, prompted by a combination of rising interest rates by the U.S. Federal Reserve, the conclusion of the United States v. Microsoft antitrust trial, and a landmark March 2000 Barron's magazine article titled 'Burning Up' that detailed the precarious cash burn rates of numerous internet startups.\n\nAs investor confidence evaporated, the market entered a prolonged bear market that bottomed out in October 2002. Venture funding dried up overnight, thousands of startups laid off their workforces and liquidated, and telecommunications giants that had over-borrowed to lay undersea cables suffered massive bankruptcies. The recovery from the crash was slow, but the survivors formed the bedrock of the 21st-century digital economy.",
+ "significance": "The dot-com bubble fundamentally altered how capital markets evaluate emerging technologies, establishing a recurring cycle of hype, over-investment, correction, and ultimate maturation that was later repeated in fields like cryptocurrency and artificial intelligence. Economically, the overbuilding of telecommunications infrastructure during the bubble created a glut of cheap bandwidth that drastically lowered the cost of data transmission worldwide, directly enabling the subsequent rise of streaming, cloud computing, and e-commerce. Culturally and structurally, the era decentralized traditional business models, popularized the venture capital startup ecosystem, and embedded the internet into the daily fabric of global society.",
+ "key_events": [
+  {
+   "title": "The Netscape IPO",
+   "date": "1995-08",
+   "description": "Netscape Communications' initial public offering marked the official starting gun for the dot-com boom. The company's stock more than doubled on its first day of trading despite having little revenue, proving to Wall Street that public appetite for internet startups was insatiable."
+  },
+  {
+   "title": "The NASDAQ Peak",
+   "date": "2000-03",
+   "description": "On March 10, 2000, the NASDAQ Composite closed at its peak of 5,048.62. This valuation level would not be surpassed in nominal terms for another fifteen years, representing the high-water mark of speculative market fervor."
+  },
+  {
+   "title": "The Collapse of Pets.com",
+   "date": "2000-11",
+   "description": "Despite a memorable Super Bowl ad campaign and massive public awareness, Pets.com folded less than a year after going public. Its failure became the quintessential cautionary tale of unsustainable business models built on revenue-free growth."
+  },
+  {
+   "title": "The Telecom Crash and WorldCom",
+   "date": "2002-07",
+   "description": "The over-expansion of fiber-optic networks led to catastrophic oversupply and falling prices for data transmission. This contributed to the downfall of major carriers like WorldCom, whose multi-billion-dollar accounting scandal shocked global financial markets."
+  },
+  {
+   "title": "The 2002 Market Trough",
+   "date": "2002-10",
+   "description": "The NASDAQ hit its nadir in October 2002, erasing nearly $5 trillion in market value from its peak. This moment marked the definitive end of the dot-com era and ushered in a prolonged period of cautious corporate governance and valuation discipline."
+  }
+ ],
+ "related_topics": [
+  "2008 Financial Crisis",
+  "Venture Capital",
+  "Initial Public Offering",
+  "NASDAQ",
+  "Telecommunications Act of 1996"
+ ],
+ "word_count": 1236,
+ "timeline_events": 20,
+ "research_status": "complete",
+ "updated_at": "2026-12-23T08:20:04Z"
 }

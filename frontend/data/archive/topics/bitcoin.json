@@ -3,68 +3,227 @@
  "name": "Bitcoin",
  "type": "technology",
  "origin": "Conceptualized by the pseudonymous Satoshi Nakamoto and published as a white paper in 2008; the first block was mined in 2009.",
- "overview": "Bitcoin is a decentralized digital currency that uses blockchain technology to enable peer‑to‑peer transactions without intermediaries. It pioneered the broader cryptocurrency movement and challenged traditional financial systems.",
- "introduction": "Bitcoin is a decentralized digital currency that uses blockchain technology to enable peer‑to‑peer transactions without intermediaries. It pioneered the broader cryptocurrency movement and challenged traditional financial systems.",
+ "overview": "Bitcoin is a decentralized digital currency that enables peer-to-peer value transfer without reliance on a central authority or intermediary. Introduced in 2008 by an anonymous entity using the pseudonym Satoshi Nakamoto, it established the foundational architecture for modern blockchain technology.",
+ "introduction": "Bitcoin emerged in the wake of the 2008 global financial crisis, introduced via a white paper published on October 31, 2008, titled 'Bitcoin: A Peer-to-Peer Electronic Cash System.' Authored by the pseudonymous Satoshi Nakamoto, the protocol solved the longstanding 'double-spending' problem in digital cash by utilizing a decentralized public ledger known as a blockchain. On January 3, 2009, Nakamoto mined the genesis block of the Bitcoin network, embedding a newspaper headline about bank bailouts as a subtle commentary on the traditional financial system. Early development was collaborative, with figures like programmer Hal Finney receiving the first-ever Bitcoin transaction from Nakamoto in January 2009.\n\nDuring its earliest years, Bitcoin held no formally established market value and was primarily exchanged among cryptography enthusiasts and hobbyists on internet forums. The first known commercial transaction involving Bitcoin took place in May 2010, when a programmer famously purchased two Papa John's pizzas for 10,000 bitcoins. As software implementations matured and exchanges like Mt. Gox emerged, Bitcoin transitioned from an obscure cryptographic experiment into a speculative asset class and a global payment network. Its design incorporates a mathematically capped supply of 21 million coins, creating a deflationary economic model that contrasts sharply with fiat currencies managed by central banks.\n\nOver the subsequent decade, Bitcoin evolved through cycles of intense volatility, regulatory scrutiny, and technological iteration. It inspired an entire ecosystem of alternative cryptocurrencies and decentralized finance applications while sparking intense debates regarding its environmental impact, energy consumption, and utility as a store of value. Despite enduring multiple market crashes, exchange collapses, and persistent skepticism from traditional financial institutions, Bitcoin achieved historic institutional adoption milestones in the 2020s, securing its place as a recognized asset class and a permanent fixture of modern global finance.",
  "timeline": [
   {
-   "date": "2008",
-   "title": "White paper published",
-   "description": "\"Bitcoin: A Peer‑to‑Peer Electronic Cash System\" outlined the protocol."
+   "date": "2008-10",
+   "title": "White Paper Publication",
+   "description": "Satoshi Nakamoto published the Bitcoin white paper, outlining the core architecture for a decentralized peer-to-peer electronic cash system."
   },
   {
-   "date": "2009",
-   "title": "Genesis block mined",
-   "description": "The first block, containing a reward of 50 bitcoins, was created."
+   "date": "2009-01",
+   "title": "Genesis Block Mined",
+   "description": "Nakamoto mined the first block of the Bitcoin blockchain, known as the genesis block, embedding a reference to a newspaper headline about bank bailouts."
   },
   {
-   "date": "2010",
-   "title": "First real‑world transaction",
-   "description": "A programmer bought two pizzas for 10,000 bitcoins, marking the first use of Bitcoin for goods."
+   "date": "2009-01",
+   "title": "First Transaction",
+   "description": "The first-ever peer-to-peer Bitcoin transaction took place between Satoshi Nakamoto and developer Hal Finney."
   },
   {
-   "date": "2013",
-   "title": "Price surge to $1,000",
-   "description": "Bitcoin’s value crossed $1,000, attracting widespread media attention."
+   "date": "2010-05",
+   "title": "First Real-World Purchase",
+   "description": "Programer Laszlo Hanyecz famously traded 10,000 bitcoins for two Papa John's pizzas, marking the first commercial transaction using the currency."
   },
   {
-   "date": "2017",
-   "title": "All‑time high near $20,000",
-   "description": "Speculation and institutional interest drove prices to historic peaks."
+   "date": "2010-07",
+   "title": "Nakamoto Departs",
+   "description": "Satoshi Nakamoto handed over control of the source code repository and alert key to Gavin Andresen before stepping away from public communication."
   },
   {
-   "date": "2021",
-   "title": "Institutional adoption",
-   "description": "Major corporations and financial institutions began investing in or accepting Bitcoin."
+   "date": "2011-02",
+   "title": "Parity with US Dollar",
+   "description": "Bitcoin reached parity with the US dollar for the first time, sparking increased interest from tech enthusiasts and early speculators."
+  },
+  {
+   "date": "2013-04",
+   "title": "First Major Bubble and Correction",
+   "description": "Bitcoin surged past $100 for the first time before experiencing a rapid correction, establishing a pattern of boom-and-bust market cycles."
+  },
+  {
+   "date": "2014-02",
+   "title": "Collapse of Mt. Gox",
+   "description": "Mt. Gox, the dominant Bitcoin exchange handling over 70% of all transactions, filed for bankruptcy following the loss of hundreds of thousands of bitcoins to theft."
+  },
+  {
+   "date": "2016-07",
+   "title": "Second Halving Event",
+   "description": "The block reward for miners was reduced from 25 to 12.5 bitcoins per block, adhering to the protocol's built-in issuance schedule."
+  },
+  {
+   "date": "2017-08",
+   "title": "Bitcoin Cash Hard Fork",
+   "description": "Disagreements over block size limits and scaling strategies led to a contentious network split, resulting in the creation of Bitcoin Cash."
+  },
+  {
+   "date": "2017-12",
+   "title": "Price Nears $20,000",
+   "description": "Driven by unprecedented retail mania and mainstream media coverage, Bitcoin approached the $20,000 threshold before entering a multi-year bear market."
+  },
+  {
+   "date": "2018-03",
+   "title": "Lightning Network Launch",
+   "description": "Initial implementations of the Lightning Network went live, offering a Layer-2 solution designed to enable instant, low-fee microtransactions."
+  },
+  {
+   "date": "2020-05",
+   "title": "Third Halving Event",
+   "description": "The block reward was cut in half once again, reducing miner issuance to 6.25 bitcoins per block amid growing macroeconomic uncertainty."
+  },
+  {
+   "date": "2020-08",
+   "title": "MicroStrategy Treasury Adoption",
+   "description": "Business intelligence firm MicroStrategy announced it had purchased Bitcoin as its primary treasury reserve asset, pioneering corporate adoption."
+  },
+  {
+   "date": "2021-09",
+   "title": "El Salvador Legal Tender",
+   "description": "El Salvador became the first sovereign nation to adopt Bitcoin as legal tender alongside the US dollar."
+  },
+  {
+   "date": "2021-11",
+   "title": "All-Time High Price",
+   "description": "Bitcoin reached a new all-time high price exceeding $68,000, coinciding with the launch of the first Bitcoin futures ETFs in the United States."
+  },
+  {
+   "date": "2021-11",
+   "title": "Taproot Upgrade",
+   "description": "The Taproot protocol upgrade activated, enhancing Bitcoin's privacy, efficiency, and smart contract capabilities."
+  },
+  {
+   "date": "2024-01",
+   "title": "Spot ETF Approval",
+   "description": "The United States Securities and Exchange Commission approved several spot Bitcoin exchange-traded funds, opening the asset class to traditional institutional investors."
+  },
+  {
+   "date": "2024-04",
+   "title": "Fourth Halving Event",
+   "description": "The block reward decreased from 6.25 to 3.125 bitcoins per block in accordance with the hard-coded supply schedule."
   }
  ],
  "key_dates": [
   {
-   "date": "2008",
-   "event": "White paper published"
+   "date": "2008-10",
+   "event": "White Paper Publication"
   },
   {
-   "date": "2009",
-   "event": "Genesis block mined"
+   "date": "2009-01",
+   "event": "Genesis Block Mined"
   },
   {
-   "date": "2010",
-   "event": "First real‑world transaction"
+   "date": "2009-01",
+   "event": "First Transaction"
   },
   {
-   "date": "2013",
-   "event": "Price surge to $1,000"
+   "date": "2010-05",
+   "event": "First Real-World Purchase"
   },
   {
-   "date": "2017",
-   "event": "All‑time high near $20,000"
+   "date": "2010-07",
+   "event": "Nakamoto Departs"
   },
   {
-   "date": "2021",
-   "event": "Institutional adoption"
+   "date": "2011-02",
+   "event": "Parity with US Dollar"
+  },
+  {
+   "date": "2013-04",
+   "event": "First Major Bubble and Correction"
+  },
+  {
+   "date": "2014-02",
+   "event": "Collapse of Mt. Gox"
+  },
+  {
+   "date": "2016-07",
+   "event": "Second Halving Event"
+  },
+  {
+   "date": "2017-08",
+   "event": "Bitcoin Cash Hard Fork"
+  },
+  {
+   "date": "2017-12",
+   "event": "Price Nears $20,000"
+  },
+  {
+   "date": "2018-03",
+   "event": "Lightning Network Launch"
+  },
+  {
+   "date": "2020-05",
+   "event": "Third Halving Event"
+  },
+  {
+   "date": "2020-08",
+   "event": "MicroStrategy Treasury Adoption"
+  },
+  {
+   "date": "2021-09",
+   "event": "El Salvador Legal Tender"
+  },
+  {
+   "date": "2021-11",
+   "event": "All-Time High Price"
+  },
+  {
+   "date": "2021-11",
+   "event": "Taproot Upgrade"
+  },
+  {
+   "date": "2024-01",
+   "event": "Spot ETF Approval"
+  },
+  {
+   "date": "2024-04",
+   "event": "Fourth Halving Event"
   }
  ],
  "recent_articles": [],
  "source": "AI discovery engine (random topics pass)",
  "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/3235fc6507ad40f02a4216329056341139c5eb95.jpg?Authorization=3_20261218150320_d38cb0244b90f89bfcf69721_686ea3e11862d86b34b399f6511340d4c6bbe0f3_005_20261225150320_0000_dnld",
- "image_attribution": "Matti Blume / CC BY-SA 4.0 / Wikimedia Commons"
+ "image_attribution": "Matti Blume / CC BY-SA 4.0 / Wikimedia Commons",
+ "history": "The history of Bitcoin can be divided into distinct eras characterized by technological maturation, adoption phases, and regulatory integration. The foundational period (2008–2010) was defined by Nakamoto's white paper, the launch of the open-source software, and the genesis block. Following Nakamoto's gradual withdrawal from the project in 2010, maintenance was taken over by a loose collective of core developers. The early growth era saw the establishment of early exchanges, most notably Mt. Gox, which handled the vast majority of trades during Bitcoin's initial price appreciation past parity with the US dollar in 2011.\n\nThe mid-2010s were marked by significant growing pains, including the spectacular collapse of Mt. Gox in 2014 due to massive theft and mismanagement, which triggered a prolonged bear market. Concurrently, Bitcoin experienced its first major retail and media booms in 2013 and 2017, the latter driving the token's price near $20,000 and sparking worldwide public awareness. This era also witnessed internal scaling debates, leading to hard forks such as Bitcoin Cash in 2017, as well as the introduction of Layer-2 scaling proposals like the Lightning Network.\n\nIn the modern era (2020 onward), Bitcoin transitioned from a fringe digital novelty to a mainstream institutional asset. Corporate treasuries, led by firms like MicroStrategy, began holding Bitcoin on their balance sheets, while El Salvador became the first country to adopt Bitcoin as legal tender in 2021. The approval of spot Bitcoin exchange-traded funds (ETFs) by United States regulators in early 2024 marked a major milestone, integrating Bitcoin deeply into traditional brokerage accounts and retirement portfolios.",
+ "significance": "Bitcoin's primary significance lies in its invention of decentralized consensus mechanisms, solving the Byzantine Generals Problem in computer science without a trusted central coordinator. It introduced blockchain technology, which underpins a multi-trillion-dollar digital asset ecosystem and has influenced enterprise supply chains, data management, and financial infrastructure. Economically, Bitcoin serves as a censorship-resistant store of value often likened to digital gold, providing an alternative financial refuge for populations experiencing hyperinflation or strict capital controls. Its legacy persists in the ongoing transformation of global monetary systems and the digitalization of economic value.",
+ "key_events": [
+  {
+   "title": "Publication of the Bitcoin White Paper",
+   "date": "2008-10",
+   "description": "Satoshi Nakamoto released the foundational white paper outlining the mechanics of a decentralized digital currency utilizing proof-of-work consensus. This document resolved the problem of digital double-spending without requiring a trusted intermediary."
+  },
+  {
+   "title": "Mining of the Genesis Block",
+   "date": "2009-01",
+   "description": "The first block of the blockchain was mined by Nakamoto, containing a cryptographic timestamp and a hidden message referencing a newspaper bailout headline. This event marked the official technical birth of the network."
+  },
+  {
+   "title": "The Mt. Gox Exchange Collapse",
+   "date": "2014-02",
+   "description": "The world's largest Bitcoin exchange abruptly suspended trading and filed for bankruptcy after disclosing the theft of approximately 850,000 bitcoins. The incident highlighted systemic risks associated with centralized cryptocurrency custodians."
+  },
+  {
+   "title": "El Salvador Adopts Bitcoin as Legal Tender",
+   "date": "2021-09",
+   "description": "Under President Nayib Bukele, El Salvador passed legislation making Bitcoin legal tender nationwide. This unprecedented move forced domestic businesses to accept Bitcoin for goods and services where technologically feasible."
+  },
+  {
+   "title": "Approval of US Spot Bitcoin ETFs",
+   "date": "2024-01",
+   "description": "Following years of regulatory resistance, US financial regulators approved multiple spot Bitcoin exchange-traded funds. This decision integrated Bitcoin directly into traditional retirement accounts and major institutional portfolios."
+  }
+ ],
+ "related_topics": [
+  "Blockchain",
+  "Cryptocurrency",
+  "Satoshi Nakamoto",
+  "Proof of work",
+  "Smart contract"
+ ],
+ "word_count": 1310,
+ "timeline_events": 19,
+ "research_status": "complete",
+ "updated_at": "2026-12-22T15:10:48Z",
+ "knowledge_sources": [],
+ "attribution": "Contains content synthesized with knowledge from Wikipedia/Wikidata — CC BY-SA"
 }

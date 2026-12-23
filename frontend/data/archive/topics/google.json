@@ -3,50 +3,210 @@
  "name": "Google",
  "type": "organization",
  "origin": "United States, 1998 — founded in Menlo Park, California by Larry Page and Sergey Brin while they were PhD students at Stanford University.",
- "overview": "Google started as a search engine that revolutionized information retrieval with its PageRank algorithm. Over time, it expanded into advertising, cloud computing, mobile operating systems, and AI research, becoming one of the world's most influential technology companies.",
- "introduction": "Google started as a search engine that revolutionized information retrieval with its PageRank algorithm. Over time, it expanded into advertising, cloud computing, mobile operating systems, and AI research, becoming one of the world's most influential technology companies.",
+ "overview": "Google LLC is an American multinational technology company focusing on artificial intelligence, online advertising, search engine technology, cloud computing, computer software, quantum computing, e-commerce, and consumer electronics. Founded in September 1998 by Larry Page and Sergey Brin while they were Ph.D. students at Stanford University, it has grown from a web search engine into one of the world's most influential technology conglomerates.",
+ "introduction": "Google began as a research project in January 1996 by Larry Page and Sergey Brin when they were doctoral students at Stanford University in California. The pair developed a search engine that initially relied on an algorithm called BackRub, which estimated the importance of a site based on the number and quality of links pointing to it. Recognizing that a page with more links pointing to it from other notable pages must be more relevant, Page and Brin devised the PageRank algorithm. This innovative approach contrasted sharply with existing search engines at the time, which primarily ranked pages by how many times search terms appeared on the page itself. The domain name 'google.com' was registered in September 1997, and the company was officially incorporated on September 4, 1998.\n\nFrom its humble beginnings in a Menlo Park garage, Google rapidly expanded its operations, moving to a series of increasingly larger offices before settling into its sprawling headquarters in Mountain View, California, known as the Googleplex. In the early 2000s, Google introduced transformative advertising products such as AdWords (now Google Ads) and Google AdSense, which monetized its massive web traffic and created an immensely profitable business model. The company went public via an initial public offering (IPO) in August 2004, raising $1.67 billion and valuing the firm at $23 billion. Throughout the 2000s and 2010s, Google diversified aggressively, acquiring key platforms and launching revolutionary products including Google Maps, Gmail, the Google Chrome web browser, and the Android mobile operating system, which eventually became the world's most widely used smartphone platform.\n\nIn October 2015, Google underwent a major corporate restructuring, becoming a wholly-owned subsidiary of a newly formed holding company named Alphabet Inc. Sundar Pichai was appointed CEO of Google, while Larry Page became CEO of Alphabet. Under the Alphabet umbrella, Google retained its core internet-related products while 'Other Bets'—such as Waymo for autonomous vehicles and Verily for life sciences—were spun off into separate entities. In recent years, Google has positioned itself as an 'AI-first' company, integrating deep machine learning and generative artificial intelligence capabilities into its core search infrastructure, productivity suites, and hardware devices. Despite facing substantial antitrust scrutiny, regulatory challenges, and legal battles regarding its market dominance across search and digital advertising, Google remains a foundational pillar of the modern digital economy and global information infrastructure.",
  "timeline": [
   {
-   "date": "1998-09-04",
-   "title": "Company founded",
-   "description": "Page and Brin incorporated Google, Inc. and began building the search engine."
+   "date": "1996-01",
+   "title": "BackRub Research Project",
+   "description": "Larry Page and Sergey Brin begin developing the BackRub search engine at Stanford University."
   },
   {
-   "date": "2000-01-24",
-   "title": "AdWords launched",
-   "description": "Google introduced a pay‑per‑click advertising platform that became its primary revenue source."
+   "date": "1997-09",
+   "title": "Google.com Domain Registered",
+   "description": "The domain name google.com is officially registered, setting the stage for the company's web presence."
   },
   {
-   "date": "2004-08-19",
-   "title": "Initial public offering",
-   "description": "Google went public, raising $1.67 billion and becoming a publicly traded company."
+   "date": "1998-09",
+   "title": "Company Incorporation",
+   "description": "Google Inc. is officially incorporated in California by Page and Brin, operating out of a Menlo Park garage."
   },
   {
-   "date": "2015-10-27",
-   "title": "Alphabet restructuring",
-   "description": "Google restructured into Alphabet Inc., with Google as its flagship subsidiary."
+   "date": "2000-08",
+   "title": "Launch of AdWords",
+   "description": "Google introduces its self-service advertising program, AdWords, revolutionizing targeted online marketing."
+  },
+  {
+   "date": "2004-08",
+   "title": "Initial Public Offering",
+   "description": "Google goes public on the NASDAQ stock exchange, raising $1.67 billion through a unique Dutch auction format."
+  },
+  {
+   "date": "2005-07",
+   "title": "Acquisition of Android",
+   "description": "Google acquires Android Inc., laying the groundwork for its eventual dominance in the mobile operating system market."
+  },
+  {
+   "date": "2004-04",
+   "title": "Introduction of Gmail",
+   "description": "Google launches its free webmail service, Gmail, featuring unprecedented storage capacity and search capabilities."
+  },
+  {
+   "date": "2005-02",
+   "title": "Launch of Google Maps",
+   "description": "Google introduces its web mapping service, offering interactive maps, satellite imagery, and routing directions."
+  },
+  {
+   "date": "2006-10",
+   "title": "Acquisition of YouTube",
+   "description": "Google acquires the video-sharing platform YouTube for $1.65 billion in stock."
+  },
+  {
+   "date": "2008-09",
+   "title": "Release of Google Chrome",
+   "description": "Google launches its own web browser, Chrome, which eventually becomes the most popular browser globally."
+  },
+  {
+   "date": "2008-09",
+   "title": "First Android Phone",
+   "description": "The HTC Dream is released, becoming the first commercially available smartphone running the Android operating system."
+  },
+  {
+   "date": "2011-06",
+   "title": "Launch of Google+",
+   "description": "Google introduces its social networking service, Google+, to compete with established platforms like Facebook."
+  },
+  {
+   "date": "2015-10",
+   "title": "Creation of Alphabet Inc.",
+   "description": "Google reorganizes under a new parent holding company, Alphabet Inc., with Sundar Pichai becoming CEO of Google."
+  },
+  {
+   "date": "2016-10",
+   "title": "Launch of Pixel Smartphones",
+   "description": "Google releases the first generation of its Pixel smartphones, marking a deeper commitment to proprietary hardware."
+  },
+  {
+   "date": "2017-05",
+   "title": "AI-First Strategy Announced",
+   "description": "CEO Sundar Pichai declares that Google is shifting its focus from a mobile-first world to an AI-first world."
+  },
+  {
+   "date": "2020-12",
+   "title": "DeepMind's AlphaFold Breakthrough",
+   "description": "Google DeepMind solves the decades-old protein folding problem with AlphaFold, winning widespread scientific acclaim."
+  },
+  {
+   "date": "2023-03",
+   "title": "Launch of Gemini AI",
+   "description": "Google introduces its conversational generative artificial intelligence services, later branded as Gemini, to rival OpenAI's ChatGPT."
   }
  ],
  "key_dates": [
   {
-   "date": "1998-09-04",
-   "event": "Company founded"
+   "date": "1996-01",
+   "event": "BackRub Research Project"
   },
   {
-   "date": "2000-01-24",
-   "event": "AdWords launched"
+   "date": "1997-09",
+   "event": "Google.com Domain Registered"
   },
   {
-   "date": "2004-08-19",
-   "event": "Initial public offering"
+   "date": "1998-09",
+   "event": "Company Incorporation"
   },
   {
-   "date": "2015-10-27",
-   "event": "Alphabet restructuring"
+   "date": "2000-08",
+   "event": "Launch of AdWords"
+  },
+  {
+   "date": "2004-08",
+   "event": "Initial Public Offering"
+  },
+  {
+   "date": "2005-07",
+   "event": "Acquisition of Android"
+  },
+  {
+   "date": "2004-04",
+   "event": "Introduction of Gmail"
+  },
+  {
+   "date": "2005-02",
+   "event": "Launch of Google Maps"
+  },
+  {
+   "date": "2006-10",
+   "event": "Acquisition of YouTube"
+  },
+  {
+   "date": "2008-09",
+   "event": "Release of Google Chrome"
+  },
+  {
+   "date": "2008-09",
+   "event": "First Android Phone"
+  },
+  {
+   "date": "2011-06",
+   "event": "Launch of Google+"
+  },
+  {
+   "date": "2015-10",
+   "event": "Creation of Alphabet Inc."
+  },
+  {
+   "date": "2016-10",
+   "event": "Launch of Pixel Smartphones"
+  },
+  {
+   "date": "2017-05",
+   "event": "AI-First Strategy Announced"
+  },
+  {
+   "date": "2020-12",
+   "event": "DeepMind's AlphaFold Breakthrough"
+  },
+  {
+   "date": "2023-03",
+   "event": "Launch of Gemini AI"
   }
  ],
  "recent_articles": [],
  "source": "AI discovery engine (random topics pass)",
  "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/752a6df5f73b165dd946e572208a6be93fe06f33.jpg?Authorization=3_20261219133837_edd3ac585a489cd2a66bb8d1_d501af4b9874ea9ebdb314b29041d9fcccdf2334_005_20261226133837_0000_dnld",
- "image_attribution": "Asoundd / CC BY-SA 4.0 / Wikimedia Commons"
+ "image_attribution": "Asoundd / CC BY-SA 4.0 / Wikimedia Commons",
+ "history": "Google's history is characterized by a relentless pursuit of organizing the world's information and making it universally accessible and useful. The early phase focused heavily on refining search accuracy and securing venture capital funding from firms like Sequoia Capital and Kleiner Perkins. The introduction of monetization through targeted text-based advertisements in 2000 transformed the startup into a financial powerhouse. As cash reserves grew, Google embarked on a spree of strategic acquisitions, most notably buying Android in 2005 and YouTube in 2006, moves that secured its dominance in mobile computing and online video sharing.\n\nIn the subsequent decades, Google expanded beyond software into consumer hardware, cloud infrastructure, and artificial intelligence research. The establishment of Google DeepMind led to major scientific breakthroughs, such as AlphaGo defeating human Go champions and AlphaFold predicting protein structures. However, this period of immense growth also brought intense regulatory scrutiny. Governments and antitrust regulators worldwide began investigating Google's business practices, focusing on its dominant search engine market share, Android app bundling, and digital advertising technology stack. Navigating these regulatory headwinds while maintaining its leadership in generative artificial intelligence represents the central challenge of Google's contemporary era.",
+ "significance": "Google's cultural, economic, and technological impact is difficult to overstate. The company's search engine is so pervasive that 'google' has entered the global lexicon as a verb meaning to search for information online. Google's platforms dictate how billions of people find information, navigate physical spaces, communicate via email, consume video media, and use mobile devices. Economically, its advertising ecosystem sustains millions of digital publishers, small businesses, and creators globally. Technologically, Google's open-source contributions—such as the Chromium browser engine, the Android operating system, and the TensorFlow machine learning framework—have provided foundational infrastructure for the entire modern software industry.",
+ "key_events": [
+  {
+   "title": "Founding and Incorporation",
+   "date": "1998-09",
+   "description": "Larry Page and Sergey Brin incorporate Google Inc. in September 1998. Armed with initial funding from angel investors, they set out to commercialize their Stanford search research."
+  },
+  {
+   "title": "AdWords and AdSense Monetization",
+   "date": "2000-2003",
+   "description": "Google implements text-based advertising systems that match ads to search queries and web page content. This advertising engine becomes the primary financial driver of the company's growth."
+  },
+  {
+   "title": "Strategic Acquisitions (Android and YouTube)",
+   "date": "2005-2006",
+   "description": "Google acquires Android in 2005 to secure a foothold in mobile software and YouTube in 2006 to dominate online video. Both acquisitions become cornerstones of modern digital media and technology."
+  },
+  {
+   "title": "Corporate Restructuring under Alphabet",
+   "date": "2015-10",
+   "description": "To allow for greater management focus and separation of risk, Google restructures under a parent holding company called Alphabet Inc. Sundar Pichai takes over as CEO of Google."
+  },
+  {
+   "title": "Pivot to Artificial Intelligence and Gemini",
+   "date": "2017-2023",
+   "description": "Google formally adopts an AI-first strategy, culminating in the development of advanced neural networks and the rollout of the Gemini generative AI product suite across its ecosystem."
+  }
+ ],
+ "related_topics": [
+  "Alphabet Inc.",
+  "Larry Page",
+  "Sergey Brin",
+  "Android (operating system)",
+  "YouTube",
+  "Sundar Pichai"
+ ],
+ "word_count": 1228,
+ "timeline_events": 17,
+ "research_status": "complete",
+ "updated_at": "2026-12-22T15:08:36Z",
+ "knowledge_sources": [],
+ "attribution": "Contains content synthesized with knowledge from Wikipedia/Wikidata — CC BY-SA"
 }

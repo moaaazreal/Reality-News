@@ -3,41 +3,190 @@
  "name": "bretton-woods-system",
  "type": "event",
  "origin": "Established at the United Nations Monetary and Financial Conference held in Bretton Woods, New Hampshire, USA, in July 1944.",
- "overview": "The Bretton Woods system was the first fully negotiated monetary order intended to govern monetary relations among independent nation-states. It pegged major world currencies to the US dollar, which was in turn convertible to gold, and established the International Monetary Fund (IMF) and the World Bank to stabilize exchange rates and finance reconstruction.",
- "introduction": "The Bretton Woods system was the first fully negotiated monetary order intended to govern monetary relations among independent nation-states. It pegged major world currencies to the US dollar, which was in turn convertible to gold, and established the International Monetary Fund (IMF) and the World Bank to stabilize exchange rates and finance reconstruction.",
+ "overview": "The Bretton Woods system was a landmark international monetary arrangement established in July 1944 to govern economic relations among independent nations after World War II. It created a collective international currency exchange regime anchored by the US dollar, which was pegged to gold, and established key institutions such as the International Monetary Fund (IMF) and the World Bank.",
+ "introduction": "The Bretton Woods system takes its name from the Mount Washington Hotel in Bretton Woods, New Hampshire, where delegates from 44 Allied nations gathered in July 1944 for the United Nations Monetary and Financial Conference. The conference was largely shaped by the competing visions of John Maynard Keynes, representing the United Kingdom, and Harry Dexter White, representing the United States. With Europe devastated by war and the United States holding the vast majority of the world's gold reserves, the American economic vision ultimately prevailed, positioning the US dollar at the center of global finance.\n\nThe primary architectural goal of Bretton Woods was to avoid the destructive economic policies that had precipitated the Great Depression of the 1930s, such as competitive devaluations, protectionist tariff walls, and fragmented trade blocs. To achieve stability, the participants designed a system of pegged exchange rates. Under this regime, participating governments pegged their currencies to the US dollar, while the United States government undertook the obligation to convert US dollars into gold at a fixed rate of $35 per ounce. This framework aimed to foster international trade predictability while allowing individual nations enough monetary flexibility to maintain domestic employment.\n\nBeyond exchange rates, the conference laid the foundation for post-war international economic governance by creating two foundational pillars. The International Monetary Fund (IMF) was established to monitor exchange rates, assist nations facing short-term balance-of-payments difficulties, and foster global monetary cooperation. Concurrently, the International Bank for Reconstruction and Development (IBRD)—now the primary arm of the World Bank—was created to provide long-term capital for the reconstruction of war-torn European economies and the development of emerging nations. Together, these institutions marked a profound shift toward multilateral economic management.",
  "timeline": [
   {
    "date": "1944-07",
-   "title": "Conference Convenes",
-   "description": "Delegates from 44 Allied nations gather in New Hampshire to design the post-WWII international economic framework."
+   "title": "Bretton Woods Conference",
+   "description": "Delegates from 44 Allied nations convene at the Mount Washington Hotel in New Hampshire to design the post-war international monetary order."
+  },
+  {
+   "date": "1944-07",
+   "title": "Creation of IMF and World Bank",
+   "description": "The final conference act outlines the creation of the International Monetary Fund and the International Bank for Reconstruction and Development."
   },
   {
    "date": "1945-12",
-   "title": "IMF and World Bank Founded",
-   "description": "Formal agreement enters into force following ratification by the required number of member countries."
+   "title": "Formal Establishment of Institutions",
+   "description": "The Articles of Agreement for both the IMF and the World Bank are officially ratified by the founding member countries."
+  },
+  {
+   "date": "1946-03",
+   "title": "Inaugural Meetings",
+   "description": "The inaugural meetings of the Boards of Governors of the IMF and the World Bank take place in Savannah, Georgia."
+  },
+  {
+   "date": "1947-03",
+   "title": "Commencement of Operations",
+   "description": "The IMF officially begins financial operations, making its first exchange transactions available to member states."
+  },
+  {
+   "date": "1948-04",
+   "title": "Launch of Marshall Plan",
+   "description": "The European Recovery Program begins, working alongside World Bank and IMF frameworks to rebuild war-torn European economies."
+  },
+  {
+   "date": "1958-12",
+   "title": "External Convertibility",
+   "description": "Major European nations restore external convertibility for their currencies, fulfilling a core goal of the Bretton Woods framework."
+  },
+  {
+   "date": "1960-10",
+   "title": "Gold Price Spike",
+   "description": "Private market gold prices spike in London, signaling early speculative pressures on the fixed $35-per-ounce official gold peg."
+  },
+  {
+   "date": "1961-11",
+   "title": "London Gold Pool Formed",
+   "description": "Central banks of eight nations form the London Gold Pool to cooperatively defend the official gold price against speculative attacks."
+  },
+  {
+   "date": "1968-03",
+   "title": "Collapse of London Gold Pool",
+   "description": "Heavy market speculation overwhelms the London Gold Pool, leading to a two-tier gold market and fracturing official pricing stability."
+  },
+  {
+   "date": "1969-07",
+   "title": "Creation of SDRs",
+   "description": "The IMF creates Special Drawing Rights (SDRs) as an international reserve asset to supplement existing official reserves."
   },
   {
    "date": "1971-08",
-   "title": "Nixon Shock",
-   "description": "US President Richard Nixon unilaterally suspends the convertibility of the US dollar to gold, effectively ending the Bretton Woods system."
+   "title": "The Nixon Shock",
+   "description": "US President Richard Nixon abruptly suspends the convertibility of the US dollar into gold, effectively terminating the Bretton Woods peg."
+  },
+  {
+   "date": "1971-12",
+   "title": "Smithsonian Agreement",
+   "description": "Major nations attempt to salvage a modified fixed exchange rate system with devalued dollar parities, but the arrangement proves short-lived."
+  },
+  {
+   "date": "1973-03",
+   "title": "Transition to Floating Rates",
+   "description": "Following another wave of currency crises, major industrial nations abandon fixed parities and allow their currencies to float freely."
+  },
+  {
+   "date": "1976-01",
+   "title": "Jamaica Accords",
+   "description": "The IMF's Interim Committee formalizes the transition to floating exchange rates and legalizes the abolition of official gold prices."
   }
  ],
  "key_dates": [
   {
    "date": "1944-07",
-   "event": "Conference Convenes"
+   "event": "Bretton Woods Conference"
+  },
+  {
+   "date": "1944-07",
+   "event": "Creation of IMF and World Bank"
   },
   {
    "date": "1945-12",
-   "event": "IMF and World Bank Founded"
+   "event": "Formal Establishment of Institutions"
+  },
+  {
+   "date": "1946-03",
+   "event": "Inaugural Meetings"
+  },
+  {
+   "date": "1947-03",
+   "event": "Commencement of Operations"
+  },
+  {
+   "date": "1948-04",
+   "event": "Launch of Marshall Plan"
+  },
+  {
+   "date": "1958-12",
+   "event": "External Convertibility"
+  },
+  {
+   "date": "1960-10",
+   "event": "Gold Price Spike"
+  },
+  {
+   "date": "1961-11",
+   "event": "London Gold Pool Formed"
+  },
+  {
+   "date": "1968-03",
+   "event": "Collapse of London Gold Pool"
+  },
+  {
+   "date": "1969-07",
+   "event": "Creation of SDRs"
   },
   {
    "date": "1971-08",
-   "event": "Nixon Shock"
+   "event": "The Nixon Shock"
+  },
+  {
+   "date": "1971-12",
+   "event": "Smithsonian Agreement"
+  },
+  {
+   "date": "1973-03",
+   "event": "Transition to Floating Rates"
+  },
+  {
+   "date": "1976-01",
+   "event": "Jamaica Accords"
   }
  ],
  "recent_articles": [],
  "source": "AI discovery engine (random topics pass)",
  "image": "https://f005.backblazeb2.com/file/RealityNews/news-images/05b3c8d107d32316d4ae4323f2127dfdd1f20ef7.jpg?Authorization=3_20261217075952_3002bdfa2413c4c694818586_208350c69683f5ebdb37b8f3da3f5674a1b79153_005_20261224075952_0000_dnld",
- "image_attribution": "Various newspapers in Chicago, Illinois, U.S., in 1918 / Public domain / Wikimedia Commons"
+ "image_attribution": "Various newspapers in Chicago, Illinois, U.S., in 1918 / Public domain / Wikimedia Commons",
+ "history": "In the immediate post-war era, the Bretton Woods system functioned under the dominance of the US economy, as American industrial capacity and financial strength powered global recovery through initiatives like the Marshall Plan. Throughout the late 1940s and the 1950s, as European and Japanese economies rebuilt, currencies gradually became convertible for current account transactions, and the system began to operate as originally envisioned.\n\nHowever, by the 1960s, structural tensions began to undermine the architecture. The massive expansion of US spending—driven by domestic social programs under the Great Society and the financial burdens of the Vietnam War—resulted in a large outflow of US dollars to the rest of the world. As the volume of overseas dollars vastly exceeded the United States' gold reserves, international confidence in the dollar's gold convertibility began to erode.\n\nCrises mounted through the late 1960s as speculative runs on gold forced the creation of the London Gold Pool and subsequent emergency interventions. The breaking point arrived in August 1971, when mounting economic pressures prompted US President Richard Nixon to announce the 'Nixon Shock,' which unilaterally suspended the convertibility of the US dollar into gold. This effectively ended the original Bretton Woods fixed exchange rate system, ushering in the modern era of floating fiat currencies while leaving the IMF and the World Bank to adapt to a vastly changed global economic landscape.",
+ "significance": "The legacy of the Bretton Woods conference endures today through the institutional architecture it generated—specifically the IMF and the World Bank, which remain central pillars of global economic governance and financial rescue operations. Although the original fixed exchange rate system collapsed in the 1970s, the conceptual framework of multilateral monetary cooperation established at Bretton Woods continues to shape how international financial crises are managed. Furthermore, the historical prominence cemented by the US dollar during this era underpins its ongoing status as the world's primary reserve currency.",
+ "key_events": [
+  {
+   "title": "The Bretton Woods Conference",
+   "date": "1944-07",
+   "description": "Delegates from 44 nations gathered in New Hampshire to negotiate a new international monetary system. The meetings established the foundational blueprints for global economic governance following World War II."
+  },
+  {
+   "title": "Establishment of the IMF and World Bank",
+   "date": "1945-12",
+   "description": "Ratification of the Articles of Agreement brought the International Monetary Fund and the World Bank into formal existence. These institutions were tasked with stabilizing exchange rates and financing post-war reconstruction."
+  },
+  {
+   "title": "The Dollar-Gold Peg",
+   "date": "1944-1971",
+   "description": "Under the system, the US dollar was pegged to gold at $35 per ounce, while other member currencies were pegged to the dollar. This provided a stable anchor for international trade and investment."
+  },
+  {
+   "title": "The Nixon Shock",
+   "date": "1971-08",
+   "description": "Facing severe inflation and a drain on US gold reserves due to foreign dollar holdings, President Richard Nixon unilaterally suspended the gold convertibility of the dollar. This marked the death blow of the original Bretton Woods framework."
+  },
+  {
+   "title": "The Jamaica Accords",
+   "date": "1976-01",
+   "description": "The IMF officially recognized the breakdown of the fixed exchange rate system by ratifying floating exchange rates in the Jamaica Accords. This institutionalized the modern fiat monetary era."
+  }
+ ],
+ "related_topics": [
+  "International Monetary Fund",
+  "World Bank",
+  "Gold Standard",
+  "Nixon Shock",
+  "Special Drawing Rights",
+  "John Maynard Keynes"
+ ],
+ "word_count": 1176,
+ "timeline_events": 15,
+ "research_status": "complete",
+ "updated_at": "2026-12-22T15:20:15Z"
 }

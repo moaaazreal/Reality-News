@@ -1,29 +1,94 @@
 {
  "slug": "voyager-1-space-probe",
  "title": "voyager-1-space-probe",
- "date": "2012-08",
+ "date": "2026-01",
  "location": "Global",
- "description": "Voyager 1 is a space probe that became the first human-made object to enter interstellar space, venturing beyond the heliosphere in 2012. Originally designed to study Jupiter and Saturn, the spacecraft provided unprecedented imagery and scientific data about the gas giants and their moons. Today, it continues to transmit faint telemetry data back to Earth from billions of miles away.",
+ "description": "Voyager 1 is an American space probe launched by NASA on September 5, 1977, to study the outer Solar System and interstellar space. As the farthest human-made object from Earth, it holds the historic distinction of being the first spacecraft to enter the interstellar medium.",
  "timeline": [
   {
+   "date": "1964-08",
+   "title": "Grand Tour Concept Proposed",
+   "description": "Aerospace engineer Gary Flandro conceptualizes the Planetary Grand Tour, leveraging a rare 175-year planetary alignment to explore the outer planets using gravity assists."
+  },
+  {
+   "date": "1972-01",
+   "title": "Mariner Jupiter-Saturn Approved",
+   "description": "Following the cancellation of the original Grand Tour due to funding constraints, NASA approves a scaled-down, two-spacecraft mission derived from the Mariner series."
+  },
+  {
+   "date": "1977-03",
+   "title": "Mission Renamed Voyager",
+   "description": "NASA officially renames the Mariner Jupiter-Saturn project to the Voyager program to reflect the advanced design of the probes."
+  },
+  {
    "date": "1977-09",
-   "title": "Launch",
-   "description": "Voyager 1 lifts off from Cape Canaveral aboard a Titan IIIE-Centaur rocket, beginning its historic journey."
+   "title": "Launch of Voyager 1",
+   "description": "Voyager 1 is successfully launched from Cape Canaveral aboard a Titan IIIE-Centaur rocket on a trajectory optimized for a fast encounter with Jupiter and Saturn."
   },
   {
    "date": "1979-03",
-   "title": "Jupiter Flyby",
-   "description": "The spacecraft makes its closest approach to Jupiter, discovering active volcanism on the moon Io."
+   "title": "Jupiter Encounter",
+   "description": "Voyager 1 makes its closest approach to Jupiter, capturing detailed images of the planet's atmosphere, Great Red Spot, and discovering active volcanism on the moon Io."
   },
   {
    "date": "1980-11",
-   "title": "Saturn Flyby",
-   "description": "Voyager 1 flies past Saturn and its largest moon, Titan, before using a gravity assist to head upward out of the ecliptic plane."
+   "title": "Saturn and Titan Encounter",
+   "description": "The spacecraft flies past Saturn, conducting a close observation of its moon Titan and confirming the complex structure and dynamics of the planetary ring system."
+  },
+  {
+   "date": "1980-12",
+   "title": "Initiation of Interstellar Mission",
+   "description": "Having completed its primary planetary objectives, Voyager 1 is directed out of the ecliptic plane toward the outer edges of the Solar System."
+  },
+  {
+   "date": "1990-02",
+   "title": "Family Portrait of the Solar System",
+   "description": "At the request of astronomer Carl Sagan, Voyager 1 turns its camera back toward the inner solar system to capture the famous 'Pale Blue Dot' photograph."
+  },
+  {
+   "date": "1998-02",
+   "title": "Farthest Human-Made Object",
+   "description": "Voyager 1 surpasses Pioneer 10 to become the most distant human-made object from the Sun, traveling at record speeds through space."
+  },
+  {
+   "date": "2004-12",
+   "title": "Termination Shock Crossing",
+   "description": "Data indicates that Voyager 1 has crossed the termination shock, entering the turbulent region of the heliosheath where solar wind slows down."
   },
   {
    "date": "2012-08",
-   "title": "Enters Interstellar Space",
-   "description": "Instruments confirm the probe has crossed the heliopause, officially becoming the first spacecraft to leave the Solar System."
+   "title": "Entry into Interstellar Space",
+   "description": "Analysis of plasma and particle data confirms that Voyager 1 has crossed the heliopause, officially becoming the first human-made object to enter interstellar space."
+  },
+  {
+   "date": "2013-09",
+   "title": "Confirmation of Interstellar Medium",
+   "description": "NASA officially confirms that Voyager 1 is operating in the interstellar medium, based on independent measurements of ambient plasma density."
+  },
+  {
+   "date": "2017-12",
+   "title": "Trajectory Correction Maneuver",
+   "description": "Engineers successfully fire Voyager 1's trajectory correction thrusters for the first time in 37 years to orient the spacecraft's antenna toward Earth."
+  },
+  {
+   "date": "2020-11",
+   "title": "Deep Space Maneuver Command",
+   "description": "Ground controllers successfully execute a complex communication antenna adjustment using backup thrusters that had been dormant for decades."
+  },
+  {
+   "date": "2023-12",
+   "title": "Flight Data Subsystem Glitch",
+   "description": "Voyager 1 experiences a computer memory anomaly, transmitting repetitive garbage data instead of usable engineering telemetry to Earth."
+  },
+  {
+   "date": "2024-04",
+   "title": "FDS Memory Restoration",
+   "description": "Mission engineers successfully patch and relocate the corrupted Flight Data Subsystem code, restoring readable science and engineering telemetry."
+  },
+  {
+   "date": "2026-01",
+   "title": "Continued Interstellar Operations",
+   "description": "Voyager 1 continues to operate beyond the heliosphere, serving as an active scientific outpost at a distance exceeding 160 astronomical units from the Sun."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

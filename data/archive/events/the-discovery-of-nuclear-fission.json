@@ -1,24 +1,109 @@
 {
  "slug": "the-discovery-of-nuclear-fission",
  "title": "the-discovery-of-nuclear-fission",
- "date": "1942-12",
+ "date": "2011-03",
  "location": "Global",
- "description": "Nuclear fission is a reaction in which the nucleus of an atom splits into smaller parts, releasing a monumental amount of energy. The discovery fundamentally altered human history by unlocking atomic energy, leading swiftly to the development of both nuclear power generation and devastating atomic weapons during World War II. It marked the dawn of the atomic age, fundamentally shifting global geopolitics and scientific research.",
+ "description": "The discovery of nuclear fission in late 1938 and early 1939 revealed that heavy atomic nuclei could be split into lighter elements with the release of massive energy. This monumental breakthrough in nuclear physics directly catalyzed the development of nuclear weapons and atomic energy, fundamentally transforming global geopolitics and the technological landscape of the 20th century.",
  "timeline": [
   {
+   "date": "1932",
+   "title": "Discovery of the Neutron",
+   "description": "James Chadwick discovered the neutron, providing physicists with a neutral particle capable of penetrating heavy atomic nuclei without electrostatic repulsion."
+  },
+  {
+   "date": "1934",
+   "title": "Neutron Irradiation of Uranium",
+   "description": "Enrico Fermi and his colleagues in Rome began bombarding uranium with neutrons, mistakenly believing they had created new transuranic elements."
+  },
+  {
+   "date": "1937",
+   "title": "Paris Group Anomalies",
+   "description": "Irène Joliot-Curie and Paul Savitch published findings on radioactive products from uranium bombardment that did not match expected transuranic behaviors."
+  },
+  {
    "date": "1938-12",
-   "title": "Initial Chemical Findings",
-   "description": "Otto Hahn and Fritz Strassmann bombard uranium with neutrons and detect the presence of barium, baffling contemporary nuclear physics."
+   "title": "Hahn and Strassmann's Chemical Analysis",
+   "description": "Otto Hahn and Fritz Strassmann identified barium as a product of neutron-irradiated uranium, demonstrating that heavy nuclei were breaking apart."
+  },
+  {
+   "date": "1938-12",
+   "title": "Meitner and Frisch Theoretical Analysis",
+   "description": "Lise Meitner and Otto Robert Frisch interpreted the barium results using the liquid-drop model, correctly deducing that the uranium nucleus was splitting."
   },
   {
    "date": "1939-01",
-   "title": "Theoretical Confirmation",
-   "description": "Lise Meitner and Otto Frisch correctly interpret the uranium split as 'fission' and calculate the immense energy release using Einstein's mass-energy equivalence."
+   "title": "Naming of Fission",
+   "description": "Otto Robert Frisch experimentally confirmed the massive energy release of the split nucleus and coined the term 'nuclear fission'."
+  },
+  {
+   "date": "1939-01",
+   "title": "Bohr Brings News to America",
+   "description": "Niels Bohr arrived in the United States, bringing news of the fission discovery to American physicists at Princeton and Columbia universities."
+  },
+  {
+   "date": "1939-03",
+   "title": "Discovery of Secondary Neutrons",
+   "description": "Research groups independently confirmed that uranium fission releases multiple secondary neutrons, making a chain reaction theoretically possible."
+  },
+  {
+   "date": "1939-08",
+   "title": "Einstein-Szilard Letter",
+   "description": "Leo Szilard drafted a letter signed by Albert Einstein to President Franklin D. Roosevelt, warning of the potential development of powerful new uranium bombs."
+  },
+  {
+   "date": "1939-10",
+   "title": "Advisory Committee on Uranium",
+   "description": "President Roosevelt established the Advisory Committee on Uranium to investigate the military viability of nuclear fission research."
+  },
+  {
+   "date": "1941-03",
+   "title": "Discovery of Plutonium",
+   "description": "Glenn Seaborg and his team discovered and isolated plutonium-239, proving it was fissionable by slow neutrons and suitable for weapons."
   },
   {
    "date": "1942-12",
-   "title": "First Controlled Chain Reaction",
-   "description": "Enrico Fermi leads the team that achieves the first self-sustaining nuclear chain reaction in Chicago, paving the way for the Manhattan Project."
+   "title": "Chicago Pile-1",
+   "description": "Enrico Fermi and the Manhattan Project team achieved the first artificial, self-sustaining nuclear chain reaction beneath Stagg Field in Chicago."
+  },
+  {
+   "date": "1945-07",
+   "title": "Trinity Test",
+   "description": "The first detonation of a nuclear device based on fission took place successfully at the Alamogordo test site in New Mexico."
+  },
+  {
+   "date": "1945-08",
+   "title": "Atomic Bombings of Japan",
+   "description": "Uranium and plutonium fission bombs were used against Hiroshima and Nagasaki, abruptly ending World War II and ushering in the atomic age."
+  },
+  {
+   "date": "1951-12",
+   "title": "First Electricity from Fission",
+   "description": "Experimental Breeder Reactor I in Idaho produced the first usable electric power generated by nuclear fission."
+  },
+  {
+   "date": "1954-06",
+   "title": "Obninsk Nuclear Power Plant",
+   "description": "The Soviet Union connected the world's first grid-connected nuclear power plant to the electricity grid in Obninsk."
+  },
+  {
+   "date": "1957-10",
+   "title": "Windscale Fire",
+   "description": "A graphite-moderated reactor fire in the United Kingdom resulted in significant radioactive contamination, raising early safety concerns."
+  },
+  {
+   "date": "1979-03",
+   "title": "Three Mile Island Accident",
+   "description": "A partial core meltdown at the Three Mile Island nuclear facility in Pennsylvania severely impacted public perception of nuclear safety."
+  },
+  {
+   "date": "1986-04",
+   "title": "Chernobyl Disaster",
+   "description": "A catastrophic reactor explosion and fire at the Chernobyl nuclear power plant in Ukraine released massive radioactive fallout across Europe."
+  },
+  {
+   "date": "2011-03",
+   "title": "Fukushima Daiichi Accident",
+   "description": "A massive earthquake and tsunami caused core meltdowns at the Fukushima Daiichi plant in Japan, renewing global scrutiny of nuclear safety."
   }
  ],
  "source": "AI discovery engine (random topics pass)",

@@ -3,41 +3,216 @@
  "name": "The Seven Years' War",
  "type": "event",
  "origin": "Originated in Europe and North America, beginning formally in 1756 amid escalating imperial rivalries between Great Britain, France, and their respective allies.",
- "overview": "Often considered the first true 'world war,' this global conflict spanned multiple continents, altering imperial balances of power across Europe, the Americas, and India. The war culminated in the 1763 Treaties of Paris and Hubertusburg, which firmly established British global supremacy and territorial gains in North America at the expense of France.",
- "introduction": "Often considered the first true 'world war,' this global conflict spanned multiple continents, altering imperial balances of power across Europe, the Americas, and India. The war culminated in the 1763 Treaties of Paris and Hubertusburg, which firmly established British global supremacy and territorial gains in North America at the expense of France.",
+ "overview": "The Seven Years' War (1756–1763) was a global conflict involving most of the major European powers of the time, reshaping the geopolitical landscape across Europe, the Americas, and Asia. Often described as the first 'world war,' it featured a complex web of shifting alliances and set the stage for modern colonial empires.",
+ "introduction": "The Seven Years' War was a truly global conflict that spanned from 1756 to 1763, pitting an alliance of Great Britain, Prussia, and Hanover against a coalition of France, Austria, Russia, Sweden, and Saxony. The conflict was rooted in two primary, interrelated geopolitical struggles: the ongoing colonial rivalry between Great Britain and France for dominance in North America and India (often referred to in the American theater as the French and Indian War), and the Austro-Prussian territorial dispute over Silesia, which had been seized by Prussia during the preceding War of the Austrian Succession.\n\nThe war fundamentally reorganized the global balance of power. In Europe, Frederick the Great of Prussia miraculously preserved his kingdom against overwhelming odds, solidifying Prussia's status as a major European military power. Meanwhile, the British Royal Navy and British land forces decisively defeated French colonial ambitions, securing predominance in North America and the Indian subcontinent, which laid the institutional and territorial foundations of the British Empire.\n\nFought across five continents and multiple oceans, the war involved massive financial expenditures, naval blockades, and grueling continental campaigns that resulted in hundreds of thousands of casualties. The peace treaties signed in 1763—primarily the Treaty of Paris and the Treaty of Hubertusburg—redrew colonial borders and left Britain financially strained, a burden that would soon precipitate the American Revolution.",
  "timeline": [
+  {
+   "date": "1754-05",
+   "title": "Jumonville Glen",
+   "description": "A skirmish in the Ohio Valley involving George Washington marks the unofficial outbreak of colonial hostilities between Britain and France."
+  },
+  {
+   "date": "1756-01",
+   "title": "Convention of Westminster",
+   "description": "Great Britain and Prussia sign a defensive neutrality pact, precipitating the diplomatic realignment known as the Diplomatic Revolution."
+  },
   {
    "date": "1756-05",
    "title": "Formal Declaration of War",
-   "description": "Great Britain and France formally declare war, expanding regional skirmishes into a worldwide conflict."
+   "description": "Great Britain formally declares war on France, officially expanding regional skirmishes into a global conflict."
   },
   {
-   "date": "1759",
-   "title": "Annus Mirabilis",
-   "description": "Britain achieves a series of sweeping military victories across global theaters, including the decisive capture of Quebec."
+   "date": "1756-08",
+   "title": "Invasion of Saxony",
+   "description": "Frederick the Great launches a preemptive invasion of Saxony, officially initiating the continental European phase of the war."
+  },
+  {
+   "date": "1757-05",
+   "title": "Battle of Prague",
+   "description": "Prussian forces achieve a costly victory over Austrian forces outside Prague, though they subsequently fail to capture the city."
+  },
+  {
+   "date": "1757-06",
+   "title": "Battle of Plassey",
+   "description": "British East India Company forces under Robert Clive defeat the Nawab of Bengal, securing British dominance in Bengal."
+  },
+  {
+   "date": "1757-11",
+   "title": "Battle of Rossbach",
+   "description": "Frederick the Great inflicts a crushing defeat on a combined French and Austro-Imperial army in a masterclass of tactical maneuver."
+  },
+  {
+   "date": "1757-12",
+   "title": "Battle of Leuthen",
+   "description": "Prussian forces decisively defeat an Austrian army twice their size, reclaiming the vital province of Silesia."
+  },
+  {
+   "date": "1758-07",
+   "title": "Capture of Louisbourg",
+   "description": "British amphibious forces capture the strategic French fortress of Louisbourg, opening the sea route up the St. Lawrence River."
+  },
+  {
+   "date": "1759-08",
+   "title": "Battle of Kunersdorf",
+   "description": "A combined Russian and Austrian army inflicts the worst defeat of Frederick the Great's military career, pushing Prussia to the brink of collapse."
+  },
+  {
+   "date": "1759-09",
+   "title": "Battle of the Plains of Abraham",
+   "description": "British forces under General James Wolfe defeat the French outside Quebec, leading to the capitulation of the city."
+  },
+  {
+   "date": "1759-11",
+   "title": "Battle of Quiberon Bay",
+   "description": "The Royal Navy decisively defeats the French fleet, thwarting planned French invasion attempts against the British Isles."
+  },
+  {
+   "date": "1760-09",
+   "title": "Fall of Montreal",
+   "description": "The surrender of Montreal to British forces completes the British conquest of Canada."
+  },
+  {
+   "date": "1762-01",
+   "title": "Miracle of the House of Brandenburg",
+   "description": "Empress Elizabeth of Russia dies and is succeeded by Peter III, who pulls Russia out of the anti-Prussian coalition and allies with Prussia."
+  },
+  {
+   "date": "1762-08",
+   "title": "Capture of Havana",
+   "description": "British forces capture Havana from Spain, which had entered the war late via the Family Compact."
   },
   {
    "date": "1763-02",
    "title": "Treaty of Paris",
-   "description": "Peace treaties are signed, reshaping colonial territories and handing vast North American domains to the British Empire."
+   "description": "Great Britain, France, and Spain sign the peace treaty, transferring Canada and Florida to Britain and reshaping colonial holdings."
+  },
+  {
+   "date": "1763-02",
+   "title": "Treaty of Hubertusburg",
+   "description": "Prussia, Austria, and Saxony sign a separate peace, confirming Prussian control of Silesia and restoring pre-war European borders."
+  },
+  {
+   "date": "present",
+   "title": "Modern Historiographical Assessment",
+   "description": "Historians widely recognize the conflict as the first true world war, establishing frameworks for modern imperialism and state finance."
   }
  ],
  "key_dates": [
+  {
+   "date": "1754-05",
+   "event": "Jumonville Glen"
+  },
+  {
+   "date": "1756-01",
+   "event": "Convention of Westminster"
+  },
   {
    "date": "1756-05",
    "event": "Formal Declaration of War"
   },
   {
-   "date": "1759",
-   "event": "Annus Mirabilis"
+   "date": "1756-08",
+   "event": "Invasion of Saxony"
+  },
+  {
+   "date": "1757-05",
+   "event": "Battle of Prague"
+  },
+  {
+   "date": "1757-06",
+   "event": "Battle of Plassey"
+  },
+  {
+   "date": "1757-11",
+   "event": "Battle of Rossbach"
+  },
+  {
+   "date": "1757-12",
+   "event": "Battle of Leuthen"
+  },
+  {
+   "date": "1758-07",
+   "event": "Capture of Louisbourg"
+  },
+  {
+   "date": "1759-08",
+   "event": "Battle of Kunersdorf"
+  },
+  {
+   "date": "1759-09",
+   "event": "Battle of the Plains of Abraham"
+  },
+  {
+   "date": "1759-11",
+   "event": "Battle of Quiberon Bay"
+  },
+  {
+   "date": "1760-09",
+   "event": "Fall of Montreal"
+  },
+  {
+   "date": "1762-01",
+   "event": "Miracle of the House of Brandenburg"
+  },
+  {
+   "date": "1762-08",
+   "event": "Capture of Havana"
   },
   {
    "date": "1763-02",
    "event": "Treaty of Paris"
+  },
+  {
+   "date": "1763-02",
+   "event": "Treaty of Hubertusburg"
+  },
+  {
+   "date": "present",
+   "event": "Modern Historiographical Assessment"
   }
  ],
  "recent_articles": [],
  "source": "AI discovery engine (random topics pass)",
  "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/05b3c8d107d32316d4ae4323f2127dfdd1f20ef7.jpg?Authorization=3_20261219081319_fe6af276e335641635bc1926_f53e8061afd67f159c0e823cbcf2aa7717dbbb02_005_20261226081319_0000_dnld",
- "image_attribution": "Various newspapers in Chicago, Illinois, U.S., in 1918 / Public domain / Wikimedia Commons"
+ "image_attribution": "Various newspapers in Chicago, Illinois, U.S., in 1918 / Public domain / Wikimedia Commons",
+ "history": "The conflict originated from the 'Diplomatic Revolution' of 1756, wherein traditional European alliances inverted: Great Britain allied with Prussia to protect Hanover, while long-time rivals France and Austria formed a defensive pact, joined later by Russia. Hostilities effectively began in North America in 1754 and erupted globally in 1756 when Frederick the Great launched a preemptive strike against neutral Saxony, triggering the formal European war.\n\nThe early years of the conflict favored the anti-Prussian coalition, as French forces pressured Hanover and Russian armies pushed deep into Prussian territory, culminating in the near-disaster of the Battle of Kunersdorf in 1759. However, Prussia was saved by disciplined leadership, interior lines of defense, and the unexpected 'Miracle of the House of Brandenburg' in 1762, when Empress Elizabeth of Russia died and was succeeded by Peter III, an ardent admirer of Frederick who immediately withdrew Russian troops from the anti-Prussian coalition.\n\nSimultaneously, the maritime and colonial theater saw sweeping British triumphs orchestrated by Prime Minister William Pitt the Elder. Britain achieved naval supremacy, captured French sugar islands in the Caribbean, expelled French forces from India via victories at Plassey and Wandiwash, and captured Quebec in 1759, effectively sealing the fate of New France. The exhaustion of the combatants ultimately led to negotiations, concluding in 1763 with the Treaty of Paris granting Britain vast new colonial territories and the Treaty of Hubertusburg returning European borders to the status quo ante bellum.",
+ "significance": "The legacy of the Seven Years' War reverberates through modern geopolitical structures, marking the definitive rise of Great Britain as the world's preeminent colonial and naval power. The acquisition of Canada and Florida from France and Spain established British hegemony in North America, yet the war's immense financial debt forced Parliament to levy new taxes on the American colonies, directly sparking the resistance movements that led to the American Revolution. In Europe, the survival of Prussia established a dualism with Austria that dominated German politics for the next century. Furthermore, the war demonstrated the crucial importance of naval power and global logistics in sustaining modern empires, permanently altering the nature of international warfare.",
+ "key_events": [
+  {
+   "title": "The Diplomatic Revolution of 1756",
+   "date": "1756",
+   "description": "A radical reversal of European alliances that saw longtime enemies Austria and France ally together, while Great Britain partnered with Prussia. This diplomatic realignment set the stage for continental conflict by isolating potential peace brokers and locking major powers into rigid blocs."
+  },
+  {
+   "title": "Battle of Rossbach and Leuthen",
+   "date": "1757",
+   "description": "These twin tactical masterpieces by Frederick the Great saved Prussia from immediate destruction by defeating larger French and Austrian armies in quick succession. They cemented Frederick's reputation as a military genius and kept Prussia viable in the war."
+  },
+  {
+   "title": "The Annus Mirabilis (1759)",
+   "date": "1759",
+   "description": "Termed the 'Year of Miracles,' 1759 saw sweeping British victories across multiple theaters, including Lagos, Quiberon Bay, Minden, and crucially the capture of Quebec. These successes established unquestioned British maritime and colonial supremacy."
+  },
+  {
+   "title": "The Miracle of the House of Brandenburg",
+   "date": "1762",
+   "description": "Following years of devastating attrition that left Prussia near total collapse, the sudden death of Russian Empress Elizabeth brought pro-Prussian Peter III to the throne. Russia's withdrawal and subsequent brief alliance with Prussia dramatically rescued the Prussian state from annihilation."
+  },
+  {
+   "title": "Treaty of Paris",
+   "date": "1763",
+   "description": "The definitive peace settlement that ended the war between Great Britain, France, and Spain, stripping France of nearly all its North American possessions. It established Britain as the preeminent global colonial empire while leaving it saddled with heavy national debt."
+  }
+ ],
+ "related_topics": [
+  "French and Indian War",
+  "Treaty of Paris (1763)",
+  "Frederick the Great",
+  "William Pitt the Elder",
+  "Diplomatic Revolution"
+ ],
+ "word_count": 1249,
+ "timeline_events": 18,
+ "research_status": "complete",
+ "updated_at": "2026-12-22T15:15:09Z"
 }

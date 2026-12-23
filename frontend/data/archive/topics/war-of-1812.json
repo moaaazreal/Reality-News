@@ -3,41 +3,203 @@
  "name": "War of 1812",
  "type": "event",
  "origin": "The War of 1812 began in 1812 between the United States and the United Kingdom over maritime disputes and territorial expansion.",
- "overview": "The war saw naval battles on the Atlantic and land campaigns across the Great Lakes. It ended with the Treaty of Ghent, restoring pre-war boundaries but boosting American national confidence.",
- "introduction": "The war saw naval battles on the Atlantic and land campaigns across the Great Lakes. It ended with the Treaty of Ghent, restoring pre-war boundaries but boosting American national confidence.",
+ "overview": "The War of 1812 was a military conflict fought between the United States of America and the British Empire, including its colonies in North America and Native American allies, lasting from June 1812 to February 1815. It arose from unresolved grievances over British maritime practices during the Napoleonic Wars, American expansionist desires, and British support for indigenous resistance in the Northwest Territory.",
+ "introduction": "The War of 1812 stands as one of the most complex and contested conflicts in American history, born out of the turbulent geopolitical landscape of the Napoleonic Wars. Throughout the opening decade of the nineteenth century, Great Britain and Napoleonic France engaged in a global struggle for supremacy, systematically violating American neutral shipping rights. The British Royal Navy routinely practiced impressment—forcibly seizing thousands of American sailors and compelling them to serve aboard British warships under the pretext that they were British deserters. Incidents such as the Chesapeake-Leopard affair of 1807 inflamed public outrage in the United States, prompting President Thomas Jefferson and his successor, James Madison, to implement disastrous economic experiments like the Embargo Act of 1807, which ultimately failed to coerce European powers and crippled the domestic economy.\n\nSimultaneously, on the American frontier, persistent friction between white settlers and Native American nations coalesced into a powerful pan-tribal movement led by the Shawnee leader Tecumseh and his brother Tenskwatawa, known as the Prophet. British officials in Canada covertly supplied weapons and encouragement to Tecumseh's confederacy, viewing indigenous resistance as a vital buffer against American territorial expansion. Frustrated by economic strangulation, maritime humiliation, and frontier instability, the 'War Hawks'—a vocal faction of young, expansionist Democratic-Republicans in Congress, led by figures like Henry Clay of Kentucky and John C. Calhoun of South Carolina—pressured President Madison into declaring war. On June 18, 1812, the United States officially declared war on Great Britain, embarking on a conflict that would test the resilience of the young republic and forever alter the geopolitical balance of North America.\n\nThe military trajectory of the war was characterized by early American strategic failures, particularly botched invasions of British Canada, countered by remarkable naval victories on the Atlantic Ocean and the Great Lakes. Following the defeat of Napoleon in 1814, Britain shifted more military resources to North America, executing a devastating raid on Washington, D.C., where federal buildings were burned, though American forces successfully repulsed subsequent British assaults at Baltimore and Plattsburgh. The conflict officially concluded with the signing of the Treaty of Ghent in December 1814, restoring the pre-war territorial status quo (status quo ante bellum). Despite the lack of territorial changes, the war fostered a profound sense of American nationalism, shattered indigenous military power east of the Mississippi River, and secured the United States' international reputation as a sovereign power capable of defending its vital interests against the world's most formidable empire.",
  "timeline": [
   {
-   "date": "1812-06-18",
-   "title": "War declared",
-   "description": "The U.S. Congress declared war against Britain."
+   "date": "1807-06",
+   "title": "Chesapeake-Leopard Affair",
+   "description": "The British warship HMS Leopard attacked and boarded the USS Chesapeake off the coast of Virginia, seizing four alleged deserters and outraging the American public."
   },
   {
-   "date": "1814-12-24",
+   "date": "1807-12",
+   "title": "Embargo Act of 1807",
+   "description": "President Thomas Jefferson signed legislation banning all exports from the United States in a failed attempt to coerce Britain and France into respecting American neutrality."
+  },
+  {
+   "date": "1811-11",
+   "title": "Battle of Tippecanoe",
+   "description": "Governor William Henry Harrison led American forces to victory against Tecumseh's confederacy at Prophetstown while Tecumseh was away recruiting allies."
+  },
+  {
+   "date": "1812-06",
+   "title": "Declaration of War",
+   "description": "The United States Congress formally declared war on Great Britain, driven by maritime grievances, impressment, and expansionist ambitions."
+  },
+  {
+   "date": "1812-08",
+   "title": "Surrender of Detroit",
+   "description": "American General William Hull surrendered Fort Detroit and his entire army to a smaller British and Native American force without firing a major shot."
+  },
+  {
+   "date": "1812-08",
+   "title": "USS Constitution vs HMS Guerriere",
+   "description": "The American frigate USS Constitution defeated the British warship HMS Guerriere, earning the legendary nickname 'Old Ironsides' and boosting American naval morale."
+  },
+  {
+   "date": "1813-04",
+   "title": "Battle of York",
+   "description": "American forces captured and temporarily occupied the capital of Upper Canada, during which public buildings were burned, provoking later British retaliation."
+  },
+  {
+   "date": "1813-09",
+   "title": "Battle of Lake Erie",
+   "description": "Commodore Oliver Hazard Perry achieved naval supremacy on Lake Erie, famously reporting, 'We have met the enemy and they are ours.'"
+  },
+  {
+   "date": "1813-10",
+   "title": "Battle of the Thames",
+   "description": "General William Henry Harrison defeated British and Native American forces in Upper Canada, resulting in the death of the Shawnee leader Tecumseh."
+  },
+  {
+   "date": "1814-03",
+   "title": "Battle of Horseshoe Bend",
+   "description": "General Andrew Jackson decisively defeated the Red Stick Creek Indians in Mississippi Territory, ending the Creek War and seizing millions of acres of land."
+  },
+  {
+   "date": "1814-08",
+   "title": "Burning of Washington",
+   "description": "British troops under General Robert Ross captured Washington, D.C., and set fire to the White House, the Capitol, and other federal government buildings."
+  },
+  {
+   "date": "1814-09",
    "title": "Battle of Baltimore",
-   "description": "American forces defended Baltimore, inspiring the national anthem."
+   "description": "American defenders successfully repulsed British land and naval assaults at Fort McHenry, inspiring Francis Scott Key to pen 'The Star-Spangled Banner.'"
   },
   {
-   "date": "1815-02-18",
-   "title": "Treaty of Ghent signed",
-   "description": "The treaty ended hostilities and restored status quo ante bellum."
+   "date": "1814-09",
+   "title": "Battle of Plattsburgh",
+   "description": "American naval and military forces repulsed a major British invasion force on Lake Champlain, halting the northern offensive."
+  },
+  {
+   "date": "1814-12",
+   "title": "Hartford Convention",
+   "description": "New England Federalists met in secret to discuss grievances against the war and federal policies, leading to the party's ultimate political collapse."
+  },
+  {
+   "date": "1814-12",
+   "title": "Treaty of Ghent",
+   "description": "American and British diplomats signed a peace treaty in Belgium, agreeing to restore the pre-war territorial status quo."
+  },
+  {
+   "date": "1815-01",
+   "title": "Battle of New Orleans",
+   "description": "General Andrew Jackson decisively defeated a seasoned British force in a lopsided engagement fought after the peace treaty had been signed."
   }
  ],
  "key_dates": [
   {
-   "date": "1812-06-18",
-   "event": "War declared"
+   "date": "1807-06",
+   "event": "Chesapeake-Leopard Affair"
   },
   {
-   "date": "1814-12-24",
+   "date": "1807-12",
+   "event": "Embargo Act of 1807"
+  },
+  {
+   "date": "1811-11",
+   "event": "Battle of Tippecanoe"
+  },
+  {
+   "date": "1812-06",
+   "event": "Declaration of War"
+  },
+  {
+   "date": "1812-08",
+   "event": "Surrender of Detroit"
+  },
+  {
+   "date": "1812-08",
+   "event": "USS Constitution vs HMS Guerriere"
+  },
+  {
+   "date": "1813-04",
+   "event": "Battle of York"
+  },
+  {
+   "date": "1813-09",
+   "event": "Battle of Lake Erie"
+  },
+  {
+   "date": "1813-10",
+   "event": "Battle of the Thames"
+  },
+  {
+   "date": "1814-03",
+   "event": "Battle of Horseshoe Bend"
+  },
+  {
+   "date": "1814-08",
+   "event": "Burning of Washington"
+  },
+  {
+   "date": "1814-09",
    "event": "Battle of Baltimore"
   },
   {
-   "date": "1815-02-18",
-   "event": "Treaty of Ghent signed"
+   "date": "1814-09",
+   "event": "Battle of Plattsburgh"
+  },
+  {
+   "date": "1814-12",
+   "event": "Hartford Convention"
+  },
+  {
+   "date": "1814-12",
+   "event": "Treaty of Ghent"
+  },
+  {
+   "date": "1815-01",
+   "event": "Battle of New Orleans"
   }
  ],
  "recent_articles": [],
  "source": "AI discovery engine (random topics pass)",
  "image": "https://f005.backblazeb2.com/file/RealityNews/news-images/e7187e560303e3f55c26f465c4006c48657be4bc.jpg?Authorization=3_20261216224027_0c20a4dad22fe935893cfa2c_47de62333e41dfcce22c99c0cd9bb05df39f1138_005_20261223224027_0000_dnld",
- "image_attribution": "Kenneth C. Zirkel / CC0 / Wikimedia Commons"
+ "image_attribution": "Kenneth C. Zirkel / CC0 / Wikimedia Commons",
+ "history": "The history of the War of 1812 unfolded in distinct phases, shifting from failed offensive campaigns to defensive survival and concluding with decisive engagements that salvaged American honor. In the opening months of 1812, American strategy focused heavily on invading Upper and Lower Canada, under the naive assumption that Canadian colonists would welcome American liberation. Instead, poorly trained militia and regular forces under aging commanders suffered humiliating setbacks, culminating in General William Hull's surrender of Detroit in August 1812. Conversely, the fledgling United States Navy achieved stunning victories in single-ship duels against Royal Navy vessels, burnishing American pride, while Captain Oliver Hazard Perry's triumph at the Battle of Lake Erie in September 1813 established American naval control over the upper Great Lakes.\n\nAs the war dragged into 1814, the theater of conflict shifted violently. In the Old Northwest, General William Henry Harrison shattered Tecumseh's confederacy at the Battle of the Thames in October 1813, where Tecumseh was killed, effectively ending major indigenous armed resistance in that region. However, following Napoleon's temporary abdication in April 1814, veteran British troops arrived in North America to press the offensive. In August 1814, British forces captured Washington, D.C., and burned the White House and Capitol in retaliation for American depredations in Upper Canada. Yet, American forces rallied at Baltimore, inspiring Francis Scott Key to write the poem that became the national anthem, and decisively repulsed British invasions at Lake Champlain and New Orleans, where Andrew Jackson achieved a stunning, lopsided victory in January 1815, fought weeks after the peace treaty had already been signed in Belgium.",
+ "significance": "The legacy of the War of 1812 resonates deeply within modern American, Canadian, and Indigenous history. For the United States, the conflict generated an era of intense nationalism known as the 'Era of Good Feelings,' discredited the anti-war Federalist Party following the Hartford Convention, and catalyzed domestic manufacturing by cutting off reliance on European imports. For Canada, the successful repulsion of multiple American invasions forged a distinct collective identity and laid the groundwork for future Canadian confederation. Conversely, for Native American nations, the war was an unmitigated disaster; with the death of Tecumseh and the defeat of his confederacy, indigenous peoples lost their most powerful ally and were subsequently dispossessed of their ancestral homelands through rapid American expansionism.",
+ "key_events": [
+  {
+   "title": "Declaration of War",
+   "date": "June 1812",
+   "description": "President James Madison signed the declaration of war against Great Britain after narrow congressional approval. The decision highlighted deep sectional divides between the agrarian South and West versus the commercial Northeast."
+  },
+  {
+   "title": "Battle of Lake Erie",
+   "date": "September 1813",
+   "description": "Commodore Oliver Hazard Perry's naval squadron defeated a British fleet on Lake Erie. This victory secured the Northwest frontier and enabled American forces to retake Detroit and invade Upper Canada."
+  },
+  {
+   "title": "Battle of the Thames",
+   "date": "October 1813",
+   "description": "American forces decisively defeated British and Native American troops in Upper Canada. The death of Tecumseh during this battle shattered the pan-tribal alliance and ended major indigenous resistance in the Old Northwest."
+  },
+  {
+   "title": "Burning of Washington",
+   "date": "August 1814",
+   "description": "British forces marched unopposed into Washington, D.C., and burned executive and legislative buildings in retaliation for American actions in York. The humiliation galvanized American resolve to defend the capital region."
+  },
+  {
+   "title": "Treaty of Ghent",
+   "date": "December 1814",
+   "description": "Negotiators in Belgium concluded peace terms that resolved none of the original maritime disputes that caused the war. Instead, all conquered territory was restored, leaving the borders unchanged."
+  },
+  {
+   "title": "Battle of New Orleans",
+   "date": "January 1815",
+   "description": "General Andrew Jackson achieved a stunning tactical victory over advancing British forces. Although fought after the peace treaty was signed, the victory fostered immense national pride and launched Jackson toward the presidency."
+  }
+ ],
+ "related_topics": [
+  "Napoleonic Wars",
+  "Tecumseh's Confederacy",
+  "Impressment",
+  "Treaty of Ghent",
+  "James Madison"
+ ],
+ "word_count": 1476,
+ "timeline_events": 16,
+ "research_status": "complete",
+ "updated_at": "2026-12-22T15:07:44Z"
 }

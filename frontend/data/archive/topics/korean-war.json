@@ -3,59 +3,221 @@
  "name": "Korean War",
  "type": "event",
  "origin": "A conflict between North and South Korea that began on 25 June 1950 when North Korean forces invaded the South, marking the first major armed confrontation of the Cold War.",
- "overview": "The Korean War involved United Nations forces, primarily the United States, defending South Korea against North Korean and Chinese troops. The war ended with an armistice in 1953, leaving the Korean Peninsula divided and setting the stage for ongoing tensions.",
- "introduction": "The Korean War involved United Nations forces, primarily the United States, defending South Korea against North Korean and Chinese troops. The war ended with an armistice in 1953, leaving the Korean Peninsula divided and setting the stage for ongoing tensions.",
+ "overview": "The Korean War (1950–1953) was a military conflict between South Korea, supported by the United Nations, and North Korea, backed by China and the Soviet Union. It resulted from the Cold War division of the Korean Peninsula and established an enduring military stalemate along the Demilitarized Zone.",
+ "introduction": "The Korean War began on June 25, 1950, when North Korean forces crossed the 38th parallel in a full-scale invasion of South Korea. This conflict marked the first major armed clash of the Cold War, transforming a localized political dispute into a global proxy war between capitalist and communist blocs. Following the end of World War II in 1945, the Korean Peninsula—which had been under Japanese rule since 1910—was divided into Soviet and American occupation zones at the 38th parallel. This temporary administrative division hardened into two separate states in 1948: the democratic Republic of Korea in the south, led by Syngman Rhee, and the communist Democratic People's Republic of Korea in the north, led by Kim Il-sung. Both regimes claimed exclusive legitimacy over the entire peninsula, creating an atmosphere of intense hostility and frequent border skirmishes.\n\nThe international response was swift. Under the leadership of the United States, the United Nations Security Council condemned the North Korean invasion and authorized a multi-national military coalition to defend South Korea. General Douglas MacArthur was appointed to command UN forces, which initially faced severe defeats and were pushed back to the Pusan Perimeter. However, a bold amphibious landing at Incheon in September 1950 drastically altered the strategic balance, enabling UN forces to recapture Seoul and push North Korean troops rapidly back toward the Yalu River on the Chinese border.\n\nThe intervention of the People's Republic of China in late 1950 introduced a new phase of intense warfare, driving UN forces back south of the 38th parallel. After months of fluctuating frontlines, the war settled into a grinding, static attritional conflict reminiscent of World War I. Armistice negotiations began in July 1951 at Kaesong and later moved to Panmunjom, dragging on for over two years while fighting continued. An armistice was finally signed on July 27, 1953, creating the Korean Demilitarized Zone (DMZ) and establishing a cease-fire that technically left the two nations still at war, as no formal peace treaty has ever been concluded.",
  "timeline": [
   {
+   "date": "1945-08",
+   "title": "Division of Korea",
+   "description": "Following Japan's surrender in World War II, the Korean Peninsula is divided into Soviet and American occupation zones along the 38th parallel."
+  },
+  {
+   "date": "1948-08",
+   "title": "Establishment of South Korea",
+   "description": "The Republic of Korea is officially established in the south under the leadership of President Syngman Rhee."
+  },
+  {
+   "date": "1948-09",
+   "title": "Establishment of North Korea",
+   "description": "The Democratic People's Republic of Korea is proclaimed in the north, headed by Premier Kim Il-sung."
+  },
+  {
+   "date": "1949-06",
+   "title": "Withdrawal of Superpower Troops",
+   "description": "United States and Soviet combat forces complete their withdrawal from the Korean Peninsula, leaving behind rival Korean regimes."
+  },
+  {
    "date": "1950-06-25",
-   "title": "North Korea Invades",
-   "description": "The North crosses the 38th parallel, igniting the conflict."
+   "title": "North Korean Invasion",
+   "description": "North Korean forces cross the 38th parallel, launching a full-scale invasion of South Korea and sparking the war."
+  },
+  {
+   "date": "1950-06-27",
+   "title": "UN Security Council Resolution 83",
+   "description": "The UN Security Council recommends that member states provide military assistance to help South Korea repel the invasion."
+  },
+  {
+   "date": "1950-07",
+   "title": "Pusan Perimeter Defense",
+   "description": "UN and South Korean forces make a desperate final defensive stand around the southeastern port city of Pusan."
+  },
+  {
+   "date": "1950-09-15",
+   "title": "Incheon Landing",
+   "description": "UN forces under General Douglas MacArthur execute a brilliant amphibious landing behind enemy lines at Incheon."
+  },
+  {
+   "date": "1950-09-28",
+   "title": "Recapture of Seoul",
+   "description": "UN forces liberate the South Korean capital of Seoul, severing North Korean supply lines."
   },
   {
    "date": "1950-10",
-   "title": "UN Forces Enter",
-   "description": "The United Nations, led by the U.S., intervenes to support South Korea."
+   "title": "Chinese Intervention",
+   "description": "Hundreds of thousands of Chinese People's Volunteer Army troops secretly cross the Yalu River to rescue North Korea."
+  },
+  {
+   "date": "1950-11",
+   "title": "Battle of Chosin Reservoir",
+   "description": "UN forces execute a grueling winter fighting withdrawal after being surrounded by overwhelming Chinese forces."
+  },
+  {
+   "date": "1951-01",
+   "title": "Second Capture of Seoul",
+   "description": "Chinese and North Korean forces capture Seoul for a second time during their winter offensive."
+  },
+  {
+   "date": "1951-03",
+   "title": "UN Counteroffensive",
+   "description": "UN forces launch Operation Ripper, recapturing Seoul and pushing the front lines back north of the 38th parallel."
+  },
+  {
+   "date": "1951-04",
+   "title": "Dismissal of General MacArthur",
+   "description": "President Harry S. Truman relieves General Douglas MacArthur of command due to insubordination regarding war policy."
   },
   {
    "date": "1951-07",
-   "title": "Chinese Intervention",
-   "description": "Chinese troops enter the war, pushing UN forces back."
+   "title": "Armistice Talks Begin",
+   "description": "Cease-fire negotiations officially begin at Kaesong and are later moved to Panmunjom."
+  },
+  {
+   "date": "1951-10",
+   "title": "Stalemate and Trench Warfare",
+   "description": "The conflict settles into a static war of attrition along fortified hill positions resembling World War I."
+  },
+  {
+   "date": "1952-11",
+   "title": "Election of Dwight D. Eisenhower",
+   "description": "US President-elect Eisenhower campaigns on a promise to go to Korea and bring an honorable end to the war."
   },
   {
    "date": "1953-07-27",
-   "title": "Armistice Signed",
-   "description": "An armistice halts hostilities, establishing the Demilitarized Zone (DMZ)."
+   "title": "Armistice Agreement Signed",
+   "description": "Military commanders sign an armistice at Panmunjom, halting open hostilities and establishing the Demilitarized Zone."
   },
   {
-   "date": "1954",
-   "title": "DMZ Established",
-   "description": "The DMZ solidifies the division, becoming one of the most heavily fortified borders in the world."
+   "date": "1954-04",
+   "title": "Geneva Conference",
+   "description": "International diplomats meet to negotiate a permanent peace for Korea, but the conference ends without a peace treaty."
   }
  ],
  "key_dates": [
   {
+   "date": "1945-08",
+   "event": "Division of Korea"
+  },
+  {
+   "date": "1948-08",
+   "event": "Establishment of South Korea"
+  },
+  {
+   "date": "1948-09",
+   "event": "Establishment of North Korea"
+  },
+  {
+   "date": "1949-06",
+   "event": "Withdrawal of Superpower Troops"
+  },
+  {
    "date": "1950-06-25",
-   "event": "North Korea Invades"
+   "event": "North Korean Invasion"
+  },
+  {
+   "date": "1950-06-27",
+   "event": "UN Security Council Resolution 83"
+  },
+  {
+   "date": "1950-07",
+   "event": "Pusan Perimeter Defense"
+  },
+  {
+   "date": "1950-09-15",
+   "event": "Incheon Landing"
+  },
+  {
+   "date": "1950-09-28",
+   "event": "Recapture of Seoul"
   },
   {
    "date": "1950-10",
-   "event": "UN Forces Enter"
-  },
-  {
-   "date": "1951-07",
    "event": "Chinese Intervention"
   },
   {
-   "date": "1953-07-27",
-   "event": "Armistice Signed"
+   "date": "1950-11",
+   "event": "Battle of Chosin Reservoir"
   },
   {
-   "date": "1954",
-   "event": "DMZ Established"
+   "date": "1951-01",
+   "event": "Second Capture of Seoul"
+  },
+  {
+   "date": "1951-03",
+   "event": "UN Counteroffensive"
+  },
+  {
+   "date": "1951-04",
+   "event": "Dismissal of General MacArthur"
+  },
+  {
+   "date": "1951-07",
+   "event": "Armistice Talks Begin"
+  },
+  {
+   "date": "1951-10",
+   "event": "Stalemate and Trench Warfare"
+  },
+  {
+   "date": "1952-11",
+   "event": "Election of Dwight D. Eisenhower"
+  },
+  {
+   "date": "1953-07-27",
+   "event": "Armistice Agreement Signed"
+  },
+  {
+   "date": "1954-04",
+   "event": "Geneva Conference"
   }
  ],
  "recent_articles": [],
  "source": "AI discovery engine (random topics pass)",
  "image": "https://f005.backblazeb2.com/file/RealityNews/news-images/15eb915494c8242a3239d863ce19e61b81e15cc4.jpg?Authorization=3_20261214142912_8b511790e0fb6ce8e4afb1d7_e2a430771ab041bba7db9db3e739d4e57eeb2614_005_20261221142912_0000_dnld",
- "image_attribution": "Unknown Marine / Public domain / Wikimedia Commons"
+ "image_attribution": "Unknown Marine / Public domain / Wikimedia Commons",
+ "history": "The history of the Korean War can be divided into several distinct military phases. The initial phase (June–September 1950) was characterized by the rapid North Korean advance and the desperate defense of the Pusan Perimeter by South Korean and American troops. The second phase (September–November 1950) saw the successful UN counteroffensive following the Incheon landing, which liberated Seoul and advanced deep into North Korea toward the Chinese border. The third phase (November 1950–June 1951) began with the massive Chinese intervention, which overwhelmed UN forces, recaptured Seoul temporarily, and eventually stabilized the front near the 38th parallel. The final phase (June 1951–July 1953) consisted of protracted trench warfare and prolonged armistice negotiations. The signing of the Korean Armistice Agreement on July 27, 1953, halted active combat operations, established a 2.5-mile-wide buffer zone across the peninsula, and set up the Neutral Nations Supervisory Commission to monitor compliance.",
+ "significance": "The Korean War profoundly shaped modern geopolitics, solidifying the Cold War containment policy of the United States and leading to a massive global expansion and militarization of NATO. It established South Korea as a vital strategic and economic ally of the West, while North Korea evolved into one of the world's most isolated and militarized totalitarian states. The enduring division of the peninsula along the DMZ remains one of the world's most dangerous flashpoints, with ongoing tensions regarding nuclear proliferation, human rights, and regional security continuing to impact global diplomacy today.",
+ "key_events": [
+  {
+   "title": "North Korean Invasion",
+   "date": "June 25, 1950",
+   "description": "North Korean troops crossed the 38th parallel with Soviet tanks and heavy artillery, overwhelming the unprepared South Korean military. This act of aggression prompted immediate international condemnation and led directly to the United Nations military intervention."
+  },
+  {
+   "title": "The Incheon Landing",
+   "date": "September 15, 1950",
+   "description": "Commanded by General Douglas MacArthur, amphibious UN forces executed a high-risk landing at Incheon on the western coast. The maneuver successfully outmaneuvered North Korean forces, turning the tide of the war and enabling the recapture of Seoul."
+  },
+  {
+   "title": "Chinese Intervention",
+   "date": "October–November 1950",
+   "description": "Fearing a hostile capitalist state on its border, China deployed the People's Volunteer Army across the Yalu River. The massive surprise intervention caught UN forces off guard and drove them out of North Korea."
+  },
+  {
+   "title": "Signing of the Armistice",
+   "date": "July 27, 1953",
+   "description": "After over two years of grinding stalemate and intense negotiations, military representatives signed an armistice agreement. The treaty established a demilitarized zone near the original 38th parallel border but left the peninsula technically in a state of war."
+  }
+ ],
+ "related_topics": [
+  "Cold War",
+  "Korean Demilitarized Zone",
+  "United Nations Command",
+  "Syngman Rhee",
+  "Kim Il-sung",
+  "Vietnam War"
+ ],
+ "word_count": 1186,
+ "timeline_events": 19,
+ "research_status": "complete",
+ "updated_at": "2026-12-22T15:12:55Z"
 }

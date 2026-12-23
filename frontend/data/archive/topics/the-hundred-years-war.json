@@ -3,41 +3,198 @@
  "name": "The Hundred Years' War",
  "type": "event",
  "origin": "Originated in 1337 in France, sparked by a dynastic dispute between the House of Plantagenet and the House of Valois.",
- "overview": "A series of intermittent conflicts between the kingdoms of England and France over the right to rule the French throne. It fundamentally transformed military tactics and fostered early national identities in both countries.",
- "introduction": "A series of intermittent conflicts between the kingdoms of England and France over the right to rule the French throne. It fundamentally transformed military tactics and fostered early national identities in both countries.",
+ "overview": "The Hundred Years' War was a protracted series of armed conflicts fought between the kingdoms of England and France from 1337 to 1453 for control of the French throne. Characterized by shifting alliances, technological innovations in warfare, and devastating social upheaval, it ultimately resulted in the expulsion of the English from almost all continental French territory.",
+ "introduction": "The Hundred Years' War represents one of the most significant dynastic and territorial conflicts in medieval European history. Spanning generations, the war was rooted in complex feudal relationships and competing claims to the French crown following the extinction of the direct Capetian dynasty in 1328. Edward III of England, whose mother was the daughter of the French king Philip IV, asserted a claim to succession that was rejected by French peers in favor of Philip of Valois, who became Philip VI of France. This dynastic dispute was further inflamed by longstanding tensions over the Duchy of Guyenne (Aquitaine), a fief held by the English monarch in southwestern France under the sovereignty of the French crown, as well as economic rivalries over the lucrative wool trade in Flanders.\n\nThe conflict transformed medieval warfare, moving away from traditional feudal levies dominated by heavy cavalry toward professionalized armies featuring longbowmen, early gunpowder artillery, and mercenary forces. The initial phases of the war were marked by stunning English victories, notably at Crécy (1346) and Poitiers (1356), where the tactical superiority of the English longbow decimated the French nobility. These setbacks plunged France into profound political instability, worsened by the onset of the Black Death in 1348, which decimated populations across Europe and severely strained the economic resources of both combatants.\n\nFollowing a period of relative peace under the Treaty of Brétigny (1360), the war resumed with renewed French vigor under King Charles V, who successfully recovered much of the lost territory through Fabian strategy rather than pitched battles. The conflict experienced a dramatic resurgence in the 15th century under the Lancastrian kings of England, particularly Henry V, whose decisive victory at Agincourt (1415) and subsequent Treaty of Troyes (1420) brought England to the brink of a dual monarchy. However, the tide turned permanently with the emergence of Joan of Arc, whose inspirational leadership galvanized French morale and led to the lifting of the Siege of Orléans (1429). By 1453, the Valois monarchy had successfully consolidated its power, leaving England with only the pale enclave of Calais and fundamentally reshaping the national identities of both emerging nation-states.",
  "timeline": [
   {
+   "date": "1328",
+   "title": "Death of Charles IV",
+   "description": "The death of the last direct Capetian king of France sparks a succession crisis resolved in favor of Philip VI."
+  },
+  {
    "date": "1337",
-   "title": "Outbreak of War",
-   "description": "Edward III of England claims the French throne, initiating hostilities."
+   "title": "Outbreak of Hostilities",
+   "description": "King Edward III of England formally challenges Philip VI's claim and asserts his own right to the French throne."
+  },
+  {
+   "date": "1340",
+   "title": "Battle of Sluys",
+   "description": "The English fleet destroys the French navy, securing command of the English Channel for the early war."
+  },
+  {
+   "date": "1346",
+   "title": "Battle of Crécy",
+   "description": "English longbowmen decimate the French feudal cavalry in a decisive tactical victory for Edward III."
+  },
+  {
+   "date": "1348",
+   "title": "Onset of the Black Death",
+   "description": "The pandemic devastates the populations of both England and France, temporarily halting major military campaigns."
+  },
+  {
+   "date": "1356",
+   "title": "Battle of Poitiers",
+   "description": "The Black Prince captures King John II of France, plunging the French kingdom into severe internal political chaos."
+  },
+  {
+   "date": "1360",
+   "title": "Treaty of Brétigny",
+   "description": "Edward III renounces his claim to the French throne in exchange for full sovereignty over expanded territories in Aquitaine."
+  },
+  {
+   "date": "1369",
+   "title": "Resumption of War",
+   "description": "King Charles V of France repudiates the Treaty of Brétigny, beginning the Caroline phase of the conflict."
+  },
+  {
+   "date": "1389",
+   "title": "Truce of Leulinghem",
+   "description": "A long-term truce is established between Richard II of England and Charles VI of France, bringing a temporary halt to fighting."
   },
   {
    "date": "1415",
    "title": "Battle of Agincourt",
-   "description": "A decisive English victory led by Henry V using the longbow."
+   "description": "King Henry V achieves a legendary victory against a numerically superior French force, reviving English ambitions."
+  },
+  {
+   "date": "1420",
+   "title": "Treaty of Troyes",
+   "description": "Henry V is recognized as heir to the French throne and regent, attempting to unite the two crowns permanently."
+  },
+  {
+   "date": "1429",
+   "title": "Siege of Orléans",
+   "description": "Joan of Arc inspires French forces to lift the English siege, marking a crucial turning point in the war's momentum."
+  },
+  {
+   "date": "1431",
+   "title": "Execution of Joan of Arc",
+   "description": "Captured by Burgundians and sold to the English, Joan of Arc is tried and burned at the stake for heresy in Rouen."
+  },
+  {
+   "date": "1435",
+   "title": "Congress of Arras",
+   "description": "Burgundy abandons its alliance with England and reconciles with King Charles VII of France."
+  },
+  {
+   "date": "1450",
+   "title": "Battle of Formigny",
+   "description": "French artillery decisively defeats the English forces, leading to the rapid reconquest of Normandy."
   },
   {
    "date": "1453",
-   "title": "Fall of Bordeaux",
-   "description": "The French reclaim the last English stronghold, effectively ending the war."
+   "title": "Battle of Castillon",
+   "description": "The final battle of the war results in a French victory, ending English rule in Gascony and concluding the conflict."
   }
  ],
  "key_dates": [
   {
+   "date": "1328",
+   "event": "Death of Charles IV"
+  },
+  {
    "date": "1337",
-   "event": "Outbreak of War"
+   "event": "Outbreak of Hostilities"
+  },
+  {
+   "date": "1340",
+   "event": "Battle of Sluys"
+  },
+  {
+   "date": "1346",
+   "event": "Battle of Crécy"
+  },
+  {
+   "date": "1348",
+   "event": "Onset of the Black Death"
+  },
+  {
+   "date": "1356",
+   "event": "Battle of Poitiers"
+  },
+  {
+   "date": "1360",
+   "event": "Treaty of Brétigny"
+  },
+  {
+   "date": "1369",
+   "event": "Resumption of War"
+  },
+  {
+   "date": "1389",
+   "event": "Truce of Leulinghem"
   },
   {
    "date": "1415",
    "event": "Battle of Agincourt"
   },
   {
+   "date": "1420",
+   "event": "Treaty of Troyes"
+  },
+  {
+   "date": "1429",
+   "event": "Siege of Orléans"
+  },
+  {
+   "date": "1431",
+   "event": "Execution of Joan of Arc"
+  },
+  {
+   "date": "1435",
+   "event": "Congress of Arras"
+  },
+  {
+   "date": "1450",
+   "event": "Battle of Formigny"
+  },
+  {
    "date": "1453",
-   "event": "Fall of Bordeaux"
+   "event": "Battle of Castillon"
   }
  ],
  "recent_articles": [],
  "source": "AI discovery engine (random topics pass)",
  "image": "https://f005.backblazeb2.com/file/RealityNews/news-images/9f945b8f964b2de98f1fe8f30fec33096e80d328.jpg?Authorization=3_20261216092237_ef7a8d384daff8af0a388e02_8877d3c1aad4a2597611a9e972ca3099f4e0580c_005_20261223092237_0000_dnld",
- "image_attribution": "Blaue Max / CC BY-SA 4.0 / Wikimedia Commons"
+ "image_attribution": "Blaue Max / CC BY-SA 4.0 / Wikimedia Commons",
+ "history": "The history of the Hundred Years' War is generally divided into three major phases: the Edwardian War (1337–1360), the Caroline War (1369–1389), and the Lancastrian War (1415–1453). The early phase was dominated by English naval dominance, cemented at the Battle of Sluys (1340), and crushing land victories under Edward III and his son, Edward the Black Prince. The Treaty of Brétigny granted England vast sovereign territories in southwestern France in exchange for Edward III renouncing his claim to the French throne. However, this peace proved temporary.\n\nThe Caroline War saw the energetic resurgence of France under King Charles V and his constable Bertrand du Guesclin. Avoiding major pitched battles, the French utilized guerrilla tactics, attrition, and the recovery of fortified towns to steadily wear down English forces. By the time of the deaths of both Charles V and Edward III in the late 14th century, the English retained only a few coastal enclaves, and both countries suffered from domestic political turmoil, including the Peasants' Revolt in England and the madness of King Charles VI in France.\n\nThe final phase, the Lancastrian War, erupted when Henry V of England exploited French civil war between the Armagnac and Burgundian factions. Henry's triumph at Agincourt revitalized English ambitions, leading to the Treaty of Troyes, which disinherited the Dauphin in favor of the English monarch. The subsequent intervention of Joan of Arc altered the strategic balance, inspiring the French to rally behind Charles VII. Capitalizing on French tactical reforms and the eventual abandonment of the Anglo-Burgundian alliance at the Congress of Arras (1435), the French systematically retook Normandy and Gascony, culminating in their decisive victory at the Battle of Castillon in 1453.",
+ "significance": "The Hundred Years' War left an indelible mark on the political, social, and military structures of Western Europe, effectively marking the transition from the High Middle Ages to the early modern era. Militarily, it demonstrated the obsolescence of traditional feudal chivalry and heavy cavalry in the face of disciplined infantry armed with longbows and early firearms, permanently altering how states raised and organized armed forces. Politically, the war catalyzed the growth of centralized nation-states; France emerged with a standing royal army, a unified tax structure, and a heightened sense of national identity, while England, reeling from defeat, descended into the dynastic civil conflicts known as the Wars of the Roses. Culturally, the shared trauma and triumph of the protracted struggle cemented distinct French and English national consciousnesses, laying the geopolitical foundations for modern Europe.",
+ "key_events": [
+  {
+   "title": "Battle of Crécy",
+   "date": "1346",
+   "description": "Fought in northern France, this engagement showcased the devastation wrought by the English longbow against French heavy cavalry. The battle resulted in heavy casualties for the French nobility and established English tactical superiority."
+  },
+  {
+   "title": "Battle of Poitiers",
+   "date": "1356",
+   "description": "Led by Edward the Black Prince, the English army achieved another stunning victory against superior numbers. The capture of the French king, John II, created a political vacuum and severe financial crisis within France."
+  },
+  {
+   "title": "Battle of Agincourt",
+   "date": "1415",
+   "description": "Henry V's exhausted and outnumbered army won a stunning victory against the French nobility on St. Crispin's Day. Muddy terrain and superior longbow tactics annihilated the French knights, revitalizing the English claim to the throne."
+  },
+  {
+   "title": "Relief of Orléans",
+   "date": "1429",
+   "description": "Prompted by the arrival of Joan of Arc, French forces successfully broke the protracted English siege of Orléans. This morale-boosting victory marked the definitive shift of strategic momentum toward the Valois monarchy."
+  },
+  {
+   "title": "Battle of Castillon",
+   "date": "1453",
+   "description": "The final engagement of the Hundred Years' War saw effective use of gunpowder artillery by the French army against an English relief force. The defeat effectively ended centuries of English continental possessions outside of Calais."
+  }
+ ],
+ "related_topics": [
+  "Black Death",
+  "Joan of Arc",
+  "Wars of the Roses",
+  "Longbow",
+  "Treaty of Troyes"
+ ],
+ "word_count": 1364,
+ "timeline_events": 16,
+ "research_status": "complete",
+ "updated_at": "2026-12-22T15:06:12Z"
 }

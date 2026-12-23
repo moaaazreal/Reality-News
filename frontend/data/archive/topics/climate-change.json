@@ -1,37 +1,145 @@
 {
  "slug": "climate-change",
  "name": "Climate Change",
- "overview": "The science, politics and impacts of Earth's changing climate.",
- "introduction": "The science, politics and impacts of Earth's changing climate.",
+ "overview": "Climate change encompasses both global warming and its broader effects on Earth's climate system, driven primarily by human activities such as the burning of fossil fuels since the Industrial Revolution. It represents one of the most profound environmental, economic, and humanitarian challenges of the twenty-first century.",
+ "introduction": "Present-day climate change involves the ongoing increase in global average temperatures, commonly referred to as global warming, alongside wide-ranging shifts in Earth's weather patterns, ocean currents, and ecosystems. In a broader scientific context, climate change also encompasses previous long-term historical shifts in Earth's climate driven by natural processes. However, the modern-day rise in global temperatures is overwhelmingly anthropogenic, propelled by greenhouse gas emissions—predominantly carbon dioxide and methane—arising from industrial processes, deforestation, and the combustion of coal, oil, and natural gas. Earth's atmosphere currently holds roughly 50 percent more carbon dioxide than it did at the conclusion of the pre-industrial era, reaching concentrations unseen for millions of years.\n\nThe ramifications of this rapid atmospheric transformation are increasingly visible across the globe. Higher global temperatures have amplified the frequency and severity of extreme weather events, including prolonged droughts, intense heat waves, unprecedented wildfires, and destructive storms. In polar and mountainous regions, accelerated warming has triggered the rapid retreat of glaciers, the melting of sea ice, and the thawing of permafrost. These environmental shifts threaten global biodiversity, forcing numerous plant and animal species to relocate or face extinction while simultaneously jeopardizing human infrastructure, agricultural productivity, and water supplies.\n\nSocietal vulnerabilities to climate change are distributed unevenly across the globe. Developing nations and marginalized communities, which bear the smallest historical responsibility for global greenhouse gas emissions, frequently possess the least capacity to adapt to severe climate impacts. Consequently, international governance frameworks, such as the United Nations Framework Convention on Climate Change and the Paris Agreement, have been established to coordinate global mitigation and adaptation efforts. Transitioning away from fossil fuels toward renewable energy sources like wind, solar, and nuclear power, alongside implementing robust conservation and carbon removal practices, remains central to international strategies aimed at curbing the worst anticipated outcomes of global warming.",
  "timeline": [
   {
+   "date": "1824",
+   "title": "Discovery of the Greenhouse Effect",
+   "description": "French physicist Joseph Fourier calculates that Earth's atmosphere retains heat, proposing the conceptual foundation for the greenhouse effect."
+  },
+  {
+   "date": "1856",
+   "title": "Eunice Newton Foote Experiments",
+   "description": "American scientist Eunice Newton Foote demonstrates that carbon dioxide and water vapor absorb solar heat, noting that an atmosphere rich in carbon dioxide would produce a warmer climate."
+  },
+  {
+   "date": "1896",
+   "title": "Svante Arrhenius Calculation",
+   "description": "Swedish chemist Svante Arrhenius publishes the first quantitative estimate of global temperature increases resulting from hypothetical doublings of atmospheric carbon dioxide."
+  },
+  {
+   "date": "1938",
+   "title": "Callendar Effect",
+   "description": "British engineer Guy Stewart Callendar compiles historical temperature and carbon dioxide records, arguing that industrial fossil fuel combustion is actively warming the planet."
+  },
+  {
+   "date": "1958",
+   "title": "The Keeling Curve",
+   "description": "Charles David Keeling begins precise, continuous measurements of atmospheric carbon dioxide at the Mauna Loa Observatory in Hawaii, establishing definitive proof of rising global concentrations."
+  },
+  {
+   "date": "1975",
+   "title": "Origin of 'Global Warming'",
+   "description": "Geochemist Wallace Broecker publishes a pivotal paper entitled 'Climatic Change: Are We on the Brink of a Pronounced Global Warming?', popularizing the specific phrase."
+  },
+  {
    "date": "1988",
-   "title": "IPCC founded",
-   "description": "The Intergovernmental Panel on Climate Change is established."
+   "title": "IPCC Establishment and Hansen Testimony",
+   "description": "The Intergovernmental Panel on Climate Change is established by the UNEP and WMO, and NASA scientist James Hansen testifies before the U.S. Senate regarding anthropogenic warming."
+  },
+  {
+   "date": "1992",
+   "title": "UN Framework Convention on Climate Change",
+   "description": "At the Earth Summit in Rio de Janeiro, nations adopt the UNFCCC, creating an international treaty framework to stabilize greenhouse gas concentrations."
   },
   {
    "date": "1997",
-   "title": "Kyoto Protocol",
-   "description": "First major treaty on emission reductions."
+   "title": "Kyoto Protocol Adopted",
+   "description": "Industrialized nations adopt the Kyoto Protocol, legally binding themselves to emission reduction targets, though implementation faced significant geopolitical challenges."
+  },
+  {
+   "date": "2007",
+   "title": "IPCC Fourth Assessment Report",
+   "description": "The IPCC concludes that anthropogenic greenhouse gas emissions are very likely the primary driver of recent global warming, earning the organization the Nobel Peace Prize."
   },
   {
    "date": "2015",
-   "title": "Paris Agreement",
-   "description": "Nearly every nation commits to limiting warming."
+   "title": "The Paris Agreement",
+   "description": "World leaders at COP21 adopt the Paris Agreement, committing to keep global temperature increases well below 2 degrees Celsius above pre-industrial levels."
+  },
+  {
+   "date": "2018",
+   "title": "IPCC Special Report on 1.5 °C",
+   "description": "The IPCC releases a landmark report detailing the severe risks of exceeding 1.5 degrees Celsius of global warming and outlining pathways for rapid decarbonization."
+  },
+  {
+   "date": "2019",
+   "title": "Global Climate Strikes",
+   "description": "Inspired by activist Greta Thunberg, millions of youth and adults participate in worldwide climate strikes demanding urgent political action."
+  },
+  {
+   "date": "2021",
+   "title": "COP26 in Glasgow",
+   "description": "World leaders gather at COP26, resulting in the Glasgow Climate Pact, which explicitly mentions the need to phase down unabated coal power and inefficient fossil fuel subsidies."
+  },
+  {
+   "date": "2024",
+   "title": "Hottest Year on Record",
+   "description": "Global temperature monitoring confirms 2024 as the warmest year on record, exceeding pre-industrial averages by approximately 1.60 degrees Celsius."
   }
  ],
  "key_dates": [
   {
+   "date": "1824",
+   "event": "Discovery of the Greenhouse Effect"
+  },
+  {
+   "date": "1856",
+   "event": "Eunice Newton Foote Experiments"
+  },
+  {
+   "date": "1896",
+   "event": "Svante Arrhenius Calculation"
+  },
+  {
+   "date": "1938",
+   "event": "Callendar Effect"
+  },
+  {
+   "date": "1958",
+   "event": "The Keeling Curve"
+  },
+  {
+   "date": "1975",
+   "event": "Origin of 'Global Warming'"
+  },
+  {
    "date": "1988",
-   "event": "IPCC founded"
+   "event": "IPCC Establishment and Hansen Testimony"
+  },
+  {
+   "date": "1992",
+   "event": "UN Framework Convention on Climate Change"
   },
   {
    "date": "1997",
-   "event": "Kyoto Protocol"
+   "event": "Kyoto Protocol Adopted"
+  },
+  {
+   "date": "2007",
+   "event": "IPCC Fourth Assessment Report"
   },
   {
    "date": "2015",
-   "event": "Paris Agreement"
+   "event": "The Paris Agreement"
+  },
+  {
+   "date": "2018",
+   "event": "IPCC Special Report on 1.5 °C"
+  },
+  {
+   "date": "2019",
+   "event": "Global Climate Strikes"
+  },
+  {
+   "date": "2021",
+   "event": "COP26 in Glasgow"
+  },
+  {
+   "date": "2024",
+   "event": "Hottest Year on Record"
   }
  ],
  "recent_articles": [
@@ -211,5 +319,40 @@
    "image": "https://www.livemint.com/lm-img/img/2026/10/19/600x338/Rwanda-African-GP-8_1792391215993_6FRT_1792391245105_Og1w_bbfb81c5-10b6-4a25-bb27-4c668fa2f989_6oVB.jpg"
   }
  ],
- "source": "GDELT DOC 2.0 + Reality News topic registry"
+ "source": "GDELT DOC 2.0 + Reality News topic registry",
+ "history": "Scientific inquiry into the mechanisms of Earth's climate began in the nineteenth century, when physicist Joseph Fourier proposed the existence of the greenhouse effect, and chemist Eunice Newton Foote and later Svante Arrhenius demonstrated the heat-trapping properties of carbon dioxide. Throughout the mid-twentieth century, systematic data collection began to validate theoretical models; notably, Charles David Keeling initiated continuous measurements of atmospheric carbon dioxide at the Mauna Loa Observatory in 1958, revealing a steady upward trajectory known as the Keeling Curve. Prior to the 1980s, scientists frequently discussed 'inadvertent climate modification,' debating whether human-induced greenhouse warming would outpace the cooling effects of industrial air pollution.\n\nPublic and political awareness crystallized significantly in the late 1980s, largely catalyzed by NASA scientist James Hansen's 1988 congressional testimony, which popularized the term 'global warming' in public discourse. Recognizing the global scope of the threat, the United Nations Environment Programme and the World Meteorological Organization established the Intergovernmental Panel on Climate Change (IPCC) in 1988 to synthesize peer-reviewed scientific research. Subsequent decades witnessed the formalization of international climate diplomacy, beginning with the 1992 Earth Summit in Rio de Janeiro, the adoption of the Kyoto Protocol in 1997, and the landmark Paris Agreement in 2015, through which nearly all nations pledged to limit global temperature increases.",
+ "significance": "Climate change fundamentally reshapes the ecological, economic, and geopolitical landscape of the modern world, threatening global public health, food security, and economic stability. As global temperatures continue to rise—with recent years shattering historical warmth records—mitigating greenhouse gas emissions and adapting to irreversible environmental changes have become paramount imperatives for global governance, technological innovation, and human survival.",
+ "key_events": [
+  {
+   "title": "Establishment of the IPCC (1988)",
+   "date": "1988",
+   "description": "The United Nations Environment Programme and the World Meteorological Organization establish the Intergovernmental Panel on Climate Change to provide objective, scientific assessments of climate change and its political and economic impacts."
+  },
+  {
+   "title": "Adoption of the Paris Agreement (2015)",
+   "date": "2015",
+   "description": "Nearly 200 nations sign the Paris Agreement during the 2015 United Nations Climate Change Conference, legally committing to collective targets aimed at holding global temperature increases well below 2 °C."
+  },
+  {
+   "title": "Launch of the Keeling Curve (1958)",
+   "date": "1958",
+   "description": "Scientist Charles David Keeling initiates continuous monitoring of carbon dioxide levels at Mauna Loa, producing an unbroken record that conclusively proves human-driven accumulation of atmospheric greenhouse gases."
+  }
+ ],
+ "related_topics": [
+  "Global Warming",
+  "Greenhouse Effect",
+  "Renewable Energy",
+  "Carbon Cycle",
+  "Paris Agreement",
+  "Intergovernmental Panel on Climate Change"
+ ],
+ "word_count": 1134,
+ "timeline_events": 15,
+ "research_status": "complete",
+ "updated_at": "2026-12-22T15:03:05Z",
+ "knowledge_sources": [
+  "https://en.wikipedia.org/wiki/Climate_change"
+ ],
+ "attribution": "Contains content synthesized with knowledge from Wikipedia/Wikidata — CC BY-SA"
 }

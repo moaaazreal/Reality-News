@@ -3,32 +3,247 @@
  "name": "simon-bolivar",
  "type": "person",
  "origin": "Born on July 24, 1783, in Caracas, New Granada (modern-day Venezuela), emerging as a military and political leader in the 19th century.",
- "overview": "Known as 'El Libertador,' Simón Bolívar was the instrumental figure in the liberation of much of northern South America from Spanish colonial rule. He successfully campaigned for the independence of territories that currently comprise Venezuela, Colombia, Ecuador, Peru, and Bolivia. His ambitious vision for a unified South American federation, Gran Colombia, ultimately dissolved due to internal political strife.",
- "introduction": "Known as 'El Libertador,' Simón Bolívar was the instrumental figure in the liberation of much of northern South America from Spanish colonial rule. He successfully campaigned for the independence of territories that currently comprise Venezuela, Colombia, Ecuador, Peru, and Bolivia. His ambitious vision for a unified South American federation, Gran Colombia, ultimately dissolved due to internal political strife.",
+ "overview": "Simón Bolívar was a Venezuelan military officer and statesman who led the successful independence campaigns of Venezuela, Colombia, Ecuador, Peru, and Bolivia from the Spanish Empire. Revered as 'El Libertador,' he remains one of the most influential political and military figures in Latin American history.",
+ "introduction": "Simón José Antonio de la Santísima Trinidad Bolívar Palacios Ponte y Blanco was born on July 24, 1783, in Caracas, Captaincy General of Venezuela, into an elite criollo family. Orphaned at a young age following the deaths of both his father and mother from tuberculosis, Bolívar inherited vast wealth and estates. Raised partly by enslaved house staff, most notably his nurse Hipólita, he developed complex views on social hierarchy and human bondage early in life. As was customary for wealthy colonial heirs, he was sent to Europe for his education, residing in Spain from 1800 to 1802 where he married María Teresa Rodríguez del Toro y Alaysa. Tragically, his wife contracted yellow fever and died shortly after they returned to Venezuela in 1803.\n\nFollowing this personal tragedy, Bolívar embarked on a Grand Tour of Europe from 1803 to 1805. During this journey, deeply influenced by Enlightenment philosophy, the political upheaval of the French Revolution, and a fateful oath sworn in Rome alongside his former tutor Simón Rodríguez, Bolívar dedicated his life to liberating Spanish America. When Napoleon Bonaparte's invasion of Spain destabilized the Spanish monarchy and triggered the Peninsular War in 1808, colonial authorities in the Americas faced a crisis of legitimacy. Bolívar seized this historical moment, returning to Venezuela to agitate for independence among the local elite and joining the nascent revolutionary movement.\n\nOver the next two decades, Bolívar's military and political career became synonymous with the Spanish American wars of independence. He endured multiple military defeats, exiles in Jamaica and Haiti, and arduous campaigns across the rugged South American terrain. His strategic genius culminated in landmark victories such as the crossing of the Andes and the Battle of Boyacá in 1819, the Battle of Carabobo in 1821, and the decisive campaigns in Peru and Bolivia by 1825. Although his grand vision of a unified South American republic, Gran Colombia, ultimately fractured due to internal political strife and regional factionalism, Bolívar's legacy as the principal architect of Hispanic American independence remains unparalleled.",
  "timeline": [
   {
-   "date": "1819",
-   "title": "Battle of Boyacá",
-   "description": "Bolívar secured a decisive victory that assured the independence of New Granada."
+   "date": "1783-07-24",
+   "title": "Birth of Simón Bolívar",
+   "description": "Simón Bolívar is born in Caracas, Captaincy General of Venezuela, into a wealthy criollo family."
   },
   {
-   "date": "1825",
+   "date": "1799",
+   "title": "First Journey to Europe",
+   "description": "Bolívar travels to Spain to complete his education, immersing himself in European society and literature."
+  },
+  {
+   "date": "1802",
+   "title": "Marriage and Return to Venezuela",
+   "description": "Bolívar marries María Teresa Rodríguez del Toro y Alaysa in Madrid and returns with her to Venezuela."
+  },
+  {
+   "date": "1803",
+   "title": "Death of María Teresa",
+   "description": "María Teresa dies of yellow fever in Venezuela, prompting Bolívar's return to Europe and a vow to dedicate his life to public service."
+  },
+  {
+   "date": "1805-08",
+   "title": "The Monte Sacro Oath",
+   "description": "While visiting Rome with his former tutor Simón Rodríguez, Bolívar swears an impassioned oath to liberate South America from Spanish rule."
+  },
+  {
+   "date": "1810",
+   "title": "Entry into Independence Politics",
+   "description": "Following Napoleon's overthrow of the Spanish monarchy, Bolívar joins the revolutionary junta in Caracas and is sent on a diplomatic mission to London."
+  },
+  {
+   "date": "1812-07",
+   "title": "Collapse of the First Republic",
+   "description": "The First Republic of Venezuela falls to Royalist forces following the capitulation of Francisco de Miranda, whom Bolívar helped arrest."
+  },
+  {
+   "date": "1813",
+   "title": "The Admirable Campaign",
+   "description": "Bolívar leads a brilliant military campaign from New Granada that recaptures Caracas and establishes the Second Republic of Venezuela."
+  },
+  {
+   "date": "1815-09",
+   "title": "The Jamaica Letter",
+   "description": "While in exile in Kingston, Bolívar writes his famous letter outlining his political philosophy and vision for a united Hispanic America."
+  },
+  {
+   "date": "1816",
+   "title": "Expedition from Haiti",
+   "description": "Haitian President Alexandre Pétion provides Bolívar with military aid after Bolívar commits to abolishing slavery in liberated territories."
+  },
+  {
+   "date": "1817",
+   "title": "Establishment of the Third Republic",
+   "description": "Bolívar establishes a revolutionary base in Angostura and reorganizes the independence movement in Venezuela."
+  },
+  {
+   "date": "1819-08",
+   "title": "Battle of Boyacá",
+   "description": "After a grueling march across the Andes, Bolívar decisively defeats Royalist forces, securing the independence of New Granada."
+  },
+  {
+   "date": "1819-12",
+   "title": "Creation of Gran Colombia",
+   "description": "The Congress of Angostura enacts the fundamental law creating the Republic of Colombia (Gran Colombia), with Bolívar as president."
+  },
+  {
+   "date": "1821-06",
+   "title": "Battle of Carabobo",
+   "description": "Bolívar's decisive victory at Carabobo virtually guarantees the independence of Venezuela from Spanish colonial control."
+  },
+  {
+   "date": "1822-07",
+   "title": "Guayaquil Conference",
+   "description": "Bolívar meets with Argentine liberator José de San Martín in Ecuador to discuss the political future of Peru and continental liberation."
+  },
+  {
+   "date": "1824-08",
+   "title": "Battle of Junín",
+   "description": "Bolívar commands victorious patriot forces against the Spanish cavalry in the high Andes of Peru."
+  },
+  {
+   "date": "1824-12",
+   "title": "Battle of Ayacucho",
+   "description": "Bolívar's top general, Antonio José de Sucre, wins the battle that effectively ends Spanish military dominance in South America."
+  },
+  {
+   "date": "1825-08",
    "title": "Creation of Bolivia",
-   "description": "The Republic of Bolivia was established, with Bolívar honored as its first president and namesake."
+   "description": "Upper Peru declares independence and names the new nation Bolivia in honor of Simón Bolívar."
+  },
+  {
+   "date": "1828",
+   "title": "Ocaña Convention and Dictatorship",
+   "description": "Amidst severe political deadlock and an assassination attempt against him, Bolívar assumes dictatorial powers to preserve the integrity of Gran Colombia."
+  },
+  {
+   "date": "1830-05",
+   "title": "Resignation and Dissolution of Gran Colombia",
+   "description": "Faced with regional secessions in Venezuela and Ecuador, Bolívar resigns the presidency of Gran Colombia."
+  },
+  {
+   "date": "1830-12-17",
+   "title": "Death of Simón Bolívar",
+   "description": "Simón Bolívar dies of tuberculosis at the age of 47 near Santa Marta, Colombia, prior to embarking on self-imposed exile in Europe."
   }
  ],
  "key_dates": [
   {
-   "date": "1819",
+   "date": "1783-07-24",
+   "event": "Birth of Simón Bolívar"
+  },
+  {
+   "date": "1799",
+   "event": "First Journey to Europe"
+  },
+  {
+   "date": "1802",
+   "event": "Marriage and Return to Venezuela"
+  },
+  {
+   "date": "1803",
+   "event": "Death of María Teresa"
+  },
+  {
+   "date": "1805-08",
+   "event": "The Monte Sacro Oath"
+  },
+  {
+   "date": "1810",
+   "event": "Entry into Independence Politics"
+  },
+  {
+   "date": "1812-07",
+   "event": "Collapse of the First Republic"
+  },
+  {
+   "date": "1813",
+   "event": "The Admirable Campaign"
+  },
+  {
+   "date": "1815-09",
+   "event": "The Jamaica Letter"
+  },
+  {
+   "date": "1816",
+   "event": "Expedition from Haiti"
+  },
+  {
+   "date": "1817",
+   "event": "Establishment of the Third Republic"
+  },
+  {
+   "date": "1819-08",
    "event": "Battle of Boyacá"
   },
   {
-   "date": "1825",
+   "date": "1819-12",
+   "event": "Creation of Gran Colombia"
+  },
+  {
+   "date": "1821-06",
+   "event": "Battle of Carabobo"
+  },
+  {
+   "date": "1822-07",
+   "event": "Guayaquil Conference"
+  },
+  {
+   "date": "1824-08",
+   "event": "Battle of Junín"
+  },
+  {
+   "date": "1824-12",
+   "event": "Battle of Ayacucho"
+  },
+  {
+   "date": "1825-08",
    "event": "Creation of Bolivia"
+  },
+  {
+   "date": "1828",
+   "event": "Ocaña Convention and Dictatorship"
+  },
+  {
+   "date": "1830-05",
+   "event": "Resignation and Dissolution of Gran Colombia"
+  },
+  {
+   "date": "1830-12-17",
+   "event": "Death of Simón Bolívar"
   }
  ],
  "recent_articles": [],
  "source": "AI discovery engine (random topics pass)",
  "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/05b3c8d107d32316d4ae4323f2127dfdd1f20ef7.jpg?Authorization=3_20261219081319_fe6af276e335641635bc1926_f53e8061afd67f159c0e823cbcf2aa7717dbbb02_005_20261226081319_0000_dnld",
- "image_attribution": "Various newspapers in Chicago, Illinois, U.S., in 1918 / Public domain / Wikimedia Commons"
+ "image_attribution": "Various newspapers in Chicago, Illinois, U.S., in 1918 / Public domain / Wikimedia Commons",
+ "history": "Bolívar's military career formally commenced in 1810 when he joined the militia supporting the First Republic of Venezuela. Following the collapse of the First Republic in 1812 under Royalist counterattacks, Bolívar authored the Cartagena Manifesto, analyzing the reasons for the republic's failure and calling for a renewed, aggressive offensive against Spanish forces. This led to his famous 'Admirable Campaign' of 1813, which established the Second Republic of Venezuela. However, internal divisions and the ferocious Royalist guerrilla warfare led by figures like José Tomás Boves crushed the Second Republic by 1814, forcing Bolívar into exile.\n\nDuring his exile in Jamaica in 1815, Bolívar penned his famous 'Jamaica Letter,' outlining his republican ideals and geopolitical vision for the continent. He subsequently traveled to Haiti, where President Alexandre Pétion provided crucial financial and military assistance on the condition that Bolívar abolish slavery. Returning to the mainland, Bolívar established a secure base in Angostura (now Ciudad Bolívar) in 1817 and forged alliances with llanero cavalry leaders like José Antonio Páez. In 1819, in one of the most daring maneuvers in military history, Bolívar led his army across the flooded plains and freezing passes of the Andes mountains to surprise and defeat Royalist forces at the Battle of Boyacá, securing the independence of New Granada.\n\nWith New Granada liberated, Bolívar consolidated his gains, creating the Republic of Colombia (Gran Colombia) and subsequently directing campaigns south toward Ecuador, where his subordinate Antonio José de Sucre triumphed at the Battle of Pichincha in 1822. Later that year, Bolívar met with Argentine liberator José de San Martín in Guayaquil, after which San Martín withdrew from public life, leaving Bolívar to complete the liberation of Peru. Victories at Junín and Ayacucho in 1824 permanently shattered Spanish power in South America. The creation of Bolivia in 1825 marked the territorial zenith of his achievements. Yet, his final years were plagued by civil unrest, separatist movements, and accusations of dictatorial ambition. Disillusioned and suffering from advanced tuberculosis, Bolívar resigned the presidency of Gran Colombia in 1830 and died near Santa Marta, Colombia, leaving behind a profoundly transformed continent.",
+ "significance": "Simón Bolívar's legacy resonates deeply throughout Latin America, where he is venerated as a foundational national and cultural icon. His military strategies, political writings, and republican ideals helped shape the modern map of South America, giving rise to sovereign nations that still honor his memory in their names, symbols, and civic institutions. While his dream of a unified continental federation proved unsustainable during his lifetime, his vision of Latin American solidarity continues to inspire political discourse, regional diplomacy, and anti-imperialist movements. Bolívar remains a complex historical figure: simultaneously celebrated as a liberator of oppressed peoples and scrutinized for his autocratic tendencies during his final years.",
+ "key_events": [
+  {
+   "title": "The Cartagena Manifesto (1812)",
+   "date": "1812-11",
+   "description": "Following the collapse of Venezuela's First Republic, Bolívar wrote a critical analysis of the revolution's failures. He argued for centralized political authority and aggressive military tactics against Royalists."
+  },
+  {
+   "title": "The Admirable Campaign (1813)",
+   "date": "1813",
+   "description": "Bolívar led a rapid military expedition from New Granada that overran Royalist defenses in western Venezuela. This successful campaign restored the Venezuelan republic and earned him the formal title of 'El Libertador'."
+  },
+  {
+   "title": "Crossing of the Andes and Battle of Boyacá (1819)",
+   "date": "1819-08",
+   "description": "In a daring operational maneuver, Bolívar led his army across the freezing, high-altitude Andean passes to surprise Spanish forces in New Granada. The subsequent victory at Boyacá shattered Royalist control in the region."
+  },
+  {
+   "title": "Battle of Carabobo (1821)",
+   "date": "1821-06",
+   "description": "Partnering with regional commanders, Bolívar outmaneuvered Spanish forces on the plains of Carabobo. The decisive victory ensured Venezuela's independence and solidified the territorial foundation of Gran Colombia."
+  },
+  {
+   "title": "Campaigns in Peru and Bolivia (1824–1825)",
+   "date": "1824-1825",
+   "description": "After securing Ecuador, Bolívar turned his attention to Peru, where his forces achieved vital victories at Junín and Ayacucho. These campaigns extinguished the final centers of Spanish colonial power in South America."
+  }
+ ],
+ "related_topics": [
+  "Antonio José de Sucre",
+  "José de San Martín",
+  "Gran Colombia",
+  "Spanish American wars of independence",
+  "Alexandre Pétion"
+ ],
+ "word_count": 1500,
+ "timeline_events": 21,
+ "research_status": "complete",
+ "updated_at": "2026-12-22T15:12:18Z",
+ "knowledge_sources": [
+  "https://en.wikipedia.org/wiki/Simón_Bolívar"
+ ],
+ "attribution": "Contains content synthesized with knowledge from Wikipedia/Wikidata — CC BY-SA"
 }

@@ -3,38 +3,68 @@
  "name": "Keynesian Economics",
  "type": "word",
  "origin": "United Kingdom, 1936, John Maynard Keynes publishes 'The General Theory of Employment, Interest, and Money'",
- "overview": "Keynesian economics posits that aggregate demand drives economic performance and that government intervention can stabilize output and employment. The theory reshaped macroeconomic policy, especially during the mid-20th century, and remains influential in contemporary fiscal discussions.",
- "introduction": "Keynesian economics posits that aggregate demand drives economic performance and that government intervention can stabilize output and employment. The theory reshaped macroeconomic policy, especially during the mid-20th century, and remains influential in contemporary fiscal discussions.",
+ "overview": "Keynesian economics is a macroeconomic theory developed by British economist John Maynard Keynes during the 1930s, advocating for government intervention to manage economic cycles and mitigate the adverse effects of economic recessions and depressions. It fundamentally shifted economic thought by challenging classical laissez-faire principles and asserting that aggregate demand drives overall economic activity and employment.",
+ "introduction": "Keynesian economics emerged as a revolutionary intellectual framework during the Great Depression, a period when classical economic theory failed to explain or solve persistent, mass unemployment. British economist John Maynard Keynes published his seminal work, *The General Theory of Employment, Interest and Money*, in 1936, which argued that free markets do not automatically self-correct to full employment in the short run. Keynes posited that during economic downturns, private sector demand—comprising consumption and investment—drops significantly, leaving productive capacity underutilized and workers unemployed.\n\nTo counteract this deficiency in private demand, Keynes advocated for active fiscal policy, specifically government intervention through deficit spending and public works projects. By injecting money into the economy, governments could stimulate aggregate demand, restore business confidence, and rehire idle workers. This framework challenged the prevailing classical orthodoxy of laissez-faire economics, which assumed that supply creates its own demand (Say's Law) and that market forces would naturally eliminate unemployment if wages and prices were allowed to adjust freely.\n\nThroughout the mid-20th century, particularly in the post-World War II era, Keynesian principles heavily influenced the economic policies of Western democracies. Governments widely adopted demand-management strategies, aiming to smooth out the volatile business cycle of booms and busts. Although the consensus around pure Keynesianism fractured during the stagflation crises of the 1970s, leading to the rise of monetarism and supply-side economics, the fundamental tenets of Keynesian theory experienced a powerful resurgence during major global financial crises, notably in 2008 and during the COVID-19 pandemic.",
  "timeline": [
   {
    "date": "1936",
    "title": "Publication of The General Theory",
-   "description": "Keynes introduces concepts of demand management and the role of fiscal policy."
+   "description": "John Maynard Keynes published his seminal work, laying the theoretical foundations for modern macroeconomics and government intervention."
   },
   {
-   "date": "1945",
-   "title": "Marshall Plan Implementation",
-   "description": "Postwar reconstruction in Europe applies Keynesian stimulus to rebuild economies."
+   "date": "1944",
+   "title": "Bretton Woods Conference",
+   "description": "Keynes played a pivotal role in designing the post-World War II international monetary system, establishing the IMF and the World Bank."
+  },
+  {
+   "date": "1946",
+   "title": "Employment Act of 1946",
+   "description": "The United States Congress formally committed the federal government to promoting maximum employment, production, and purchasing power."
+  },
+  {
+   "date": "1948",
+   "title": "Publication of Samuelson's Economics",
+   "description": "Paul Samuelson published his influential textbook, popularizing the neoclassical synthesis that merged Keynesian macroeconomics with classical microeconomics."
+  },
+  {
+   "date": "1961",
+   "title": "Kennedy Tax Cuts",
+   "description": "The Kennedy administration embraced explicit Keynesian demand-management policies by proposing tax cuts to stimulate economic growth."
+  },
+  {
+   "date": "1965",
+   "title": "Time Magazine Keynes Cover",
+   "description": "Time magazine featured John Maynard Keynes on its cover, reflecting the widespread political and cultural acceptance of his economic theories."
   },
   {
    "date": "1970",
-   "title": "Stagflation Challenge",
-   "description": "Economic stagnation and inflation test Keynesian policies, leading to adjustments in monetary theory."
+   "title": "Stagflation Crisis Emerges",
+   "description": "Rising inflation coupled with stagnant growth challenged traditional Keynesian models, which predicted an inverse relationship between inflation and unemployment."
   },
   {
-   "date": "1990",
-   "title": "New Keynesian Economics",
-   "description": "Integration of microfoundations and rational expectations revitalizes Keynesian analysis."
+   "date": "1976",
+   "title": "Milton Friedman Wins Nobel Prize",
+   "description": "The awarding of the Nobel Prize to Friedman highlighted the rising influence of monetarism as a counter-movement to Keynesian economics."
+  },
+  {
+   "date": "1981",
+   "title": "Reaganomics and Supply-Side Shift",
+   "description": "The election of Ronald Reagan marked a political turn away from Keynesian demand-side management toward tax cuts and deregulation."
   },
   {
    "date": "2008",
-   "title": "Global Financial Crisis Response",
-   "description": "Governments worldwide adopt Keynesian stimulus packages to counter recession."
+   "title": "Global Financial Crisis",
+   "description": "The collapse of major financial institutions prompted a worldwide return to Keynesian fiscal stimulus and aggressive monetary intervention."
+  },
+  {
+   "date": "2009",
+   "title": "American Recovery and Reinvestment Act",
+   "description": "The U.S. government passed a massive $783 billion stimulus package explicitly rooted in Keynesian principles to combat the Great Recession."
   },
   {
    "date": "2020",
-   "title": "COVID-19 Economic Recovery",
-   "description": "Fiscal measures inspired by Keynesian principles aim to support employment and stimulate demand."
+   "title": "COVID-19 Pandemic Fiscal Response",
+   "description": "Governments worldwide deployed unprecedented peacetime fiscal stimulus and direct income support, heavily utilizing Keynesian crisis management."
   }
  ],
  "key_dates": [
@@ -43,28 +73,88 @@
    "event": "Publication of The General Theory"
   },
   {
-   "date": "1945",
-   "event": "Marshall Plan Implementation"
+   "date": "1944",
+   "event": "Bretton Woods Conference"
+  },
+  {
+   "date": "1946",
+   "event": "Employment Act of 1946"
+  },
+  {
+   "date": "1948",
+   "event": "Publication of Samuelson's Economics"
+  },
+  {
+   "date": "1961",
+   "event": "Kennedy Tax Cuts"
+  },
+  {
+   "date": "1965",
+   "event": "Time Magazine Keynes Cover"
   },
   {
    "date": "1970",
-   "event": "Stagflation Challenge"
+   "event": "Stagflation Crisis Emerges"
   },
   {
-   "date": "1990",
-   "event": "New Keynesian Economics"
+   "date": "1976",
+   "event": "Milton Friedman Wins Nobel Prize"
+  },
+  {
+   "date": "1981",
+   "event": "Reaganomics and Supply-Side Shift"
   },
   {
    "date": "2008",
-   "event": "Global Financial Crisis Response"
+   "event": "Global Financial Crisis"
+  },
+  {
+   "date": "2009",
+   "event": "American Recovery and Reinvestment Act"
   },
   {
    "date": "2020",
-   "event": "COVID-19 Economic Recovery"
+   "event": "COVID-19 Pandemic Fiscal Response"
   }
  ],
  "recent_articles": [],
  "source": "AI discovery engine (random topics pass)",
  "image": "https://f005.backblazeb2.com/file/RealityNews/news-images/439d945d22ad86f0eecb8eae03b36ca8c04da1f3.png?Authorization=3_20261213233925_72aa34b0a28f02c685cd4309_fc75316e0afe82369c2eb20693766e5dd7b190c8_005_20261220233925_0000_dnld",
- "image_attribution": "Lord Keynes / Public domain / Wikimedia Commons"
+ "image_attribution": "Lord Keynes / Public domain / Wikimedia Commons",
+ "history": "The historical evolution of Keynesian economics spans nearly a century, characterized by profound shifts in academic theory and practical economic policymaking. Its genesis lies in the catastrophic economic collapse of the Great Depression, which discredited classical models that predicted swift market recovery. Following the publication of Keynes's *General Theory* in 1936, the ideas gained gradual traction among academic economists and policymakers, most notably in the United Kingdom and the United States, where wartime mobilization inadvertently validated the stimulative effects of massive government expenditure.\n\nIn the post-World War II decades, Keynesian economics entered its golden age, often referred to as the neoclassical synthesis, where economists like Paul Samuelson integrated Keynesian demand management with neoclassical microeconomic theory. Governments in the developed world routinely utilized fiscal policy to maintain low unemployment and steady growth. However, this consensus shattered in the 1970s when economies experienced simultaneous high inflation and high unemployment—a phenomenon known as stagflation that traditional Keynesian models struggled to explain or resolve. This failure paved the way for the prominence of monetarism, associated with Milton Friedman, and later supply-side economics.\n\nDespite declining political dominance in the late 20th century, Keynesian theory demonstrated remarkable resilience. The global financial crisis of 2007–2008 triggered a major revival of Keynesian policy, as central banks slashed interest rates to zero and governments enacted massive fiscal stimulus packages to avert a second Great Depression. Similarly, the economic shocks prompted by the COVID-19 pandemic in 2020 saw unprecedented levels of direct government intervention and fiscal support, cementing Keynesian mechanics as an enduring, indispensable tool in modern macroeconomic crisis management.",
+ "significance": "Keynesian economics remains a cornerstone of modern macroeconomic policy, profoundly shaping how governments and central banks respond to economic crises. Its core insight—that insufficient aggregate demand can cause prolonged recessions and that government spending can offset private sector slumps—provided the theoretical justification for the fiscal stimulus packages deployed during major economic shocks, including the 2008 financial crisis and the 2020 pandemic. While debates persist over the long-term risks of government debt and inflation, Keynesian frameworks continue to inform contemporary discussions on fiscal policy, automatic stabilizers, and the vital role of public sector intervention in maintaining economic stability.",
+ "key_events": [
+  {
+   "title": "Publication of The General Theory (1936)",
+   "date": "1936",
+   "description": "John Maynard Keynes released his groundbreaking text, shifting economic focus from microeconomic market equilibrium to macroeconomic aggregate demand and employment."
+  },
+  {
+   "title": "Post-War Keynesian Consensus (1945-1970)",
+   "date": "1945",
+   "description": "Western industrialized nations widely adopted demand-management policies, successfully maintaining low unemployment and steady growth through the mid-20th century."
+  },
+  {
+   "title": "The Stagflation Crisis (1970s)",
+   "date": "1970",
+   "description": "Simultaneous inflation and high unemployment undermined confidence in traditional Keynesian models, leading to the rise of monetarist and supply-side alternatives."
+  },
+  {
+   "title": "Resurgence During the 2008 Financial Crisis",
+   "date": "2008",
+   "description": "Facing the worst economic downturn since the Great Depression, global policymakers revived Keynesian fiscal stimulus packages to stabilize collapsing financial systems."
+  }
+ ],
+ "related_topics": [
+  "Macroeconomics",
+  "Fiscal Policy",
+  "John Maynard Keynes",
+  "Monetarism",
+  "Great Depression",
+  "Aggregate Demand"
+ ],
+ "word_count": 1037,
+ "timeline_events": 12,
+ "research_status": "complete",
+ "updated_at": "2026-12-22T15:14:57Z"
 }
