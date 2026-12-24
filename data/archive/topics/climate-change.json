@@ -1,37 +1,145 @@
 {
  "slug": "climate-change",
  "name": "Climate Change",
- "overview": "The science, politics and impacts of Earth's changing climate.",
- "introduction": "The science, politics and impacts of Earth's changing climate.",
+ "overview": "Climate change encompasses both global warming driven by human activities and wider shifts in Earth's climate system over geological time. Modern temperature increases are primarily caused by greenhouse gas emissions from fossil fuel burning, deforestation, and industrial practices since the Industrial Revolution.",
+ "introduction": "Present-day climate change includes both global warming—the ongoing increase in global average temperature—and its wider effects on Earth's climate system. In a broader sense, climate change also includes previous long-term changes to Earth's climate. The modern-day rise in global temperatures is driven by human activities, especially fossil fuel (coal, oil and natural gas) burning since the Industrial Revolution. Fossil fuel use, deforestation, and some modern agricultural and industrial practices release greenhouse gases. These gases absorb some of the heat that the Earth radiates after it warms from sunlight, warming the lower atmosphere. Earth's atmosphere now has roughly 50% more carbon dioxide, the main gas driving global warming, than it did at the end of the pre-industrial era, reaching levels not seen for millions of years.\n\nClimate change has an increasingly large impact on the environment. Heat waves and wildfires are becoming more common, while amplified warming in the Arctic has contributed to thawing permafrost, the retreat of glaciers, and sea ice decline. Higher temperatures are also causing more intense storms, droughts, and other weather extremes. Rapid environmental change in mountains, coral reefs, and the Arctic is forcing many species to relocate or face extinction. Even if efforts to minimize future warming are successful, some effects will continue for centuries, including ocean heating, ocean acidification, and sea level rise.\n\nClimate change threatens human populations with increased flooding, extreme heat, growing food and water scarcity, heightened disease risks, and severe economic losses. Human migration and conflict can also result from these compounding pressures. The World Health Organization has designated climate change as one of the single greatest threats to global health in the 21st century. Societies and ecosystems will experience increasingly severe risks without decisive action to limit warming, though adaptation measures like flood control and drought-resistant crops can partially mitigate these impacts.",
  "timeline": [
   {
+   "date": "1824",
+   "title": "Discovery of the Greenhouse Effect",
+   "description": "French physicist Joseph Fourier calculates that Earth's atmosphere traps heat and keeps the planet warmer than it would be otherwise."
+  },
+  {
+   "date": "1896",
+   "title": "Arrhenius Calculates Carbon Sensitivity",
+   "description": "Swedish scientist Svante Arrhenius publishes the first calculation of global warming from human carbon dioxide emissions, suggesting burning coal could eventually warm the planet."
+  },
+  {
+   "date": "1938",
+   "title": "Callendar Linkage",
+   "description": "British engineer Guy Stewart Callendar connects rising carbon dioxide concentrations in the atmosphere to global temperature increases observed over the preceding decades."
+  },
+  {
+   "date": "1958",
+   "title": "Keeling Curve Measurements Begin",
+   "description": "Charles David Keeling begins continuous direct measurements of atmospheric carbon dioxide at the Mauna Loa Observatory, establishing the definitive record of rising greenhouse gas concentrations."
+  },
+  {
+   "date": "1975",
+   "title": "First Use of 'Global Warming'",
+   "description": "Geochemist Wallace Broecker publishes a pivotal paper titled 'Climatic Change: Are We on the Brink of a Pronounced Global Warming?', helping popularize the term."
+  },
+  {
    "date": "1988",
-   "title": "IPCC founded",
-   "description": "The Intergovernmental Panel on Climate Change is established."
+   "title": "IPCC Established and Hansen Testimony",
+   "description": "The Intergovernmental Panel on Climate Change is established by the UNEP and WMO, the same year NASA scientist James Hansen testifies before the U.S. Senate about human-induced global warming."
+  },
+  {
+   "date": "1992",
+   "title": "UNFCCC Adopted",
+   "description": "Countries adopt the United Nations Framework Convention on Climate Change at the Earth Summit in Rio de Janeiro, creating an international framework for addressing climate change."
   },
   {
    "date": "1997",
-   "title": "Kyoto Protocol",
-   "description": "First major treaty on emission reductions."
+   "title": "Kyoto Protocol Adopted",
+   "description": "The Kyoto Protocol is adopted, committing industrialized countries to binding greenhouse gas emission reduction targets."
+  },
+  {
+   "date": "2005",
+   "title": "Kyoto Protocol Enters Into Force",
+   "description": "The Kyoto Protocol officially takes effect following ratification by Russia, establishing international carbon markets and compliance mechanisms."
+  },
+  {
+   "date": "2007",
+   "title": "IPCC Fourth Assessment Report",
+   "description": "The IPCC releases its fourth major assessment, concluding that anthropogenic warming is 'unequivocal' and earning the organization the Nobel Peace Prize."
   },
   {
    "date": "2015",
    "title": "Paris Agreement",
-   "description": "Nearly every nation commits to limiting warming."
+   "description": "Under the 2015 Paris Agreement, 196 parties collectively agree to pursue efforts to limit global warming to well under 2 °C above pre-industrial levels."
+  },
+  {
+   "date": "2018",
+   "title": "IPCC Special Report on 1.5 °C",
+   "description": "The IPCC publishes a stark special report highlighting the severe differences in climate impacts between 1.5 °C and 2 °C of global warming."
+  },
+  {
+   "date": "2019",
+   "title": "Global Climate Strikes",
+   "description": "Millions of youth and citizens participate in global climate strikes, amplifying demands for urgent political action led by figures like Greta Thunberg."
+  },
+  {
+   "date": "2021",
+   "title": "Glasgow Climate Pact",
+   "description": "The COP26 summit results in the Glasgow Climate Pact, which explicitly references the need to phase down unabated coal power and inefficient fossil fuel subsidies."
+  },
+  {
+   "date": "2024",
+   "title": "Record Global Temperatures",
+   "description": "Global average temperatures reach a record high of approximately 1.60 °C above pre-industrial levels, underscoring accelerating climate trends."
   }
  ],
  "key_dates": [
   {
+   "date": "1824",
+   "event": "Discovery of the Greenhouse Effect"
+  },
+  {
+   "date": "1896",
+   "event": "Arrhenius Calculates Carbon Sensitivity"
+  },
+  {
+   "date": "1938",
+   "event": "Callendar Linkage"
+  },
+  {
+   "date": "1958",
+   "event": "Keeling Curve Measurements Begin"
+  },
+  {
+   "date": "1975",
+   "event": "First Use of 'Global Warming'"
+  },
+  {
    "date": "1988",
-   "event": "IPCC founded"
+   "event": "IPCC Established and Hansen Testimony"
+  },
+  {
+   "date": "1992",
+   "event": "UNFCCC Adopted"
   },
   {
    "date": "1997",
-   "event": "Kyoto Protocol"
+   "event": "Kyoto Protocol Adopted"
+  },
+  {
+   "date": "2005",
+   "event": "Kyoto Protocol Enters Into Force"
+  },
+  {
+   "date": "2007",
+   "event": "IPCC Fourth Assessment Report"
   },
   {
    "date": "2015",
    "event": "Paris Agreement"
+  },
+  {
+   "date": "2018",
+   "event": "IPCC Special Report on 1.5 °C"
+  },
+  {
+   "date": "2019",
+   "event": "Global Climate Strikes"
+  },
+  {
+   "date": "2021",
+   "event": "Glasgow Climate Pact"
+  },
+  {
+   "date": "2024",
+   "event": "Record Global Temperatures"
   }
  ],
  "recent_articles": [
@@ -215,13 +323,66 @@
  "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/3e8ae999e91845af3fe355126e8e841708f97c46.jpg?Authorization=3_20261224000615_b1b617a1786ca68396e15379_06f27dd9adeeb315c2afa22cf14a7c6cc7f554d0_005_20261231000615_0000_dnld",
  "image_attribution": "Thomas Kitchin / Public domain / Wikimedia Commons",
  "years": [
+  1824,
+  1896,
+  1938,
+  1958,
+  1975,
   1988,
+  1992,
   1997,
-  2015
+  2005,
+  2007,
+  2015,
+  2018,
+  2019,
+  2021,
+  2024
  ],
  "decades": [
+  "1820s",
+  "1890s",
+  "1930s",
+  "1950s",
+  "1970s",
   "1980s",
   "1990s",
-  "2010s"
- ]
+  "2000s",
+  "2010s",
+  "2020s"
+ ],
+ "history": "Before the 1980s, the scientific community debated whether the warming effects of increased greenhouse gases outweighed the cooling effects of airborne particulates from air pollution, often using terms like 'inadvertent climate modification.' In the 1980s, 'global warming' and 'climate change' became more common and were frequently used interchangeably. While global warming refers specifically to rising global average surface temperatures, climate change encompasses the broader systemic impacts on weather patterns and ecosystems.\n\nHistorical temperature reconstructions show that Earth's climate has cycled through various glacial and interglacial periods over millions of years. However, the rapid warming observed since the mid-19th century marks a sharp departure from natural historical cycles. Thermometer records providing reliable global coverage began around 1850. Between the 18th century and 1970, net warming was relatively muted because greenhouse gas emissions were partially offset by the cooling aerosols of industrial air pollution. As emissions accelerated into the late 20th and early 21st centuries, global temperatures rose rapidly, culminating in 2024 being recorded as the warmest year on record at approximately 1.60 °C above pre-industrial levels. International diplomacy has increasingly focused on mitigating these trends, notably through the 2015 Paris Agreement, which established collective goals to limit global temperature increases.",
+ "significance": "Climate change remains one of the defining challenges of the modern era, fundamentally altering global ecosystems, weather patterns, and human societies. Its legacy will be felt for centuries through committed sea level rise, glacial retreat, and shifting climatic zones. Addressing the crisis requires a global transition away from fossil fuels toward renewable energy sources, energy conservation, and carbon dioxide removal strategies. Vulnerable populations, who have historically contributed the least to global emissions, face the most severe risks, emphasizing the critical need for global cooperation, climate justice, and adaptive infrastructure.",
+ "key_events": [
+  {
+   "title": "Establishment of the IPCC",
+   "date": "1988",
+   "description": "Formed by the World Meteorological Organization and the United Nations Environment Programme, the IPCC provides governments with regular scientific assessments regarding climate change, its implications, and risks."
+  },
+  {
+   "title": "Adoption of the Paris Agreement",
+   "date": "2015",
+   "description": "Adopted by nearly every nation at COP21, the landmark treaty establishes a long-term goal to keep global average temperature increases well below 2 °C while pursuing efforts to limit the rise to 1.5 °C."
+  },
+  {
+   "title": "Launch of Keeling Curve Measurements",
+   "date": "1958",
+   "description": "The continuous measurement of atmospheric carbon dioxide at Mauna Loa provides empirical proof of human-driven alterations to the chemical composition of Earth's atmosphere."
+  }
+ ],
+ "related_topics": [
+  "Greenhouse gas",
+  "Global warming",
+  "Renewable energy",
+  "Paris Agreement",
+  "Intergovernmental Panel on Climate Change"
+ ],
+ "word_count": 1138,
+ "timeline_events": 15,
+ "research_status": "complete",
+ "updated_at": "2026-12-24T07:27:27Z",
+ "knowledge_sources": [
+  "https://en.wikipedia.org/wiki/Climate_change"
+ ],
+ "attribution": "Contains content synthesized with knowledge from Wikipedia/Wikidata — CC BY-SA"
 }

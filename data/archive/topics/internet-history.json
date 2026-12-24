@@ -1,190 +1,55 @@
 {
  "slug": "internet-history",
  "name": "Internet History",
- "overview": "Internet history chronicles the evolution of a decentralized military and academic packet-switching network into a global commercial and social medium that fundamentally reshapes modern civilization. Spanning from Cold War research in the 1960s to the contemporary era of pervasive cloud computing and mobile connectivity, the Internet represents one of humanity's most transformative technological achievements.",
- "introduction": "The genesis of the Internet is rooted in the geopolitical and scientific anxieties of the Cold War, specifically the United States Department of Defense's desire to create a robust, fault-tolerant communication network. In 1969, the Advanced Research Projects Agency (ARPA) launched ARPANET, which successfully linked computers at four university locations using packet-switching technology—a method that breaks data down into smaller blocks for efficient routing. This foundational architecture ensured that if one node or pathway was destroyed, communication could dynamically reroute through alternative paths.\n\nThroughout the 1970s and 1980s, the network expanded beyond its military and academic roots. A pivotal moment occurred on January 1, 1983, when ARPANET adopted the Transmission Control Protocol and Internet Protocol (TCP/IP), standardized by visionaries like Vint Cerf and Bob Kahn. This established a universal language, allowing disparate networks to communicate with one another, effectively creating the 'internetwork' or Internet. Concurrently, other networks such as NSFNET were developed, broadening access for researchers and laying the physical and institutional groundwork for a wider public infrastructure.\n\nThe trajectory of the Internet shifted dramatically in 1989 when Tim Berners-Lee invented the World Wide Web at CERN. By introducing URLs, HTML, and HTTP, Berners-Lee transformed the text-based, highly technical internet into a graphical, user-friendly space accessible to the general public. The 1990s witnessed the commercialization of the medium, marked by the launch of early web browsers like Netscape Navigator and the dot-com boom. Into the 21st century, the advent of Web 2.0 shifted the paradigm from static pages to interactive, user-generated content, social media, and mobile connectivity, weaving the Internet inextricably into the fabric of daily global life.",
+ "overview": "From ARPANET to the global web — the network that reshaped communication, commerce and society.",
+ "introduction": "From ARPANET to the global web — the network that reshaped communication, commerce and society.",
  "timeline": [
   {
-   "date": "1969-10",
-   "title": "First ARPANET Message",
-   "description": "The first successful message, 'LO', was sent between nodes at UCLA and Stanford Research Institute, marking the birth of ARPANET."
+   "date": "1969",
+   "title": "ARPANET's first message",
+   "description": "The first nodes of ARPANET exchange data."
   },
   {
-   "date": "1971",
-   "title": "Inventing Network Email",
-   "description": "Computer engineer Ray Tomlinson developed the first network email program, introducing the '@' sign to route messages between different hosts."
+   "date": "1983",
+   "title": "TCP/IP adoption",
+   "description": "ARPANET switches to TCP/IP, the modern internet protocol."
   },
   {
-   "date": "1973",
-   "title": "International Connections",
-   "description": "ARPANET expanded beyond U.S. borders with connections to University College London in England and Royal Radar Establishment in Norway."
+   "date": "1991",
+   "title": "World Wide Web goes public",
+   "description": "Tim Berners-Lee releases the WWW."
   },
   {
-   "date": "1974",
-   "title": "Proposing TCP",
-   "description": "Vint Cerf and Bob Kahn published a paper detailing Transmission Control Protocol (TCP), establishing the architecture for interconnecting packet-switched networks."
+   "date": "2004",
+   "title": "Social media era",
+   "description": "Facebook launches, reshaping online interaction."
   },
   {
-   "date": "1983-01",
-   "title": "Adoption of TCP/IP",
-   "description": "ARPANET officially adopted the TCP/IP protocol suite, creating a unified standard that enabled distinct networks to communicate as a single internet."
-  },
-  {
-   "date": "1984",
-   "title": "Introduction of the Domain Name System",
-   "description": "DNS was introduced to translate numerical IP addresses into human-readable domain names like .com, .org, and .edu."
-  },
-  {
-   "date": "1989-03",
-   "title": "Proposal of the World Wide Web",
-   "description": "Tim Berners-Lee submitted his proposal for the World Wide Web at CERN, aiming to manage information sharing across global research facilities."
-  },
-  {
-   "date": "1991-08",
-   "title": "The Web Goes Public",
-   "description": "Tim Berners-Lee released the World Wide Web project into the public domain, making web browsers and servers accessible to the general public."
-  },
-  {
-   "date": "1993",
-   "title": "Launch of Mosaic Browser",
-   "description": "The National Center for Supercomputing Applications (NCSA) released Mosaic, the first graphical web browser that popularized the web by displaying images inline with text."
-  },
-  {
-   "date": "1994",
-   "title": "Commercial E-Commerce Emerges",
-   "description": "Netscape released Navigator with SSL encryption, securing online transactions and paving the way for commercial e-commerce giants like Amazon and Netscape's own IPO."
-  },
-  {
-   "date": "1995-04",
-   "title": "Decommissioning of NSFNET",
-   "description": "The National Science Foundation decommissioned NSFNET, lifting restrictions on commercial traffic and fully privatizing the backbone of the Internet."
-  },
-  {
-   "date": "1998",
-   "title": "Founding of Google",
-   "description": "Larry Page and Sergey Brin founded Google, introducing a revolutionary search algorithm that would come to dominate web navigation."
-  },
-  {
-   "date": "2000-03",
-   "title": "Dot-Com Bubble Burst",
-   "description": "The speculative dot-com stock market bubble peaked and crashed, leading to the bankruptcy of numerous internet startups while strengthening foundational tech firms."
-  },
-  {
-   "date": "2001-01",
-   "title": "Launch of Wikipedia",
-   "description": "Jimmy Wales and Larry Sanger launched Wikipedia, demonstrating the immense potential of collaborative, crowdsourced knowledge generation."
-  },
-  {
-   "date": "2004-02",
-   "title": "Rise of Social Media",
-   "description": "Mark Zuckerberg launched Facebook at Harvard University, catalyzing a decade of social media expansion and shifts in digital identity."
-  },
-  {
-   "date": "2007-06",
-   "title": "The Smartphone Revolution",
-   "description": "Apple released the iPhone, initiating the shift toward mobile internet consumption and application-based digital ecosystems."
-  },
-  {
-   "date": "2010",
-   "title": "The Era of Cloud Computing",
-   "description": "Cloud infrastructure services, led by Amazon Web Services, matured and reshaped how companies hosted data and deployed applications."
-  },
-  {
-   "date": "2013",
-   "title": "Global Surveillance Revelations",
-   "description": "Whistleblower Edward Snowden leaked classified documents detailing mass global internet surveillance programs, sparking debates on privacy and encryption."
-  },
-  {
-   "date": "2015",
-   "title": "Net Neutrality Rules Established",
-   "description": "The U.S. Federal Communications Commission classified broadband providers as common carriers, enforcing strict net neutrality rules before later repeals."
-  },
-  {
-   "date": "2023",
-   "title": "Generative AI Integration",
-   "description": "The rapid public deployment of large language models and generative artificial intelligence fundamentally transformed search, content creation, and web interaction paradigms."
+   "date": "2007",
+   "title": "Smartphone internet",
+   "description": "The iPhone puts the web in every pocket."
   }
  ],
  "key_dates": [
   {
-   "date": "1969-10",
-   "event": "First ARPANET Message"
+   "date": "1969",
+   "event": "ARPANET's first message"
   },
   {
-   "date": "1971",
-   "event": "Inventing Network Email"
+   "date": "1983",
+   "event": "TCP/IP adoption"
   },
   {
-   "date": "1973",
-   "event": "International Connections"
+   "date": "1991",
+   "event": "World Wide Web goes public"
   },
   {
-   "date": "1974",
-   "event": "Proposing TCP"
+   "date": "2004",
+   "event": "Social media era"
   },
   {
-   "date": "1983-01",
-   "event": "Adoption of TCP/IP"
-  },
-  {
-   "date": "1984",
-   "event": "Introduction of the Domain Name System"
-  },
-  {
-   "date": "1989-03",
-   "event": "Proposal of the World Wide Web"
-  },
-  {
-   "date": "1991-08",
-   "event": "The Web Goes Public"
-  },
-  {
-   "date": "1993",
-   "event": "Launch of Mosaic Browser"
-  },
-  {
-   "date": "1994",
-   "event": "Commercial E-Commerce Emerges"
-  },
-  {
-   "date": "1995-04",
-   "event": "Decommissioning of NSFNET"
-  },
-  {
-   "date": "1998",
-   "event": "Founding of Google"
-  },
-  {
-   "date": "2000-03",
-   "event": "Dot-Com Bubble Burst"
-  },
-  {
-   "date": "2001-01",
-   "event": "Launch of Wikipedia"
-  },
-  {
-   "date": "2004-02",
-   "event": "Rise of Social Media"
-  },
-  {
-   "date": "2007-06",
-   "event": "The Smartphone Revolution"
-  },
-  {
-   "date": "2010",
-   "event": "The Era of Cloud Computing"
-  },
-  {
-   "date": "2013",
-   "event": "Global Surveillance Revelations"
-  },
-  {
-   "date": "2015",
-   "event": "Net Neutrality Rules Established"
-  },
-  {
-   "date": "2023",
-   "event": "Generative AI Integration"
+   "date": "2007",
+   "event": "Smartphone internet"
   }
  ],
  "recent_articles": [
@@ -204,78 +69,17 @@
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
- "image": "https://f005.backblazeb2.com/file/RealityNews/news-images/9ec72d227c6e7f470d4657d8d47405c0dd60344e.png?Authorization=3_20261223080231_d63e5c222c9b1a2d8a7f0e2d_5924b8f96a6a7f2b3a926cb8b6cb2314d4d7a764_005_20261230080231_0000_dnld",
- "image_attribution": "ARPANET / Public domain / Wikimedia Commons",
  "years": [
   1969,
-  1971,
-  1973,
-  1974,
   1983,
-  1984,
-  1989,
   1991,
-  1993,
-  1994,
-  1995,
-  1998,
-  2000,
-  2001,
   2004,
-  2007,
-  2010,
-  2013,
-  2015,
-  2023
+  2007
  ],
  "decades": [
   "1960s",
-  "1970s",
   "1980s",
   "1990s",
-  "2000s",
-  "2010s",
-  "2020s"
- ],
- "history": "The historical arc of the Internet can be categorized into three major eras: the foundational research and military-academic phase (1960s–1980s), the commercialization and web revolution phase (1990s–2000s), and the contemporary era of ubiquitous mobile connectivity, cloud infrastructure, and platform dominance (2010s–present). During the first era, the focus was on establishing robust protocols like TCP/IP and expanding connectivity primarily across universities and research laboratories. The transition into the 1990s marked a radical decentralization and commercial opening, highlighted by the decommissioning of NSFNET in 1995, which removed restrictions on commercial traffic and sparked an explosion of private ISPs, dot-com startups, and e-commerce platforms like Amazon and eBay. The turn of the millennium brought the dot-com crash, yet survivors of this shakeout laid the groundwork for Web 2.0. Social networking sites, video-sharing platforms, and search engines consolidated vast audiences, transforming the Internet from a decentralized web of independent sites into an ecosystem dominated by a handful of massive tech conglomerates. Simultaneously, the rise of smartphones in the late 2000s and 2010s ensured that internet access became continuous and mobile. Today, the historical narrative of the Internet continues to unfold amidst complex challenges, including cybersecurity threats, state-sponsored surveillance, the regulation of misinformation, and ongoing debates surrounding digital sovereignty and net neutrality.",
- "significance": "The Internet matters today because it serves as the foundational nervous system of global commerce, governance, education, and interpersonal communication. It has democratized access to information on an unprecedented scale, collapsing geographical distances and enabling instantaneous global collaboration. However, its legacy is dual-edged: while it empowers social movements and economic innovation, it also presents profound societal challenges, including the erosion of privacy, the spread of misinformation, algorithmic polarization, and cybersecurity vulnerabilities. As society navigates the digital age, understanding Internet history is essential for addressing these contemporary crises and steering the future of digital connectivity toward equitable and secure outcomes.",
- "key_events": [
-  {
-   "title": "ARPANET Inception",
-   "date": "1969",
-   "description": "Funded by the United States Department of Defense's Advanced Research Projects Agency, ARPANET connected academic institutions using packet-switching technology. This established the foundational physical network topology that would eventually evolve into the modern Internet."
-  },
-  {
-   "title": "TCP/IP Standardization",
-   "date": "1983",
-   "description": "The implementation of Transmission Control Protocol and Internet Protocol unified distinct communication networks into a single cohesive network. This standardized communication ruleset allowed disparate computers worldwide to reliably exchange data."
-  },
-  {
-   "title": "Creation of the World Wide Web",
-   "date": "1989",
-   "description": "Tim Berners-Lee invented the World Wide Web at CERN, developing HTML, HTTP, and URLs. This innovation translated complex network data into a graphical, hyperlinked medium accessible to non-technical users."
-  },
-  {
-   "title": "Commercialization and the Dot-Com Era",
-   "date": "1995",
-   "description": "With the retirement of the NSFNET backbone, commercial constraints were removed, fueling a massive wave of private internet service providers, e-commerce ventures, and venture capital investment known as the dot-com boom."
-  },
-  {
-   "title": "The Web 2.0 and Mobile Shift",
-   "date": "2004-2007",
-   "description": "The emergence of interactive social media platforms and the launch of the iPhone shifted the internet from static static pages to dynamic, user-generated content accessed continuously via mobile devices."
-  }
- ],
- "related_topics": [
-  "World Wide Web",
-  "ARPANET",
-  "Transmission Control Protocol (TCP)",
-  "Tim Berners-Lee",
-  "Vint Cerf",
-  "Dot-com bubble"
- ],
- "word_count": 1290,
- "timeline_events": 20,
- "research_status": "complete",
- "updated_at": "2026-12-23T16:17:24Z"
+  "2000s"
+ ]
 }

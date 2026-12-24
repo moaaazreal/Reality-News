@@ -1,0 +1,71 @@
+{
+ "slug": "the-point-to-point-protocol",
+ "title": "The Point-to-Point Protocol",
+ "date": "",
+ "location": "Global",
+ "description": "The Point-to-Point Protocol (PPP) is a data link layer communication protocol used to establish a direct connection between two networking nodes. Developed in the early 1990s as a successor to SLIP, it became foundational for dial-up internet access and remains widely utilized for encapsulating IP traffic over diverse physical links.",
+ "timeline": [
+  {
+   "date": "1984",
+   "title": "Introduction of SLIP",
+   "description": "The Serial Line Internet Protocol (SLIP) is published as RFC 1055 (though widely used earlier), highlighting the limitations that would eventually motivate the creation of PPP."
+  },
+  {
+   "date": "1990-07",
+   "title": "Initial PPP Specification",
+   "description": "The IETF publishes RFC 1171, marking the formal introduction of the Point-to-Point Protocol for multi-protocol serial communication."
+  },
+  {
+   "date": "1992-05",
+   "title": "Revised PPP Standard",
+   "description": "RFC 1331 is published, updating the Point-to-Point Protocol specification with improved framing and negotiation procedures."
+  },
+  {
+   "date": "1992-07",
+   "title": "Introduction of PAP",
+   "description": "RFC 1334 introduces the Password Authentication Protocol (PAP) and Challenge Handshake Authentication Protocol (CHAP) for use with PPP."
+  },
+  {
+   "date": "1994-07",
+   "title": "Definitve PPP Standard (RFC 1661)",
+   "description": "The IETF publishes RFC 1661, establishing the definitive, current architectural standard for the Point-to-Point Protocol."
+  },
+  {
+   "date": "1994-07",
+   "title": "IP Network Control Protocol",
+   "description": "Published alongside RFC 1661, RFC 1332 (later updated by RFC 1877) defines the IP Network Control Protocol (IPCP) for negotiating IPv4 addresses."
+  },
+  {
+   "date": "1996-01",
+   "title": "PPP Multilink Protocol",
+   "description": "RFC 1990 introduces the Multilink Protocol (MP), allowing multiple physical links to be combined into a single logical PPP connection for increased bandwidth."
+  },
+  {
+   "date": "1999-02",
+   "title": "PPPoE Standardization",
+   "description": "RFC 2516 is published, defining the Point-to-Point Protocol over Ethernet (PPPoE) to support broadband DSL deployments."
+  },
+  {
+   "date": "2000-05",
+   "title": "IPv6 Control Protocol for PPP",
+   "description": "RFC 2472 (later superseded) formalizes the IPv6 Control Protocol (IPv6CP), enabling IPv6 traffic transmission over PPP links."
+  },
+  {
+   "date": "2005-12",
+   "title": "Updated IPv6CP Standard",
+   "description": "RFC 5072 is published, detailing the IPv6 Control Protocol for the Point-to-Point Protocol to align with modern IPv6 specifications."
+  },
+  {
+   "date": "2010-06",
+   "title": "Ongoing Maintenance",
+   "description": "Various minor updates and security considerations for authentication protocols are published by the IETF to address evolving threat models."
+  },
+  {
+   "date": "2020-present",
+   "title": "Legacy and Modern Access Edge",
+   "description": "While core networks transition to native IP and Ethernet, PPP and PPPoE remain widely deployed at the subscriber access edge for broadband authentication and management."
+  }
+ ],
+ "source": "AI discovery engine (random topics pass — deep 700-word enrichment)",
+ "related": []
+}

@@ -1,10 +1,86 @@
 {
  "slug": "the-xerox-palo-alto-research-center",
  "title": "The Xerox Palo Alto Research Center",
- "date": "",
+ "date": "2024-04",
  "location": "Global",
- "description": "The Xerox Palo Alto Research Center (PARC) was a legendary technological incubator established in 1970 that pioneered many of the foundational elements of modern personal computing. Despite its corporate parent failing to commercialize most of its breakthrough inventions, PARC's researchers invented the graphical user interface, the computer mouse, Ethernet networking, and object-oriented programming.",
- "timeline": [],
+ "description": "The Xerox Palo Alto Research Center (PARC), established in 1970, was a legendary research and development facility that pioneered foundational computing technologies including the graphical user interface, desktop computing, and Ethernet networking. Despite producing blueprints for the modern information age, Xerox largely failed to commercialize these breakthroughs, leading PARC's innovations to heavily influence subsequent tech giants like Apple and Microsoft.",
+ "timeline": [
+  {
+   "date": "1970-07",
+   "title": "PARC Founded",
+   "description": "Xerox establishes the Palo Alto Research Center under the leadership of Jack Goldman and George Pake to develop advanced information technologies."
+  },
+  {
+   "date": "1972",
+   "title": "Invention of Smalltalk",
+   "description": "Alan Kay, Adele Goldberg, and colleagues develop Smalltalk, pioneering object-oriented programming and graphical user interface concepts."
+  },
+  {
+   "date": "1973-05",
+   "title": "Ethernet Invented",
+   "description": "Robert Metcalfe and David Boggs invent Ethernet, enabling high-speed local area networking between computers."
+  },
+  {
+   "date": "1973-08",
+   "title": "The Xerox Alto Unveiled",
+   "description": "PARC introduces the Xerox Alto, the world's first personal workstation featuring a graphical user interface, bitmap display, and mouse."
+  },
+  {
+   "date": "1974",
+   "title": "Laser Printing Perfection",
+   "description": "Gary Starkweather perfects the laser printer technology at PARC, transforming digital documents into physical pages."
+  },
+  {
+   "date": "1974",
+   "title": "Bravo Word Processor",
+   "description": "Charles Simonyi and Butler Lampson create Bravo, one of the earliest WYSIWYG document preparation programs for the Alto."
+  },
+  {
+   "date": "1975",
+   "title": "Notetaker Project",
+   "description": "PARC researchers conceptualize early portable computing concepts with experimental prototypes like the Notetaker."
+  },
+  {
+   "date": "1979-12",
+   "title": "The Historic Apple Visit",
+   "description": "Steve Jobs and a team of Apple engineers visit PARC, observing the Alto GUI and mouse, which inspires the Apple Lisa and Macintosh."
+  },
+  {
+   "date": "1981-04",
+   "title": "Release of Xerox Star 8010",
+   "description": "Xerox commercializes PARC's advanced workstation technology as the Star 8010 Information System, though it achieves limited market adoption."
+  },
+  {
+   "date": "1983",
+   "title": "Interpress Page Description Language",
+   "description": "PARC develops Interpress, a precursor to modern page description languages used in printing and publishing."
+  },
+  {
+   "date": "1989",
+   "title": "Ubiquitous Computing Vision",
+   "description": "Mark Weiser introduces the concept of 'ubicomp' (ubiquitous computing), foreseeing a world of interconnected smart devices."
+  },
+  {
+   "date": "1991",
+   "title": "Diva and Active Badges",
+   "description": "PARC researchers pioneer early wearable computing and context-aware systems using infrared badges and ambient displays."
+  },
+  {
+   "date": "2002-01",
+   "title": "Spin-off as Independent Subsidiary",
+   "description": "Xerox spins off PARC into an independent, wholly owned subsidiary to pursue commercial contract R&D for external clients."
+  },
+  {
+   "date": "2007",
+   "title": "Gyricon E-Paper Spinoff",
+   "description": "PARC spins off its electronic paper technology venture, building on decades of flexible display research."
+  },
+  {
+   "date": "2024-04",
+   "title": "Acquisition by SRI International",
+   "description": "SRI International acquires PARC from Xerox, integrating the historic research institution into SRI's non-profit R&D ecosystem."
+  }
+ ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
  "related": []
 }

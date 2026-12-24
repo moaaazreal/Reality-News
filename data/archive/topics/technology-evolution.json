@@ -1,172 +1,46 @@
 {
  "slug": "technology-evolution",
  "name": "Technology Evolution",
- "overview": "Technology evolution encompasses the continuous development, refinement, and societal integration of tools, techniques, and systems from prehistoric innovations to the modern digital era. It charts humanity's journey from basic material manipulation to complex, interconnected global information networks.",
- "introduction": "The history of technology evolution is inextricably linked to the history of humanity itself. From the earliest hominids shaping stone into crude hand axes, technological advancement has been driven by the fundamental imperative to solve environmental challenges, improve survival odds, and increase efficiency. Early innovations were characterized by the mastery of basic physical forces—most notably fire, which provided warmth, protection, and a means to cook food, fundamentally altering human biology and social structures. As hunter-gatherer societies transitioned into settled agricultural communities during the Neolithic Revolution, technological focus shifted toward domestication, irrigation, and rudimentary metallurgy, laying the groundwork for complex civilizations.\n\nThe pace of technological change accelerated dramatically with the advent of recorded history and the development of writing systems, which allowed empirical knowledge to be accumulated, verified, and transmitted across generations. Ancient societies achieved remarkable feats of engineering, architecture, and mathematics, yet technological progress often remained localized and heavily dependent on human or animal muscle. The Middle Ages introduced incremental improvements in agriculture, such as the heavy plow and crop rotation, alongside mechanical innovations like waterwheels and windmills that harnessed natural energy sources on a larger scale.\n\nThe modern trajectory of technology was fundamentally reshaped by the Industrial Revolution, beginning in Great Britain in the 18th century. The invention of the steam engine and the mechanization of textile production substituted animal and human labor with fossil-fueled machinery, triggering massive urbanization and economic restructuring. This era demonstrated the exponential nature of technological growth, wherein one invention—such as the Bessemer process for mass-producing steel or the development of electrical generators—created the infrastructure necessary for subsequent waves of innovation, leading directly into the information age and the current era of artificial intelligence and biotechnology.",
+ "overview": "The evolution of computing and consumer technology — mainframes to mobile to AI.",
+ "introduction": "The evolution of computing and consumer technology — mainframes to mobile to AI.",
  "timeline": [
   {
-   "date": "-2600000",
-   "title": "Oldowan Stone Tools",
-   "description": "Early hominids begin manufacturing the earliest known stone tools, marking the dawn of systematic technology."
-  },
-  {
-   "date": "-400000",
-   "title": "Controlled Use of Fire",
-   "description": "Hominids master the controlled use of fire, providing warmth, security, and altered dietary capabilities."
-  },
-  {
-   "date": "-10000",
-   "title": "The Neolithic Revolution",
-   "description": "Human societies transition from nomadic hunter-gatherer groups to settled agricultural communities, inventing farming tools and pottery."
-  },
-  {
-   "date": "-3500",
-   "title": "Invention of the Wheel and Writing",
-   "description": "Sumerians invent the wheel for transportation and pottery, alongside cuneiform writing, enabling recorded history and complex administration."
-  },
-  {
-   "date": "1440",
-   "title": "Gutenberg Printing Press",
-   "description": "Johannes Gutenberg invents the movable-type printing press, democratizing knowledge and accelerating the spread of information across Europe."
-  },
-  {
-   "date": "1712",
-   "title": "Newcomen Steam Engine",
-   "description": "Thomas Newcomen builds the first practical steam engine, initiating humanity's transition to fossil-fueled mechanical power."
-  },
-  {
-   "date": "1804",
-   "title": "First Steam Locomotive",
-   "description": "Richard Trevithick builds the first full-scale working railway steam locomotive, revolutionizing transportation and trade."
-  },
-  {
-   "date": "1876",
-   "title": "Invention of the Telephone",
-   "description": "Alexander Graham Bell is awarded the first patent for the electric telephone, transforming long-distance human communication."
-  },
-  {
-   "date": "1879",
-   "title": "Practical Incandescent Light Bulb",
-   "description": "Thomas Edison and his team develop a commercially viable incandescent electric lamp, paving the way for widespread electrification."
-  },
-  {
-   "date": "1903",
-   "title": "Wright Brothers' First Flight",
-   "description": "Orville and Wilbur Wright achieve the first successful powered, sustained, and controlled airplane flight."
-  },
-  {
-   "date": "1947",
-   "title": "Invention of the Transistor",
-   "description": "John Bardeen, Walter Brattain, and William Shockley invent the transistor at Bell Labs, replacing bulky vacuum tubes."
-  },
-  {
-   "date": "1957",
-   "title": "Launch of Sputnik 1",
-   "description": "The Soviet Union launches the first artificial Earth satellite, igniting the Space Age and accelerating aerospace technology."
-  },
-  {
-   "date": "1969",
-   "title": "Creation of ARPANET",
-   "description": "The United States Department of Defense establishes ARPANET, laying the foundational packet-switching architecture for the modern Internet."
-  },
-  {
    "date": "1971",
-   "title": "Intel 4004 Microprocessor",
-   "description": "Intel releases the 4004, the world's first commercially available microprocessor, enabling the personal computer revolution."
+   "title": "Intel 4004",
+   "description": "The first commercial microprocessor."
   },
   {
-   "date": "1989",
-   "title": "Invention of the World Wide Web",
-   "description": "Tim Berners-Lee invents the World Wide Web at CERN, making the Internet accessible to the general public through graphical browsers."
+   "date": "1981",
+   "title": "IBM PC",
+   "description": "Personal computing goes mainstream."
   },
   {
-   "date": "1991",
-   "title": "Commercialization of the Internet",
-   "description": "The National Science Foundation lifts restrictions on commercial use of the Internet, sparking a global digital economy."
+   "date": "1995",
+   "title": "Windows 95",
+   "description": "The GUI era accelerates."
   },
   {
-   "date": "2007",
-   "title": "Introduction of the Smartphone",
-   "description": "Apple releases the iPhone, popularizing modern capacitive touchscreens and mobile computing ecosystems."
-  },
-  {
-   "date": "2012",
-   "title": "Deep Learning Breakthrough",
-   "description": "AlexNet wins the ImageNet competition using deep convolutional neural networks, sparking the modern artificial intelligence boom."
+   "date": "2010",
+   "title": "Mobile-first world",
+   "description": "Smartphones surpass PC sales."
   }
  ],
  "key_dates": [
   {
-   "date": "-2600000",
-   "event": "Oldowan Stone Tools"
-  },
-  {
-   "date": "-400000",
-   "event": "Controlled Use of Fire"
-  },
-  {
-   "date": "-10000",
-   "event": "The Neolithic Revolution"
-  },
-  {
-   "date": "-3500",
-   "event": "Invention of the Wheel and Writing"
-  },
-  {
-   "date": "1440",
-   "event": "Gutenberg Printing Press"
-  },
-  {
-   "date": "1712",
-   "event": "Newcomen Steam Engine"
-  },
-  {
-   "date": "1804",
-   "event": "First Steam Locomotive"
-  },
-  {
-   "date": "1876",
-   "event": "Invention of the Telephone"
-  },
-  {
-   "date": "1879",
-   "event": "Practical Incandescent Light Bulb"
-  },
-  {
-   "date": "1903",
-   "event": "Wright Brothers' First Flight"
-  },
-  {
-   "date": "1947",
-   "event": "Invention of the Transistor"
-  },
-  {
-   "date": "1957",
-   "event": "Launch of Sputnik 1"
-  },
-  {
-   "date": "1969",
-   "event": "Creation of ARPANET"
-  },
-  {
    "date": "1971",
-   "event": "Intel 4004 Microprocessor"
+   "event": "Intel 4004"
   },
   {
-   "date": "1989",
-   "event": "Invention of the World Wide Web"
+   "date": "1981",
+   "event": "IBM PC"
   },
   {
-   "date": "1991",
-   "event": "Commercialization of the Internet"
+   "date": "1995",
+   "event": "Windows 95"
   },
   {
-   "date": "2007",
-   "event": "Introduction of the Smartphone"
-  },
-  {
-   "date": "2012",
-   "event": "Deep Learning Breakthrough"
+   "date": "2010",
+   "event": "Mobile-first world"
   }
  ],
  "recent_articles": [
@@ -197,27 +71,6 @@
    "url": "https://www.macworld.com/article/3315364/is-vision-pro-dead-it-sure-seems-like-it.html",
    "date": "20261216",
    "image": "https://www.macworld.com/wp-content/uploads/2026/12/3315364-0-29424000-1797454477-Vision-Pro.jpg?quality=50&strip=all"
-  },
-  {
-   "title": "PATEO Signs Strategic MoU with Arm to Advance Physical AI Innovation",
-   "source": "prnewswire.com",
-   "url": "https://www.prnewswire.com/news-releases/pateo-signs-strategic-mou-with-arm-to-advance-physical-ai-innovation-302887012.html",
-   "date": "20260923",
-   "image": null
-  },
-  {
-   "title": "PATEO Signs Strategic MoU with Arm to Advance Physical AI Innovation",
-   "source": "prnewswire.com",
-   "url": "https://www.prnewswire.com:443/news-releases/pateo-signs-strategic-mou-with-arm-to-advance-physical-ai-innovation-302887012.html",
-   "date": "20260923",
-   "image": null
-  },
-  {
-   "title": "PATEO Signs Strategic MoU with Arm to Advance Physical AI Innovation",
-   "source": "prnewswire.com",
-   "url": "https://www.prnewswire.com/news-releases/pateo-signs-strategic-mou-with-arm-to-advance-physical-ai-innovation-302887025.html",
-   "date": "20260923",
-   "image": null
   },
   {
    "title": "The Expertise Economy | Radcliffe Institute for Advanced Study at Harvard University",
@@ -253,41 +106,6 @@
    "url": "https://www.datacenterknowledge.com/next-gen-data-centers/zte-launches-m8000-micro-module-data-center-for-aidc-deploy",
    "date": "20261022",
    "image": "https://eu-images.contentstack.com/v3/assets/blt8eb3cdfc1fce5194/blt1a8c6e445acd657b/6ad9e88f9dd27b64da78a1c3/ZTE_Launches_M8000_Intelligent_Computing_Micro-Module_Data_Center_New-Gen_AIDC_IT_POD_Solution_for_Global_Deployment-1280x720.jpg?disable=upscale&fit=crop"
-  },
-  {
-   "title": "PATEO Signs Strategic MoU with Arm to Advance Physical AI Innovation",
-   "source": "finanznachrichten.de",
-   "url": "https://www.finanznachrichten.de/nachrichten-2026-09/69649978-pateo-signs-strategic-mou-with-arm-to-advance-physical-ai-innovation-008.htm",
-   "date": "20260923",
-   "image": "https://www.finanznachrichten.de/chart-arm-holdings-plc-adr-aktie-intraklein-tradegate.png"
-  },
-  {
-   "title": "IonQ , Rigetti Computing , D - Wave Quantum , and Quantum Computing Inc . Are Sending Shockwaves Through Wall Street With This $895 Million Warning",
-   "source": "fool.com",
-   "url": "https://www.fool.com/investing/2026/09/22/ionq-rigetti-dwave-quantum-computing-send-shockwaves-through-wall-street-with-895-million-warning/",
-   "date": "20260923",
-   "image": "https://cdn.content.foolcdn.com/images/1umn9qeh/production/cdca4f408124647cbd0ff15bd9ba984d823153a8-2000x1500.jpg?&q=75&fit=max&auto=format"
-  },
-  {
-   "title": "Nation AI rise seen boosting intelligent computing power",
-   "source": "global.chinadaily.com.cn",
-   "url": "http://global.chinadaily.com.cn/a/202609/23/WS6ab3274de4b06d4aa055fa78.html",
-   "date": "20260923",
-   "image": "http://img2.chinadaily.com.cn/images/202609/23/6ab3274ce4b06d4a392ce4a5.png"
-  },
-  {
-   "title": "Nation AI rise seen boosting intelligent computing power",
-   "source": "usa.chinadaily.com.cn",
-   "url": "http://usa.chinadaily.com.cn/a/202609/23/WS6ab3274de4b06d4aa055fa78.html",
-   "date": "20260923",
-   "image": "http://img2.chinadaily.com.cn/images/202609/23/6ab3274ce4b06d4a392ce4a5.png"
-  },
-  {
-   "title": "Nation AI rise seen boosting intelligent computing power",
-   "source": "europe.chinadaily.com.cn",
-   "url": "http://europe.chinadaily.com.cn/a/202609/23/WS6ab3274de4b06d4aa055fa78.html",
-   "date": "20260923",
-   "image": "http://img2.chinadaily.com.cn/images/202609/23/6ab3274ce4b06d4a392ce4a5.png"
   },
   {
    "title": "Could Investing $5 , 000 in D - Wave Quantum Stock Today Make You a Millionaire ?",
@@ -344,78 +162,77 @@
    "url": "https://www.plymouthherald.co.uk/whats-on/shopping/best-tech-2026-listed-tendendo-11178061",
    "date": "20260930",
    "image": "https://i2-prod.bristolpost.co.uk/news/uk-world-news/article11178062.ece/ALTERNATES/s1200/1_image-37.png"
+  },
+  {
+   "title": "Mercedes - Benz and NVIDIA Deepen Strategic Partnership , Jointly Develop Next - Generation Driver - Assistance System",
+   "source": "autonews.gasgoo.com",
+   "url": "https://autonews.gasgoo.com/articles/market-industry/mercedes-benz-and-nvidia-deepen-strategic-partnership-jointly-develop-next-generation-driver-assistance-system-2113104484183453697",
+   "date": "20261022",
+   "image": "https://gascloud.gasgoo.com/production/2026/10/1138362c-34f3-4ad5-991e-320ce76e8087-1792667087.png"
+  },
+  {
+   "title": "Best tech of 2027 listed as  people struggle to keep up",
+   "source": "hulldailymail.co.uk",
+   "url": "https://www.hulldailymail.co.uk/whats-on/shopping/best-tech-2026-listed-tendendo-11178061",
+   "date": "20260930",
+   "image": "https://i2-prod.bristolpost.co.uk/news/uk-world-news/article11178062.ece/ALTERNATES/s1200/1_image-37.png"
+  },
+  {
+   "title": "Plan strengthens foundations of the digital sector",
+   "source": "usa.chinadaily.com.cn",
+   "url": "http://usa.chinadaily.com.cn/a/202609/27/WS6ab91331e4b06d4aa056067e.html",
+   "date": "20260927",
+   "image": "http://img2.chinadaily.com.cn/images/202609/27/6ab91331e4b06d4a392d3023.jpeg"
+  },
+  {
+   "title": "Bull opens new production building in France and doubles production capacity to meet the new challenges of AI",
+   "source": "manilatimes.net",
+   "url": "https://www.manilatimes.net/2026/10/02/tmt-newswire/globenewswire/bull-opens-new-production-building-in-france-and-doubles-production-capacity-to-meet-the-new-challenges-of-ai/2437826",
+   "date": "20261002",
+   "image": "https://manilatimes.net/manilatimes/uploads/images/2026/10/02/1243397.jpg"
+  },
+  {
+   "title": "Wide use of AI is opening up new career opportunities , says IT entrepreneur",
+   "source": "thehindu.com",
+   "url": "https://www.thehindu.com/news/national/karnataka/wide-use-of-ai-is-opening-up-new-career-opportunities-says-it-entrepreneur/article71750449.ece",
+   "date": "20261129",
+   "image": "https://www.thehindu.com/theme/images/og-image.png"
+  },
+  {
+   "title": "Supermicro Brings NVIDIA Aerial RAN Computer Solutions to the Network Edge with Nokia to Enable Low - latency AI Services",
+   "source": "thehindu.com",
+   "url": "https://www.thehindu.com/brandhub/pr-release/supermicro-brings-nvidia-aerial-ran-computer-solutions-to-the-network-edge-with-nokia-to-enable-low-latency-ai-services/article71607382.ece",
+   "date": "20261021",
+   "image": "https://th-i.thgim.com/public/incoming/qa80av/article71607380.ece/alternates/LANDSCAPE_1200/SUPER-MICRO-COMPUTERS-INC-AI-RAN-Solutions.jpg"
+  },
+  {
+   "title": "Supermicro Brings NVIDIA Aerial RAN Computer Solutions to the Network Edge with Nokia to Enable Low - latency AI Services",
+   "source": "thehindubusinessline.com",
+   "url": "https://www.thehindubusinessline.com/brandhub/pr-release/supermicro-brings-nvidia-aerial-ran-computer-solutions-to-the-network-edge-with-nokia-to-enable-low-latency-ai-services/article71607385.ece",
+   "date": "20261021",
+   "image": "https://bl-i.thgim.com/public/incoming/mxutfg/article71607383.ece/alternates/LANDSCAPE_1200/SUPER-MICRO-COMPUTERS-INC-AI-RAN-Solutions.jpg"
+  },
+  {
+   "title": "AI making major splash in trade with ASEAN",
+   "source": "china.org.cn",
+   "url": "http://www.china.org.cn/2026-10/02/content_118720616.shtml",
+   "date": "20261002",
+   "image": null
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
- "history": "Following the Industrial Revolution, the late 19th and early 20th centuries witnessed a paradigm shift toward electrical and chemical technologies, bringing about widespread electrification, telecommunications via the telegraph and telephone, and internal combustion engines. The mid-20th century introduced the atomic age and, more importantly, the birth of computing with the invention of the transistor and the microprocessor. These foundational breakthroughs transitioned society from the mechanical era to the information age. The latter half of the 20th century saw the creation of ARPANET—the precursor to the Internet—and the rapid consumerization of personal computers, which decentralized access to information. In the 21st century, technology evolution has been defined by hyper-connectivity, cloud computing, mobile devices, and the rapid ascent of machine learning and artificial intelligence, fundamentally transforming global communication, commerce, and scientific research.",
- "significance": "Technology evolution is the primary engine of modern human civilization, shaping global economic structures, geopolitical power dynamics, and daily human existence. While technological advancements have eradicated numerous diseases, democratized access to information, and vastly increased productivity, they have also introduced profound challenges, including environmental degradation, nuclear proliferation, economic displacement through automation, and complex ethical dilemmas regarding privacy and artificial intelligence. Understanding the trajectory of technological evolution is crucial for anticipating future disruptions and guiding policy to ensure that innovation aligns with human well-being and planetary sustainability.",
- "key_events": [
-  {
-   "title": "The Neolithic Agricultural Transition",
-   "date": "-10000",
-   "description": "The shift from nomadic foraging to settled farming required entirely new categories of technology, including plows, irrigation systems, and grain storage. This technological leap supported higher population densities and the rise of the first urban civilizations."
-  },
-  {
-   "title": "The Industrial Revolution",
-   "date": "1760-1840",
-   "description": "Driven by the steam engine and mechanized manufacturing, this era fundamentally altered human labor and social organization. It replaced muscle power with machine power and initiated exponential rates of resource consumption and economic growth."
-  },
-  {
-   "title": "The Electrical Age",
-   "date": "Late 19th Century",
-   "description": "The harnessing of electricity for lighting, power transmission, and telecommunications reshaped urban and rural life. It created entirely new industries and extended the productive hours of human society beyond daylight."
-  },
-  {
-   "title": "The Semiconductor Revolution",
-   "date": "1947",
-   "description": "The invention of the transistor and subsequent integrated circuits made electronic devices smaller, cheaper, and vastly more powerful. This technological foundation enabled the entire digital and computing age."
-  },
-  {
-   "title": "The Information Age and the Internet",
-   "date": "1969-1991",
-   "description": "The convergence of computing and telecommunications created global data networks. This era democratized access to information and laid the groundwork for modern digital globalization."
-  }
- ],
- "related_topics": [
-  "Industrial Revolution",
-  "History of Computing",
-  "Artificial Intelligence",
-  "Information Age",
-  "Biotechnology"
- ],
- "word_count": 1085,
- "timeline_events": 18,
- "research_status": "complete",
- "updated_at": "2026-12-22T15:03:00Z",
- "image": "https://f005.backblazeb2.com/file/RealityNews/news-images/3e8ae999e91845af3fe355126e8e841708f97c46.jpg?Authorization=3_20261223080231_d63e5c222c9b1a2d8a7f0e2d_5924b8f96a6a7f2b3a926cb8b6cb2314d4d7a764_005_20261230080231_0000_dnld",
+ "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/3e8ae999e91845af3fe355126e8e841708f97c46.jpg?Authorization=3_20261224072729_afdbf7a8f73726b300c06c13_ef278e860b47c7c8b0301dade030c9e45040c8a1_005_20261231072729_0000_dnld",
  "image_attribution": "Thomas Kitchin / Public domain / Wikimedia Commons",
  "years": [
-  1712,
-  1804,
-  1876,
-  1879,
-  1903,
-  1947,
-  1957,
-  1969,
   1971,
-  1989,
-  1991,
-  2007,
-  2012
+  1981,
+  1995,
+  2010
  ],
  "decades": [
-  "1710s",
-  "1800s",
-  "1870s",
-  "1900s",
-  "1940s",
-  "1950s",
-  "1960s",
   "1970s",
   "1980s",
   "1990s",
-  "2000s",
   "2010s"
  ]
 }
