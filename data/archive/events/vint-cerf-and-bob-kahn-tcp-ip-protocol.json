@@ -1,0 +1,86 @@
+{
+ "slug": "vint-cerf-and-bob-kahn-tcp-ip-protocol",
+ "title": "vint-cerf-and-bob-kahn-tcp-ip-protocol",
+ "date": "",
+ "location": "Global",
+ "description": "The Transmission Control Protocol and Internet Protocol (TCP/IP), co-designed by Vinton Cerf and Robert Kahn in the 1970s, established the foundational communication architecture for the modern internet. By creating a standardized method for packet-switching across heterogeneous computer networks, their work enabled disparate systems to reliably exchange data on a global scale.",
+ "timeline": [
+  {
+   "date": "1972",
+   "title": "ARPANET Public Demonstration",
+   "description": "Robert Kahn successfully demonstrated the ARPANET connecting 40 different computers at the International Computer Communication Conference, highlighting the potential of packet switching."
+  },
+  {
+   "date": "1973",
+   "title": "Cerf and Kahn Collaboration Begins",
+   "description": "Vinton Cerf and Robert Kahn began collaborating at Stanford and DARPA to formulate an architecture capable of linking disparate packet-switched networks."
+  },
+  {
+   "date": "1974-05",
+   "title": "Publication of TCP Paper",
+   "description": "Cerf and Kahn published their seminal paper detailing the Transmission Control Program, outlining packet encapsulation and end-to-end reliability."
+  },
+  {
+   "date": "1975",
+   "title": "First Multi-Network Test",
+   "description": "A successful three-network packet-switching test was conducted, linking Stanford, UCLA, and University College London using the early protocol draft."
+  },
+  {
+   "date": "1978",
+   "title": "Protocol Split into TCP and IP",
+   "description": "Recognizing architectural limitations, developers split the monolithic protocol into two distinct layers: the Internet Protocol (IP) and Transmission Control Protocol (TCP)."
+  },
+  {
+   "date": "1980",
+   "title": "BSD Unix Integration",
+   "description": "DARPA funded Bolt Beranek and Newman (BBN) to implement TCP/IP into the Berkeley Software Distribution (BSD) Unix operating system, accelerating academic adoption."
+  },
+  {
+   "date": "1981-09",
+   "title": "IPv4 Specification Published",
+   "description": "RFC 791 was published, officially defining Internet Protocol Version 4 (IPv4) as the core standard for packet addressing and routing."
+  },
+  {
+   "date": "1983-01",
+   "title": "ARPANET Flag Day",
+   "description": "The ARPANET officially switched from the Network Control Program (NCP) to TCP/IP, establishing the first standardized operational internet."
+  },
+  {
+   "date": "1985",
+   "title": "Commercial and Academic Expansion",
+   "description": "The National Science Foundation established NSFNET, adopting TCP/IP to link supercomputer centers and spurring wider institutional adoption."
+  },
+  {
+   "date": "1989",
+   "title": "World Wide Web Invention",
+   "description": "Tim Berners-Lee invented the World Wide Web, operating entirely atop the underlying data transmission framework provided by TCP/IP."
+  },
+  {
+   "date": "1992",
+   "title": "Internet Society Founded",
+   "description": "Vinton Cerf and other networking pioneers founded the Internet Society (ISOC) to champion global internet standards, education, and policy."
+  },
+  {
+   "date": "1995",
+   "title": "Commercialization of the Internet",
+   "description": "NSFNET backbone was decommissioned as commercial Internet Service Providers took over transit, cementing TCP/IP as the universal commercial standard."
+  },
+  {
+   "date": "1998",
+   "title": "IPv6 Standardized",
+   "description": "The IETF published RFC 2460, formalizing Internet Protocol Version 6 (IPv6) to solve impending IPv4 address exhaustion."
+  },
+  {
+   "date": "2005",
+   "title": "Presidential Medal of Freedom",
+   "description": "President George W. Bush awarded Vinton Cerf and Robert Kahn the Presidential Medal of Freedom for their creation of TCP/IP."
+  },
+  {
+   "date": "2013",
+   "title": "Queen Elizabeth Prize for Engineering",
+   "description": "Cerf, Kahn, and three other internet pioneers were awarded the inaugural Queen Elizabeth Prize for Engineering for groundbreaking contributions to global connectivity."
+  }
+ ],
+ "source": "AI discovery engine (random topics pass — deep 700-word enrichment)",
+ "related": []
+}

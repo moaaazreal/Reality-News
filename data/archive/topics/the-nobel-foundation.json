@@ -1,10 +1,183 @@
 {
  "slug": "the-nobel-foundation",
  "name": "The Nobel Foundation",
- "overview": "The Nobel Foundation is a private institution established in 1900 to manage the financial assets and administrative affairs of the prestigious Nobel Prizes. Based on the final will and testament of dynamite inventor Alfred Nobel, the foundation safeguards the capital fund that finances annual international awards in physics, chemistry, physiology or medicine, literature, and peace.",
- "introduction": "The Nobel Foundation is a private institution established in 1900 to manage the financial assets and administrative affairs of the prestigious Nobel Prizes. Based on the final will and testament of dynamite inventor Alfred Nobel, the foundation safeguards the capital fund that finances annual international awards in physics, chemistry, physiology or medicine, literature, and peace.",
- "timeline": [],
- "key_dates": [],
+ "overview": "The Nobel Foundation is a private institution established in 1900 to manage the finances and administration of the Nobel Prizes, fulfilling the vision of inventor and dynamiter Alfred Nobel. It ensures the independence and integrity of the prize-awarding institutions while overseeing the capital left in Nobel's controversial final will.",
+ "introduction": "The Nobel Foundation (in Swedish: *Nobelstiftelsen*) traces its roots to the death of Alfred Nobel, a wealthy Swedish chemist, engineer, and industrialist who invented dynamite. When Nobel's last will and testament was opened in early 1897, it caused a sensation: the majority of his vast fortune was directed toward creating a fund whose interest would be distributed annually as prizes to those who confer the greatest benefit on mankind in physics, chemistry, physiology or medicine, literature, and peace. \n\nHowever, the execution of the will faced monumental hurdles. Nobel’s relatives fiercely contested the document, and executors faced legal complications across multiple countries regarding jurisdiction and the legal viability of establishing an international prize-awarding body. Negotiations took nearly four years, involving key figures like Ragnar Sohlman and Rudolf Liljequist, who ultimately brokered a compromise with the family. The Nobel Foundation was officially incorporated when its statutes were approved by the Swedish King-in-Council on June 29, 1900.\n\nToday, the Foundation operates primarily as an asset manager and administrative coordinator rather than the body that selects the laureates. Selection is strictly delegated to independent Swedish and Norwegian institutions—such as the Royal Swedish Academy of Sciences, the Karolinska Institute, the Swedish Academy, and the Norwegian Nobel Committee. The Foundation protects the financial endowment, coordinates the Nobel Banquet and ceremonies, and protects the intellectual property and prestige associated with the Nobel Prize brand worldwide.",
+ "timeline": [
+  {
+   "date": "1833-10-21",
+   "title": "Birth of Alfred Nobel",
+   "description": "Alfred Nobel, the Swedish chemist and industrialist whose fortune would eventually fund the Nobel Foundation, is born in Stockholm."
+  },
+  {
+   "date": "1896-12-10",
+   "title": "Death of Alfred Nobel",
+   "description": "Alfred Nobel passes away in Sanremo, Italy, leaving behind a contested will that outlines the creation of the Nobel Prizes."
+  },
+  {
+   "date": "1897-01",
+   "title": "Reading of the Will",
+   "description": "Nobel's last will and testament is opened, revealing his intent to dedicate the bulk of his estate to prizes for physics, chemistry, medicine, literature, and peace."
+  },
+  {
+   "date": "1899",
+   "title": "Settlement with Relatives",
+   "description": "Executor Ragnar Sohlman successfully negotiates an agreement with Nobel's dissatisfied relatives, paving the way for the establishment of the prize fund."
+  },
+  {
+   "date": "1900-06-29",
+   "title": "Foundation Incorporated",
+   "description": "The Swedish King-in-Council approves the statutes of the Nobel Foundation, officially establishing it as a private institution."
+  },
+  {
+   "date": "1901-12-10",
+   "title": "First Nobel Prizes Awarded",
+   "description": "The inaugural Nobel Prizes are formally awarded in Stockholm and Kristiania (now Oslo) exactly five years after Nobel's death."
+  },
+  {
+   "date": "1905",
+   "title": "Dissolution of Swedish-Norwegian Union",
+   "description": "The peaceful dissolution of the union between Sweden and Norway raises logistical questions, but the Norwegian Nobel Committee retains its independence in awarding the Peace Prize."
+  },
+  {
+   "date": "1914",
+   "title": "Outbreak of World War I",
+   "description": "The First World War causes disruptions to prize selection and financial markets, marking the first major geopolitical test for the Foundation."
+  },
+  {
+   "date": "1939",
+   "title": "Outbreak of World War II",
+   "description": "World War II forces the cancellation of several prize categories and ceremonies, though the Foundation works to preserve its capital amid global turmoil."
+  },
+  {
+   "date": "1953",
+   "title": "Tax Exemption Granted",
+   "description": "The Swedish government grants the Nobel Foundation exemption from general taxation, significantly easing its long-term financial pressures."
+  },
+  {
+   "date": "1968",
+   "title": "Creation of the Economics Prize",
+   "description": "The Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel is established, funded by the Swedish central bank and administered alongside the Nobel Prizes."
+  },
+  {
+   "date": "1974",
+   "title": "Modernization of Investment Rules",
+   "description": "The Swedish government permits the Nobel Foundation to invest in a broader range of assets, including stocks and real estate."
+  },
+  {
+   "date": "1991",
+   "title": "Establishment of Nobelmuseet",
+   "description": "Planning begins for a permanent museum dedicated to preserving and sharing the history and impact of the Nobel Prizes."
+  },
+  {
+   "date": "2000",
+   "title": "Centenary of the Foundation",
+   "description": "The Nobel Foundation celebrates 100 years since its incorporation, reflecting on a century of recognizing global achievements."
+  },
+  {
+   "date": "2001",
+   "title": "Centenary of the Prizes",
+   "description": "Celebrations mark 100 years since the first Nobel Prizes were awarded, highlighting the evolution of the institution."
+  },
+  {
+   "date": "2005",
+   "title": "Launch of Nobel Media",
+   "description": "Nobel Media AB is formed to manage digital media, licensing, and public outreach related to the Nobel Prize brand."
+  },
+  {
+   "date": "2019",
+   "title": "Opening of Nobel Center Plans",
+   "description": "Discussions and architectural revisions continue regarding a permanent home for the Nobel Center in central Stockholm."
+  },
+  {
+   "date": "2020",
+   "title": "COVID-19 Adjustments",
+   "description": "The Nobel Foundation shifts the traditional in-person banquet to virtual formats, adapting the ceremonies to the global pandemic."
+  },
+  {
+   "date": "2023",
+   "title": "Increased Prize Amount",
+   "description": "Driven by strong financial returns, the Foundation raises the Nobel Prize monetary award to 11 million Swedish kronor per category."
+  }
+ ],
+ "key_dates": [
+  {
+   "date": "1833-10-21",
+   "event": "Birth of Alfred Nobel"
+  },
+  {
+   "date": "1896-12-10",
+   "event": "Death of Alfred Nobel"
+  },
+  {
+   "date": "1897-01",
+   "event": "Reading of the Will"
+  },
+  {
+   "date": "1899",
+   "event": "Settlement with Relatives"
+  },
+  {
+   "date": "1900-06-29",
+   "event": "Foundation Incorporated"
+  },
+  {
+   "date": "1901-12-10",
+   "event": "First Nobel Prizes Awarded"
+  },
+  {
+   "date": "1905",
+   "event": "Dissolution of Swedish-Norwegian Union"
+  },
+  {
+   "date": "1914",
+   "event": "Outbreak of World War I"
+  },
+  {
+   "date": "1939",
+   "event": "Outbreak of World War II"
+  },
+  {
+   "date": "1953",
+   "event": "Tax Exemption Granted"
+  },
+  {
+   "date": "1968",
+   "event": "Creation of the Economics Prize"
+  },
+  {
+   "date": "1974",
+   "event": "Modernization of Investment Rules"
+  },
+  {
+   "date": "1991",
+   "event": "Establishment of Nobelmuseet"
+  },
+  {
+   "date": "2000",
+   "event": "Centenary of the Foundation"
+  },
+  {
+   "date": "2001",
+   "event": "Centenary of the Prizes"
+  },
+  {
+   "date": "2005",
+   "event": "Launch of Nobel Media"
+  },
+  {
+   "date": "2019",
+   "event": "Opening of Nobel Center Plans"
+  },
+  {
+   "date": "2020",
+   "event": "COVID-19 Adjustments"
+  },
+  {
+   "date": "2023",
+   "event": "Increased Prize Amount"
+  }
+ ],
  "recent_articles": [
   {
    "title": "Swedish rights prize honours Pakistani human rights lawyer Jalila Haider",
@@ -183,6 +356,83 @@
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
- "years": [],
- "decades": []
+ "years": [
+  1833,
+  1896,
+  1897,
+  1899,
+  1900,
+  1901,
+  1905,
+  1914,
+  1939,
+  1953,
+  1968,
+  1974,
+  1991,
+  2000,
+  2001,
+  2005,
+  2019,
+  2020,
+  2023
+ ],
+ "decades": [
+  "1830s",
+  "1890s",
+  "1900s",
+  "1910s",
+  "1930s",
+  "1950s",
+  "1960s",
+  "1970s",
+  "1990s",
+  "2000s",
+  "2010s",
+  "2020s"
+ ],
+ "history": "The history of the Nobel Foundation is divided into its legal birth, its early financial struggles, and its eventual modernization into a globally recognized institution. Following its 1900 incorporation, the first Nobel Prizes were awarded on December 10, 1901, exactly five years after Alfred Nobel's death. During its early decades, the Foundation's capital was heavily restricted by conservative investment rules stipulated in Nobel's will, which mandated safe, fixed-income securities. This conservative approach led to severe erosion of the prize capital due to taxation and high inflation during and after World War I and World War II.\n\nA major turning point occurred in 1953 when the Swedish government granted the Nobel Foundation exemption from taxes, and subsequently, in the 1970s and 1980s, when the Swedish authorities relaxed strict investment guidelines. This allowed the Foundation to invest heavily in equities and real estate, vastly increasing the real value of the original bequest and allowing the prize amounts to grow significantly. In the late 20th and early 21st centuries, the Foundation expanded its public outreach through the establishment of Nobel Media and Nobel Prize Museum operations, transforming from a secretive administrative office into an active global promoter of science, literature, and peace.",
+ "significance": "The Nobel Foundation matters today because it safeguards the world's most prestigious and recognizable international awards. By maintaining strict financial independence, the Foundation ensures that the prize-awarding committees can operate free from political interference, commercial bias, or ideological pressure. Its prudent financial management guarantees that the prizes remain sustainable in perpetuity, while its modern outreach initiatives leverage the prestige of the Nobel laureates to inspire new generations in science, literature, and humanitarian efforts.",
+ "key_events": [
+  {
+   "title": "Incorporation and Statutes Approval",
+   "date": "1900-06-29",
+   "description": "The Swedish government formally approves the statutes of the Nobel Foundation. This legal milestone transformed Alfred Nobel's written wishes into a functional corporate body capable of holding assets and coordinating awards."
+  },
+  {
+   "title": "The First Nobel Prize Ceremony",
+   "date": "1901-12-10",
+   "description": "The first awards are presented in Stockholm and Kristiania. This event cemented the global reputation of the Nobel Prizes and established the annual December 10 tradition."
+  },
+  {
+   "title": "Financial Reform and Tax Exemption",
+   "date": "1953",
+   "description": "Securing tax exemption from the Swedish state halted the steady erosion of Nobel's original capital. It marked the beginning of a financial turnaround that ensured the long-term viability of the prizes."
+  },
+  {
+   "title": "Addition of the Economics Prize",
+   "date": "1968",
+   "description": "Though not part of Nobel's original will, the Sveriges Riksbank Prize in Economic Sciences was integrated into the Nobel ecosystem. It is managed by the Foundation using separate funds provided by Sweden's central bank."
+  },
+  {
+   "title": "Shift to Aggressive Investment Strategy",
+   "date": "1974",
+   "description": "Permitted to invest in equities and real estate rather than conservative bonds alone, the Foundation grew its capital base substantially. This financial modernization allowed prize sums to keep pace with inflation."
+  }
+ ],
+ "related_topics": [
+  "Alfred Nobel",
+  "Nobel Prize",
+  "Norwegian Nobel Committee",
+  "Royal Swedish Academy of Sciences",
+  "Karolinska Institute",
+  "Swedish Academy"
+ ],
+ "word_count": 1203,
+ "timeline_events": 19,
+ "research_status": "complete",
+ "updated_at": "2026-12-24T15:13:31Z",
+ "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/1f620c4d0e3ab5f08d675c27d6613b45d7c7779a.jpg?Authorization=3_20261224151332_bccaf155787b80a2fc1b9921_b628b5c1ad771559c189fe606c322ef515bb79fb_005_20261231151332_0000_dnld",
+ "image_key": "news-images/1f620c4d0e3ab5f08d675c27d6613b45d7c7779a.jpg",
+ "image_attribution": "Saar Yaacov, GPO / CC BY-SA 3.0 / Wikimedia Commons"
 }
