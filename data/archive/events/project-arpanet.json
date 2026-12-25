@@ -1,0 +1,106 @@
+{
+ "slug": "project-arpanet",
+ "title": "project-arpanet",
+ "date": "",
+ "location": "Global",
+ "description": "Project ARPANET, funded by the United States Advanced Research Projects Agency, was the pioneering wide-area packet-switching network that laid the technical foundations for the modern internet. Developed in the late 1960s and 1970s, it successfully demonstrated robust, decentralized communication across heterogeneous computer systems.",
+ "timeline": [
+  {
+   "date": "1966-04",
+   "title": "Project Authorization",
+   "description": "Bob Taylor received funding from ARPA director Charles Herzfeld to initiate the computer network project."
+  },
+  {
+   "date": "1967-10",
+   "title": "ACM Symposium Presentation",
+   "description": "Larry Roberts published the first comprehensive architectural plan for ARPANET at an ACM symposium in Gatlinburg, Tennessee."
+  },
+  {
+   "date": "1968-04",
+   "title": "RFP Issued",
+   "description": "ARPA officially released a Request for Quotation for the design and implementation of the Interface Message Processor (IMP) subnetwork."
+  },
+  {
+   "date": "1968-12",
+   "title": "BBN Contract Award",
+   "description": "Bolt Beranek and Newman (BBN) was awarded the contract to build the ARPANET IMP hardware and software."
+  },
+  {
+   "date": "1969-09",
+   "title": "First IMP Installed",
+   "description": "The first IMP was installed at the University of California, Los Angeles (UCLA), connected to an SDS Sigma 7 computer."
+  },
+  {
+   "date": "1969-10",
+   "title": "First Network Message",
+   "description": "The first successful message ('LO') was sent from UCLA to the Stanford Research Institute before the system crashed."
+  },
+  {
+   "date": "1969-12",
+   "title": "Four-Node Network Complete",
+   "description": "Nodes at UCLA, Stanford Research Institute, UC Santa Barbara, and the University of Utah were fully operational."
+  },
+  {
+   "date": "1970-12",
+   "title": "NCP Protocol Established",
+   "description": "The Network Control Program (NCP) was implemented to establish standard host-to-host communication protocols."
+  },
+  {
+   "date": "1971-03",
+   "title": "Network Expansion",
+   "description": "Additional academic and research institutions were connected, bringing the total number of nodes to 15."
+  },
+  {
+   "date": "1971-10",
+   "title": "Invention of Network Email",
+   "description": "Ray Tomlinson adapted his experimental mail program to send messages across ARPANET between different hosts."
+  },
+  {
+   "date": "1972-10",
+   "title": "Public Demonstration",
+   "description": "ARPANET was demonstrated to the public for the first time at the International Conference on Computer Communication in Washington, D.C."
+  },
+  {
+   "date": "1973-09",
+   "title": "First International Connections",
+   "description": "ARPANET connected internationally with nodes in Norway (NORSAR) and the United Kingdom (University College London)."
+  },
+  {
+   "date": "1973-11",
+   "title": "TCP/IP Conceptualization",
+   "description": "Vint Cerf and Bob Kahn began drafting the foundational concepts for internetworking and transmission control protocols."
+  },
+  {
+   "date": "1975-07",
+   "title": "Operational Transfer",
+   "description": "Management of the operational ARPANET was transferred to the Defense Communication Agency (DCA)."
+  },
+  {
+   "date": "1977-11",
+   "title": "Packet Radio Integration",
+   "description": "ARPANET successfully demonstrated packet radio and satellite internetworking using early gateway protocols."
+  },
+  {
+   "date": "1981-09",
+   "title": "IP Version 4 Publication",
+   "description": "RFC 791 was published, standardizing IPv4 as the definitive protocol for packet addressing across the evolving internet."
+  },
+  {
+   "date": "1983-01",
+   "title": "TCP/IP Flag Day",
+   "description": "ARPANET officially replaced NCP with the TCP/IP protocol suite, establishing the basis for modern internet standards."
+  },
+  {
+   "date": "1983-10",
+   "title": "MILNET Split",
+   "description": "ARPANET split into two separate networks: MILNET for unclassified military traffic and ARPANET for research."
+  },
+  {
+   "date": "1990-02",
+   "title": "Decommissioning",
+   "description": "ARPANET was officially decommissioned, having been superseded by faster, more robust NSFNET and commercial backbones."
+  }
+ ],
+ "source": "AI discovery engine (random topics pass — deep 700-word enrichment)",
+ "related": []
+}

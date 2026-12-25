@@ -1,0 +1,250 @@
+{
+ "slug": "project-arpanet",
+ "name": "project-arpanet",
+ "type": "technology",
+ "origin": "Commissioned by the United States Department of Defense's Advanced Research Projects Agency (DARPA) in 1969.",
+ "overview": "Project ARPANET, funded by the United States Advanced Research Projects Agency, was the pioneering wide-area packet-switching network that laid the technical foundations for the modern internet. Developed in the late 1960s and 1970s, it successfully demonstrated robust, decentralized communication across heterogeneous computer systems.",
+ "introduction": "Project ARPANET represents a monumental milestone in the history of telecommunications and computer science. Initiated in the late 1960s under the auspices of the United States Department of Defense's Advanced Research Projects Agency (DARPA, then known as ARPA), the project sought to share expensive computing resources among geographically separated research institutions, defense contractors, and universities. Prior to this initiative, data communication relied predominantly on circuit-switched telephone networks, which were vulnerable to single-point failures and inefficient for bursty computer-to-computer data traffic.\n\nThe core architectural breakthrough of ARPANET was packet switching, a concept independently developed by Paul Baran in the United States and Donald Davies in the United Kingdom. Instead of dedicating a continuous, unbroken circuit for the duration of a transmission, packet switching divided data into smaller discrete units called 'packets.' These packets were routed independently across the network via intermediate nodes, dynamically finding the most efficient path to their destination, where they were reassembled. This decentralized routing strategy ensured that even if a portion of the network infrastructure was destroyed or disabled, communication could reroute automatically around the damaged segments—a critical requirement for military resilience during the Cold War.\n\nThroughout the 1970s, ARPANET expanded steadily, connecting major academic and governmental research hubs. It fostered early collaborative computing cultures and spurred vital innovations in protocols, paving the way for network standardization. The transition from ARPANET's original Network Control Program (NCP) to the Transmission Control Protocol and Internet Protocol (TCP/IP) suite in 1983 unified disparate networks into an interconnected 'internetwork,' ultimately transforming ARPANET from a closed research network into the genesis of the global internet we rely on today.",
+ "history": "The history of Project ARPANET began with conceptual planning in the mid-1960s by visionaries like J.C.R. Licklider and Robert Taylor, who envisioned an 'Intergalactic Computer Network.' In 1968, ARPA issued a request for quotation to build the subnet using small computers called Interface Message Processors (IMPs). Bolt Beranek and Newman (BBN) won the contract and developed the IMP hardware and software. By late 1969, the first four nodes were successfully interconnected at UCLA, Stanford Research Institute, UC Santa Barbara, and the University of Utah.\n\nDuring the 1970s, the network grew rapidly, incorporating satellite and mobile packet radio links. In 1972, ARPANET was publicly demonstrated at the International Conference on Computer Communication, sparking widespread academic and industrial interest, and Ray Tomlinson introduced network email. As the network grew, the limitations of the original Network Control Program became apparent, prompting Vint Cerf and Bob Kahn to design the TCP/IP protocol suite. On January 1, 1983, ARPANET officially switched entirely to TCP/IP, creating a unified standard that enabled global interconnectivity. The original ARPANET was formally decommissioned in 1990 as commercial and regional networks superseded it.",
+ "significance": "Project ARPANET fundamentally altered human communication, commerce, and information sharing by proving that decentralized packet-switching networks were viable, scalable, and resilient. Its legacy lives on in every modern digital transmission, as the underlying principles of packet switching and the TCP/IP protocol suite continue to govern internet traffic globally. By bridging isolated computers into a cohesive web, ARPANET catalyzed the information age, establishing the architectural blueprints for the modern internet, enterprise networking, and the World Wide Web.",
+ "timeline": [
+  {
+   "date": "1966-04",
+   "title": "Project Authorization",
+   "description": "Bob Taylor received funding from ARPA director Charles Herzfeld to initiate the computer network project."
+  },
+  {
+   "date": "1967-10",
+   "title": "ACM Symposium Presentation",
+   "description": "Larry Roberts published the first comprehensive architectural plan for ARPANET at an ACM symposium in Gatlinburg, Tennessee."
+  },
+  {
+   "date": "1968-04",
+   "title": "RFP Issued",
+   "description": "ARPA officially released a Request for Quotation for the design and implementation of the Interface Message Processor (IMP) subnetwork."
+  },
+  {
+   "date": "1968-12",
+   "title": "BBN Contract Award",
+   "description": "Bolt Beranek and Newman (BBN) was awarded the contract to build the ARPANET IMP hardware and software."
+  },
+  {
+   "date": "1969-09",
+   "title": "First IMP Installed",
+   "description": "The first IMP was installed at the University of California, Los Angeles (UCLA), connected to an SDS Sigma 7 computer."
+  },
+  {
+   "date": "1969-10",
+   "title": "First Network Message",
+   "description": "The first successful message ('LO') was sent from UCLA to the Stanford Research Institute before the system crashed."
+  },
+  {
+   "date": "1969-12",
+   "title": "Four-Node Network Complete",
+   "description": "Nodes at UCLA, Stanford Research Institute, UC Santa Barbara, and the University of Utah were fully operational."
+  },
+  {
+   "date": "1970-12",
+   "title": "NCP Protocol Established",
+   "description": "The Network Control Program (NCP) was implemented to establish standard host-to-host communication protocols."
+  },
+  {
+   "date": "1971-03",
+   "title": "Network Expansion",
+   "description": "Additional academic and research institutions were connected, bringing the total number of nodes to 15."
+  },
+  {
+   "date": "1971-10",
+   "title": "Invention of Network Email",
+   "description": "Ray Tomlinson adapted his experimental mail program to send messages across ARPANET between different hosts."
+  },
+  {
+   "date": "1972-10",
+   "title": "Public Demonstration",
+   "description": "ARPANET was demonstrated to the public for the first time at the International Conference on Computer Communication in Washington, D.C."
+  },
+  {
+   "date": "1973-09",
+   "title": "First International Connections",
+   "description": "ARPANET connected internationally with nodes in Norway (NORSAR) and the United Kingdom (University College London)."
+  },
+  {
+   "date": "1973-11",
+   "title": "TCP/IP Conceptualization",
+   "description": "Vint Cerf and Bob Kahn began drafting the foundational concepts for internetworking and transmission control protocols."
+  },
+  {
+   "date": "1975-07",
+   "title": "Operational Transfer",
+   "description": "Management of the operational ARPANET was transferred to the Defense Communication Agency (DCA)."
+  },
+  {
+   "date": "1977-11",
+   "title": "Packet Radio Integration",
+   "description": "ARPANET successfully demonstrated packet radio and satellite internetworking using early gateway protocols."
+  },
+  {
+   "date": "1981-09",
+   "title": "IP Version 4 Publication",
+   "description": "RFC 791 was published, standardizing IPv4 as the definitive protocol for packet addressing across the evolving internet."
+  },
+  {
+   "date": "1983-01",
+   "title": "TCP/IP Flag Day",
+   "description": "ARPANET officially replaced NCP with the TCP/IP protocol suite, establishing the basis for modern internet standards."
+  },
+  {
+   "date": "1983-10",
+   "title": "MILNET Split",
+   "description": "ARPANET split into two separate networks: MILNET for unclassified military traffic and ARPANET for research."
+  },
+  {
+   "date": "1990-02",
+   "title": "Decommissioning",
+   "description": "ARPANET was officially decommissioned, having been superseded by faster, more robust NSFNET and commercial backbones."
+  }
+ ],
+ "key_dates": [
+  {
+   "date": "1966-04",
+   "event": "Project Authorization"
+  },
+  {
+   "date": "1967-10",
+   "event": "ACM Symposium Presentation"
+  },
+  {
+   "date": "1968-04",
+   "event": "RFP Issued"
+  },
+  {
+   "date": "1968-12",
+   "event": "BBN Contract Award"
+  },
+  {
+   "date": "1969-09",
+   "event": "First IMP Installed"
+  },
+  {
+   "date": "1969-10",
+   "event": "First Network Message"
+  },
+  {
+   "date": "1969-12",
+   "event": "Four-Node Network Complete"
+  },
+  {
+   "date": "1970-12",
+   "event": "NCP Protocol Established"
+  },
+  {
+   "date": "1971-03",
+   "event": "Network Expansion"
+  },
+  {
+   "date": "1971-10",
+   "event": "Invention of Network Email"
+  },
+  {
+   "date": "1972-10",
+   "event": "Public Demonstration"
+  },
+  {
+   "date": "1973-09",
+   "event": "First International Connections"
+  },
+  {
+   "date": "1973-11",
+   "event": "TCP/IP Conceptualization"
+  },
+  {
+   "date": "1975-07",
+   "event": "Operational Transfer"
+  },
+  {
+   "date": "1977-11",
+   "event": "Packet Radio Integration"
+  },
+  {
+   "date": "1981-09",
+   "event": "IP Version 4 Publication"
+  },
+  {
+   "date": "1983-01",
+   "event": "TCP/IP Flag Day"
+  },
+  {
+   "date": "1983-10",
+   "event": "MILNET Split"
+  },
+  {
+   "date": "1990-02",
+   "event": "Decommissioning"
+  }
+ ],
+ "key_events": [
+  {
+   "title": "First Network Message Transmission",
+   "date": "1969-10",
+   "description": "Researchers at UCLA attempted to log into a computer at the Stanford Research Institute. They successfully typed 'L' and 'O' before the system crashed, marking the historic first transmission across ARPANET."
+  },
+  {
+   "title": "Public Demonstration at ICCC",
+   "date": "1972-10",
+   "description": "Robert Kahn organized a large-scale public demonstration of ARPANET at the International Conference on Computer Communication. Connecting 40 different computers, it proved the commercial and academic viability of packet switching."
+  },
+  {
+   "title": "Invention of Network Email",
+   "date": "1971-10",
+   "description": "Ray Tomlinson modified existing messaging tools to enable electronic mail transmission between different hosts on ARPANET. This innovation introduced the '@' symbol to route messages to specific users on remote machines."
+  },
+  {
+   "title": "TCP/IP Protocol Transition",
+   "date": "1983-01",
+   "description": "Following years of collaborative development, ARPANET abandoned its original Network Control Program in favor of TCP/IP. This 'Flag Day' transition unified disparate computer networks and created the technical foundation for the modern internet."
+  },
+  {
+   "title": "Decommissioning of the Network",
+   "date": "1990-02",
+   "description": "As newer, higher-capacity networks like NSFNET and commercial internet service providers expanded, ARPANET's original infrastructure became obsolete and was formally shut down."
+  }
+ ],
+ "related_topics": [
+  "Interface Message Processor",
+  "Packet Switching",
+  "TCP/IP",
+  "NSFNET",
+  "DARPA"
+ ],
+ "word_count": 1113,
+ "research_status": "complete",
+ "recent_articles": [],
+ "source": "AI discovery engine (random topics pass — deep 700-word enrichment)",
+ "knowledge_sources": [
+  "https://en.wikipedia.org/wiki/Projection_Planetarium"
+ ],
+ "attribution": "Contains content synthesized with knowledge from Wikipedia/Wikidata — CC BY-SA",
+ "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/cc5627bb8c6e28a64ca88b28f84839e62b0cefb5.jpg?Authorization=3_20261224234836_11335aec00c64ba04dccd510_1e73e56b87222b1f97f72ff266539bd67a06d82f_005_20261231234836_0000_dnld",
+ "image_attribution": "ComputerUserUser / CC0 / Wikimedia Commons",
+ "years": [
+  1966,
+  1967,
+  1968,
+  1969,
+  1970,
+  1971,
+  1972,
+  1973,
+  1975,
+  1977,
+  1981,
+  1983,
+  1990
+ ],
+ "decades": [
+  "1960s",
+  "1970s",
+  "1980s",
+  "1990s"
+ ]
+}

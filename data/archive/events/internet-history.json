@@ -6,29 +6,84 @@
  "description": "From ARPANET to the global web — the network that reshaped communication, commerce and society.",
  "timeline": [
   {
-   "date": "1969",
-   "title": "ARPANET's first message",
-   "description": "The first nodes of ARPANET exchange data."
+   "date": "1969-10",
+   "title": "First ARPANET Connection",
+   "description": "The first successful message ('LO') is sent between computers at UCLA and Stanford Research Institute."
   },
   {
-   "date": "1983",
-   "title": "TCP/IP adoption",
-   "description": "ARPANET switches to TCP/IP, the modern internet protocol."
+   "date": "1972",
+   "title": "Introduction of Network Email",
+   "description": "Ray Tomlinson invents network email, creating the '@' symbol standard to route messages between hosts."
+  },
+  {
+   "date": "1974",
+   "title": "TCP/IP Proposal",
+   "description": "Vint Cerf and Bob Kahn publish a paper detailing the Transmission Control Protocol for packet-switched networks."
+  },
+  {
+   "date": "1983-01",
+   "title": "ARPANET Adopts TCP/IP",
+   "description": "All machines on ARPANET switch to TCP/IP protocols, marking the birth of the modern internet."
+  },
+  {
+   "date": "1984",
+   "title": "Introduction of the Domain Name System",
+   "description": "DNS is introduced, replacing numerical IP addresses with human-readable domain names like .edu and .com."
+  },
+  {
+   "date": "1989-03",
+   "title": "Invention of the World Wide Web",
+   "description": "Tim Berners-Lee submits his proposal for the World Wide Web while working at CERN."
   },
   {
    "date": "1991",
-   "title": "World Wide Web goes public",
-   "description": "Tim Berners-Lee releases the WWW."
+   "title": "Public Release of the Web",
+   "description": "The World Wide Web becomes publicly available outside of CERN, marking the beginning of public web usage."
+  },
+  {
+   "date": "1993",
+   "title": "Launch of Mosaic Browser",
+   "description": "NCSA releases the Mosaic web browser, popularizing graphical browsing with embedded images."
+  },
+  {
+   "date": "1994",
+   "title": "Commercial E-Commerce Emerges",
+   "description": "Netscape introduces SSL encryption, paving the way for secure online retail and financial transactions."
+  },
+  {
+   "date": "1995",
+   "title": "Commercialization of NSFNET",
+   "description": "The National Science Foundation privatizes its network backbone, ending restrictions on commercial internet traffic."
+  },
+  {
+   "date": "1998",
+   "title": "Founding of Google",
+   "description": "Google is incorporated, eventually revolutionizing web search and online advertising."
+  },
+  {
+   "date": "2001",
+   "title": "Launch of Wikipedia",
+   "description": "Wikipedia is launched, embodying the collaborative, user-generated ethos of the early 2000s web."
   },
   {
    "date": "2004",
-   "title": "Social media era",
-   "description": "Facebook launches, reshaping online interaction."
+   "title": "Rise of Social Networking",
+   "description": "Facebook is launched, signaling the beginning of the Web 2.0 era dominated by social media platforms."
   },
   {
    "date": "2007",
-   "title": "Smartphone internet",
-   "description": "The iPhone puts the web in every pocket."
+   "title": "Introduction of the Smartphone",
+   "description": "The release of the iPhone accelerates mobile internet adoption and app-based ecosystems."
+  },
+  {
+   "date": "2010",
+   "title": "Cloud Computing and Streaming",
+   "description": "Cloud infrastructure and high-speed broadband enable widespread video streaming and cloud storage."
+  },
+  {
+   "date": "2019",
+   "title": "Global 5G Rollout",
+   "description": "Commercial 5G wireless networks begin deploying globally, enabling ultra-fast mobile data and IoT expansion."
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",

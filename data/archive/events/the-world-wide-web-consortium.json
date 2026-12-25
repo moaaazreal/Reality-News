@@ -1,10 +1,91 @@
 {
  "slug": "the-world-wide-web-consortium",
  "title": "The World Wide Web Consortium",
- "date": "",
+ "date": "2022-09",
  "location": "Global",
- "description": "The World Wide Web Consortium (W3C) is the primary international standards organization for the World Wide Web, founded in 1994 by Tim Berners-Lee. Operating through member organizations and full-time staff, the consortium develops critical technical specifications—such as HTML, CSS, and XML—to ensure long-term web growth, interoperability, and global accessibility.",
- "timeline": [],
+ "description": "The World Wide Web Consortium (W3C) is the primary international standards organization for the World Wide Web. Founded by Tim Berners-Lee in 1994, it develops protocols and guidelines to ensure the long-term growth and interoperability of the Web.",
+ "timeline": [
+  {
+   "date": "1994-10",
+   "title": "W3C Founded",
+   "description": "Tim Berners-Lee establishes the World Wide Web Consortium at MIT in collaboration with CERN to lead the Web to its full potential."
+  },
+  {
+   "date": "1995-04",
+   "title": "First European Host",
+   "description": "INRIA (later ERCIM) joins as the European host institution for W3C operations."
+  },
+  {
+   "date": "1996-12",
+   "title": "CSS 1 Recommendation",
+   "description": "W3C publishes Cascading Style Sheets (CSS) Level 1 as a W3C Recommendation, revolutionizing web design separation from content."
+  },
+  {
+   "date": "1997-12",
+   "title": "HTML 4.0 Recommendation",
+   "description": "W3C releases HTML 4.0, standardizing support for style sheets, scripting languages, frames, and enhanced accessibility features."
+  },
+  {
+   "date": "1998-10",
+   "title": "DOM Level 1 Recommendation",
+   "description": "The Document Object Model (DOM) Level 1 becomes a W3C Recommendation, enabling scripts to dynamically update web page content."
+  },
+  {
+   "date": "2000-01",
+   "title": "XML 1.0 Recommendation",
+   "description": "Extensible Markup Language (XML) 1.0 achieves W3C Recommendation status, standardizing structured data exchange."
+  },
+  {
+   "date": "2001-09",
+   "title": "Keio University Joins",
+   "description": "Keio University becomes the Asian host institution for W3C, expanding the consortium's geographic reach."
+  },
+  {
+   "date": "2001-12",
+   "title": "SVG 1.0 Recommendation",
+   "description": "Scalable Vector Graphics (SVG) becomes a W3C Recommendation, bringing vector graphics to the open web."
+  },
+  {
+   "date": "2008-01",
+   "title": "HTML5 Working Draft",
+   "description": "W3C publishes the first public working draft of HTML5, aiming to modernize web applications and native multimedia support."
+  },
+  {
+   "date": "2008-12",
+   "title": "WCAG 2.0 Published",
+   "description": "Web Content Accessibility Guidelines (WCAG) 2.0 is released, setting the benchmark for digital accessibility."
+  },
+  {
+   "date": "2013-01",
+   "title": "Beihang University Joins",
+   "description": "Beihang University becomes a W3C host institution in China, further solidifying its global presence."
+  },
+  {
+   "date": "2014-10",
+   "title": "HTML5 W3C Recommendation",
+   "description": "HTML5 officially reaches W3C Recommendation status, establishing a definitive standard for modern web development."
+  },
+  {
+   "date": "2017-09",
+   "title": "Encrypted Media Extensions",
+   "description": "EME becomes a W3C Recommendation amid debate, enabling secure streaming media playback natively in web browsers."
+  },
+  {
+   "date": "2018-06",
+   "title": "WCAG 2.1 Recommendation",
+   "description": "W3C updates accessibility guidelines to address mobile devices, low vision, and cognitive disabilities."
+  },
+  {
+   "date": "2019-03",
+   "title": "W3C Memorandum of Understanding",
+   "description": "W3C and WHATWG sign an agreement to collaboratively evolve a single version of the HTML and DOM standards."
+  },
+  {
+   "date": "2022-09",
+   "title": "W3C Becomes Independent Legal Entity",
+   "description": "W3C transitions from a hosted consortium to an independent public-interest non-profit organization."
+  }
+ ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
  "related": []
 }
