@@ -1,10 +1,96 @@
 {
  "slug": "arpanet-and-the-first-message",
  "title": "ARPANET and the First Message",
- "date": "",
+ "date": "1990-02",
  "location": "Global",
- "description": "ARPANET, funded by the U.S. Department of Defense's Advanced Research Projects Agency (DARPA), was the world's first operational packet-switching network and the foundational precursor to the modern internet. On October 29, 1969, it successfully transmitted its first message between the University of California, Los Angeles (UCLA) and the Stanford Research Institute (SRI).",
- "timeline": [],
+ "description": "ARPANET, commissioned by the United States Department of Defense's Advanced Research Projects Agency in 1969, was the world's first operational packet-switching network and the foundational backbone of the modern internet. On October 29, 1969, it successfully transmitted its first message between the University of California, Los Angeles, and the Stanford Research Institute, forever altering global communication and data sharing.",
+ "timeline": [
+  {
+   "date": "1961-07",
+   "title": "First Publication on Packet Switching",
+   "description": "Leonard Kleinrock published his doctoral thesis at MIT detailing packet-switching theory, laying the mathematical groundwork for ARPANET."
+  },
+  {
+   "date": "1965",
+   "title": "First Wide-Area Network Experiment",
+   "description": "Researchers successfully connected a TX-2 computer in Massachusetts to a Q-32 computer in California via a low-speed dial-up telephone line."
+  },
+  {
+   "date": "1967-10",
+   "title": "ACM Symposium on Operating System Principles",
+   "description": "Larry Roberts presented the first overall plan for ARPANET, incorporating concepts from independent researchers in the US and UK."
+  },
+  {
+   "date": "1968-04",
+   "title": "BBN Contract Awarded",
+   "description": "ARPA selected Bolt Beranek and Newman to build the subnet of Interface Message Processors for the fledgling network."
+  },
+  {
+   "date": "1969-08",
+   "title": "First IMP Delivered to UCLA",
+   "description": "BBN delivered the first Interface Message Processor to Leonard Kleinrock's laboratory at UCLA, marking the arrival of the first network node hardware."
+  },
+  {
+   "date": "1969-10",
+   "title": "The First ARPANET Message",
+   "description": "UCLA and SRI successfully established the first network connection, transmitting the letters 'LO' of the word 'LOGIN'."
+  },
+  {
+   "date": "1969-12",
+   "title": "Four-Node Network Completed",
+   "description": "Nodes at UCLA, SRI, UCSB, and the University of Utah were fully connected, establishing the operational core of ARPANET."
+  },
+  {
+   "date": "1970-12",
+   "title": "Network Control Program Established",
+   "description": "The Network Control Program protocol was finalized, providing the standard method for host-to-host communication on ARPANET."
+  },
+  {
+   "date": "1971-10",
+   "title": "Invention of Network Email",
+   "description": "Ray Tomlinson developed the first email program for ARPANET, introducing the '@' symbol to designate user addresses on specific hosts."
+  },
+  {
+   "date": "1972-10",
+   "title": "First Public Demonstration",
+   "description": "Robert Kahn demonstrated ARPANET publicly at the International Conference on Computer Communication, connecting 40 different machines."
+  },
+  {
+   "date": "1973-06",
+   "title": "International Connections Established",
+   "description": "ARPANET expanded overseas with satellite links connecting nodes in Norway and the United Kingdom."
+  },
+  {
+   "date": "1973-09",
+   "title": "TCP/IP Concepts Proposed",
+   "description": "Vint Cerf and Bob Kahn outlined the architecture for internetworking protocols that would eventually replace NCP."
+  },
+  {
+   "date": "1977-11",
+   "title": "First Inter-Network Demonstration",
+   "description": "Researchers successfully linked ARPANET, PRNET (packet radio), and SATNET (satellite network) using early TCP/IP protocols."
+  },
+  {
+   "date": "1983-01",
+   "title": "Flag Day - TCP/IP Mandate",
+   "description": "ARPANET officially switched entirely from NCP to TCP/IP, creating the modern technical foundation of the internet."
+  },
+  {
+   "date": "1983-10",
+   "title": "MILNET Split",
+   "description": "ARPANET split its military sites into a separate classified network called MILNET, leaving the research portion as ARPANET."
+  },
+  {
+   "date": "1985-03",
+   "title": "Domain Name System Introduced",
+   "description": "The DNS was adopted across ARPANET nodes, replacing cumbersome numerical host tables with readable domain names."
+  },
+  {
+   "date": "1990-02",
+   "title": "Decommissioning of ARPANET",
+   "description": "Following years of obsolescence and replacement by NSFNET, ARPANET was officially shut down and decommissioned."
+  }
+ ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
  "related": []
 }

@@ -7,88 +7,38 @@
  "timeline": [
   {
    "date": "1950",
-   "title": "Turing Test Proposed",
-   "description": "Mathematician Alan Turing published his seminal paper introducing the 'Imitation Game' as a benchmark for determining machine intelligence."
+   "title": "Turing Test proposed",
+   "description": "Alan Turing publishes Computing Machinery and Intelligence, proposing the Turing Test."
   },
   {
    "date": "1956",
-   "title": "Dartmouth Workshop",
-   "description": "John McCarthy and colleagues organized the Dartmouth Summer Research Project, officially coining the term 'Artificial Intelligence' and establishing it as an academic discipline."
-  },
-  {
-   "date": "1958",
-   "title": "LISP Programming Language",
-   "description": "John McCarthy developed LISP, which became the dominant programming language for artificial intelligence research for decades."
-  },
-  {
-   "date": "1966",
-   "title": "ELIZA Chatbot Created",
-   "description": "Joseph Weizenbaum developed ELIZA at MIT, an early natural language processing program that simulated a Rogerian psychotherapist."
-  },
-  {
-   "date": "1969",
-   "title": "Perceptrons Published",
-   "description": "Marvin Minsky and Seymour Papert published 'Perceptrons,' highlighting the mathematical limitations of single-layer neural networks and contributing to the first AI winter."
-  },
-  {
-   "date": "1974-01",
-   "title": "First AI Winter Begins",
-   "description": "Due to overpromising and a lack of tangible results, government funding and academic interest in artificial intelligence sharply declined."
-  },
-  {
-   "date": "1980",
-   "title": "Rise of Expert Systems",
-   "description": "Commercial expert systems like XCON for DEC VAX computers brought renewed industrial interest and investment into rule-based AI."
-  },
-  {
-   "date": "1986",
-   "title": "Popularization of Backpropagation",
-   "description": "David Rumelhart, Geoffrey Hinton, and Ronald Williams published a paper demonstrating the practical application of backpropagation for training multi-layer neural networks."
+   "title": "Dartmouth Conference",
+   "description": "The term Artificial Intelligence is coined at the Dartmouth Summer Research Project."
   },
   {
    "date": "1997",
-   "title": "Deep Blue Defeats Kasparov",
-   "description": "IBM's chess-playing computer system Deep Blue defeated reigning world chess champion Garry Kasparov in a historic six-game match."
-  },
-  {
-   "date": "2006",
-   "title": "Deep Learning Term Popularized",
-   "description": "Geoffrey Hinton and colleagues published research on training deep belief networks, sparking the modern deep learning movement."
-  },
-  {
-   "date": "2011",
-   "title": "IBM Watson Wins Jeopardy!",
-   "description": "IBM's question-answering system Watson defeated human champions Ken Jennings and Brad Rutter on the quiz show Jeopardy!"
+   "title": "Deep Blue beats Kasparov",
+   "description": "IBM Deep Blue defeats world chess champion Garry Kasparov."
   },
   {
    "date": "2012",
-   "title": "AlexNet Breakthrough",
-   "description": "Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton won the ImageNet competition by a wide margin using a deep convolutional neural network."
-  },
-  {
-   "date": "2016",
-   "title": "AlphaGo Defeats Lee Sedol",
-   "description": "DeepMind's AlphaGo defeated 18-time world Go champion Lee Sedol, a landmark achievement given the game's immense complexity."
+   "title": "AlexNet deep learning breakthrough",
+   "description": "Deep neural networks transform computer vision."
   },
   {
    "date": "2017",
-   "title": "Transformer Architecture Introduced",
-   "description": "Researchers at Google published 'Attention Is All You Need,' introducing the transformer neural network architecture that underpins modern large language models."
+   "title": "Transformer architecture",
+   "description": "Google publishes Attention Is All You Need."
   },
   {
-   "date": "2020",
-   "title": "GPT-3 Released",
-   "description": "OpenAI released GPT-3, a massive autoregressive language model that demonstrated unprecedented capabilities in few-shot natural language generation."
-  },
-  {
-   "date": "2022-11",
-   "title": "Launch of ChatGPT",
-   "description": "OpenAI launched ChatGPT to the public, sparking widespread global interest, commercial investment, and debate regarding generative AI."
+   "date": "2022",
+   "title": "ChatGPT launch",
+   "description": "Conversational AI reaches mass adoption."
   },
   {
    "date": "2023",
-   "title": "Multimodal AI Mainstream Adoption",
-   "description": "Major tech firms widely integrated multimodal AI models capable of seamlessly processing text, images, audio, and video."
+   "title": "Multimodal models era",
+   "description": "Large language models integrate text, image and audio capabilities."
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
