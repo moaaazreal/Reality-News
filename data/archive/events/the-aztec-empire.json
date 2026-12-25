@@ -1,10 +1,91 @@
 {
  "slug": "the-aztec-empire",
  "title": "The Aztec Empire",
- "date": "",
+ "date": "1521-08",
  "location": "Global",
- "description": "The Aztec Empire, also known historically as the Triple Alliance or Mexica Empire, was a dominant coalition of three Nahua city-states that controlled the Valley of Mexico and vast surrounding territories from 1428 until its collapse in 1521. Famous for its magnificent capital of Tenochtitlan built on Lake Texcoco, sophisticated agricultural innovations, and complex religious practices, the empire was ultimately dismantled by Spanish conquistadores led by Hernán Cortés and their indigenous allies.",
- "timeline": [],
+ "description": "The Aztec Empire was a dominant Mesoamerican civilization that flourished in central Mexico during the 15th and early 16th centuries. Centered around the magnificent island city of Tenochtitlan, the empire was forged through a powerful triple alliance before being abruptly dismantled by Spanish conquistadors and their indigenous allies in 1521.",
+ "timeline": [
+  {
+   "date": "1325",
+   "title": "Foundation of Tenochtitlan",
+   "description": "The Mexica establish their capital city on a small island in Lake Texcoco following divine guidance."
+  },
+  {
+   "date": "1376",
+   "title": "Accession of the First King",
+   "description": "Acamapichtli becomes the first official tlatoani (ruler) of Tenochtitlan, establishing a dynastic lineage."
+  },
+  {
+   "date": "1428",
+   "title": "Formation of the Triple Alliance",
+   "description": "Tenochtitlan, Texcoco, and Tlacopan unite to defeat the dominant Tepanec city-state of Azcapotzalco."
+  },
+  {
+   "date": "1440",
+   "title": "Reign of Moctezuma I",
+   "description": "Moctezuma I assumes power, initiating a period of significant territorial expansion and institutional reform."
+  },
+  {
+   "date": "1452",
+   "title": "Great Flood and Famine",
+   "description": "A severe natural disaster strikes the Valley of Mexico, leading to widespread famine and recovery efforts."
+  },
+  {
+   "date": "1469",
+   "title": "Ascension of Axayacatl",
+   "description": "Axayacatl becomes tlatoani, overseeing the annexation of neighboring Tlatelolco into Tenochtitlan."
+  },
+  {
+   "date": "1486",
+   "title": "Reign of Ahuitzotl",
+   "description": "Ahuitzotl expands the empire to its greatest territorial limits, stretching toward modern-day Guatemala."
+  },
+  {
+   "date": "1487",
+   "title": "Dedication of the Templo Mayor",
+   "description": "The grand expansion of the sacred ceremonial center in Tenochtitlan is inaugurated with major rituals."
+  },
+  {
+   "date": "1502",
+   "title": "Coronation of Moctezuma II",
+   "description": "Moctezuma II takes the throne at the height of Aztec imperial power and administrative complexity."
+  },
+  {
+   "date": "1519-02",
+   "title": "Arrival of Hernán Cortés",
+   "description": "Spanish conquistador Hernán Cortés lands on the Gulf Coast of Mexico and begins his march inland."
+  },
+  {
+   "date": "1519-11",
+   "title": "Entry into Tenochtitlan",
+   "description": "Moctezuma II welcomes Cortés and his forces peacefully into the Aztec capital before being placed under house arrest."
+  },
+  {
+   "date": "1520-05",
+   "title": "Massacre in the Great Temple",
+   "description": "Spanish forces slaughter Aztec nobility during a religious festival, sparking an open popular uprising."
+  },
+  {
+   "date": "1520-06",
+   "title": "La Noche Triste",
+   "description": "Aztec warriors drive Spanish forces from Tenochtitlan, inflicting heavy casualties during a rainy night retreat."
+  },
+  {
+   "date": "1520-09",
+   "title": "Smallpox Epidemic",
+   "description": "A devastating smallpox outbreak sweeps through Tenochtitlan, killing a massive portion of the population including the new ruler Cuitláhuac."
+  },
+  {
+   "date": "1521-05",
+   "title": "Siege of Tenochtitlan",
+   "description": "Cortés returns with tens of thousands of indigenous allies to initiate a crippling naval and land blockade of the capital."
+  },
+  {
+   "date": "1521-08",
+   "title": "Fall of Tenochtitlan",
+   "description": "Following months of brutal urban warfare and starvation, Cuauhtémoc surrenders, marking the end of the Aztec Empire."
+  }
+ ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
  "related": []
 }
