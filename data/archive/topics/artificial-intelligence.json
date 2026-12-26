@@ -1,145 +1,73 @@
 {
  "slug": "artificial-intelligence",
  "name": "Artificial Intelligence",
- "overview": "Artificial intelligence (AI) is a broad multidisciplinary field concerned with building computer systems capable of performing tasks that typically require human cognition, such as learning, reasoning, perception, and decision-making. Over the past eight decades, it has evolved from a theoretical mathematical concept into a transformative technology driving modern industry, science, and everyday life.",
- "introduction": "The roots of artificial intelligence stretch back deep into human history through philosophy, logic, and fiction, but the field as a distinct scientific discipline formally emerged in the mid-20th century. Following the Second World War, breakthroughs in mathematical logic, neurophysiology, and the advent of electronic computers inspired a new generation of scientists to ask whether machines could think. The term 'artificial intelligence' was officially coined in 1956 during a foundational workshop at Dartmouth College, organized by visionary researchers including John McCarthy, Marvin Minsky, Nathaniel Rochester, and Claude Shannon.\n\nEarly optimism was fueled by foundational accomplishments, such as programs that could prove mathematical theorems or play checkers at a competitive level. However, the sheer complexity of human cognition quickly exposed the limitations of early computing power and symbol-manipulation approaches. These realizations led to periods of diminished funding and academic interest, commonly referred to as 'AI winters.' During these lean eras, researchers debated the best paths forward, oscillating between symbolic, rule-based expert systems and data-driven connectionist models inspired by biological neural networks.\n\nIn the 21st century, the convergence of vast digital datasets, massive increases in computational power—particularly through the use of Graphics Processing Units (GPUs)—and algorithmic breakthroughs in deep learning ignited a monumental renaissance. Neural networks capable of automatically extracting features from raw data propelled AI from academic laboratories into ubiquitous commercial deployment. Today, artificial intelligence underpins search engines, medical diagnostic tools, autonomous vehicle navigation, and generative systems capable of producing human-like text, imagery, and code, profoundly reshaping global society and economic structures.",
+ "overview": "The development of machines capable of performing tasks that require human-like intelligence — from early symbolic AI to modern deep learning systems.",
+ "introduction": "The development of machines capable of performing tasks that require human-like intelligence — from early symbolic AI to modern deep learning systems.",
  "timeline": [
   {
    "date": "1950",
-   "title": "Turing Test Proposed",
-   "description": "Mathematician Alan Turing published his seminal paper introducing the imitation game as a practical operational test for machine intelligence."
+   "title": "Turing Test proposed",
+   "description": "Alan Turing publishes Computing Machinery and Intelligence, proposing the Turing Test."
   },
   {
    "date": "1956",
-   "title": "Dartmouth Workshop",
-   "description": "John McCarthy and colleagues organized the Dartmouth Summer Research Project on Artificial Intelligence, officially coining the term 'artificial intelligence.'"
-  },
-  {
-   "date": "1958",
-   "title": "Creation of Lisp",
-   "description": "John McCarthy developed Lisp, which quickly became the dominant programming language for early artificial intelligence research."
-  },
-  {
-   "date": "1966",
-   "title": "ELIZA Chatbot",
-   "description": "Joseph Weizenbaum developed ELIZA at MIT, an early natural language processing program that simulated a Rogerian psychotherapist."
-  },
-  {
-   "date": "1969",
-   "title": "Perceptrons Critique",
-   "description": "Marvin Minsky and Seymour Papert published 'Perceptrons,' mathematically demonstrating the limitations of single-layer neural networks and contributing to the first AI winter."
-  },
-  {
-   "date": "1980",
-   "title": "Rise of Expert Systems",
-   "description": "Commercial expert systems like XCON were deployed in industry, leading to a major boom in corporate and governmental funding for AI research."
-  },
-  {
-   "date": "1987",
-   "title": "Second AI Winter",
-   "description": "The collapse of the Lisp machine market and disillusionment with expert systems triggered a prolonged period of reduced funding and skepticism."
+   "title": "Dartmouth Conference",
+   "description": "The term Artificial Intelligence is coined at the Dartmouth Summer Research Project."
   },
   {
    "date": "1997",
-   "title": "Deep Blue Defeats Kasparov",
-   "description": "IBM's Deep Blue chess-playing computer defeated world chess champion Garry Kasparov in a six-game match."
-  },
-  {
-   "date": "2006",
-   "title": "Deep Learning Revival",
-   "description": "Geoffrey Hinton and colleagues published research on training deep belief networks, sparking the modern deep learning revolution."
-  },
-  {
-   "date": "2011",
-   "title": "Watson Wins Jeopardy!",
-   "description": "IBM's question-answering system Watson defeated human champions Ken Jennings and Brad Rutter on the quiz show Jeopardy!"
+   "title": "Deep Blue beats Kasparov",
+   "description": "IBM Deep Blue defeats world chess champion Garry Kasparov."
   },
   {
    "date": "2012",
-   "title": "AlexNet Breakthrough",
-   "description": "A deep convolutional neural network named AlexNet decisively won the ImageNet Large Scale Visual Recognition Challenge, proving the superiority of deep learning in computer vision."
-  },
-  {
-   "date": "2016",
-   "title": "AlphaGo Defeats Lee Sedol",
-   "description": "Google DeepMind's AlphaGo defeated world champion Go player Lee Sedol 4-1, a milestone previously thought to be decades away."
+   "title": "AlexNet deep learning breakthrough",
+   "description": "Deep neural networks transform computer vision."
   },
   {
    "date": "2017",
-   "title": "Transformer Architecture Introduced",
-   "description": "Researchers at Google published 'Attention Is All You Need,' introducing the Transformer neural network architecture that underpins modern generative AI."
-  },
-  {
-   "date": "2020",
-   "title": "Release of GPT-3",
-   "description": "OpenAI released GPT-3, a massive autoregressive language model that demonstrated unprecedented few-shot text generation capabilities."
+   "title": "Transformer architecture",
+   "description": "Google publishes Attention Is All You Need."
   },
   {
    "date": "2022",
-   "title": "Launch of ChatGPT",
-   "description": "OpenAI publicly launched ChatGPT, bringing advanced generative conversational AI to hundreds of millions of users worldwide within months."
+   "title": "ChatGPT launch",
+   "description": "Conversational AI reaches mass adoption."
+  },
+  {
+   "date": "2023",
+   "title": "Multimodal models era",
+   "description": "Large language models integrate text, image and audio capabilities."
   }
  ],
  "key_dates": [
   {
    "date": "1950",
-   "event": "Turing Test Proposed"
+   "event": "Turing Test proposed"
   },
   {
    "date": "1956",
-   "event": "Dartmouth Workshop"
-  },
-  {
-   "date": "1958",
-   "event": "Creation of Lisp"
-  },
-  {
-   "date": "1966",
-   "event": "ELIZA Chatbot"
-  },
-  {
-   "date": "1969",
-   "event": "Perceptrons Critique"
-  },
-  {
-   "date": "1980",
-   "event": "Rise of Expert Systems"
-  },
-  {
-   "date": "1987",
-   "event": "Second AI Winter"
+   "event": "Dartmouth Conference"
   },
   {
    "date": "1997",
-   "event": "Deep Blue Defeats Kasparov"
-  },
-  {
-   "date": "2006",
-   "event": "Deep Learning Revival"
-  },
-  {
-   "date": "2011",
-   "event": "Watson Wins Jeopardy!"
+   "event": "Deep Blue beats Kasparov"
   },
   {
    "date": "2012",
-   "event": "AlexNet Breakthrough"
-  },
-  {
-   "date": "2016",
-   "event": "AlphaGo Defeats Lee Sedol"
+   "event": "AlexNet deep learning breakthrough"
   },
   {
    "date": "2017",
-   "event": "Transformer Architecture Introduced"
-  },
-  {
-   "date": "2020",
-   "event": "Release of GPT-3"
+   "event": "Transformer architecture"
   },
   {
    "date": "2022",
-   "event": "Launch of ChatGPT"
+   "event": "ChatGPT launch"
+  },
+  {
+   "date": "2023",
+   "event": "Multimodal models era"
   }
  ],
  "recent_articles": [
@@ -320,83 +248,19 @@
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
- "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/52689c3d3982f4aa49e2fff781d2b6b64fcd8350.png?Authorization=3_20261225193928_0c2dea8502805fd6abf11ad6_7e8b2a08c1525c4baffcc42c16ab62b2817a314d_005_20270101193928_0000_dnld",
- "image_attribution": "JPxG / Public domain / Wikimedia Commons",
  "years": [
   1950,
   1956,
-  1958,
-  1966,
-  1969,
-  1980,
-  1987,
   1997,
-  2006,
-  2011,
   2012,
-  2016,
   2017,
-  2020,
-  2022
+  2022,
+  2023
  ],
  "decades": [
   "1950s",
-  "1960s",
-  "1980s",
   "1990s",
-  "2000s",
   "2010s",
   "2020s"
- ],
- "history": "The history of artificial intelligence is characterized by cycles of soaring optimism, technological breakthroughs, and subsequent 'AI winters' driven by unfulfilled expectations and technical bottlenecks. The foundational era began in the 1940s and 1950s, marked by Alan Turing's pioneering work on computing machinery and intelligence, and culminated in the 1956 Dartmouth Workshop, which established AI as an academic field. During the 1960s and 1970s, researchers focused primarily on symbolic AI and heuristic search methods, believing that intelligence could be reduced to the manipulation of formal symbols and logic rules.\n\nBy the 1980s, commercial interest surged with the rise of rule-based 'expert systems,' which codified domain-specific human knowledge to solve complex problems in industries like finance and medicine. However, the high maintenance costs and brittleness of these systems led to the second AI winter in the late 1980s and early 1990s. During this quieter period, the field shifted toward probabilistic reasoning, machine learning, and rigorous statistical methods.\n\nThe modern era began to take shape in the late 2000s and early 2010s, catalyzed by the availability of 'Big Data' and deep learning techniques pioneered by researchers like Geoffrey Hinton, Yann LeCun, and Yoshua Bengio. Breakthroughs in image recognition, natural language processing, and reinforcement learning—demonstrated famously when DeepMind's AlphaGo defeated human Go champion Lee Sedol in 2016—proved the potency of deep neural networks. Most recently, the introduction of massive transformer-based large language models has driven AI into the mainstream consciousness, sparking intense global debate regarding ethics, regulation, and the future of human labor.",
- "significance": "Artificial intelligence holds immense contemporary significance, acting as a general-purpose technology comparable to the steam engine or electricity. It fundamentally transforms industries by automating complex cognitive tasks, accelerating scientific discovery in fields like protein folding and materials science, and optimizing global supply chains. At the same time, the rapid deployment of powerful AI systems raises critical ethical, legal, and societal challenges, including algorithmic bias, misinformation, privacy violations, and the potential displacement of human labor, prompting international efforts to establish robust regulatory frameworks.",
- "key_events": [
-  {
-   "title": "The Dartmouth Summer Research Project",
-   "date": "1956",
-   "description": "Organized by John McCarthy, Marvin Minsky, Nathaniel Rochester, and Claude Shannon, this historic workshop established artificial intelligence as an independent academic field of study and set its foundational research agenda."
-  },
-  {
-   "title": "Publication of 'Perceptrons'",
-   "date": "1969",
-   "description": "The book by Marvin Minsky and Seymour Papert highlighted the mathematical shortcomings of single-layer neural networks. This critique temporarily stalled neural network research and ushered in the first major AI winter."
-  },
-  {
-   "title": "IBM Deep Blue vs. Garry Kasparov",
-   "date": "1997",
-   "description": "IBM's specially designed supercomputer Deep Blue defeated reigning world chess champion Garry Kasparov. This marked the first time a machine beat a human world champion under tournament conditions."
-  },
-  {
-   "title": "The AlexNet ImageNet Victory",
-   "date": "2012",
-   "description": "AlexNet drastically outperformed rival computer vision algorithms in the ImageNet competition using graphical processing units and deep convolutional networks, reigniting massive industry interest in AI."
-  },
-  {
-   "title": "AlphaGo Wins Go Tournament",
-   "date": "2016",
-   "description": "DeepMind's AlphaGo defeated Go grandmaster Lee Sedol. Due to the game's astronomical number of possible board positions, this achievement was widely viewed as a watershed moment for intuitive machine reasoning."
-  },
-  {
-   "title": "Introduction of the Transformer Architecture",
-   "date": "2017",
-   "description": "Google researchers published the Transformer model, relying entirely on self-attention mechanisms rather than traditional recurrence. This architecture became the structural foundation for modern large language models."
-  },
-  {
-   "title": "Mainstream Generative AI Adoption",
-   "date": "2022",
-   "description": "The public release of accessible consumer-facing generative applications like ChatGPT and image generators triggered a global cultural, economic, and regulatory reckoning regarding artificial intelligence."
-  }
- ],
- "related_topics": [
-  "Machine Learning",
-  "Deep Learning",
-  "Neural Networks",
-  "Natural Language Processing",
-  "Computer Vision",
-  "Ethics of Artificial Intelligence"
- ],
- "word_count": 1209,
- "timeline_events": 15,
- "research_status": "complete",
- "updated_at": "2026-12-26T07:25:00Z"
+ ]
 }

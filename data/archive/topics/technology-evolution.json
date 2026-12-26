@@ -1,190 +1,46 @@
 {
  "slug": "technology-evolution",
  "name": "Technology Evolution",
- "overview": "Technology evolution is the long-term historical process by which human societies invent, refine, and adapt tools, techniques, and systems to manipulate their environment. Spanning from early prehistoric stone implements to complex modern digital networks, this progression has fundamentally reshaped human civilization, social structures, and our relationship with the natural world.",
- "introduction": "The evolution of technology represents one of the defining characteristics of the human species. From the earliest moments of prehistory, hominids demonstrated an innate capacity to craft implements—such as rudimentary stone flakes and wooden spears—to enhance survival, procure food, and modify their immediate surroundings. This early phase of technological development was exceptionally gradual, driven by trial, error, and intergenerational transmission of practical skills. The advent of fire control marked a monumental turning point, providing warmth, protection, and a means to cook food, which subsequently altered human physiology and social structures.\n\nAs human populations transitioned from nomadic hunter-gatherer bands to settled agrarian communities during the Neolithic Revolution, technological innovation accelerated dramatically. The development of agriculture necessitated the creation of new tools for sowing, harvesting, and food storage, including polished stone axes, sickles, and pottery. Concurrently, the mastery of metallurgy—beginning with copper and advancing to bronze and iron—allowed for the production of stronger, more durable implements and weapons. This era laid the groundwork for specialized labor, urban settlement, and the rise of complex civilizations across Mesopotamia, Egypt, the Indus Valley, and China, each contributing unique engineering and architectural feats such as writing systems, irrigation networks, and monumental masonry.\n\nSubsequent centuries witnessed steady, often regionally contained technological advancements, punctuated by major paradigm shifts such as the invention of the printing press in the 15th century, which revolutionized the dissemination of knowledge. However, it was the Industrial Revolution of the late 18th and 19th centuries that fundamentally transformed the pace and scope of technological evolution. Powered by the steam engine and later electricity, industrialization replaced human and animal muscle with machine power, precipitating mass production, urbanization, and unprecedented global interconnectivity. In the 20th and 21st centuries, this trajectory shifted toward information processing, telecommunications, and digital computing, culminating in the interconnected global network of the modern information age.",
+ "overview": "The evolution of computing and consumer technology — mainframes to mobile to AI.",
+ "introduction": "The evolution of computing and consumer technology — mainframes to mobile to AI.",
  "timeline": [
   {
-   "date": "-2600000",
-   "title": "Oldowan Stone Tools",
-   "description": "Early hominids begin producing crude stone flakes and choppers, marking the earliest recognized phase of systematic stone tool technology."
-  },
-  {
-   "date": "-400000",
-   "title": "Controlled Use of Fire",
-   "description": "Evidence indicates regular control of fire by early humans, providing warmth, security, and a transformative method for food preparation."
-  },
-  {
-   "date": "-10000",
-   "title": "The Neolithic Revolution",
-   "description": "The transition from hunter-gatherer societies to settled agriculture prompts the development of specialized farming tools, pottery, and permanent settlements."
-  },
-  {
-   "date": "-3500",
-   "title": "Invention of the Wheel",
-   "description": "Mesopotamian societies develop the first wheeled vehicles, revolutionizing transportation, trade, and pottery production."
-  },
-  {
-   "date": "-3200",
-   "title": "Development of Writing",
-   "description": "Cuneiform script emerges in Sumer, establishing the first permanent system for recording information, laws, and commercial transactions."
-  },
-  {
-   "date": "-1200",
-   "title": "Beginning of the Iron Age",
-   "description": "Smelting techniques for iron become widespread, replacing bronze and providing stronger, more accessible tools and weapons."
-  },
-  {
-   "date": "105",
-   "title": "Invention of Paper",
-   "description": "Cai Lun of China is credited with inventing papermaking, providing a lightweight and durable medium for written communication."
-  },
-  {
-   "date": "1440",
-   "title": "The Printing Press",
-   "description": "Johannes Gutenberg invents the movable-type printing press in Europe, democratizing access to books and accelerating the spread of scientific and political ideas."
-  },
-  {
-   "date": "1712",
-   "title": "First Commercial Steam Engine",
-   "description": "Thomas Newcomen builds the first practical atmospheric steam engine, initially used to pump water out of mines and marking the dawn of industrial power."
-  },
-  {
-   "date": "1769",
-   "title": "Watt Steam Engine",
-   "description": "James Watt patents an improved steam engine featuring a separate condenser, greatly increasing fuel efficiency and powering the Industrial Revolution."
-  },
-  {
-   "date": "1804",
-   "title": "First Steam Locomotive",
-   "description": "Richard Trevithick operates the first full-scale working railway steam locomotive, transforming land transport and supply chains."
-  },
-  {
-   "date": "1837",
-   "title": "Electric Telegraph",
-   "description": "The commercialization of the electric telegraph by inventors like Samuel Morse enables near-instantaneous long-distance communication."
-  },
-  {
-   "date": "1879",
-   "title": "Practical Incandescent Light Bulb",
-   "description": "Thomas Edison and his team develop a long-lasting incandescent electric lamp, facilitating extended work hours and urban electrification."
-  },
-  {
-   "date": "1908",
-   "title": "Model T Mass Production",
-   "description": "Henry Ford introduces the Model T, manufactured using an assembly line that revolutionizes industrial production and makes automobiles widely affordable."
-  },
-  {
-   "date": "1947",
-   "title": "Invention of the Transistor",
-   "description": "Bell Labs scientists invent the point-contact transistor, replacing bulky vacuum tubes and enabling the miniaturization of electronic devices."
-  },
-  {
-   "date": "1969",
-   "title": "Creation of ARPANET",
-   "description": "The U.S. Department of Defense establishes ARPANET, laying the foundational packet-switching infrastructure for the modern internet."
-  },
-  {
    "date": "1971",
-   "title": "The Microprocessor",
-   "description": "Intel releases the 4004, the first commercially available microprocessor, concentrating central processing unit functions onto a single silicon chip."
+   "title": "Intel 4004",
+   "description": "The first commercial microprocessor."
   },
   {
-   "date": "1989",
-   "title": "The World Wide Web",
-   "description": "Tim Berners-Lee invents the World Wide Web at CERN, introducing hypertext documents and making the internet accessible to the general public."
+   "date": "1981",
+   "title": "IBM PC",
+   "description": "Personal computing goes mainstream."
   },
   {
-   "date": "2007",
-   "title": "Rise of the Modern Smartphone",
-   "description": "The introduction of advanced touch-screen smartphones integrates mobile computing, photography, and internet access into pocket-sized consumer devices."
+   "date": "1995",
+   "title": "Windows 95",
+   "description": "The GUI era accelerates."
   },
   {
-   "date": "2020",
-   "title": "Generative AI Breakthroughs",
-   "description": "Rapid advancements in deep learning and large language models push artificial intelligence into mainstream commercial and creative applications."
+   "date": "2010",
+   "title": "Mobile-first world",
+   "description": "Smartphones surpass PC sales."
   }
  ],
  "key_dates": [
   {
-   "date": "-2600000",
-   "event": "Oldowan Stone Tools"
-  },
-  {
-   "date": "-400000",
-   "event": "Controlled Use of Fire"
-  },
-  {
-   "date": "-10000",
-   "event": "The Neolithic Revolution"
-  },
-  {
-   "date": "-3500",
-   "event": "Invention of the Wheel"
-  },
-  {
-   "date": "-3200",
-   "event": "Development of Writing"
-  },
-  {
-   "date": "-1200",
-   "event": "Beginning of the Iron Age"
-  },
-  {
-   "date": "105",
-   "event": "Invention of Paper"
-  },
-  {
-   "date": "1440",
-   "event": "The Printing Press"
-  },
-  {
-   "date": "1712",
-   "event": "First Commercial Steam Engine"
-  },
-  {
-   "date": "1769",
-   "event": "Watt Steam Engine"
-  },
-  {
-   "date": "1804",
-   "event": "First Steam Locomotive"
-  },
-  {
-   "date": "1837",
-   "event": "Electric Telegraph"
-  },
-  {
-   "date": "1879",
-   "event": "Practical Incandescent Light Bulb"
-  },
-  {
-   "date": "1908",
-   "event": "Model T Mass Production"
-  },
-  {
-   "date": "1947",
-   "event": "Invention of the Transistor"
-  },
-  {
-   "date": "1969",
-   "event": "Creation of ARPANET"
-  },
-  {
    "date": "1971",
-   "event": "The Microprocessor"
+   "event": "Intel 4004"
   },
   {
-   "date": "1989",
-   "event": "The World Wide Web"
+   "date": "1981",
+   "event": "IBM PC"
   },
   {
-   "date": "2007",
-   "event": "Rise of the Modern Smartphone"
+   "date": "1995",
+   "event": "Windows 95"
   },
   {
-   "date": "2020",
-   "event": "Generative AI Breakthroughs"
+   "date": "2010",
+   "event": "Mobile-first world"
   }
  ],
  "recent_articles": [
@@ -322,13 +178,6 @@
    "image": "https://i2-prod.bristolpost.co.uk/news/uk-world-news/article11178062.ece/ALTERNATES/s1200/1_image-37.png"
   },
   {
-   "title": "Plan strengthens foundations of the digital sector",
-   "source": "usa.chinadaily.com.cn",
-   "url": "http://usa.chinadaily.com.cn/a/202609/27/WS6ab91331e4b06d4aa056067e.html",
-   "date": "20260927",
-   "image": "http://img2.chinadaily.com.cn/images/202609/27/6ab91331e4b06d4a392d3023.jpeg"
-  },
-  {
    "title": "Bull opens new production building in France and doubles production capacity to meet the new challenges of AI",
    "source": "manilatimes.net",
    "url": "https://www.manilatimes.net/2026/10/02/tmt-newswire/globenewswire/bull-opens-new-production-building-in-france-and-doubles-production-capacity-to-meet-the-new-challenges-of-ai/2437826",
@@ -362,77 +211,28 @@
    "url": "http://www.china.org.cn/2026-10/02/content_118720616.shtml",
    "date": "20261002",
    "image": null
+  },
+  {
+   "title": "China Mobile Hong Kong Establishes Hong Kong First U6G Network",
+   "source": "manilatimes.net",
+   "url": "https://www.manilatimes.net/2026/10/18/tmt-newswire/pr-newswire/china-mobile-hong-kong-establishes-hong-kongs-first-u6g-network/2448042",
+   "date": "20261017",
+   "image": "https://manilatimes.net/manilatimes/uploads/images/2026/10/18/1264643.jpg"
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
- "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/3e8ae999e91845af3fe355126e8e841708f97c46.jpg?Authorization=3_20261225193928_0c2dea8502805fd6abf11ad6_7e8b2a08c1525c4baffcc42c16ab62b2817a314d_005_20270101193928_0000_dnld",
+ "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/3e8ae999e91845af3fe355126e8e841708f97c46.jpg?Authorization=3_20261226142651_10073a8116619880fe05bc89_68cfbbcc7b22b1b96d31dd0f090d0e8e39db780a_005_20270102142651_0000_dnld",
  "image_attribution": "Thomas Kitchin / Public domain / Wikimedia Commons",
  "years": [
-  1712,
-  1769,
-  1804,
-  1837,
-  1879,
-  1908,
-  1947,
-  1969,
   1971,
-  1989,
-  2007,
-  2020
+  1981,
+  1995,
+  2010
  ],
  "decades": [
-  "1710s",
-  "1760s",
-  "1800s",
-  "1830s",
-  "1870s",
-  "1900s",
-  "1940s",
-  "1960s",
   "1970s",
   "1980s",
-  "2000s",
-  "2020s"
- ],
- "history": "The historical trajectory of technology evolution can be segmented into distinct eras defined by primary materials, energy sources, and organizational methods. The Stone Age established the foundational mechanics of toolmaking, while the Bronze and Iron Ages introduced systemic metallurgy, expanding trade routes and enabling large-scale empires. The Middle Ages and the Renaissance saw incremental improvements in mechanics, navigation, and printing, setting the stage for the scientific revolution.\n\nThe modern era of rapid technological acceleration began with the First Industrial Revolution in Great Britain, characterized by mechanization powered by coal and steam. This was succeeded by the Second Industrial Revolution in the late 19th and early 20th centuries, driven by steel production, electrical power, and the internal combustion engine, which gave rise to mass production and modern transportation networks.\n\nIn the mid-20th century, the advent of electronics, solid-state physics, and digital computing initiated the Information Age. The invention of the transistor in 1947 and the subsequent development of microprocessors enabled the miniaturization of computational power. The late 20th century further accelerated this evolution through the creation of the internet and mobile telecommunications, transforming global commerce, communication, and culture into an integrated digital ecosystem.",
- "significance": "Technology evolution remains the primary engine of modern human development, profoundly influencing economic productivity, geopolitical power, and daily social existence. Today, rapid advancements in artificial intelligence, biotechnology, and renewable energy systems are reshaping traditional industries and raising critical ethical, environmental, and governance questions. Understanding the historical progression of technology provides essential context for navigating the complex challenges and opportunities of the contemporary digital and post-industrial world.",
- "key_events": [
-  {
-   "title": "The Neolithic Revolution",
-   "date": "-10000",
-   "description": "The shift from foraging to agriculture fundamentally altered human society, demanding new technological adaptations for food production and settlement construction. This era established permanent communities and paved the way for specialized craftsmanship."
-  },
-  {
-   "title": "The Printing Press",
-   "date": "1440",
-   "description": "Johannes Gutenberg's movable-type press revolutionized communication by drastically lowering the cost of producing books. This technological leap accelerated literacy, scientific inquiry, and the widespread dissemination of philosophical texts."
-  },
-  {
-   "title": "The Industrial Revolution",
-   "date": "1769",
-   "description": "Anchored by James Watt's refined steam engine, this era substituted human and animal labor with mechanical power. It catalyzed mass production, urbanization, and modern economic growth structures."
-  },
-  {
-   "title": "Invention of the Transistor",
-   "date": "1947",
-   "description": "Developed at Bell Labs, the transistor replaced unreliable vacuum tubes as the fundamental building block of modern electronics. This invention made modern computing, telecommunications, and digital consumer electronics possible."
-  },
-  {
-   "title": "Creation of the Internet",
-   "date": "1969",
-   "description": "Emerging from defense research projects and evolving through standardized protocols, the internet connected global computational resources. It fundamentally transformed global communications, commerce, and access to information."
-  }
- ],
- "related_topics": [
-  "Industrial Revolution",
-  "History of Computing",
-  "Agrarian Society",
-  "Artificial Intelligence",
-  "Innovation Economics"
- ],
- "word_count": 1229,
- "timeline_events": 20,
- "research_status": "complete",
- "updated_at": "2026-12-26T07:24:54Z"
+  "1990s",
+  "2010s"
+ ]
 }
