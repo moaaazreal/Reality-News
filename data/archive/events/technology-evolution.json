@@ -6,24 +6,104 @@
  "description": "The evolution of computing and consumer technology — mainframes to mobile to AI.",
  "timeline": [
   {
+   "date": "-2600000",
+   "title": "Oldowan Stone Tools",
+   "description": "Early hominids begin producing crude stone flakes and choppers, marking the earliest recognized phase of systematic stone tool technology."
+  },
+  {
+   "date": "-400000",
+   "title": "Controlled Use of Fire",
+   "description": "Evidence indicates regular control of fire by early humans, providing warmth, security, and a transformative method for food preparation."
+  },
+  {
+   "date": "-10000",
+   "title": "The Neolithic Revolution",
+   "description": "The transition from hunter-gatherer societies to settled agriculture prompts the development of specialized farming tools, pottery, and permanent settlements."
+  },
+  {
+   "date": "-3500",
+   "title": "Invention of the Wheel",
+   "description": "Mesopotamian societies develop the first wheeled vehicles, revolutionizing transportation, trade, and pottery production."
+  },
+  {
+   "date": "-3200",
+   "title": "Development of Writing",
+   "description": "Cuneiform script emerges in Sumer, establishing the first permanent system for recording information, laws, and commercial transactions."
+  },
+  {
+   "date": "-1200",
+   "title": "Beginning of the Iron Age",
+   "description": "Smelting techniques for iron become widespread, replacing bronze and providing stronger, more accessible tools and weapons."
+  },
+  {
+   "date": "105",
+   "title": "Invention of Paper",
+   "description": "Cai Lun of China is credited with inventing papermaking, providing a lightweight and durable medium for written communication."
+  },
+  {
+   "date": "1440",
+   "title": "The Printing Press",
+   "description": "Johannes Gutenberg invents the movable-type printing press in Europe, democratizing access to books and accelerating the spread of scientific and political ideas."
+  },
+  {
+   "date": "1712",
+   "title": "First Commercial Steam Engine",
+   "description": "Thomas Newcomen builds the first practical atmospheric steam engine, initially used to pump water out of mines and marking the dawn of industrial power."
+  },
+  {
+   "date": "1769",
+   "title": "Watt Steam Engine",
+   "description": "James Watt patents an improved steam engine featuring a separate condenser, greatly increasing fuel efficiency and powering the Industrial Revolution."
+  },
+  {
+   "date": "1804",
+   "title": "First Steam Locomotive",
+   "description": "Richard Trevithick operates the first full-scale working railway steam locomotive, transforming land transport and supply chains."
+  },
+  {
+   "date": "1837",
+   "title": "Electric Telegraph",
+   "description": "The commercialization of the electric telegraph by inventors like Samuel Morse enables near-instantaneous long-distance communication."
+  },
+  {
+   "date": "1879",
+   "title": "Practical Incandescent Light Bulb",
+   "description": "Thomas Edison and his team develop a long-lasting incandescent electric lamp, facilitating extended work hours and urban electrification."
+  },
+  {
+   "date": "1908",
+   "title": "Model T Mass Production",
+   "description": "Henry Ford introduces the Model T, manufactured using an assembly line that revolutionizes industrial production and makes automobiles widely affordable."
+  },
+  {
+   "date": "1947",
+   "title": "Invention of the Transistor",
+   "description": "Bell Labs scientists invent the point-contact transistor, replacing bulky vacuum tubes and enabling the miniaturization of electronic devices."
+  },
+  {
+   "date": "1969",
+   "title": "Creation of ARPANET",
+   "description": "The U.S. Department of Defense establishes ARPANET, laying the foundational packet-switching infrastructure for the modern internet."
+  },
+  {
    "date": "1971",
-   "title": "Intel 4004",
-   "description": "The first commercial microprocessor."
+   "title": "The Microprocessor",
+   "description": "Intel releases the 4004, the first commercially available microprocessor, concentrating central processing unit functions onto a single silicon chip."
   },
   {
-   "date": "1981",
-   "title": "IBM PC",
-   "description": "Personal computing goes mainstream."
+   "date": "1989",
+   "title": "The World Wide Web",
+   "description": "Tim Berners-Lee invents the World Wide Web at CERN, introducing hypertext documents and making the internet accessible to the general public."
   },
   {
-   "date": "1995",
-   "title": "Windows 95",
-   "description": "The GUI era accelerates."
+   "date": "2007",
+   "title": "Rise of the Modern Smartphone",
+   "description": "The introduction of advanced touch-screen smartphones integrates mobile computing, photography, and internet access into pocket-sized consumer devices."
   },
   {
-   "date": "2010",
-   "title": "Mobile-first world",
-   "description": "Smartphones surpass PC sales."
+   "date": "2020",
+   "title": "Generative AI Breakthroughs",
+   "description": "Rapid advancements in deep learning and large language models push artificial intelligence into mainstream commercial and creative applications."
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
