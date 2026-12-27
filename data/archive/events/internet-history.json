@@ -6,29 +6,84 @@
  "description": "From ARPANET to the global web — the network that reshaped communication, commerce and society.",
  "timeline": [
   {
-   "date": "1969",
-   "title": "ARPANET's first message",
-   "description": "The first nodes of ARPANET exchange data."
+   "date": "1969-10",
+   "title": "First ARPANET Message",
+   "description": "Researchers at UCLA successfully transmit the letters 'LO' to the Stanford Research Institute before the system crashes."
   },
   {
-   "date": "1983",
-   "title": "TCP/IP adoption",
-   "description": "ARPANET switches to TCP/IP, the modern internet protocol."
+   "date": "1971",
+   "title": "Invention of Email",
+   "description": "Ray Tomlinson develops network electronic mail, introducing the '@' symbol to route messages between hosts."
+  },
+  {
+   "date": "1973",
+   "title": "International Connections",
+   "description": "ARPANET establishes its first international connections to nodes in Norway and the United Kingdom."
+  },
+  {
+   "date": "1974",
+   "title": "TCP/IP Conceptualized",
+   "description": "Vint Cerf and Bob Kahn publish their seminal paper detailing Transmission Control Protocols for internetworking."
+  },
+  {
+   "date": "1983-01",
+   "title": "TCP/IP Mandate",
+   "description": "ARPANET officially adopts the TCP/IP protocol suite, marking the functional birth of the modern Internet."
+  },
+  {
+   "date": "1984",
+   "title": "Domain Name System (DNS)",
+   "description": "The Domain Name System is introduced, replacing numeric IP addresses with human-readable domain extensions like .edu and .com."
+  },
+  {
+   "date": "1989",
+   "title": "Proposal of the World Wide Web",
+   "description": "Tim Berners-Lee submits his proposal for a global hypertext project at CERN, laying the foundation for the Web."
   },
   {
    "date": "1991",
-   "title": "World Wide Web goes public",
-   "description": "Tim Berners-Lee releases the WWW."
+   "title": "Public Availability of the Web",
+   "description": "The World Wide Web project is released outside of CERN, becoming publicly accessible on the Internet."
+  },
+  {
+   "date": "1993",
+   "title": "Release of Mosaic Browser",
+   "description": "The National Center for Supercomputing Applications releases Mosaic, popularizing graphical web browsing for general users."
+  },
+  {
+   "date": "1995",
+   "title": "Commercialization and NSFNET",
+   "description": "The National Science Foundation decommissions NSFNET, fully transitioning the Internet backbone to commercial service providers."
+  },
+  {
+   "date": "1998",
+   "title": "Founding of Google",
+   "description": "Google is incorporated, revolutionizing web search and organizing the rapidly expanding expanse of online information."
+  },
+  {
+   "date": "2001",
+   "title": "Launch of Wikipedia",
+   "description": "Wikipedia is launched, embodying the collaborative, user-generated ethos of the emerging Web 2.0 era."
   },
   {
    "date": "2004",
-   "title": "Social media era",
-   "description": "Facebook launches, reshaping online interaction."
+   "title": "Rise of Social Networking",
+   "description": "The launch of Facebook heralds an era of centralized social media platforms and user-generated networking."
   },
   {
    "date": "2007",
-   "title": "Smartphone internet",
-   "description": "The iPhone puts the web in every pocket."
+   "title": "Smartphone Revolution",
+   "description": "The introduction of the iPhone accelerates mobile internet adoption and app-based digital ecosystems."
+  },
+  {
+   "date": "2010",
+   "title": "Cloud Computing and Streaming",
+   "description": "High-speed broadband expansion enables the mainstream adoption of cloud computing services and video streaming."
+  },
+  {
+   "date": "2020",
+   "title": "Pandemic Resilience",
+   "description": "Global internet infrastructure successfully absorbs unprecedented surges in remote work, education, and digital communication during COVID-19 lockdowns."
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
