@@ -1,0 +1,66 @@
+{
+ "slug": "the-chz-format",
+ "title": "the-chz-format",
+ "date": "",
+ "location": "Global",
+ "description": "The .chz file format is an archive and project format primarily associated with the educational programming software and content creation tool Alice, developed at Carnegie Mellon University. It functions as a compressed container bundling 3D models, textures, audio files, and the underlying programmatic logic required to render interactive virtual worlds. Over the decades, as the Alice environment transitioned from desktop-heavy VR applications to modern web-compatible and browser-friendly iterations, the .chz format evolved to balance cross-platform accessibility with educational computing requirements.",
+ "timeline": [
+  {
+   "date": "1999-05",
+   "title": "Early Development of Alice",
+   "description": "Research teams at Carnegie Mellon University advance the Alice project to make 3D programming accessible to novices."
+  },
+  {
+   "date": "2003-09",
+   "title": "Release of Alice 2.0",
+   "description": "The platform gains widespread adoption in introductory computer science classrooms, increasing the need for cohesive project archiving."
+  },
+  {
+   "date": "2005-01",
+   "title": "Expansion of Asset Libraries",
+   "description": "Growing multimedia asset libraries necessitate better bundling methods to prevent broken dependencies in student submissions."
+  },
+  {
+   "date": "2009-03",
+   "title": "Development of Alice 3 Architecture",
+   "description": "Developers begin restructuring the underlying engine to integrate more closely with Java standards and structured object hierarchies."
+  },
+  {
+   "date": "2011-08",
+   "title": "Official Release of Alice 3",
+   "description": "The new version introduces refined project structures and establishes clearer file extension conventions for saving and sharing work."
+  },
+  {
+   "date": "2013-05",
+   "title": "Adoption in K-12 Curricula",
+   "description": "Educational institutions widely adopt Alice 3, standardizing homework submission formats around compressed project archives."
+  },
+  {
+   "date": "2015-02",
+   "title": "Platform Stability Updates",
+   "description": "Minor software patches improve the reliability of saving and loading complex scenes containing customized audio and textures."
+  },
+  {
+   "date": "2017-06",
+   "title": "Cross-Platform Enhancements",
+   "description": "Updates ensure that project files maintain integrity when transferred between Windows, macOS, and Linux environments."
+  },
+  {
+   "date": "2019-10",
+   "title": "Integration with Learning Management Systems",
+   "description": "Instructors utilize standardized archive formats to streamline grading workflows within digital classrooms."
+  },
+  {
+   "date": "2021-04",
+   "title": "Long-Term Archival Challenges",
+   "description": "Educators begin addressing the challenge of maintaining backward compatibility for legacy student project files."
+  },
+  {
+   "date": "2023-01",
+   "title": "Continued Classroom Presence",
+   "description": "Despite the rise of web-based coding tools, desktop Alice and its associated file formats remain active in specialized curricula."
+  }
+ ],
+ "source": "AI discovery engine (random topics pass — deep 700-word enrichment)",
+ "related": []
+}
