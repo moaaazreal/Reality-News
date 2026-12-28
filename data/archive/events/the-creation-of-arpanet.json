@@ -1,0 +1,111 @@
+{
+ "slug": "the-creation-of-arpanet",
+ "title": "The Creation of ARPANET",
+ "date": "",
+ "location": "Global",
+ "description": "The Advanced Research Projects Agency Network (ARPANET) was the world's first operational packet-switching network and the foundational precursor to the modern internet. Funded by the United States Department of Defense's Advanced Research Projects Agency (DARPA), ARPANET established the viability of decentralized data communication among heterogeneous computer systems.",
+ "timeline": [
+  {
+   "date": "1962-01",
+   "title": "Vision of the Intergalactic Computer Network",
+   "description": "J.C.R. Licklider writes a series of memos outlining his vision of a globally interconnected set of computers through which users can access data and programs from anywhere."
+  },
+  {
+   "date": "1965-01",
+   "title": "First Wide-Area Network Experiment",
+   "description": "Lawrence Roberts and Thomas Marill connect a TX-2 computer in Massachusetts to a Q-32 computer in California via a dedicated dial-up telephone line, proving that computers could communicate digitally over long distances."
+  },
+  {
+   "date": "1967-10",
+   "title": "ACM Symposium Presentation",
+   "description": "Larry Roberts presents the first comprehensive plan for ARPANET at the Association for Computing Machinery symposium, incorporating packet-switching concepts proposed by Paul Baran and Donald Davies."
+  },
+  {
+   "date": "1968-04",
+   "title": "ARPANET RFP Issued",
+   "description": "ARPA issues a formal Request for Quotations for the development of the Interface Message Processors (IMPs), the packet-switching nodes of the proposed network."
+  },
+  {
+   "date": "1968-12",
+   "title": "BBN Contract Awarded",
+   "description": "Bolt Beranek and Newman (BBN) is awarded the contract to build the ARPANET subnet, utilizing modified Honeywell 516 minicomputers as IMPs."
+  },
+  {
+   "date": "1969-09",
+   "title": "First IMP Installed at UCLA",
+   "description": "The first ARPANET Interface Message Processor is delivered and installed at the University of California, Los Angeles, connected to its SDS Sigma 7 mainframe."
+  },
+  {
+   "date": "1969-10",
+   "title": "First Host-to-Host Connection",
+   "description": "Researchers at UCLA successfully transmit data to the Stanford Research Institute (SRI), marking the operational birth of the ARPANET."
+  },
+  {
+   "date": "1969-12",
+   "title": "Four-Node Network Established",
+   "description": "The University of California, Santa Barbara, and the University of Utah are added to the network, bringing the total number of operational nodes to four."
+  },
+  {
+   "date": "1970-12",
+   "title": "Network Control Protocol (NCP)",
+   "description": "The Network Working Group establishes the Network Control Protocol, providing the standard host-to-host software protocol for ARPANET."
+  },
+  {
+   "date": "1971-03",
+   "title": "Invention of Network Email",
+   "description": "Ray Tomlinson of BBN invents network email by adapting his SNDMSG program to work across ARPANET, introducing the '@' symbol to route messages to specific hosts."
+  },
+  {
+   "date": "1972-10",
+   "title": "First Public Demonstration",
+   "description": "Robert Kahn organizes the first major public demonstration of ARPANET at the International Conference on Computer Communication, connecting 40 participating computers and proving the network's viability."
+  },
+  {
+   "date": "1973-09",
+   "title": "First International Connection",
+   "description": "ARPANET expands beyond the United States with satellite connections linking nodes in Norway (NORSAR) and the United Kingdom (University College London)."
+  },
+  {
+   "date": "1973-12",
+   "title": "Introduction of TCP Concepts",
+   "description": "Vint Cerf and Bob Kahn outline the foundational principles of the Transmission Control Protocol (TCP) to enable internetworking between heterogeneous packet-switched networks."
+  },
+  {
+   "date": "1977-11",
+   "title": "First Three-Network Packet Radio Demonstration",
+   "description": "Researchers successfully demonstrate packet transmission across three distinct network types: ARPANET, a packet radio network, and a satellite network, validating the TCP/IP architecture."
+  },
+  {
+   "date": "1983-01",
+   "title": "TCP/IP Flag Day",
+   "description": "ARPANET officially abandons its original NCP protocol in favor of TCP/IP, establishing a unified standard that marks the birth of the modern internet."
+  },
+  {
+   "date": "1983-10",
+   "title": "MILNET Separation",
+   "description": "Due to growing security and operational considerations, the military segment of ARPANET is split off into a separate operational network called MILNET."
+  },
+  {
+   "date": "1985-03",
+   "title": "Establishment of NSFNET",
+   "description": "The National Science Foundation establishes NSFNET to connect academic supercomputing centers, utilizing ARPANET networking concepts and accelerating the expansion of civilian networking."
+  },
+  {
+   "date": "1988-11",
+   "title": "The Morris Worm Incident",
+   "description": "The Morris Worm spreads across early internet nodes, highlighting both the vulnerabilities and the interconnected nature of networks descended from ARPANET."
+  },
+  {
+   "date": "1990-02",
+   "title": "Decommissioning of ARPANET",
+   "description": "ARPANET is officially decommissioned as its hardware is phased out in favor of faster, more robust infrastructure provided by NSFNET and commercial internet service providers."
+  },
+  {
+   "date": "1990-03",
+   "title": "Disconnection of Final IMP",
+   "description": "The final ARPANET nodes and IMPs are permanently shut down, marking the formal end of the physical network."
+  }
+ ],
+ "source": "AI discovery engine (random topics pass — deep 700-word enrichment)",
+ "related": []
+}
