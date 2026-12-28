@@ -1,0 +1,253 @@
+{
+ "slug": "michelson-morley-experiment",
+ "name": "michelson-morley-experiment",
+ "type": "technology",
+ "origin": "Conducted by physicists Albert A. Michelson and Edward W. Morley at Case School of Applied Science in Cleveland, Ohio, USA, in July 1887.",
+ "overview": "The Michelson–Morley experiment, conducted in 1887 by Albert A. Michelson and Edward W. Morley, was a foundational physical investigation designed to detect the Earth's motion relative to the luminiferous aether. Its null result dealt a fatal blow to 18th- and 19th-century aether theories and cleared the path for Albert Einstein's formulation of special relativity.",
+ "introduction": "During the nineteenth century, classical physics operated under the profound assumption that light waves required a supporting physical medium to propagate across the void of space, analogously to how sound waves require air and water waves require water. This hypothetical substance was termed the luminiferous aether. Because light travels through astronomical vacuums and passes through celestial bodies without apparent resistance, scientists deduced the aether possessed an extraordinary combination of properties, including extreme rigidity combined with near-zero drag on massive objects. With the Earth orbiting the Sun at approximately thirty kilometers per second, physicists anticipated an observable 'aether wind' sweeping past laboratory equipment on the planet's surface.\n\nTo detect this subtle phenomenon, American physicists Albert A. Michelson and Edward W. Morley devised an extraordinarily sensitive optical interferometry instrument known as a Michelson interferometer. Their experimental apparatus split a single beam of monochromatic light into two mutually perpendicular paths, reflecting them off precision mirrors back to a single viewing screen. By comparing the interference fringes produced by the recombined beams, the experiment was designed to register minute differences in the speed of light travelling parallel and perpendicular to the direction of Earth's orbital motion. Calculations predicted a measurable shift in the interference pattern based on second-order effects of velocity.\n\nCarried out between April and July of 1887 at the Western Reserve University in Cleveland, Ohio, the experiment famously yielded a negative result. No significant shift in the speed of light could be discerned, regardless of the orientation of the apparatus or the seasonal timing of the measurements. Although initially met with bewilderment and various ad hoc mechanical contraction hypotheses proposed by figures like George FitzGerald and Hendrik Lorentz, the persistent null result fundamentally undermined classical electromagnetic theory and ultimately served as an empirical cornerstone for Einstein's special theory of relativity.",
+ "history": "The intellectual trajectory of the experiment began with James Clerk Maxwell's formulation of classical electromagnetic wave equations in the 1860s, which solidified the view that light was an electromagnetic wave traversing a stationary aether. Early attempts by nineteenth-century researchers to measure first-order velocity effects consistently failed, prompting Maxwell to suggest that only second-order experimental configurations could hope to detect aether drift. Building upon preliminary work he conducted in Potsdam and Berlin in 1881, Albert Michelson partnered with chemist Edward Morley to construct a vastly improved apparatus mounted on a massive stone slab floating in an annular trough of liquid mercury to minimize mechanical vibrations and thermal distortion.\n\nFollowing the publication of their definitive 1887 paper, the physics community struggled to reconcile the null outcome with existing conceptual frameworks. Hendrik Lorentz and George FitzGerald independently introduced contraction hypotheses, suggesting that material objects physically shorten along the direction of motion through the aether. However, these mechanical accommodations were ultimately superseded when Albert Einstein published his groundbreaking 1905 paper on special relativity, discarding the aether entirely and postulating the constancy of the speed of light in all inertial frames of reference. Throughout the twentieth and twenty-first centuries, descendants of the Michelson–Morley experiment have been performed with progressively sophisticated laser and optical resonator technologies, repeatedly confirming special relativity with extraordinary precision.",
+ "significance": "The legacy of the Michelson–Morley experiment extends far beyond nineteenth-century optics, representing one of the most consequential negative results in the history of science. By definitively ruling out the luminiferous aether, the experiment forced physics to abandon absolute space and time in favor of relativistic frameworks, fundamentally reshaping human understanding of cosmology, spacetime, and electromagnetism. Today, high-precision optical cavity iterations of the Michelson–Morley design continue to serve as paramount empirical tests for Lorentz invariance violation and extensions of modern quantum gravity theories.",
+ "timeline": [
+  {
+   "date": "1818",
+   "title": "Fresnel's Aether Drag Hypothesis",
+   "description": "Augustin-Jean Fresnel proposed that the aether is stationary and only partially dragged by moving transparent bodies."
+  },
+  {
+   "date": "1851",
+   "title": "Fizeau Experiment",
+   "description": "Hippolyte Fizeau measured the speed of light in moving water, providing apparent empirical support for partial aether-dragging theories."
+  },
+  {
+   "date": "1865",
+   "title": "Maxwell's Equations",
+   "description": "James Clerk Maxwell published his unified theory of electromagnetism, treating light as electromagnetic waves propagating through an aether."
+  },
+  {
+   "date": "1878",
+   "title": "Maxwell's Proposal",
+   "description": "Maxwell noted in a published encyclopedia entry that detecting aether drift required experimental arrangements capable of measuring second-order effects."
+  },
+  {
+   "date": "1881",
+   "title": "Michelson's First Interferometer",
+   "description": "Albert A. Michelson built the first rudimentary prototype interferometer in Germany, obtaining a preliminary null result that contained instrumental errors."
+  },
+  {
+   "date": "1887-04",
+   "title": "Commencement of 1887 Experiment",
+   "description": "Michelson and Edward W. Morley began their definitive optical interferometry measurements in Cleveland, Ohio."
+  },
+  {
+   "date": "1887-07",
+   "title": "Conclusion of Observations",
+   "description": "The final phase of data collection confirmed the complete absence of expected fringe shifts."
+  },
+  {
+   "date": "1887-11",
+   "title": "Publication of Results",
+   "description": "Michelson and Morley published their famous paper in the American Journal of Science detailing the null outcome."
+  },
+  {
+   "date": "1889",
+   "title": "FitzGerald Contraction Hypothesis",
+   "description": "George FitzGerald independently suggested that physical bodies contract along the line of motion through the aether to explain the null result."
+  },
+  {
+   "date": "1892",
+   "title": "Lorentz Transformation Framework",
+   "description": "Hendrik Lorentz independently formulated length contraction and local time adjustments to rescue aether theory."
+  },
+  {
+   "date": "1902",
+   "title": "Rayleigh and Brace Experiments",
+   "description": "Refined optical and double-refraction experiments were conducted to test for second-order aether drift effects."
+  },
+  {
+   "date": "1905",
+   "title": "Special Theory of Relativity",
+   "description": "Albert Einstein published special relativity, rendering the luminiferous aether conceptually obsolete."
+  },
+  {
+   "date": "1905",
+   "title": "Morley-Miller Refinement",
+   "description": "Morley and Dayton Miller conducted further optical tests to verify previous outcomes."
+  },
+  {
+   "date": "1920",
+   "title": "Miller's Mount Wilson Tests",
+   "description": "Dayton Miller reported controversial positive aether-drift signals from Mount Wilson observatory measurements."
+  },
+  {
+   "date": "1930",
+   "title": "Replication by Illingworth and Joos",
+   "description": "Rigorous replication experiments by Georg Joos and others definitively disproved Miller's claimed positive results."
+  },
+  {
+   "date": "1958",
+   "title": "Townes and Maser Tests",
+   "description": "Advanced microwave oscillator technology enabled new high-precision tests of relativity and aether theories."
+  },
+  {
+   "date": "1979",
+   "title": "Brillet and Hall Experiment",
+   "description": "Laser-based optical resonator experiments dramatically increased sensitivity bounds for spatial anisotropy."
+  },
+  {
+   "date": "2009",
+   "title": "Optical Resonator Confirmation",
+   "description": "Modern cryogenic optical resonator experiments confirmed the absence of aether wind at the 10^-17 level."
+  }
+ ],
+ "key_dates": [
+  {
+   "date": "1818",
+   "event": "Fresnel's Aether Drag Hypothesis"
+  },
+  {
+   "date": "1851",
+   "event": "Fizeau Experiment"
+  },
+  {
+   "date": "1865",
+   "event": "Maxwell's Equations"
+  },
+  {
+   "date": "1878",
+   "event": "Maxwell's Proposal"
+  },
+  {
+   "date": "1881",
+   "event": "Michelson's First Interferometer"
+  },
+  {
+   "date": "1887-04",
+   "event": "Commencement of 1887 Experiment"
+  },
+  {
+   "date": "1887-07",
+   "event": "Conclusion of Observations"
+  },
+  {
+   "date": "1887-11",
+   "event": "Publication of Results"
+  },
+  {
+   "date": "1889",
+   "event": "FitzGerald Contraction Hypothesis"
+  },
+  {
+   "date": "1892",
+   "event": "Lorentz Transformation Framework"
+  },
+  {
+   "date": "1902",
+   "event": "Rayleigh and Brace Experiments"
+  },
+  {
+   "date": "1905",
+   "event": "Special Theory of Relativity"
+  },
+  {
+   "date": "1905",
+   "event": "Morley-Miller Refinement"
+  },
+  {
+   "date": "1920",
+   "event": "Miller's Mount Wilson Tests"
+  },
+  {
+   "date": "1930",
+   "event": "Replication by Illingworth and Joos"
+  },
+  {
+   "date": "1958",
+   "event": "Townes and Maser Tests"
+  },
+  {
+   "date": "1979",
+   "event": "Brillet and Hall Experiment"
+  },
+  {
+   "date": "2009",
+   "event": "Optical Resonator Confirmation"
+  }
+ ],
+ "key_events": [
+  {
+   "title": "Construction of the Mercury-Floating Apparatus",
+   "date": "1887-04",
+   "description": "Michelson and Morley mounted their optical components upon a heavy sandstone slab floating in an annular pool of liquid mercury to eliminate vibrations."
+  },
+  {
+   "title": "Publication of the Definitive Paper",
+   "date": "1887-11",
+   "description": "The experimenters published their findings in the American Journal of Science, showing that Earth's velocity relative to the aether was undetectable."
+  },
+  {
+   "title": "Formulation of Special Relativity",
+   "date": "1905",
+   "description": "Albert Einstein incorporated the principle of invariant light speed into special relativity, resolving the paradoxes highlighted by Michelson and Morley."
+  },
+  {
+   "title": "Dayton Miller's Mount Wilson Controversy",
+   "date": "1925",
+   "description": "Miller claimed positive aether-drift detections from altitude experiments, sparking intense scientific debate before being thoroughly debunked."
+  },
+  {
+   "title": "Modern Laser Resonator Verification",
+   "date": "2009",
+   "description": "Contemporary high-precision optical cavity experiments pushed null limits to unprecedented thresholds, cementing the validity of special relativity."
+  }
+ ],
+ "related_topics": [
+  "Luminiferous aether",
+  "Special relativity",
+  "Albert A. Michelson",
+  "Edward W. Morley",
+  "Michelson interferometer",
+  "Ives-Stilwell experiment"
+ ],
+ "word_count": 1126,
+ "research_status": "complete",
+ "recent_articles": [],
+ "source": "AI discovery engine (random topics pass — deep 700-word enrichment)",
+ "knowledge_sources": [
+  "https://en.wikipedia.org/wiki/Michelson–Morley_experiment"
+ ],
+ "attribution": "Contains content synthesized with knowledge from Wikipedia/Wikidata — CC BY-SA",
+ "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/cc5627bb8c6e28a64ca88b28f84839e62b0cefb5.jpg?Authorization=3_20261227231400_b90e22799036c4325bc47873_ed3376a2a09559eba6821837b21a01720fe87d06_005_20270103231400_0000_dnld",
+ "image_key": "news-images/cc5627bb8c6e28a64ca88b28f84839e62b0cefb5.jpg",
+ "image_attribution": "ComputerUserUser / CC0 / Wikimedia Commons",
+ "years": [
+  1818,
+  1851,
+  1865,
+  1878,
+  1881,
+  1887,
+  1889,
+  1892,
+  1902,
+  1905,
+  1920,
+  1930,
+  1958,
+  1979,
+  2009
+ ],
+ "decades": [
+  "1810s",
+  "1850s",
+  "1860s",
+  "1870s",
+  "1880s",
+  "1890s",
+  "1900s",
+  "1920s",
+  "1930s",
+  "1950s",
+  "1970s",
+  "2000s"
+ ]
+}
