@@ -1,172 +1,73 @@
 {
  "slug": "artificial-intelligence",
  "name": "Artificial Intelligence",
- "overview": "Artificial intelligence (AI) is a broad multidisciplinary field concerned with building computational systems capable of performing tasks that typically require human cognition, such as reasoning, learning, perception, and language understanding. Its historical trajectory spans from mid-20th-century symbolic logic experiments to modern deep learning architectures driven by massive computational power and data availability.",
- "introduction": "The conceptual roots of artificial intelligence stretch deep into antiquity through philosophical inquiries into the nature of thought, mechanical automata, and formal logic. However, AI emerged as a formal academic discipline in the mid-20th century following breakthroughs in mathematical logic, early digital computing theory, and cybernetics. During World War II and the immediate post-war years, pioneers like Alan Turing laid the theoretical groundwork by examining whether machines could think, famously proposing the Turing Test as an empirical measure of machine intelligence.\n\nThe formal birth of the field is widely attributed to the 1956 Dartmouth Summer Research Project on Artificial Intelligence, organized by John McCarthy, Marvin Minsky, Nathaniel Rochester, and Claude Shannon. This foundational workshop established the term 'artificial intelligence' and galvanized a community of researchers who initially pursued symbolic AI, or 'good old-fashioned AI' (GOFAI). This approach sought to capture human knowledge in explicit rules and logical frameworks. Early successes, such as Arthur Samuel's checkers-playing program and Joseph Weizenbaum's ELIZA chatbot, generated immense optimism about the imminent arrival of human-level machine intelligence.\n\nDespite early enthusiasm, the field has experienced recurrent cycles of high expectations followed by severe funding retrenchment and skepticism, known historically as 'AI winters.' These downturns were triggered by the limitations of early computational power, the combinatorial explosion of complex rule-based systems, and the intractability of common-sense reasoning. Yet, successive waves of innovation—ranging from expert systems in the 1980s to the statistical and machine learning revolutions of the 1990s and 2000s—gradually transformed AI from a theoretical niche into the dominant technological paradigm of the twenty-first century.",
+ "overview": "The development of machines capable of performing tasks that require human-like intelligence — from early symbolic AI to modern deep learning systems.",
+ "introduction": "The development of machines capable of performing tasks that require human-like intelligence — from early symbolic AI to modern deep learning systems.",
  "timeline": [
   {
    "date": "1950",
-   "title": "Turing Test Proposed",
-   "description": "Mathematician Alan Turing published his seminal paper 'Computing Machinery and Intelligence,' introducing the Imitation Game as a benchmark for evaluating machine intelligence."
+   "title": "Turing Test proposed",
+   "description": "Alan Turing publishes Computing Machinery and Intelligence, proposing the Turing Test."
   },
   {
    "date": "1956",
-   "title": "Dartmouth Workshop",
-   "description": "John McCarthy, Marvin Minsky, Nathaniel Rochester, and Claude Shannon organized the Dartmouth Summer Research Project, formally coining the term 'artificial intelligence.'"
-  },
-  {
-   "date": "1958",
-   "title": "Creation of LISP",
-   "description": "John McCarthy developed LISP at MIT, which became the dominant programming language for early artificial intelligence research due to its support for symbolic computation."
-  },
-  {
-   "date": "1966",
-   "title": "ELIZA Chatbot Developed",
-   "description": "Joseph Weizenbaum created ELIZA at MIT, an early natural language processing program that simulated a Rogerian psychotherapist using pattern matching."
-  },
-  {
-   "date": "1969",
-   "title": "Perceptrons Critique Published",
-   "description": "Marvin Minsky and Seymour Papert published 'Perceptrons,' mathematically demonstrating the limitations of single-layer neural networks and contributing to the first AI winter."
-  },
-  {
-   "date": "1974",
-   "title": "First AI Winter Begins",
-   "description": "Government funding agencies and private investors drastically reduced financial support for AI research following unmet promises and reports highlighting the limits of early systems."
-  },
-  {
-   "date": "1980",
-   "title": "Rise of Expert Systems",
-   "description": "DEC deployed XCON, a successful commercial expert system designed to configure computer systems, sparking a wave of corporate investment in knowledge-based systems."
-  },
-  {
-   "date": "1987",
-   "title": "Lisp Machine Market Collapse",
-   "description": "The market for dedicated Lisp machine hardware collapsed due to advances in cheaper, commodity microprocessors, triggering a second major downturn in AI funding."
+   "title": "Dartmouth Conference",
+   "description": "The term Artificial Intelligence is coined at the Dartmouth Summer Research Project."
   },
   {
    "date": "1997",
-   "title": "Deep Blue Defeats Kasparov",
-   "description": "IBM's chess-playing computer system, Deep Blue, defeated reigning world chess champion Garry Kasparov in a historic six-game match."
-  },
-  {
-   "date": "2006",
-   "title": "Deep Learning Term Popularized",
-   "description": "Geoffrey Hinton and colleagues published research demonstrating that multi-layer neural networks could be effectively trained using greedy layer-wise pre-training."
-  },
-  {
-   "date": "2009",
-   "title": "Launch of ImageNet",
-   "description": "Fei-Fei Li and her team released ImageNet, a massive visual database that provided the benchmark data necessary to fuel the deep learning revolution in computer vision."
-  },
-  {
-   "date": "2011",
-   "title": "Watson Wins Jeopardy!",
-   "description": "IBM's question-answering computer system Watson defeated human champions Ken Jennings and Brad Rutter on the quiz show Jeopardy!"
+   "title": "Deep Blue beats Kasparov",
+   "description": "IBM Deep Blue defeats world chess champion Garry Kasparov."
   },
   {
    "date": "2012",
-   "title": "AlexNet Breakthrough",
-   "description": "Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton won the ImageNet Large Scale Visual Recognition Challenge by a wide margin using a deep convolutional neural network."
-  },
-  {
-   "date": "2016",
-   "title": "AlphaGo Defeats Lee Sedol",
-   "description": "DeepMind's AlphaGo defeated 18-time Go world champion Lee Sedol in a five-game match, a milestone previously considered decades away due to the game's high complexity."
+   "title": "AlexNet deep learning breakthrough",
+   "description": "Deep neural networks transform computer vision."
   },
   {
    "date": "2017",
-   "title": "Introduction of the Transformer",
-   "description": "Researchers at Google published 'Attention Is All You Need,' introducing the Transformer architecture that underpins nearly all modern large language models."
-  },
-  {
-   "date": "2020",
-   "title": "Release of GPT-3",
-   "description": "OpenAI released GPT-3, a massive autoregressive language model with 175 billion parameters that demonstrated remarkable few-shot generalization across diverse text tasks."
+   "title": "Transformer architecture",
+   "description": "Google publishes Attention Is All You Need."
   },
   {
    "date": "2022",
-   "title": "Launch of ChatGPT",
-   "description": "OpenAI launched ChatGPT, a conversational interface powered by fine-tuned large language models that ignited unprecedented public interest and mainstream adoption of generative AI."
+   "title": "ChatGPT launch",
+   "description": "Conversational AI reaches mass adoption."
   },
   {
    "date": "2023",
-   "title": "AlphaFold Protein Structure Database Expansion",
-   "description": "DeepMind released predicted structures for nearly all cataloged proteins, marking a watershed moment for computational biology and structural chemistry."
+   "title": "Multimodal models era",
+   "description": "Large language models integrate text, image and audio capabilities."
   }
  ],
  "key_dates": [
   {
    "date": "1950",
-   "event": "Turing Test Proposed"
+   "event": "Turing Test proposed"
   },
   {
    "date": "1956",
-   "event": "Dartmouth Workshop"
-  },
-  {
-   "date": "1958",
-   "event": "Creation of LISP"
-  },
-  {
-   "date": "1966",
-   "event": "ELIZA Chatbot Developed"
-  },
-  {
-   "date": "1969",
-   "event": "Perceptrons Critique Published"
-  },
-  {
-   "date": "1974",
-   "event": "First AI Winter Begins"
-  },
-  {
-   "date": "1980",
-   "event": "Rise of Expert Systems"
-  },
-  {
-   "date": "1987",
-   "event": "Lisp Machine Market Collapse"
+   "event": "Dartmouth Conference"
   },
   {
    "date": "1997",
-   "event": "Deep Blue Defeats Kasparov"
-  },
-  {
-   "date": "2006",
-   "event": "Deep Learning Term Popularized"
-  },
-  {
-   "date": "2009",
-   "event": "Launch of ImageNet"
-  },
-  {
-   "date": "2011",
-   "event": "Watson Wins Jeopardy!"
+   "event": "Deep Blue beats Kasparov"
   },
   {
    "date": "2012",
-   "event": "AlexNet Breakthrough"
-  },
-  {
-   "date": "2016",
-   "event": "AlphaGo Defeats Lee Sedol"
+   "event": "AlexNet deep learning breakthrough"
   },
   {
    "date": "2017",
-   "event": "Introduction of the Transformer"
-  },
-  {
-   "date": "2020",
-   "event": "Release of GPT-3"
+   "event": "Transformer architecture"
   },
   {
    "date": "2022",
-   "event": "Launch of ChatGPT"
+   "event": "ChatGPT launch"
   },
   {
    "date": "2023",
-   "event": "AlphaFold Protein Structure Database Expansion"
+   "event": "Multimodal models era"
   }
  ],
  "recent_articles": [
@@ -176,13 +77,6 @@
    "url": "https://radaronline.com/p/trump-renews-war-artificial-intelligence-branding-people-the-enemy-targeting-fox-news-host/",
    "date": "20261129",
    "image": "https://media.radaronline.com/brand-img/kK4c5oRhU/1200x628/trump-renews-war-artificial-intelligence-branding-people-the-enemy-targeting-fox-news-host-1795962707398.jpg"
-  },
-  {
-   "title": "Trump Criticized Over AI Rename Plan | HuffPost united kingdom Politics",
-   "source": "huffingtonpost.co.uk",
-   "url": "https://www.huffingtonpost.co.uk/entry/trump-mocked-officially-rename-artificial-intelligence_uk_6abc96eae4b0e84f837c4c1b",
-   "date": "20260930",
-   "image": "https://img.huffingtonpost.com/asset/6abc97841800008a25f1579c.jpeg?ops=1200_630"
   },
   {
    "title": "Trump lost it over Fox News not calling AI his favored  SI . All it got him was flamed by the right",
@@ -220,13 +114,6 @@
    "image": "https://www.manilatimes.net/theme_manilatimes/images/TMT_1920x1008.jpg"
   },
   {
-   "title": "Trump tells federal agencies to use the term  Super Intelligence  instead of artificial intelligence President insists that AI is only suffering from a branding problem",
-   "source": "tomshardware.com",
-   "url": "https://www.tomshardware.com/tech-industry/policy/trump-tells-federal-agencies-to-use-the-term-super-intelligence-instead-of-artificial-intelligence-president-insists-that-ai-is-only-suffering-from-a-branding-problem",
-   "date": "20260930",
-   "image": "https://cdn.mos.cms.futurecdn.net/NjUksedeeqdbuVHzNYmhzS-1920-80.png"
-  },
-  {
    "title": "Faster , bigger , easier : Interpol stark warning on AI - fuelled cybercrime for corporate world",
    "source": "moneycontrol.com",
    "url": "https://www.moneycontrol.com/world/faster-bigger-easier-interpol-s-stark-warning-on-ai-fuelled-cybercrime-for-corporate-world-article-14043258.html",
@@ -234,11 +121,11 @@
    "image": "https://images.moneycontrol.com/static-mcnews/2026/06/20260615031933_artificial-intelligence-blocks-bloomberg.jpg"
   },
   {
-   "title": "Artificial intelligence , a key area of cooperation between Romania and South Korea ( ambassador )",
-   "source": "stiripesurse.ro",
-   "url": "https://www.stiripesurse.ro/artificial-intelligence-a-key-area-of-cooperation-between-romania-and-south-korea-ambassador_3924482",
-   "date": "20260930",
-   "image": "https://www.stiripesurse.ro/media/images/202609/og_1600x900/inteligenta-artificiala_Uj4c4.jpg"
+   "title": "The West created an uncontrollable monster as Putin prepares Russia for the 2027 AI nightmare",
+   "source": "bankingnews.gr",
+   "url": "https://www.bankingnews.gr/diethni/articles/919598/the-west-created-an-uncontrollable-monster-as-putin-prepares-russia-for-the-2027-ai-nightmare",
+   "date": "20261228",
+   "image": "https://www.bankingnews.gr/media/k2/items/cache/055d505069e9904e55acffd9a369295c_XL.jpg?v=2"
   },
   {
    "title": "Ransomware hits cyber insurance for 47 % of Singapore firms",
@@ -246,27 +133,6 @@
    "url": "https://sbr.com.sg/insurance/news/ransomware-hits-cyber-insurance-47-singapore-firms",
    "date": "20261016",
    "image": "https://sbr.com.sg/s3/files/styles/opengraph/public/2026-10/by-pressmaster-from-envato_two-young-intercultural-programmers-trying-to-solv-2023-11-27-04-58-03-utc_cyber.jpg?h=a0def058&itok=oGCF1zl8"
-  },
-  {
-   "title": "VELLOE - An EVOCS Company Concludes Escape Velocity 1 . 0 - AI Hackathon , Creating a New Pathway from Campus to Industry in the Age of Artificial Intelligence",
-   "source": "business-standard.com",
-   "url": "https://www.business-standard.com/content/press-releases-ani/velloe-an-evocs-company-concludes-escape-velocity-1-0-ai-hackathon-creating-a-new-pathway-from-campus-to-industry-in-the-age-of-artificial-intelligence-126092900885_1.html",
-   "date": "20260929",
-   "image": "https://bsmedia.business-standard.com/_media/bs/img/article/2026-09/29/full/20260929160506.jpg"
-  },
-  {
-   "title": "VELLOE - An EVOCS Company Concludes Escape Velocity 1 . 0 AI Hackathon , Creating a New Pathway from Campus to Industry in the Age of Artificial Intelligence",
-   "source": "news.webindia123.com",
-   "url": "https://news.webindia123.com/news/Articles/Business/20260929/4504935.html",
-   "date": "20260929",
-   "image": null
-  },
-  {
-   "title": "ANC head : Romania has national AI hub funded with EUR 60 mln in structural funds",
-   "source": "stiripesurse.ro",
-   "url": "https://www.stiripesurse.ro/anc-head-romania-has-national-ai-hub-funded-with-eur-60-mln-in-structural-funds_3924499",
-   "date": "20260930",
-   "image": "https://www.stiripesurse.ro/media/images/201402/1600x900/fonduri-europene.webp"
   },
   {
    "title": "Gavin Newsom orders California firms to keep  AI  name unchanged after Trump  superintelligence  decree",
@@ -281,20 +147,6 @@
    "url": "https://www.huffingtonpost.co.uk/entry/trump-fox-news-super-intelligence-moniker_uk_6b0be253e4b084fa2e1868be",
    "date": "20261129",
    "image": "https://img.huffingtonpost.com/asset/6b0b9ab7180000763fd99a81.jpeg?cache=RjR14abFB7&ops=1200_630"
-  },
-  {
-   "title": "Romania and Poland sign Letter of Intent on cooperation within SAFE ( Ministry of National Defence )",
-   "source": "agerpres.ro",
-   "url": "https://agerpres.ro/english/2026/09/30/romania-and-poland-sign-letter-of-intent-on-cooperation-within-safe-ministry-of-national-defence--1598502",
-   "date": "20260930",
-   "image": "https://agerpres.ro/english/2026/09/30/linkul%20pozei"
-  },
-  {
-   "title": "EU Commissioner Minzatu voices support for stronger collective bargaining in Romania amid Brussels protest",
-   "source": "agerpres.ro",
-   "url": "https://agerpres.ro/english/2026/09/30/eu-commissioner-minzatu-voices-support-for-stronger-collective-bargaining-in-romania-amid-brussels-p--1598497",
-   "date": "20260930",
-   "image": "https://agerpres.ro/english/2026/09/30/linkul%20pozei"
   },
   {
    "title": "Microsoft can justify higher valuation as AI demand drives Azure growth , UBS says",
@@ -332,97 +184,83 @@
    "image": "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/10/msdaaii_ec010.jpg?&fit=crop"
   },
   {
-   "title": "Trump Pushes  Super Intelligence  as New Name for Artificial Intelligence",
-   "source": "oneindia.com",
-   "url": "https://www.oneindia.com/artificial-intelligence/trump-pushes-super-intelligence-as-new-name-for-artificial-intelligence-8220059.html",
-   "date": "20260930",
-   "image": "https://imagesvs.oneindia.com/img/2026/09/trump8-88281790733831.jpg"
-  },
-  {
    "title": "Focus on artificial intelligence and growth at Singularity Summit",
    "source": "enca.com",
    "url": "https://www.enca.com/lifestyle/focus-artificial-intelligence-and-growth-singularity-summit",
    "date": "20261021",
    "image": "https://www.enca.com/sites/default/files/2026-10/Old%20Mutual%20Singularity%20.png"
+  },
+  {
+   "title": "Trump FREAKS OUT Over Fox News Saying  Artificial  Not  Super  Intelligence - Says Hell Make Super Mandatory",
+   "source": "dailykos.com",
+   "url": "https://www.dailykos.com/stories/2026/11/28/800135018/community/trump-freaks-out-over-fox-news-saying-artificial-intelligence-instead-of-super-intelligence/",
+   "date": "20261129",
+   "image": "https://www.dailykos.com/wp-content/uploads/sites/2/images/701444/original/trump-phone-pacifier.jpg"
+  },
+  {
+   "title": "Fox New Brit Hume Rebukes Trump Over Demand to Rename AI",
+   "source": "newsweek.com",
+   "url": "https://www.newsweek.com/fox-news-brit-hume-trump-ai-super-intelligence-first-amendment-12776828",
+   "date": "20261129",
+   "image": "https://assets.newsweek.com/wp-content/uploads/2026/11/GettyImages-2062414438.jpg?&crop=1"
+  },
+  {
+   "title": "UAE AI safety guidelines : Seven types of data students should never share",
+   "source": "gulfnews.com",
+   "url": "https://gulfnews.com/uae/education/uae-schools-seven-types-of-information-students-should-never-share-with-ai-tools-1.500764823",
+   "date": "20261129",
+   "image": "https://media.assettype.com/gulfnews%2F2026-08-31%2Fy0kjl90u%2FSTAFFNAT_260831_Indian_High_School_VSKLANI_31788153958010.jpg?&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100"
+  },
+  {
+   "title": "Trump says US market regulator will require  super intelligence  label for AI",
+   "source": "aa.com.tr",
+   "url": "https://aa.com.tr/en/americas/trump-says-us-market-regulator-will-require-super-intelligence-label-for-ai/4142204",
+   "date": "20261129",
+   "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/11/29/thumbs_b_c_e565e3085a59c49741016f7b6982f9b7.jpg"
+  },
+  {
+   "title": "Technology must serve humanity , AI should not create new dividing lines : Kazakhstan President",
+   "source": "news.webindia123.com",
+   "url": "https://news.webindia123.com/news/Articles/World/20261002/4506013.html",
+   "date": "20261001",
+   "image": null
+  },
+  {
+   "title": "A  super  rebrand : Navy mandates dropping  artificial intelligence",
+   "source": "navytimes.com",
+   "url": "https://www.navytimes.com:443/off-duty/military-culture/2026/10/23/a-super-rebrand-navy-mandates-dropping-artificial-intelligence/",
+   "date": "20261024",
+   "image": "https://one.sightlinemg.com/wp-content/uploads/2026/10/AI.png.png"
+  },
+  {
+   "title": "Newsom Tells California Agencies to Keep Saying AI Despite Trump  Super Intelligence  Order",
+   "source": "theepochtimes.com",
+   "url": "https://www.theepochtimes.com/us/newsom-tells-california-agencies-to-keep-saying-ai-despite-trump-super-intelligence-order-6097292",
+   "date": "20261001",
+   "image": "https://img.theepochtimes.com/assets/uploads/2026/07/01/id6055969-AP26169562119974-1080x720.jpg"
+  },
+  {
+   "title": "Someone please explain to her : Trump rips Fox News anchor for not going along with his high - tech rebrand * WorldNetDaily * by Joe Kovacs",
+   "source": "wnd.com",
+   "url": "https://www.wnd.com/2026/11/someone-please-explain-her-trump-rips-fox-news/",
+   "date": "20261129",
+   "image": "https://www.wnd.com/wp-content/uploads/2026/05/donald-trump-flag-serious-stern-media-reporters-microphones-1200x630.jpg"
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
  "years": [
   1950,
   1956,
-  1958,
-  1966,
-  1969,
-  1974,
-  1980,
-  1987,
   1997,
-  2006,
-  2009,
-  2011,
   2012,
-  2016,
   2017,
-  2020,
   2022,
   2023
  ],
  "decades": [
   "1950s",
-  "1960s",
-  "1970s",
-  "1980s",
   "1990s",
-  "2000s",
   "2010s",
   "2020s"
- ],
- "history": "The history of artificial intelligence is characterized by distinct methodological shifts, oscillating between symbolic, knowledge-based approaches and data-driven statistical paradigms. In the foundational decades, researchers emphasized symbolic reasoning, assuming that intelligence could be replicated by manipulating formal symbols according to strict logical rules. This paradigm dominated through the 1960s and 1970s but faltered as researchers encountered the limitations of rule-based systems in handling ambiguity, uncertainty, and the vast complexities of the physical world.\n\nBy the 1980s, the focus shifted toward expert systems—commercial software designed to emulate the decision-making ability of human experts by coupling a knowledge base with an inference engine. While these systems achieved notable commercial deployment in industries ranging from finance to manufacturing, their high maintenance costs and brittleness contributed to the second major AI winter. Concurrently, a quieter revolution was underway as researchers advanced probabilistic reasoning and machine learning, recognizing that computers could learn from empirical data rather than relying entirely on manually encoded rules.\n\nThe twenty-first century marked a profound turning point driven by exponential increases in computational power, the proliferation of digital data through the internet, and algorithmic refinements in multi-layered artificial neural networks, known as deep learning. Breakthroughs in computer vision and natural language processing in the 2010s—catalyzed by competitions like ImageNet and architectures like the Transformer—demonstrated unprecedented performance across diverse domains. Today, AI underpins consumer technologies, scientific research, and global economic infrastructure, raising complex societal questions regarding ethics, labor displacement, and governance.",
- "significance": "Artificial intelligence holds profound contemporary significance, acting as a foundational general-purpose technology that is reshaping global economics, scientific inquiry, and daily human life. Its modern manifestations—ranging from predictive analytics and autonomous systems to generative models capable of synthesizing complex text and imagery—are driving productivity across industries such as healthcare, finance, logistics, and education. In scientific research, AI models like AlphaFold have revolutionized biology by accurately predicting protein structures, accelerating drug discovery and molecular research. At the same time, the rapid deployment of AI systems has ignited critical debates concerning algorithmic bias, privacy, intellectual property, misinformation, and the long-term governance of autonomous technologies, making it one of the most heavily scrutinized domains of modern public policy.",
- "key_events": [
-  {
-   "title": "The Dartmouth Workshop",
-   "date": "1956",
-   "description": "Convened by John McCarthy and colleagues, this historic summer workshop established artificial intelligence as an independent academic discipline. Attendees formulated the core objectives of creating machines capable of language abstraction, problem-solving, and self-improvement."
-  },
-  {
-   "title": "The First AI Winter",
-   "date": "1974-1980",
-   "description": "Following overly optimistic projections and severe criticism of early computational limits—exemplified by the Lighthill report in the UK and US funding cuts—research funding dried up. This period forced the field to reevaluate foundational assumptions about symbolic logic and algorithmic scalability."
-  },
-  {
-   "title": "Commercialization of Expert Systems",
-   "date": "1980-1987",
-   "description": "Rule-based expert systems like MYCIN and XCON bridged the gap between academic research and commercial application by encoding human expertise into logical frameworks. Although economically successful for a time, high maintenance costs eventually led to a secondary contraction in funding."
-  },
-  {
-   "title": "Deep Blue vs. Garry Kasparov",
-   "date": "1997",
-   "description": "IBM's Deep Blue defeated world chess champion Garry Kasparov, demonstrating the power of brute-force search algorithms combined with specialized hardware and positional heuristics. It marked the first time a machine beat a reigning world champion under standard tournament conditions."
-  },
-  {
-   "title": "The Deep Learning Revolution",
-   "date": "2012",
-   "description": "The decisive victory of AlexNet in the ImageNet competition signaled the definitive transition from hand-engineered features to data-driven deep neural networks. This breakthrough catalyzed immense industrial investment and reshaped computer science research globally."
-  },
-  {
-   "title": "Generative AI Mainstream Breakthrough",
-   "date": "2022-2023",
-   "description": "The public deployment of consumer-facing generative tools like ChatGPT and advanced diffusion models transformed AI from an enterprise tool into a ubiquitous consumer technology. This triggered intense global discourse regarding regulation, copyright, employment, and societal ethics."
-  }
- ],
- "related_topics": [
-  "Machine Learning",
-  "Neural Networks",
-  "Natural Language Processing",
-  "Computer Vision",
-  "Ethics of Artificial Intelligence"
- ],
- "word_count": 1387,
- "timeline_events": 18,
- "research_status": "complete",
- "updated_at": "2026-12-26T23:04:36Z",
- "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/3e8ae999e91845af3fe355126e8e841708f97c46.jpg?Authorization=3_20261227144057_736ecf22a9bf823258bfe117_a90909846a00cf409a02dd9d308d304b0cf690ff_005_20270103144057_0000_dnld",
- "image_key": "news-images/3e8ae999e91845af3fe355126e8e841708f97c46.jpg",
- "image_attribution": "Thomas Kitchin / Public domain / Wikimedia Commons"
+ ]
 }

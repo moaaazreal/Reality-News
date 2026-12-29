@@ -6,24 +6,99 @@
  "description": "The evolution of computing and consumer technology — mainframes to mobile to AI.",
  "timeline": [
   {
+   "date": "c. 2600000 BCE",
+   "title": "Oldowan Stone Tools",
+   "description": "Early hominids begin manufacturing the first stone flakes and cores, marking the dawn of systematic technological creation."
+  },
+  {
+   "date": "c. 400000 BCE",
+   "title": "Controlled Use of Fire",
+   "description": "Early humans master fire control, providing warmth, protection, and a means to cook food, which alters human evolution and social structures."
+  },
+  {
+   "date": "c. 3500 BCE",
+   "title": "Invention of the Wheel",
+   "description": "The invention of the wheel in Mesopotamia revolutionizes transportation, pottery production, and mechanical leverage."
+  },
+  {
+   "date": "c. 3200 BCE",
+   "title": "Development of Writing",
+   "description": "Cuneiform script emerges in Sumer, enabling the storage, transmission, and administration of complex economic and cultural information."
+  },
+  {
+   "date": "c. 100 CE",
+   "title": "Invention of Paper",
+   "description": "Tsai Lun is traditionally credited with inventing paper in Han Dynasty China, vastly improving administrative communication and record-keeping."
+  },
+  {
+   "date": "c. 1440",
+   "title": "Gutenberg Printing Press",
+   "description": "Johannes Gutenberg introduces movable-type printing to Europe, sparking the mass dissemination of knowledge, literacy, and scientific inquiry."
+  },
+  {
+   "date": "1712",
+   "title": "Newcomen Steam Engine",
+   "description": "Thomas Newcomen builds the first practical atmospheric engine, initiating the mechanical extraction of energy from fossil fuels."
+  },
+  {
+   "date": "1769",
+   "title": "Watt Steam Engine",
+   "description": "James Watt patents a significantly improved steam engine with a separate condenser, providing the primary mechanical power source for the Industrial Revolution."
+  },
+  {
+   "date": "1837",
+   "title": "Electric Telegraph",
+   "description": "Samuel Morse and other innovators develop the electric telegraph, decoupling communication speed from physical transportation."
+  },
+  {
+   "date": "1879",
+   "title": "Practical Incandescent Lamp",
+   "description": "Thomas Edison and his team develop a long-lasting incandescent light bulb, facilitating urban electrification and altered human sleep-wake cycles."
+  },
+  {
+   "date": "1903",
+   "title": "First Powered Flight",
+   "description": "The Wright brothers successfully fly the first controlled, powered, and sustained heavier-than-air human aircraft, inaugurating the aviation age."
+  },
+  {
+   "date": "1947",
+   "title": "Invention of the Transistor",
+   "description": "John Bardeen, Walter Brattain, and William Shockley invent the transistor at Bell Labs, replacing vacuum tubes and enabling modern electronics."
+  },
+  {
+   "date": "1957",
+   "title": "Launch of Sputnik 1",
+   "description": "The Soviet Union launches the first artificial Earth satellite, initiating the space race and global satellite telecommunications."
+  },
+  {
+   "date": "1969",
+   "title": "Creation of ARPANET",
+   "description": "The United States Department of Defense establishes ARPANET, laying the foundational packet-switching architecture for the modern internet."
+  },
+  {
    "date": "1971",
-   "title": "Intel 4004",
-   "description": "The first commercial microprocessor."
+   "title": "Commercial Microprocessor",
+   "description": "Intel releases the 4004, the first commercially available single-chip microprocessor, democratizing computing power."
   },
   {
-   "date": "1981",
-   "title": "IBM PC",
-   "description": "Personal computing goes mainstream."
+   "date": "1989",
+   "title": "Invention of the World Wide Web",
+   "description": "Tim Berners-Lee invents the World Wide Web at CERN, making the internet accessible to the general public through graphical browsers."
   },
   {
-   "date": "1995",
-   "title": "Windows 95",
-   "description": "The GUI era accelerates."
+   "date": "1991",
+   "title": "Global System for Mobile Communications (GSM)",
+   "description": "Commercial digital cellular networks deploy widely, initiating the mobile communication boom that eventually connects billions of people."
   },
   {
-   "date": "2010",
-   "title": "Mobile-first world",
-   "description": "Smartphones surpass PC sales."
+   "date": "2007",
+   "title": "Modern Smartphone Revolution",
+   "description": "The introduction of capacitive touchscreen smartphones merges computing, photography, and internet access into pocket-sized personal devices."
+  },
+  {
+   "date": "2012",
+   "title": "Deep Learning Breakthrough",
+   "description": "Advances in deep neural networks achieve watershed improvements in computer vision and speech recognition, accelerating artificial intelligence development."
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
