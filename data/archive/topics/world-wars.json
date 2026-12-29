@@ -1,190 +1,46 @@
 {
  "slug": "world-wars",
  "name": "World Wars",
- "overview": "A world war is an international conflict involving most or all of the world's major powers, conventionally and primarily referring to the two global conflagrations of the 20th century: World War I and World War II.",
- "introduction": "A world war is defined as an international conflict that engulfs most or all of the world's major powers, spanning multiple continents and involving total mobilization of human, industrial, and economic resources. Conventionally, the term is strictly reserved for the two catastrophic global conflicts that occurred during the first half of the 20th century: World War I, which lasted from 1914 to 1918, and World War II, which spanned from 1939 to 1945. However, historians and political analysts have occasionally applied the designation to other sweeping, systemic international conflicts, such as the Seven Years' War, the French Revolutionary and Napoleonic Wars, the Cold War, and the modern war on terror.\n\nThe etymology of the term developed gradually over the 19th and early 20th centuries. The Oxford English Dictionary recorded an early usage in a Scottish newspaper, The People's Journal, in 1848, stating that 'a war among the great powers is now necessarily a world-war.' Karl Marx and Friedrich Engels utilized similar formulations around 1850 in their writings on class struggles. German writer August Wilhelm Otto Niemann used 'Der Weltkrieg' in his 1904 anti-British novel. Following the outbreak of hostilities in 1914, German biologist Ernst Haeckel popularized the designation of a 'first world war' to describe the emerging European slaughter, and the nomenclature was later cemented by media outlets like Time magazine on the eve of the second global conflict in 1939.\n\nThe structural conditions enabling world wars emerged from the Second Industrial Revolution, globalization, and complex imperial networks. The mass production of military hardware, combined with rigid systems of mutual defense alliances, meant that localized disputes could rapidly cascade into planetary conflagrations. Because the primary belligerents held vast overseas empires, strategic operations spanned oceans and colonies, ensuring that combat was not restricted to the European continent. These wars fundamentally transformed the geopolitical landscape, eroding traditional empires, reshaping national borders, and giving birth to modern international organizations dedicated to preventing future global devastation.",
+ "overview": "The two global conflicts of the 20th century that reshaped the modern world order.",
+ "introduction": "The two global conflicts of the 20th century that reshaped the modern world order.",
  "timeline": [
   {
-   "date": "1756",
-   "title": "Outbreak of the Seven Years' War",
-   "description": "Considered by some historians as the first global war, this conflict involved all major European powers and spanned multiple continents including Europe, the Americas, and Asia."
+   "date": "1914",
+   "title": "World War I begins",
+   "description": "The assassination at Sarajevo triggers global war."
   },
   {
-   "date": "1792",
-   "title": "Start of the French Revolutionary Wars",
-   "description": "France's revolutionary conflicts expanded into sweeping European and global struggles that lasted through the Napoleonic era until 1815."
+   "date": "1918",
+   "title": "WWI ends",
+   "description": "Armistice ends the Great War."
   },
   {
-   "date": "1848",
-   "title": "First Recorded Use of 'World-War'",
-   "description": "The Scottish newspaper The People's Journal published a passage using the term 'world-war' to describe the systemic risks of a conflict among great powers."
+   "date": "1939",
+   "title": "World War II begins",
+   "description": "Germany invades Poland."
   },
   {
-   "date": "1904",
-   "title": "Publication of 'Der Weltkrieg'",
-   "description": "German writer August Wilhelm Otto Niemann utilized the term Weltkrieg in the title of his speculative anti-British novel."
-  },
-  {
-   "date": "1914-06",
-   "title": "Assassination of Archduke Franz Ferdinand",
-   "description": "The heir to the Austro-Hungarian throne was assassinated in Sarajevo, sparking the July Crisis and setting off the alliance domino effect."
-  },
-  {
-   "date": "1914-07",
-   "title": "Outbreak of World War I",
-   "description": "Austria-Hungary declared war on Serbia, rapidly drawing in Russia, Germany, France, and Great Britain into a continental and global conflagration."
-  },
-  {
-   "date": "1915",
-   "title": "Armenian Genocide Begins",
-   "description": "The Ottoman Empire systematically exterminated an estimated 1.5 million Armenians during the course of the First World War."
-  },
-  {
-   "date": "1917-04",
-   "title": "United States Enters World War I",
-   "description": "Following unrestricted submarine warfare by Germany and the interception of the Zimmermann Telegram, the United States joined the Allied Powers."
-  },
-  {
-   "date": "1918-11",
-   "title": "Armistice of Compiègne",
-   "description": "Fighting on the Western Front ended with an armistice that effectively concluded the military engagements of World War I."
-  },
-  {
-   "date": "1919-06",
-   "title": "Signing of the Treaty of Versailles",
-   "description": "The formal peace treaty settled terms for defeated Germany, imposing severe financial reparations and territorial losses that fueled future instability."
-  },
-  {
-   "date": "1937-07",
-   "title": "Start of the Second Sino-Japanese War",
-   "description": "Imperial Japan launched a full-scale invasion of China, merging into the broader theater of World War II."
-  },
-  {
-   "date": "1939-09",
-   "title": "Invasion of Poland and Declaration of War",
-   "description": "Nazi Germany invaded Poland, prompting Great Britain and France to declare war and marking the conventional beginning of World War II."
-  },
-  {
-   "date": "1939-09",
-   "title": "Coining of 'World War II'",
-   "description": "Time magazine and various international newspapers formally adopted the numerical designations for the ongoing and upcoming global wars."
-  },
-  {
-   "date": "1941-12",
-   "title": "Attack on Pearl Harbor",
-   "description": "Japan launched a surprise military strike on the U.S. naval base at Pearl Harbor, bringing the United States directly into World War II."
-  },
-  {
-   "date": "1941-1945",
-   "title": "Execution of the Holocaust",
-   "description": "Nazi Germany carried out the systematic state-sponsored genocide of six million European Jews and millions of others."
-  },
-  {
-   "date": "1945-05",
-   "title": "Victory in Europe Day",
-   "description": "Nazi Germany unconditionally surrendered to the Allied powers, concluding the war in Europe."
-  },
-  {
-   "date": "1945-08",
-   "title": "Atomic Bombings of Hiroshima and Nagasaki",
-   "description": "The United States deployed atomic bombs against the Japanese cities, marking the sole use of nuclear weapons in warfare."
-  },
-  {
-   "date": "1945-09",
-   "title": "Formal Surrender of Japan",
-   "description": "The signing of the instrument of surrender aboard the USS Missouri officially ended World War II."
-  },
-  {
-   "date": "1945-10",
-   "title": "Establishment of the United Nations",
-   "description": "The UN Charter came into effect, creating an international organization designed to prevent future global conflicts."
-  },
-  {
-   "date": "1947",
-   "title": "Beginning of the Cold War",
-   "description": "Political and ideological tensions between the Western capitalist nations and the Soviet-led communist bloc established a protracted global standoff."
+   "date": "1945",
+   "title": "WWII ends",
+   "description": "Victory in Europe and the Pacific; the UN is founded."
   }
  ],
  "key_dates": [
   {
-   "date": "1756",
-   "event": "Outbreak of the Seven Years' War"
+   "date": "1914",
+   "event": "World War I begins"
   },
   {
-   "date": "1792",
-   "event": "Start of the French Revolutionary Wars"
+   "date": "1918",
+   "event": "WWI ends"
   },
   {
-   "date": "1848",
-   "event": "First Recorded Use of 'World-War'"
+   "date": "1939",
+   "event": "World War II begins"
   },
   {
-   "date": "1904",
-   "event": "Publication of 'Der Weltkrieg'"
-  },
-  {
-   "date": "1914-06",
-   "event": "Assassination of Archduke Franz Ferdinand"
-  },
-  {
-   "date": "1914-07",
-   "event": "Outbreak of World War I"
-  },
-  {
-   "date": "1915",
-   "event": "Armenian Genocide Begins"
-  },
-  {
-   "date": "1917-04",
-   "event": "United States Enters World War I"
-  },
-  {
-   "date": "1918-11",
-   "event": "Armistice of Compiègne"
-  },
-  {
-   "date": "1919-06",
-   "event": "Signing of the Treaty of Versailles"
-  },
-  {
-   "date": "1937-07",
-   "event": "Start of the Second Sino-Japanese War"
-  },
-  {
-   "date": "1939-09",
-   "event": "Invasion of Poland and Declaration of War"
-  },
-  {
-   "date": "1939-09",
-   "event": "Coining of 'World War II'"
-  },
-  {
-   "date": "1941-12",
-   "event": "Attack on Pearl Harbor"
-  },
-  {
-   "date": "1941-1945",
-   "event": "Execution of the Holocaust"
-  },
-  {
-   "date": "1945-05",
-   "event": "Victory in Europe Day"
-  },
-  {
-   "date": "1945-08",
-   "event": "Atomic Bombings of Hiroshima and Nagasaki"
-  },
-  {
-   "date": "1945-09",
-   "event": "Formal Surrender of Japan"
-  },
-  {
-   "date": "1945-10",
-   "event": "Establishment of the United Nations"
-  },
-  {
-   "date": "1947",
-   "event": "Beginning of the Cold War"
+   "date": "1945",
+   "event": "WWII ends"
   }
  ],
  "recent_articles": [
@@ -201,13 +57,6 @@
    "url": "https://timesofindia.indiatimes.com/entertainment/english/hollywood/news/the-real-history-behind-star-wars-how-real-world-events-inspired-george-lucas-iconic-saga/articleshow/135064103.cms",
    "date": "20261020",
    "image": "https://static.toiimg.com/thumb/msid-135064521,width-1280,height-720,resizemode-6,overlay-toi_sw,pt-32,y_pad-600/photo.jpg"
-  },
-  {
-   "title": "Taiwan Pushes Back on China World War Two Narrative After Trump - Xi Summit",
-   "source": "econotimes.com",
-   "url": "http://www.econotimes.com/Taiwan-Pushes-Back-on-Chinas-World-War-Two-Narrative-After-Trump-Xi-Summit-1753198",
-   "date": "20260928",
-   "image": "https://f1.econotimes.com/2026/09/yp0e48gatb.jpg"
   },
   {
    "title": "Downham Market talk to explore Norfolk wartime dissent",
@@ -266,18 +115,18 @@
    "image": "https://bloximages.newyork1.vip.townnews.com/westerngazette.ca/content/tncms/assets/v3/editorial/c/85/c850494b-7d26-4dd3-8b19-4c3c084f92cc/6a3dae286e3f2.image.jpg?crop=1810%2C950%2C0%2C97"
   },
   {
+   "title": "Tom Hank 20 - Part WWII Series Is One of Amazon Biggest Streaming Hits of the Year",
+   "source": "movieweb.com",
+   "url": "https://movieweb.com/world-war-ii-tom-hanks-stream-hit-2026-amazon/",
+   "date": "20261227",
+   "image": "https://static0.moviewebimages.com/wordpress/wp-content/uploads/2026/08/tom-hanks-wwii.jpg?&fit=crop"
+  },
+  {
    "title": "Five Herefordshire villages with remarkable military history",
    "source": "herefordtimes.com",
    "url": "https://www.herefordtimes.com/news/26618076.five-herefordshire-villages-remarkable-military-history/",
    "date": "20261021",
    "image": "https://www.herefordtimes.com/resources/images/17953912.jpg?type=og-image"
-  },
-  {
-   "title": "Sask disguised as North Africa for historical war docuseries",
-   "source": "thestarphoenix.com",
-   "url": "https://thestarphoenix.com/news/saskatchewan-news/saskatchewan-disguised-as-north-africa-for-filming-of-historical-wwii-docuseries/",
-   "date": "20260928",
-   "image": "https://leaderpost.com/wp-content/uploads/sites/4/2026/09/mg_6715_305056545.jpg"
   },
   {
    "title": "Canadian Children Museum to close for more than a year amid renos",
@@ -329,13 +178,6 @@
    "image": "https://www.rollingstone.com/wp-content/uploads/2026/10/NUCLEAR-MENACE-LEAD-ILLO.jpg?crop=0px%2C1240px%2C1797px%2C1013px"
   },
   {
-   "title": "Coming in October : Stephen Schwarzman autobiography series",
-   "source": "asia.nikkei.com",
-   "url": "https://asia.nikkei.com/announcements/coming-in-october-stephen-schwarzman-s-autobiography-series",
-   "date": "20260930",
-   "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fcms-image-bucket-productionv3-ap-northeast-1-a7d2.s3.ap-northeast-1.amazonaws.com%2Fimages%2F9%2F8%2F7%2F2%2F13262789-1-eng-GB%2F71c9c0d8f5fc-1a.jpg?fit=cover&gravity=faces&dpr=2&quality=medium&source=nar-cms&format=jpg"
-  },
-  {
    "title": "Wake Island at 85 : The 15 - Day Stand That Began Hours After Pearl Harbor",
    "source": "military.com",
    "url": "https://www.military.com/wake-island-at-85-the-15-day-stand-that-began-hours-after-pearl-harbor",
@@ -362,90 +204,32 @@
    "url": "https://www.bournemouthecho.co.uk/news/26663096.spitfire-girls-open-lighthouse-poole-january-2027/",
    "date": "20261024",
    "image": "https://www.bournemouthecho.co.uk/resources/images/21620958.jpg?type=og-image&xType=0&yType=136"
+  },
+  {
+   "title": "Small states like Cyprus need European security , Yale historian Westad says",
+   "source": "article.wn.com",
+   "url": "https://article.wn.com/view/2026/10/18/Small_states_like_Cyprus_need_European_security_Yale_histori/",
+   "date": "20261018",
+   "image": null
+  },
+  {
+   "title": "Savage designated as a World War II Heritage City",
+   "source": "hometownsource.com",
+   "url": "https://www.hometownsource.com/psa/savage-designated-as-a-world-war-ii-heritage-city/article_631cc2a2-64bc-4b61-9ef9-09a7552e0ec2.html",
+   "date": "20261024",
+   "image": "https://bloximages.chicago2.vip.townnews.com/hometownsource.com/content/tncms/custom/image/e13b1faa-67cd-11e7-8ccf-77871cf2634e.png"
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
  "years": [
-  1756,
-  1792,
-  1848,
-  1904,
   1914,
-  1915,
-  1917,
   1918,
-  1919,
-  1937,
   1939,
-  1941,
-  1945,
-  1947
+  1945
  ],
  "decades": [
-  "1750s",
-  "1790s",
-  "1840s",
-  "1900s",
   "1910s",
   "1930s",
   "1940s"
- ],
- "history": "The history of world wars is fundamentally anchored in the two mid-20th-century global conflicts. The First World War (1914–1918) was triggered by the assassination of Archduke Franz Ferdinand of Austria by a Serbian nationalist in Sarajevo, activating a complex chain of interlocking European alliances. The Central Powers—primarily Germany, Austria-Hungary, and the Ottoman Empire—faced the Allied Powers, which included France, Great Britain, Russia, Italy, Japan, and later the United States. Characterized by brutal trench warfare, the introduction of chemical weapons, and staggering casualties, the conflict ended with the collapse of four major empires and the punitive Treaty of Versailles in 1919.\n\nThe unresolved geopolitical tensions, economic devastation, and nationalist bitterness left in the wake of World War I directly contributed to the outbreak of the Second World War (1939–1945). The rise of fascist and totalitarian regimes in Europe and Asia—specifically Nazi Germany under Adolf Hitler, Fascist Italy under Benito Mussolini, and the militaristic Empire of Japan—paved the way for territorial expansion and aggression. Japan invaded China and attacked Western colonial holdings, while Germany invaded Poland on September 1, 1939, prompting Great Britain and France to declare war. The Axis powers fought against the major Allied coalition, known as the 'Big Four': the United Kingdom, the United States, the Soviet Union, and China.\n\nWorld War II became the deadliest conflict in human history, marked by unprecedented total war, widespread aerial bombing of cities, mass atrocities, and genocides. Most notably, Nazi Germany perpetrated the Holocaust, murdering approximately six million Jews and millions of others deemed subhuman. In the Pacific theater, the Japanese empire engaged in brutal occupations, forced labor, and massacres such as the Nanjing Massacre. The war concluded in 1945 following the unconditional surrender of Germany in May and Japan in September, the latter accelerated by the United States dropping atomic bombs on the Japanese cities of Hiroshima and Nagasaki.",
- "significance": "The legacy of the world wars defines the modern international order, dictating contemporary geopolitics, international law, and human rights frameworks. The cataclysmic devastation of World War II discredited scientific racism and imperialism, leading directly to the founding of the United Nations in 1945 to maintain international peace and security. The Nuremberg and Tokyo trials established enduring precedents for prosecuting war crimes and crimes against humanity. Furthermore, the vacuum left by the collapse of European colonial powers accelerated decolonization across Asia and Africa, while the rivalry between the surviving superpowers, the United States and the Soviet Union, inaugurated the Cold War era. Today, the enduring memory of these global conflicts serves as both a warning against aggressive nationalism and a reminder of the catastrophic potential of modern military technology.",
- "key_events": [
-  {
-   "title": "The July Crisis of 1914",
-   "date": "1914-07",
-   "description": "Following the assassination of Archduke Franz Ferdinand, a diplomatic crisis among European powers escalated rapidly due to rigid military alliances. The resulting ultimatums and mobilizations made a localized Balkan conflict inevitable on a global scale."
-  },
-  {
-   "title": "The Trench Warfare Stalemate",
-   "date": "1914-1918",
-   "description": "On the Western Front of World War I, armies dug an extensive system of defensive trenches stretching from the Swiss border to the North Sea. This military stalemate introduced industrialized attrition warfare supported by machine guns, artillery, and poison gas."
-  },
-  {
-   "title": "The Treaty of Versailles",
-   "date": "1919-06",
-   "description": "Signed in the Hall of Mirrors, the peace treaty assigned sole war guilt to Germany and imposed crippling financial reparations. These harsh terms humiliated the German populace and created economic conditions that facilitated the rise of fascism."
-  },
-  {
-   "title": "The German Invasion of Poland",
-   "date": "1939-09",
-   "description": "Utilizing blitzkrieg tactics, Nazi Germany invaded Poland from the west, while the Soviet Union invaded from the east under a secret pact. This act of aggression forced Great Britain and France to honor their treaty commitments and declare war."
-  },
-  {
-   "title": "The Holocaust",
-   "date": "1941-1945",
-   "description": "Nazi Germany implemented the 'Final Solution,' a systematic industrial genocide aimed at murdering the entire Jewish population of Europe. Approximately six million Jews and millions of other targeted groups were exterminated in extermination camps and via mass shootings."
-  },
-  {
-   "title": "The Attack on Pearl Harbor",
-   "date": "1941-12",
-   "description": "The Imperial Japanese Navy launched a carrier-based surprise attack on the U.S. Pacific Fleet at Pearl Harbor in Hawaii. The attack destroyed numerous battleships and aircraft, forcing the United States to abandon isolationism and enter the war."
-  },
-  {
-   "title": "The Atomic Bombings of Japan",
-   "date": "1945-08",
-   "description": "The United States dropped atomic bombs on the Japanese cities of Hiroshima and Nagasaki, causing catastrophic loss of life and instantaneous destruction. These attacks, combined with the Soviet entry into the Pacific war, precipitated Japan's surrender."
-  }
- ],
- "related_topics": [
-  "World War I",
-  "World War II",
-  "Total War",
-  "Cold War",
-  "Treaty of Versailles",
-  "United Nations"
- ],
- "word_count": 1595,
- "timeline_events": 20,
- "research_status": "complete",
- "updated_at": "2026-12-27T07:16:48Z",
- "knowledge_sources": [
-  "https://en.wikipedia.org/wiki/World_war"
- ],
- "attribution": "Contains content synthesized with knowledge from Wikipedia/Wikidata — CC BY-SA",
- "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/3e8ae999e91845af3fe355126e8e841708f97c46.jpg?Authorization=3_20261227071657_e6697512bd0645f4f62488d8_b09be033a3fb04961305f7ccfac85853157e40f5_005_20270103071657_0000_dnld",
- "image_key": "news-images/3e8ae999e91845af3fe355126e8e841708f97c46.jpg",
- "image_attribution": "Thomas Kitchin / Public domain / Wikimedia Commons"
+ ]
 }

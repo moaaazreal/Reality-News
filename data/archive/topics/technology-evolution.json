@@ -1,190 +1,46 @@
 {
  "slug": "technology-evolution",
  "name": "Technology Evolution",
- "overview": "Technology evolution is the continuous process by which humanity develops, refines, and adapts tools, techniques, and systems to solve practical problems and expand capabilities. Spanning from prehistoric stone implements to modern artificial intelligence, this trajectory has fundamentally shaped human civilization, social structures, and our relationship with the natural environment.",
- "introduction": "The evolution of technology represents one of the defining characteristics of the human species, tracing a path from rudimentary survival tools to highly complex digital and automated ecosystems. At its core, technological advancement is driven by human ingenuity, economic necessity, and scientific inquiry, moving through distinct historical phases that each dramatically altered the carrying capacity of the planet and the organization of human societies. From the earliest discoveries of controlled fire and flaked stone implements, early humans extended their biological limitations, transforming raw materials into artifacts that improved foraging, shelter, and defense.\n\nAs societies transitioned from nomadic hunter-gatherer bands to agrarian settlements during the Neolithic Revolution, technological innovation accelerated around agriculture, animal husbandry, and metallurgy. The subsequent invention of writing systems and mathematics allowed for the systematic accumulation and transmission of technical knowledge across generations, laying the groundwork for complex civilizations in Mesopotamia, Egypt, the Indus Valley, and China. Subsequent epochs witnessed the rise of mechanical ingenuity, notably during the Islamic Golden Age and the European Renaissance, where water wheels, windmills, printing presses, and navigational instruments expanded trade, communication, and intellectual exchange.\n\nThe modern era of technology evolution was catalyzed by the Industrial Revolution of the 18th and 19th centuries, which substituted human and animal muscle with machine power fueled by coal, steam, and later electricity. This period established mass production, mechanized transportation via railways and steamships, and rapid urbanization. In the 20th century, the pace of technological development shifted toward electronics, telecommunications, and computing, culminating in the Information Age. Today, humanity navigates a hyper-connected digital landscape defined by biotechnology, renewable energy systems, and artificial intelligence, continually redefining the boundaries of what tools can achieve and raising profound ethical, environmental, and social questions regarding the direction of future progress.",
+ "overview": "The evolution of computing and consumer technology — mainframes to mobile to AI.",
+ "introduction": "The evolution of computing and consumer technology — mainframes to mobile to AI.",
  "timeline": [
   {
-   "date": "c. 3.3 million BCE",
-   "title": "Lomekwian Stone Tools",
-   "description": "Early hominids begin manufacturing rudimentary stone flakes and cores in East Africa, marking the earliest known archaeological evidence of technology."
-  },
-  {
-   "date": "c. 400,000 BCE",
-   "title": "Controlled Use of Fire",
-   "description": "Hominids harness fire for warmth, protection, and cooking, fundamentally altering human nutrition and social structures."
-  },
-  {
-   "date": "c. 10,000 BCE",
-   "title": "The Neolithic Revolution",
-   "description": "The emergence of agriculture and animal husbandry leads to permanent human settlements and the first specialized crafts."
-  },
-  {
-   "date": "c. 3500 BCE",
-   "title": "Invention of the Wheel and Writing",
-   "description": "Mesopotamian societies develop the wheel for transport and pottery, alongside cuneiform writing for record-keeping and administration."
-  },
-  {
-   "date": "c. 1200 BCE",
-   "title": "Beginning of the Iron Age",
-   "description": "Smelting techniques for iron become widespread, democratizing access to durable tools and weapons superior to bronze."
-  },
-  {
-   "date": "c. 100 CE",
-   "title": "Invention of Paper",
-   "description": "Cai Lun of Han Dynasty China invents papermaking, establishing a lightweight and cost-effective medium for written records."
-  },
-  {
-   "date": "1440",
-   "title": "Gutenberg Printing Press",
-   "description": "Johannes Gutenberg introduces movable metal type in Europe, revolutionizing the mass production of books and the spread of knowledge."
-  },
-  {
-   "date": "1712",
-   "title": "Newcomen Steam Engine",
-   "description": "Thomas Newcomen builds the first practical atmospheric engine, primarily used for pumping water out of mines."
-  },
-  {
-   "date": "1769",
-   "title": "Watt Steam Engine Patent",
-   "description": "James Watt patents a separate condenser, greatly improving the efficiency of steam engines and fueling the Industrial Revolution."
-  },
-  {
-   "date": "1837",
-   "title": "Electric Telegraph",
-   "description": "Samuel Morse and other inventors commercialize the electric telegraph, enabling instantaneous long-distance communication."
-  },
-  {
-   "date": "1879",
-   "title": "Practical Incandescent Light Bulb",
-   "description": "Thomas Edison and his research team develop a long-lasting incandescent lamp, expanding human activity into the night and electrifying cities."
-  },
-  {
-   "date": "1903",
-   "title": "Wright Brothers' Powered Flight",
-   "description": "Orville and Wilbur Wright achieve the first controlled, sustained powered heavier-than-air flight near Kitty Hawk, North Carolina."
-  },
-  {
-   "date": "1947",
-   "title": "Invention of the Transistor",
-   "description": "John Bardeen, Walter Brattain, and William Shockley invent the point-contact transistor at Bell Labs, replacing bulky vacuum tubes."
-  },
-  {
-   "date": "1957",
-   "title": "Launch of Sputnik 1",
-   "description": "The Soviet Union launches the first artificial Earth satellite, initiating the Space Age and accelerating aerospace technology."
-  },
-  {
-   "date": "1969",
-   "title": "Creation of ARPANET",
-   "description": "The United States Department of Defense establishes ARPANET, laying the technical foundation for the modern Internet."
-  },
-  {
    "date": "1971",
-   "title": "Intel 4004 Microprocessor",
-   "description": "Intel releases the 4004, the first commercially available microprocessor, enabling the personal computer revolution."
+   "title": "Intel 4004",
+   "description": "The first commercial microprocessor."
   },
   {
-   "date": "1989",
-   "title": "Invention of the World Wide Web",
-   "description": "Tim Berners-Lee invents the World Wide Web at CERN, making the Internet accessible to the general public via graphical browsers."
+   "date": "1981",
+   "title": "IBM PC",
+   "description": "Personal computing goes mainstream."
   },
   {
-   "date": "2007",
-   "title": "Introduction of the Modern Smartphone",
-   "description": "The commercialization of advanced touch-interface smartphones combines computing, telephony, and mobile internet into ubiquitous consumer devices."
+   "date": "1995",
+   "title": "Windows 95",
+   "description": "The GUI era accelerates."
   },
   {
-   "date": "2020",
-   "title": "mRNA Vaccine Development",
-   "description": "Rapid deployment of mRNA vaccine technology during the COVID-19 pandemic demonstrates a new paradigm in biotechnology and medical engineering."
-  },
-  {
-   "date": "2023",
-   "title": "Generative AI Boom",
-   "description": "Advanced large language models and generative AI systems achieve widespread global adoption, transforming software interaction and creative industries."
+   "date": "2010",
+   "title": "Mobile-first world",
+   "description": "Smartphones surpass PC sales."
   }
  ],
  "key_dates": [
   {
-   "date": "c. 3.3 million BCE",
-   "event": "Lomekwian Stone Tools"
-  },
-  {
-   "date": "c. 400,000 BCE",
-   "event": "Controlled Use of Fire"
-  },
-  {
-   "date": "c. 10,000 BCE",
-   "event": "The Neolithic Revolution"
-  },
-  {
-   "date": "c. 3500 BCE",
-   "event": "Invention of the Wheel and Writing"
-  },
-  {
-   "date": "c. 1200 BCE",
-   "event": "Beginning of the Iron Age"
-  },
-  {
-   "date": "c. 100 CE",
-   "event": "Invention of Paper"
-  },
-  {
-   "date": "1440",
-   "event": "Gutenberg Printing Press"
-  },
-  {
-   "date": "1712",
-   "event": "Newcomen Steam Engine"
-  },
-  {
-   "date": "1769",
-   "event": "Watt Steam Engine Patent"
-  },
-  {
-   "date": "1837",
-   "event": "Electric Telegraph"
-  },
-  {
-   "date": "1879",
-   "event": "Practical Incandescent Light Bulb"
-  },
-  {
-   "date": "1903",
-   "event": "Wright Brothers' Powered Flight"
-  },
-  {
-   "date": "1947",
-   "event": "Invention of the Transistor"
-  },
-  {
-   "date": "1957",
-   "event": "Launch of Sputnik 1"
-  },
-  {
-   "date": "1969",
-   "event": "Creation of ARPANET"
-  },
-  {
    "date": "1971",
-   "event": "Intel 4004 Microprocessor"
+   "event": "Intel 4004"
   },
   {
-   "date": "1989",
-   "event": "Invention of the World Wide Web"
+   "date": "1981",
+   "event": "IBM PC"
   },
   {
-   "date": "2007",
-   "event": "Introduction of the Modern Smartphone"
+   "date": "1995",
+   "event": "Windows 95"
   },
   {
-   "date": "2020",
-   "event": "mRNA Vaccine Development"
-  },
-  {
-   "date": "2023",
-   "event": "Generative AI Boom"
+   "date": "2010",
+   "event": "Mobile-first world"
   }
  ],
  "recent_articles": [
@@ -210,6 +66,20 @@
    "image": "https://manilatimes.net/manilatimes/uploads/images/2026/10/19/1266542.jpg"
   },
   {
+   "title": "GMKtec to Showcase Next - Generation AI Computing and Unveil New Flagship Systems at CES 2027",
+   "source": "prnewswire.com",
+   "url": "https://www.prnewswire.com/news-releases/gmktec-to-showcase-next-generation-ai-computing-and-unveil-new-flagship-systems-at-ces-2027-302975327.html",
+   "date": "20261228",
+   "image": "https://mmx.prnewswire.com/media/MS2042205/20261124065841EST_image_2.jpg?id=OA3144714&p=facebook"
+  },
+  {
+   "title": "OrionStellar partners with S . Korea EZE Corp . to establish TIA - rated AI Data Centre - Business",
+   "source": "dailymirror.lk",
+   "url": "https://www.dailymirror.lk/business/OrionStellar-partners-with-S-Koreas-EZE-Corp-to-establish-TIA-rated-AI-Data-Centre/215-358125",
+   "date": "20261228",
+   "image": "https://bmkltsly13vb.compat.objectstorage.ap-singapore-1.oraclecloud.com/cdn.sg.dailymirror.lk/assets/uploads/image_a4d10c699d.jpg"
+  },
+  {
    "title": "Is Vision Pro dead ? It sure seems like it",
    "source": "macworld.com",
    "url": "https://www.macworld.com/article/3315364/is-vision-pro-dead-it-sure-seems-like-it.html",
@@ -217,18 +87,25 @@
    "image": "https://www.macworld.com/wp-content/uploads/2026/12/3315364-0-29424000-1797454477-Vision-Pro.jpg?quality=50&strip=all"
   },
   {
+   "title": "OrionStellar partners South Korea EZE for Sri Lanka first TIA rated - 3 carrier - neutral AI Data Centre",
+   "source": "ft.lk",
+   "url": "https://www.ft.lk/business/OrionStellar-partners-South-Korea-s-EZE-for-Sri-Lanka-s-first-TIA-rated-3-carrier-neutral-AI-Data-Centre/34-802059",
+   "date": "20261228",
+   "image": "https://bmkltsly13vb.compat.objectstorage.ap-mumbai-1.oraclecloud.com/cdn.ft.lk/assets/uploads/image_36ccc5adff.jpg"
+  },
+  {
+   "title": "GMKtec to Showcase Next - Generation AI Computing and Unveil New Flagship Systems at CES 2027",
+   "source": "finanznachrichten.de",
+   "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70477599-gmktec-to-showcase-next-generation-ai-computing-and-unveil-new-flagship-systems-at-ces-2027-008.htm",
+   "date": "20261228",
+   "image": null
+  },
+  {
    "title": "The Expertise Economy | Radcliffe Institute for Advanced Study at Harvard University",
    "source": "radcliffe.harvard.edu",
    "url": "https://www.radcliffe.harvard.edu/event/2026-david-h-autor-lecture-3",
    "date": "20261120",
    "image": "https://radcliffe-harvard-edu.imgix.net/b172764f-f5d9-4b4f-a0ab-e44c127269db/DavidHAutor-Heinz-Josh-Franzos-2021.jpg?auto=compress%2Cformat&fit=min&fm=jpg&rect=0%2C0%2C3551%2C3558"
-  },
-  {
-   "title": "Envision Energy Named to Fortune 2026 Change the World List for Advancing AI and Green Energy Convergence",
-   "source": "prnewswire.com",
-   "url": "http://www.prnewswire.com/news-releases/envision-energy-named-to-fortunes-2026-change-the-world-list-for-advancing-ai-and-green-energy-convergence-302892688.html",
-   "date": "20260929",
-   "image": "https://mmx.prnewswire.com/media/MS1998271/20260929042141EDT_image_1.jpg?id=OA2976176&p=facebook"
   },
   {
    "title": "ZTE Launches M8000 Intelligent Computing Micro - Module Data Center , New - Gen AIDC IT POD Solution for Global Deployment",
@@ -271,13 +148,6 @@
    "url": "https://www.manilatimes.net/2026/11/26/tmt-newswire/media-outreach-newswire/world-leading-computing-ai-and-robotics-technologies-converge-at-china-hi-tech-fair-as-10000-overseas-buyers-drive-global-procurement/2478383",
    "date": "20261126",
    "image": "https://manilatimes.net/manilatimes/uploads/images/2026/11/26/1325575.jpg"
-  },
-  {
-   "title": "CTM and Huawei Jointly Launch the World First Integrated QKD - Communication Target IP Network to Reinforce Digital Security Across the Greater Bay Area",
-   "source": "thehindu.com",
-   "url": "https://www.thehindu.com/brandhub/pr-release/ctm-and-huawei-jointly-launch-the-worlds-first-integrated-qkd-communication-target-ip-network-to-reinforce-digital-security-across-the-greater-bay-area/article71522894.ece",
-   "date": "20260929",
-   "image": "https://th-i.thgim.com/public/incoming/baoh88/article71522893.ece/alternates/LANDSCAPE_1200/20260928052430EDT_image_1.jpg"
   },
   {
    "title": "America A . I . advantage : Putting tech to work * WorldNetDaily * by Rashan Colbert , Real Clear Wire",
@@ -348,98 +218,21 @@
    "url": "https://www.thehindubusinessline.com/brandhub/pr-release/supermicro-brings-nvidia-aerial-ran-computer-solutions-to-the-network-edge-with-nokia-to-enable-low-latency-ai-services/article71607385.ece",
    "date": "20261021",
    "image": "https://bl-i.thgim.com/public/incoming/mxutfg/article71607383.ece/alternates/LANDSCAPE_1200/SUPER-MICRO-COMPUTERS-INC-AI-RAN-Solutions.jpg"
-  },
-  {
-   "title": "AI making major splash in trade with ASEAN",
-   "source": "china.org.cn",
-   "url": "http://www.china.org.cn/2026-10/02/content_118720616.shtml",
-   "date": "20261002",
-   "image": null
-  },
-  {
-   "title": "China Mobile Hong Kong Establishes Hong Kong First U6G Network",
-   "source": "manilatimes.net",
-   "url": "https://www.manilatimes.net/2026/10/18/tmt-newswire/pr-newswire/china-mobile-hong-kong-establishes-hong-kongs-first-u6g-network/2448042",
-   "date": "20261017",
-   "image": "https://manilatimes.net/manilatimes/uploads/images/2026/10/18/1264643.jpg"
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
- "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/3e8ae999e91845af3fe355126e8e841708f97c46.jpg?Authorization=3_20261226142651_10073a8116619880fe05bc89_68cfbbcc7b22b1b96d31dd0f090d0e8e39db780a_005_20270102142651_0000_dnld",
+ "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/3e8ae999e91845af3fe355126e8e841708f97c46.jpg?Authorization=3_20261229081959_0d8072a2fe5ff280037f942b_7ff6366268e0e8fa7dcd64e1682fa3c9ed26155e_005_20270105081959_0000_dnld",
  "image_attribution": "Thomas Kitchin / Public domain / Wikimedia Commons",
  "years": [
-  1712,
-  1769,
-  1837,
-  1879,
-  1903,
-  1947,
-  1957,
-  1969,
   1971,
-  1989,
-  2007,
-  2020,
-  2023
+  1981,
+  1995,
+  2010
  ],
  "decades": [
-  "1710s",
-  "1760s",
-  "1830s",
-  "1870s",
-  "1900s",
-  "1940s",
-  "1950s",
-  "1960s",
   "1970s",
   "1980s",
-  "2000s",
-  "2020s"
- ],
- "history": "The historical trajectory of technology evolution can be segmented into major transformative epochs. The prehistoric era was defined by material milestones—specifically the Stone, Bronze, and Iron Ages—where metallurgy progressively replaced stone as the primary medium for tools and weapons, enabling more efficient agriculture and warfare. The medieval and early modern periods introduced critical foundational components such as mechanical clocks, paper-making, and Johannes Gutenberg’s movable-type printing press in the 15th century, which democratized access to information and accelerated scientific discovery.\n\nThe most rapid acceleration in technological evolution occurred with the First and Second Industrial Revolutions, spanning the late 18th through the early 20th centuries. The steam engine, pioneered by James Watt and others, mechanized textile production and transformed global logistics. This was followed by the widespread adoption of electrical power, internal combustion engines, and assembly-line manufacturing pioneered by Henry Ford. These innovations drastically compressed geographic distances and altered labor dynamics.\n\nIn the mid-20th century, the advent of solid-state electronics, transistors, and digital computing initiated the Information Age. The invention of the microprocessor in 1971 and the subsequent development of the Internet shifted the technological paradigm from mechanical and analog systems to digital data processing and global connectivity. In the 21st century, technology evolution has converged across multiple domains, including renewable energy engineering, gene editing, and machine learning, driving unprecedented integration between physical, biological, and digital realms.",
- "significance": "Technology evolution matters profoundly today because it is the primary engine of modern economic growth, geopolitical power, and societal transformation. While historical technologies primarily automated physical labor and expanded geographical reach, contemporary technological systems reshape human cognition, communication, and governance. Understanding this evolutionary trajectory provides essential context for navigating current challenges, such as managing the ecological consequences of industrialization, regulating artificial intelligence, and ensuring equitable access to digital infrastructure. Ultimately, the study of technology evolution highlights that tools are not neutral artifacts; they actively co-shape human behavior, culture, and the future habitability of the Earth.",
- "key_events": [
-  {
-   "title": "The Neolithic Agricultural Transition",
-   "date": "c. 10,000 BCE",
-   "description": "The shift from foraging to systematic cultivation and animal domestication drastically increased food surpluses. This transition enabled sedentary human communities, social stratification, and the division of labor necessary for complex technological development."
-  },
-  {
-   "title": "The Printing Press Revolution",
-   "date": "1440",
-   "description": "Johannes Gutenberg's integration of movable type, oil-based ink, and modified screw presses transformed information distribution. It shattered traditional monopolies on knowledge, accelerating the scientific revolution and literacy across Europe."
-  },
-  {
-   "title": "The Industrial Revolution",
-   "date": "c. 1760 - 1840",
-   "description": "Fueled by coal and steam power, the mechanization of manufacturing replaced agrarian economies with industrial production. This era established modern factory systems, global railway networks, and unprecedented urban population growth."
-  },
-  {
-   "title": "The Solid-State Electronics Breakthrough",
-   "date": "1947",
-   "description": "The invention of the transistor at Bell Labs replaced fragile, high-energy vacuum tubes with reliable semiconductor devices. This breakthrough made modern miniaturized electronics, computers, and digital infrastructure possible."
-  },
-  {
-   "title": "The Birth of the Internet",
-   "date": "1969 - 1989",
-   "description": "Starting with ARPANET packet-switching experiments and culminating in Tim Berners-Lee's World Wide Web, global networking connected isolated computer systems. This established a decentralized medium for communication, commerce, and information sharing."
-  },
-  {
-   "title": "The Artificial Intelligence Era",
-   "date": "c. 2010s - Present",
-   "description": "Massive computational power, vast datasets, and deep learning algorithms enabled machines to perform complex cognitive tasks. This ongoing phase represents a profound shift in human-machine collaboration across science, art, and industry."
-  }
- ],
- "related_topics": [
-  "Industrial Revolution",
-  "History of Computing",
-  "Information Age",
-  "Biotechnology",
-  "Artificial Intelligence",
-  "Scientific Revolution"
- ],
- "word_count": 1328,
- "timeline_events": 20,
- "research_status": "complete",
- "updated_at": "2026-12-26T23:04:26Z"
+  "1990s",
+  "2010s"
+ ]
 }

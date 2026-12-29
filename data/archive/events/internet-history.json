@@ -6,89 +6,29 @@
  "description": "From ARPANET to the global web — the network that reshaped communication, commerce and society.",
  "timeline": [
   {
-   "date": "1969-10",
-   "title": "First ARPANET Connection",
-   "description": "The first successful message ('LO') is sent between computers at UCLA and Stanford Research Institute, marking the birth of ARPANET."
+   "date": "1969",
+   "title": "ARPANET's first message",
+   "description": "The first nodes of ARPANET exchange data."
   },
   {
-   "date": "1972",
-   "title": "Introduction of Email",
-   "description": "Ray Tomlinson invents network email, introducing the '@' symbol to route messages between different hosts on ARPANET."
-  },
-  {
-   "date": "1974",
-   "title": "TCP/IP Architecture Proposed",
-   "description": "Vint Cerf and Bob Kahn publish their seminal paper detailing Transmission Control Protocol for packet network intercommunication."
-  },
-  {
-   "date": "1983-01",
-   "title": "Standardization of TCP/IP",
-   "description": "ARPANET officially adopts TCP/IP, creating a unified network protocol suite that forms the technical foundation of the modern Internet."
-  },
-  {
-   "date": "1984",
-   "title": "Introduction of DNS",
-   "description": "The Domain Name System (DNS) is introduced, translating numerical IP addresses into human-readable domain names like .edu and .com."
-  },
-  {
-   "date": "1989-03",
-   "title": "Proposal of the World Wide Web",
-   "description": "Tim Berners-Lee submits his proposal for the World Wide Web to management at CERN, outlining a hypertext-based information system."
+   "date": "1983",
+   "title": "TCP/IP adoption",
+   "description": "ARPANET switches to TCP/IP, the modern internet protocol."
   },
   {
    "date": "1991",
-   "title": "Commercialization of NSFNET",
-   "description": "The National Science Foundation lifts restrictions on commercial traffic over NSFNET, paving the way for commercial ISPs."
-  },
-  {
-   "date": "1993",
-   "title": "Release of Mosaic Browser",
-   "description": "The National Center for Supercomputing Applications releases Mosaic, the first graphical web browser that popularizes the World Wide Web."
-  },
-  {
-   "date": "1994",
-   "title": "Launch of Netscape and Amazon",
-   "description": "Netscape Communications is founded, and Amazon.com begins operations as an online bookstore, accelerating e-commerce."
-  },
-  {
-   "date": "1995",
-   "title": "Launch of eBay and Craigslist",
-   "description": "Online marketplace eBay and classified advertising platform Craigslist are founded, transforming consumer-to-consumer trade."
-  },
-  {
-   "date": "1998",
-   "title": "Founding of Google",
-   "description": "Google Inc. is incorporated, revolutionizing web search and eventually becoming the dominant gateway to Internet information."
-  },
-  {
-   "date": "2001",
-   "title": "Launch of Wikipedia",
-   "description": "Wikipedia is launched, embodying the collaborative, user-generated ethos of early web culture."
+   "title": "World Wide Web goes public",
+   "description": "Tim Berners-Lee releases the WWW."
   },
   {
    "date": "2004",
-   "title": "Rise of Social Media",
-   "description": "Facebook is launched, signaling the shift toward Web 2.0 and highly centralized social networking platforms."
+   "title": "Social media era",
+   "description": "Facebook launches, reshaping online interaction."
   },
   {
    "date": "2007",
-   "title": "Introduction of the Smartphone Era",
-   "description": "The release of the iPhone initiates mobile internet ubiquity, shifting user habits toward mobile apps and ubiquitous connectivity."
-  },
-  {
-   "date": "2010",
-   "title": "Instagram and Mobile Visual Media",
-   "description": "Instagram launches, accelerating the migration of internet culture toward mobile-first visual sharing."
-  },
-  {
-   "date": "2015",
-   "title": "FCC Open Internet Order",
-   "description": "The U.S. Federal Communications Commission adopts net neutrality rules, classifying broadband as a common carrier utility (later repealed in 2017)."
-  },
-  {
-   "date": "2020",
-   "title": "Pandemic and Digital Reliance",
-   "description": "Global COVID-19 lockdowns drive unprecedented reliance on the Internet for remote work, education, and healthcare delivery."
+   "title": "Smartphone internet",
+   "description": "The iPhone puts the web in every pocket."
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",

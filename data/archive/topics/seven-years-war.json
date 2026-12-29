@@ -1,10 +1,174 @@
 {
  "slug": "seven-years-war",
  "name": "Seven Years' War",
- "overview": "The Seven Years' War (1756–1763) was a truly global conflict fought across Europe, North America, the Caribbean, and India, pitting a coalition led by Great Britain and Prussia against France, Austria, Spain, Russia, and Sweden. The war reshaped global geopolitics, establishing British imperial dominance overseas while cementing Prussia's status as a major European power.",
- "introduction": "The Seven Years' War (1756–1763) was a truly global conflict fought across Europe, North America, the Caribbean, and India, pitting a coalition led by Great Britain and Prussia against France, Austria, Spain, Russia, and Sweden. The war reshaped global geopolitics, establishing British imperial dominance overseas while cementing Prussia's status as a major European power.",
- "timeline": [],
- "key_dates": [],
+ "overview": "The Seven Years' War (1756–1763) was a truly global conflict that pitted Great Britain and Prussia against an alliance of France, Austria, Russia, Sweden, and Saxony. Spanning European battlefields, North American colonial frontiers, and the Indian subcontinent, the war fundamentally reshaped global geopolitics, established British imperial and commercial supremacy, and elevated Prussia to the status of a great power.",
+ "introduction": "The conflict had its immediate roots in the unresolved tensions of the War of the Austrian Succession (1740–1748), during which King Frederick II of Prussia seized the rich province of Silesia from the Habsburg monarchy of Austria. Empress Maria Theresa of Austria remained determined to recover her lost territory, setting the stage for a dramatic diplomatic realignment known as the Diplomatic Revolution. In this sudden shift, traditional alliances dissolved: Britain abandoned its long-standing partnership with Austria to ally with Prussia, while France ended centuries of enmity with the Habsburgs by concluding the Treaty of Versailles in 1756, allying with Austria. This web of mutual defense pacts and imperial rivalries transformed regional disputes into a worldwide conflagration.\n\nSimultaneously, colonial frictions were reaching a boiling point outside Europe, particularly in North America and India. Along the poorly defined borders between British and French possessions in North America, competing claims to the Ohio River Valley sparked armed skirmishes as early as 1754, led by figures such as a young George Washington. In India, the British East India Company and its French counterpart vied for regional hegemony through local proxy conflicts and alliances with native rulers. While formal declarations of war were issued in 1756 following the Prussian invasion of Saxony, hostilities were already well underway across multiple continents, creating a truly worldwide theater of war.\n\nThe war was characterized by staggering financial costs, massive naval deployments, and grueling campaigns that stretched the resources of every participating state. Great Britain utilized its formidable Royal Navy to blockade French ports, seize overseas colonies, and finance its continental allies through substantial monetary subsidies. Despite facing overwhelming coalitions from all sides, Prussia survived through the tactical brilliance of Frederick the Great and sheer resilience, narrowly escaping total collapse on multiple occasions. The exhausting conflict finally drew to a close in 1763 with the signing of the Treaty of Paris and the Treaty of Hubertusburg, which codified sweeping territorial losses for France and Spain while confirming British and Prussian ascendancy.",
+ "timeline": [
+  {
+   "date": "1748-10",
+   "title": "Treaty of Aix-la-Chapelle",
+   "description": "Concluded the War of the Austrian Succession but left territorial disputes unresolved, laying the groundwork for future conflict."
+  },
+  {
+   "date": "1754-05",
+   "title": "Skirmish at Jumonville Glen",
+   "description": "Virginia militia led by George Washington ambushed a French scouting party, sparking the initial military conflict of the era."
+  },
+  {
+   "date": "1755-06",
+   "title": "Battle of Fort Beauséjour",
+   "description": "British forces captured a key French fort in Acadia, immediately followed by the forced expulsion of the Acadian population."
+  },
+  {
+   "date": "1755-07",
+   "title": "Braddock's Defeat",
+   "description": "British General Edward Braddock was killed and his expeditionary force routed near Fort Duquesne by French and Native American forces."
+  },
+  {
+   "date": "1756-01",
+   "title": "Treaty of Westminster",
+   "description": "Great Britain and Prussia signed a pact of neutrality to protect Hanover, prompting a major shift in European alliances."
+  },
+  {
+   "date": "1756-05",
+   "title": "Treaty of Versailles",
+   "description": "France and Austria formed a defensive alliance, completing the historic Diplomatic Revolution that realigned European powers."
+  },
+  {
+   "date": "1756-08",
+   "title": "Prussian Invasion of Saxony",
+   "description": "Frederick II invaded Saxony, formally initiating the continental European phase of the Seven Years' War."
+  },
+  {
+   "date": "1757-06",
+   "title": "Battle of Plassey",
+   "description": "British East India Company forces under Robert Clive achieved a decisive victory in Bengal, securing British dominance in India."
+  },
+  {
+   "date": "1757-11",
+   "title": "Battle of Rossbach",
+   "description": "Frederick the Great inflicted a crushing defeat on combined French and Imperial forces using brilliant tactical maneuver."
+  },
+  {
+   "date": "1758-07",
+   "title": "Siege of Louisbourg",
+   "description": "British forces captured the vital fortress guarding the entrance to the Saint Lawrence River, opening the gateway to New France."
+  },
+  {
+   "date": "1758-08",
+   "title": "Battle of Zorndorf",
+   "description": "Prussian forces fought a brutally inconclusive battle against the advancing Russian army in eastern Europe."
+  },
+  {
+   "date": "1759-08",
+   "title": "Battle of Kunersdorf",
+   "description": "A combined Austro-Russian army inflicted the worst defeat of Frederick the Great's military career, nearly destroying the Prussian army."
+  },
+  {
+   "date": "1759-09",
+   "title": "Battle of the Plains of Abraham",
+   "description": "British forces under James Wolfe defeated the French outside Quebec, leading to the capture of the city."
+  },
+  {
+   "date": "1760-09",
+   "title": "Capitulation of Montreal",
+   "description": "French forces in Canada surrendered Montreal to the British, effectively ending French military resistance in North America."
+  },
+  {
+   "date": "1762-01",
+   "title": "Miracle of the House of Brandenburg",
+   "description": "Following the death of Empress Elizabeth, Russia withdrew from the war and allied with Prussia, saving Frederick from defeat."
+  },
+  {
+   "date": "1762-08",
+   "title": "British Capture of Havana",
+   "description": "A British amphibious expedition successfully captured the strategic Spanish colonial port city in Cuba."
+  },
+  {
+   "date": "1763-02",
+   "title": "Treaty of Paris",
+   "description": "France ceded Canada and other overseas territories to Great Britain, ending French colonial hegemony in North America."
+  },
+  {
+   "date": "1763-02",
+   "title": "Treaty of Hubertusburg",
+   "description": "Austria and Prussia signed a peace treaty confirming Prussian control of Silesia and restoring the pre-war European borders."
+  }
+ ],
+ "key_dates": [
+  {
+   "date": "1748-10",
+   "event": "Treaty of Aix-la-Chapelle"
+  },
+  {
+   "date": "1754-05",
+   "event": "Skirmish at Jumonville Glen"
+  },
+  {
+   "date": "1755-06",
+   "event": "Battle of Fort Beauséjour"
+  },
+  {
+   "date": "1755-07",
+   "event": "Braddock's Defeat"
+  },
+  {
+   "date": "1756-01",
+   "event": "Treaty of Westminster"
+  },
+  {
+   "date": "1756-05",
+   "event": "Treaty of Versailles"
+  },
+  {
+   "date": "1756-08",
+   "event": "Prussian Invasion of Saxony"
+  },
+  {
+   "date": "1757-06",
+   "event": "Battle of Plassey"
+  },
+  {
+   "date": "1757-11",
+   "event": "Battle of Rossbach"
+  },
+  {
+   "date": "1758-07",
+   "event": "Siege of Louisbourg"
+  },
+  {
+   "date": "1758-08",
+   "event": "Battle of Zorndorf"
+  },
+  {
+   "date": "1759-08",
+   "event": "Battle of Kunersdorf"
+  },
+  {
+   "date": "1759-09",
+   "event": "Battle of the Plains of Abraham"
+  },
+  {
+   "date": "1760-09",
+   "event": "Capitulation of Montreal"
+  },
+  {
+   "date": "1762-01",
+   "event": "Miracle of the House of Brandenburg"
+  },
+  {
+   "date": "1762-08",
+   "event": "British Capture of Havana"
+  },
+  {
+   "date": "1763-02",
+   "event": "Treaty of Paris"
+  },
+  {
+   "date": "1763-02",
+   "event": "Treaty of Hubertusburg"
+  }
+ ],
  "recent_articles": [
   {
    "title": "Game of Thrones Will Officially Bring Back Daenerys in 2027 War For Westeros",
@@ -183,6 +347,63 @@
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
- "years": [],
- "decades": []
+ "years": [
+  1748,
+  1754,
+  1755,
+  1756,
+  1757,
+  1758,
+  1759,
+  1760,
+  1762,
+  1763
+ ],
+ "decades": [
+  "1740s",
+  "1750s",
+  "1760s"
+ ],
+ "history": "The military trajectory of the Seven Years' War can be divided into several distinct phases of escalation, stalemate, and ultimate resolution. The conflict began in North America with frontier clashes in 1754, followed by formal European declarations of war in 1756 when Frederick II launched a preemptive strike against Saxony. During the early years of the war, the anti-Prussian coalition scored notable victories; Russian and Austrian forces inflicted heavy defeats on the Prussian army, most notably at the Battle of Kunersdorf in 1759, bringing Prussia to the brink of utter destruction—a crisis averted only by the 'Miracle of the House of Brandenburg' when Russia unexpectedly withdrew from the conflict following a change in its leadership.\n\nMeanwhile, in the North American theater, the tide turned decisively in favor of Great Britain under the energetic leadership of William Pitt the Elder, who prioritized colonial and naval operations. The British captured Louisbourg in 1758 and secured a stunning victory over French forces at the Battle of the Plains of Abraham outside Quebec in 1759, effectively sealing the doom of New France. In the Caribbean and the Atlantic, British naval dominance facilitated the capture of valuable French and Spanish sugar islands, as well as Havana and Manila during the late entry of Spain into the war on the side of France in 1762.\n\nThe conflict reached its exhausted conclusion in 1763. The Treaty of Paris stripped France of virtually all its North American mainland possessions, transferring Canada to Great Britain and Louisiana to Spain, while French influence in India was severely curtailed, leaving the British East India Company as the dominant European power on the subcontinent. Simultaneously, the Treaty of Hubertusburg restored the pre-war territorial status quo in central Europe, officially recognizing Prussian sovereignty over Silesia. This settlement permanently altered the European balance of power, checking Austrian hegemony within the Holy Roman Empire and cementing Britain's status as the world's foremost colonial and maritime empire.",
+ "significance": "The Seven Years' War is frequently described by historians as the first 'world war,' as it was fought simultaneously across Europe, North America, the Caribbean, India, and the coastal waters of Africa. Its outcome fundamentally redrew the global map, eliminating French colonial power in North America and laying the institutional foundations for the British Empire's worldwide dominance. However, the staggering financial debt incurred by Britain to finance the war effort led directly to the imposition of new taxes on its American colonies, igniting the grievances that culminated in the American Revolution just over a decade later. Furthermore, the war demonstrated the crucial importance of naval supremacy and global trade networks, establishing modern principles of geopolitical strategy and imperial administration that resonated well into the nineteenth and twentieth centuries.",
+ "key_events": [
+  {
+   "title": "The Diplomatic Revolution",
+   "date": "1756",
+   "description": "A radical realignment of European alliances that saw traditional enemies France and Austria unite, while Great Britain partnered with Prussia to counter them. This restructuring of diplomatic ties broke centuries of dynastic enmity and paved the way for global conflict."
+  },
+  {
+   "title": "Battle of the Plains of Abraham",
+   "date": "1759-09",
+   "description": "Fought just outside the walls of Quebec, this decisive engagement resulted in a British victory under General James Wolfe over French forces commanded by the Marquis de Montcalm. The battle sealed the fate of New France and shifted control of North America."
+  },
+  {
+   "title": "The Miracle of the House of Brandenburg",
+   "date": "1762",
+   "description": "A miraculous stroke of geopolitical fortune for Prussia when Empress Elizabeth of Russia died and was succeeded by Peter III, an ardent admirer of Frederick the Great. Russia abruptly ceased hostilities and withdrew its armies, rescuing Prussia from imminent collapse."
+  },
+  {
+   "title": "Treaty of Paris",
+   "date": "1763-02",
+   "description": "The landmark peace agreement that ended the global conflict between Great Britain, France, and Spain. France surrendered its vast North American territories, marking the rise of the British Empire as the preeminent global superpower."
+  }
+ ],
+ "related_topics": [
+  "War of the Austrian Succession",
+  "French and Indian War",
+  "Treaty of Paris (1763)",
+  "Frederick the Great",
+  "William Pitt the Elder"
+ ],
+ "word_count": 1418,
+ "timeline_events": 18,
+ "research_status": "complete",
+ "updated_at": "2026-12-29T08:19:58Z",
+ "knowledge_sources": [
+  "https://en.wikipedia.org/wiki/Seven_Years'_War"
+ ],
+ "attribution": "Contains content synthesized with knowledge from Wikipedia/Wikidata — CC BY-SA",
+ "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/e345d8e0ebb3f7bf65813947a518150bc8321f21.jpg?Authorization=3_20261229081959_0d8072a2fe5ff280037f942b_7ff6366268e0e8fa7dcd64e1682fa3c9ed26155e_005_20270105081959_0000_dnld",
+ "image_key": "news-images/e345d8e0ebb3f7bf65813947a518150bc8321f21.jpg",
+ "image_attribution": "CAvB / CC BY-SA 4.0 / Wikimedia Commons"
 }
