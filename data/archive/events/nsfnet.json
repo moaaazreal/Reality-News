@@ -1,10 +1,86 @@
 {
  "slug": "nsfnet",
  "title": "nsfnet",
- "date": "",
+ "date": "1995-04",
  "location": "Global",
- "description": "The National Science Foundation Network (NSFNET) was a pioneering program of coordinated networking projects sponsored by the U.S. National Science Foundation from 1985 to 1995. It provided the foundational high-speed backbone that facilitated the transition of the early internet from an academic and defense experiment into a robust, commercialized global infrastructure.",
- "timeline": [],
+ "description": "The National Science Foundation Network (NSFNET) was a pioneering program of coordinated networking projects sponsored by the U.S. National Science Foundation from 1985 to 1995 that laid the foundational backbone for the modern Internet. By initially connecting academic researchers to national supercomputing centers and progressively scaling its infrastructure from 56 kbit/s to T-1 and T-3 speeds, NSFNET catalyzed the transition of computer networking from an exclusive government research utility into a globally accessible commercial communications medium.",
+ "timeline": [
+  {
+   "date": "1981",
+   "title": "Establishment of CSNET",
+   "description": "The Computer Science Network was deployed to provide academic computer science departments with Internet services, setting a structural precedent for NSFNET."
+  },
+  {
+   "date": "1985-02",
+   "title": "Supercomputing Centers Funded",
+   "description": "The NSF began funding five new supercomputing centers across the United States, creating an urgent need for a high-speed connecting network."
+  },
+  {
+   "date": "1985-07",
+   "title": "NSFNET Established",
+   "description": "Under the leadership of Dennis Jennings, the NSF established NSFNET to link supercomputing centers and regional research networks using TCP/IP."
+  },
+  {
+   "date": "1986",
+   "title": "56 kbit/s Backbone Launch",
+   "description": "NSFNET initiated operations utilizing a 56-kbit/s backbone connecting six primary sites with PDP-11/73 Fuzzball routers."
+  },
+  {
+   "date": "1987-06",
+   "title": "NSF Issues Upgrade Solicitation",
+   "description": "Due to rapid traffic growth and severe congestion on the original 56 kbit/s network, the NSF issued a formal solicitation to expand and upgrade the backbone."
+  },
+  {
+   "date": "1987-11",
+   "title": "Merit, IBM, and MCI Awarded Contract",
+   "description": "The NSF awarded the contract to upgrade the network to Merit Network, partnering with IBM for switching equipment and MCI for data circuits."
+  },
+  {
+   "date": "1988-07",
+   "title": "T-1 Backbone Deployment",
+   "description": "The expanded network went live with 13 nodes interconnected at 1.5 Mbit/s (T-1) using IBM RT PC-based Nodal Switching Systems."
+  },
+  {
+   "date": "1989",
+   "title": "Emergence of Commercial ISPs",
+   "description": "The first commercial Internet service providers emerged, challenging the strict academic and government use restrictions previously enforced on the network."
+  },
+  {
+   "date": "1990",
+   "title": "Publication of Internet Manager's Phonebook",
+   "description": "The NSF Network Service Center published contact directories to help manage the rapidly growing repository of domain names and IP addresses."
+  },
+  {
+   "date": "1991-03",
+   "title": "T-3 Backbone Transition Initiated",
+   "description": "To handle compounding traffic demands, the consortium began deploying a high-speed 44 Mbit/s (T-3) backbone architecture."
+  },
+  {
+   "date": "1991-06",
+   "title": "Removal of Access Restrictions",
+   "description": "The NSF officially lifted access restrictions on the network, paving the way for explosive growth in the commercial ISP business sector."
+  },
+  {
+   "date": "1992",
+   "title": "Formation of ANS",
+   "description": "Advanced Network and Services (ANS), formed by Merit, IBM, and MCI, assumed a major role in operating and advancing the high-speed infrastructure."
+  },
+  {
+   "date": "1993",
+   "title": "InterNIC Established",
+   "description": "The NSF awarded contracts to establish InterNIC, providing centralized directory, registration, and information services for the expanding Internet."
+  },
+  {
+   "date": "1994",
+   "title": "Conclusion of Regional-Techs Meetings",
+   "description": "Merit concluded its long-running series of technical coordination meetings, which had guided regional network operations since 1987."
+  },
+  {
+   "date": "1995-04",
+   "title": "Decommissioning of NSFNET Backbone",
+   "description": "The official NSFNET backbone contract expired, completing the transition of Internet infrastructure to commercial network access points and backbones."
+  }
+ ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
  "related": []
 }

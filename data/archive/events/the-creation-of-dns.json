@@ -1,0 +1,101 @@
+{
+ "slug": "the-creation-of-dns",
+ "title": "the-creation-of-dns",
+ "date": "",
+ "location": "Global",
+ "description": "The Domain Name System (DNS) was created in the early 1980s by Paul Mockapetris to replace the increasingly unwieldy centralized host file system of the early ARPANET. It established a hierarchical, decentralized naming database that translated human-readable domain names into machine-routable IP addresses, laying the foundational infrastructure for the modern global internet.",
+ "timeline": [
+  {
+   "date": "1972",
+   "title": "Introduction of the HOSTS.TXT File",
+   "description": "SRI International established a centralized master text file to manually map computer host names to ARPANET numerical IP addresses."
+  },
+  {
+   "date": "1983-11",
+   "title": "Publication of DNS Specifications",
+   "description": "Paul Mockapetris published RFC 882 and RFC 883, formally defining the architecture and protocol of the Domain Name System."
+  },
+  {
+   "date": "1984-01",
+   "title": "First Implementation of BIND",
+   "description": "Douglas Terry, Mark Painter, David Riggle, and Songnian Zhou developed BIND (Berkeley Internet Name Domain), the first widely adopted DNS software for Unix systems."
+  },
+  {
+   "date": "1985-01",
+   "title": "Registration of First Top-Level Domains",
+   "description": "The initial generic top-level domains, including .com, .org, .edu, and .gov, were established for public internet use."
+  },
+  {
+   "date": "1985-03",
+   "title": "First Commercial Domain Registered",
+   "description": "Symbolics.com became the very first registered domain name under the newly established Domain Name System."
+  },
+  {
+   "date": "1987",
+   "title": "Standardization Update via RFC 1034 and 1035",
+   "description": "Paul Mockapetris updated and finalized the core DNS specifications in RFC 1034 and RFC 1035, which remain the foundational standards today."
+  },
+  {
+   "date": "1988",
+   "title": "Paul Vixie Takes Over BIND Development",
+   "description": "Computer scientist Paul Vixie began leading the development of BIND, significantly improving its performance, stability, and security through the 1990s."
+  },
+  {
+   "date": "1993",
+   "title": "Establishment of InterNIC",
+   "description": "The National Science Foundation funded InterNIC to provide public registration services and administration for domain names."
+  },
+  {
+   "date": "1997",
+   "title": "Creation of the International Ad Hoc Committee (IAHC)",
+   "description": "Proposals were advanced to reform top-level domain administration and introduce new commercial gTLDs to meet growing global demand."
+  },
+  {
+   "date": "1998-10",
+   "title": "Formation of ICANN",
+   "description": "The Internet Corporation for Assigned Names and Numbers was established as a non-profit organization to coordinate global DNS management and IP address allocation."
+  },
+  {
+   "date": "1999",
+   "title": "Expansion of Registrar Competition",
+   "description": "The monopoly on domain name registration held by Network Solutions was dismantled, introducing a competitive market of accredited registrars."
+  },
+  {
+   "date": "2000",
+   "title": "Introduction of New gTLDs",
+   "description": "ICANN approved the addition of new generic top-level domains such as .biz, .info, and .name to relieve pressure on the .com namespace."
+  },
+  {
+   "date": "2005",
+   "title": "Deployment of Anycast Routing for Root Servers",
+   "description": "Root server operators widely adopted Anycast routing to replicate root server nodes globally, enhancing speed and resilience against denial-of-service attacks."
+  },
+  {
+   "date": "2008",
+   "title": "Discovery of Kaminsky DNS Vulnerability",
+   "description": "Security researcher Dan Kaminsky publicly disclosed a fundamental cache-poisoning vulnerability in DNS protocol implementation, prompting a massive industry-wide patch effort."
+  },
+  {
+   "date": "2010",
+   "title": "Signing of the Root Zone with DNSSEC",
+   "description": "DNS Security Extensions (DNSSEC) were successfully deployed to the root zone, providing cryptographic authentication for DNS query responses."
+  },
+  {
+   "date": "2012",
+   "title": "Launch of New gTLD Application Program",
+   "description": "ICANN opened applications for an expansive wave of custom generic top-level domains, allowing brands and communities to own custom suffixes like .apple or .london."
+  },
+  {
+   "date": "2016",
+   "title": "Massive Dyn DDoS Attack",
+   "description": "A major distributed denial-of-service attack leveraging the Mirai botnet targeted DNS provider Dyn, disrupting access to many major websites and highlighting internet fragility."
+  },
+  {
+   "date": "2018",
+   "title": "Standardization of DoH and DoT",
+   "description": "Internet engineering standards bodies formalized protocols for DNS over HTTPS (DoH) and DNS over TLS (DoT) to improve user privacy and encryption."
+  }
+ ],
+ "source": "AI discovery engine (random topics pass — deep 700-word enrichment)",
+ "related": []
+}

@@ -1,199 +1,37 @@
 {
  "slug": "scientific-discoveries",
  "name": "Scientific Discoveries",
- "overview": "Scientific discoveries represent the systematic pursuit and acquisition of empirical knowledge about the natural universe, evolving from ancient philosophical inquiries into modern, technologically driven collaborative research. These breakthroughs have fundamentally reshaped human civilization, governance, worldview, and everyday existence across millennia.",
- "introduction": "Scientific discovery is the process by which humans uncover underlying physical, biological, and mathematical principles governing the natural world. From antiquity through the medieval period, empirical observations were deeply intertwined with philosophy, theology, and practical craftsmanship. Ancient civilizations, including the Babylonians, Egyptians, Greeks, Indians, and Chinese, made foundational strides in astronomy, mathematics, medicine, and metallurgy, establishing systematic records of celestial events and biological anatomy. However, these early efforts often lacked standardized, universally accepted methodologies for empirical verification.\n\nThe Scientific Revolution of the 16th and 17th centuries marked a decisive watershed moment, establishing the modern scientific method rooted in systematic experimentation, mathematical formulation, and reproducible evidence. Figures such as Nicolaus Copernicus, Galileo Galilei, Johannes Kepler, and Isaac Newton dismantled long-held geocentric and Aristotelian dogmas, replacing them with mechanistic laws of motion, celestial mechanics, and calculus. This epoch fostered an intellectual environment where observation superseded dogma, laying the structural groundwork for industrial and technological progress.\n\nIn subsequent centuries, scientific inquiry expanded from classical mechanics into thermodynamics, electromagnetism, organic chemistry, and evolutionary biology. The 19th and 20th centuries witnessed breathtaking theoretical leaps, including Charles Darwin's theory of evolution by natural selection, Albert Einstein's theories of relativity, and the foundational principles of quantum mechanics. Today, scientific discovery is characterized by massive, international interdisciplinary collaborations, utilizing advanced computational tools, particle accelerators, and space-borne telescopes to probe both the subatomic realm and the farthest reaches of the observable universe.",
+ "overview": "Breakthrough moments in science — from the double helix to gravitational waves.",
+ "introduction": "Breakthrough moments in science — from the double helix to gravitational waves.",
  "timeline": [
   {
-   "date": "-0300",
-   "title": "Euclid's Elements",
-   "description": "Euclid compiled and systematized Greek mathematics and geometry in his treatise 'Elements', which served as the primary textbook for mathematics for centuries."
-  },
-  {
-   "date": "1021",
-   "title": "Book of Optics",
-   "description": "Ibn al-Haytham completed his pioneering treatise on optics, emphasizing the experimental method and empirical testing of hypotheses."
-  },
-  {
-   "date": "1509",
-   "title": "De Divina Proportione",
-   "description": "Luca Pacioli published his mathematical treatise illustrated by Leonardo da Vinci, highlighting the intersection of mathematics, proportion, and art."
-  },
-  {
-   "date": "1543",
-   "title": "Heliocentric Universe",
-   "description": "Nicolaus Copernicus published 'De revolutionibus orbium coelestium', proposing a sun-centered model of the solar system and challenging geocentric orthodoxy."
-  },
-  {
-   "date": "1687",
-   "title": "Principia Mathematica",
-   "description": "Isaac Newton published his seminal work outlining the three laws of motion and the universal law of gravitation, unifying terrestrial and celestial mechanics."
-  },
-  {
-   "date": "1752",
-   "title": "Lightning Rod and Electrical Charge",
-   "description": "Benjamin Franklin demonstrated the electrical nature of lightning via his kite experiment, leading to the invention of the lightning rod."
-  },
-  {
-   "date": "1789",
-   "title": "Conservation of Mass",
-   "description": "Antoine Lavoisier formulated the law of conservation of mass, laying the quantitative foundation for modern chemistry."
-  },
-  {
-   "date": "1831",
-   "title": "Electromagnetic Induction",
-   "description": "Michael Faraday discovered electromagnetic induction, demonstrating that a changing magnetic field can produce an electric current."
-  },
-  {
-   "date": "1859",
-   "title": "Theory of Evolution",
-   "description": "Charles Darwin published 'On the Origin of Species', detailing the mechanism of natural selection to explain the diversity of biological life."
-  },
-  {
-   "date": "1869",
-   "title": "Periodic Table of Elements",
-   "description": "Dmitri Mendeleev published the first comprehensive periodic table, organizing chemical elements by atomic weight and recurring properties."
-  },
-  {
-   "date": "1895",
-   "title": "Discovery of X-Rays",
-   "description": "Wilhelm Röntgen discovered X-radiation while experimenting with cathode ray tubes, revolutionizing medical diagnostics."
-  },
-  {
-   "date": "1905",
-   "title": "Special Theory of Relativity",
-   "description": "Albert Einstein published his paper on special relativity, establishing the equivalence of mass and energy (E=mc²) and redefining space and time."
-  },
-  {
-   "date": "1911",
-   "title": "Atomic Nucleus",
-   "description": "Ernest Rutherford deduced the existence of a dense, positively charged atomic nucleus through the gold foil experiment."
-  },
-  {
-   "date": "1928",
-   "title": "Discovery of Penicillin",
-   "description": "Alexander Fleming discovered penicillin, the world's first broadly effective antibiotic, marking the dawn of modern pharmacology."
-  },
-  {
-   "date": "1938",
-   "title": "Nuclear Fission",
-   "description": "Otto Hahn and Fritz Strassmann discovered nuclear fission, the splitting of uranium atomic nuclei by neutrons, leading to nuclear energy and weapons."
-  },
-  {
    "date": "1953",
-   "title": "Structure of DNA",
-   "description": "James Watson, Francis Crick, Rosalind Franklin, and Maurice Wilkins elucidated the double-helix structure of deoxyribonucleic acid."
+   "title": "DNA structure",
+   "description": "Watson and Crick describe the double helix."
   },
   {
-   "date": "1964",
-   "title": "Cosmic Microwave Background",
-   "description": "Arno Penzias and Robert Wilson detected the cosmic microwave background radiation, providing crucial empirical support for the Big Bang theory."
-  },
-  {
-   "date": "1990",
-   "title": "Launch of Hubble Space Telescope",
-   "description": "NASA deployed the Hubble Space Telescope, dramatically expanding humanity's view of deep space and the rate of cosmic expansion."
-  },
-  {
-   "date": "2003",
-   "title": "Human Genome Project Completion",
-   "description": "Researchers successfully sequenced approximately 92% of the human genome, opening new frontiers in personalized medicine and genomics."
-  },
-  {
-   "date": "2012",
-   "title": "Discovery of the Higgs Boson",
-   "description": "CERN researchers at the Large Hadron Collider confirmed the discovery of the Higgs boson, validating the mechanism of mass generation in the Standard Model."
+   "date": "1969",
+   "title": "Apollo 11 samples",
+   "description": "Moon rocks transform planetary science."
   },
   {
    "date": "2015",
-   "title": "Detection of Gravitational Waves",
-   "description": "The LIGO collaboration directly detected gravitational waves predicted by Einstein's general relativity, opening a new era of gravitational-wave astronomy."
+   "title": "Gravitational waves detected",
+   "description": "LIGO confirms Einstein's century-old prediction."
   }
  ],
  "key_dates": [
   {
-   "date": "-0300",
-   "event": "Euclid's Elements"
-  },
-  {
-   "date": "1021",
-   "event": "Book of Optics"
-  },
-  {
-   "date": "1509",
-   "event": "De Divina Proportione"
-  },
-  {
-   "date": "1543",
-   "event": "Heliocentric Universe"
-  },
-  {
-   "date": "1687",
-   "event": "Principia Mathematica"
-  },
-  {
-   "date": "1752",
-   "event": "Lightning Rod and Electrical Charge"
-  },
-  {
-   "date": "1789",
-   "event": "Conservation of Mass"
-  },
-  {
-   "date": "1831",
-   "event": "Electromagnetic Induction"
-  },
-  {
-   "date": "1859",
-   "event": "Theory of Evolution"
-  },
-  {
-   "date": "1869",
-   "event": "Periodic Table of Elements"
-  },
-  {
-   "date": "1895",
-   "event": "Discovery of X-Rays"
-  },
-  {
-   "date": "1905",
-   "event": "Special Theory of Relativity"
-  },
-  {
-   "date": "1911",
-   "event": "Atomic Nucleus"
-  },
-  {
-   "date": "1928",
-   "event": "Discovery of Penicillin"
-  },
-  {
-   "date": "1938",
-   "event": "Nuclear Fission"
-  },
-  {
    "date": "1953",
-   "event": "Structure of DNA"
+   "event": "DNA structure"
   },
   {
-   "date": "1964",
-   "event": "Cosmic Microwave Background"
-  },
-  {
-   "date": "1990",
-   "event": "Launch of Hubble Space Telescope"
-  },
-  {
-   "date": "2003",
-   "event": "Human Genome Project Completion"
-  },
-  {
-   "date": "2012",
-   "event": "Discovery of the Higgs Boson"
+   "date": "1969",
+   "event": "Apollo 11 samples"
   },
   {
    "date": "2015",
-   "event": "Detection of Gravitational Waves"
+   "event": "Gravitational waves detected"
   }
  ],
  "recent_articles": [
@@ -219,18 +57,18 @@
    "image": "https://www.energy.gov/sites/default/files/2025-02/DOE%20Full%20Seal%20on%20white%20gray%20background%20-%201250x785_1.png"
   },
   {
-   "title": "Two - Dimensional Material Now Easier To Manufacture",
-   "source": "hackaday.com",
-   "url": "https://hackaday.com/2026/09/28/two-dimensional-material-now-easier-to-manufacture/",
-   "date": "20260929",
-   "image": "https://hackaday.com/wp-content/uploads/2026/09/mxene-thumb.jpeg"
-  },
-  {
    "title": "An Animated Timeline Tracing the Discovery of Chemical Elements",
    "source": "laughingsquid.com",
    "url": "https://laughingsquid.com/chemical-elements-discovery-timeline/",
    "date": "20261001",
    "image": "https://laughingsquid.com/wp-content/uploads/2026/09/History-of-Chemical-Elements.jpg"
+  },
+  {
+   "title": "Arab News | New plant genus recorded in Saudi Arabia",
+   "source": "arabnews.com",
+   "url": "https://www.arabnews.com/saudi-arabia/new-plant-genus-recorded-in-saudi-arabia-3018045",
+   "date": "20261228",
+   "image": "https://assets.maestronewsroom.com/media/30f6532d-717b-4366-9158-9c455299fcd9/1798461039345-a32117f0624072f9.jpeg"
   },
   {
    "title": "Deep Principle Introduces Hydrogen - 1 . 0 for AI - Driven Materials Discovery and Chemistry Research",
@@ -268,6 +106,13 @@
    "image": "https://www.dailyexcelsior.com/sortd-service/imaginary/v22-01/jpg/large/high?url=cHVibGlzaC1kYWlseWV4Y2Vsc2lvci1jb20tcHJvZC1zb3J0ZC9tZWRpYWJmMmJhNmYwLWNjMTMtMTFmMS05N2QyLTcxMzIwNTZiZTJjZS5qcGc="
   },
   {
+   "title": "Paperpal launches Illustrate to help Indian researchers turn complex research ideas into publication - ready scientific illustrations within minutes",
+   "source": "business-standard.com",
+   "url": "https://www.business-standard.com/content/press-releases-ani/paperpal-launches-illustrate-to-help-indian-researchers-turn-complex-research-ideas-into-publication-ready-scientific-illustrations-within-minutes-126122800512_1.html",
+   "date": "20261228",
+   "image": "https://bsmedia.business-standard.com/_media/bs/img/article/2026-12/28/full/20261228120928.jpg"
+  },
+  {
    "title": "LSU SciArts New Play Festival celebrates science and theater | Entertainment / Life",
    "source": "theadvocate.com",
    "url": "https://www.theadvocate.com/baton_rouge/entertainment_life/lsu-new-play-festival/article_775560e3-6210-4a9b-9b88-5578a43c577e.html",
@@ -296,13 +141,6 @@
    "image": "https://pakobserver.net/wp-content/uploads/2026/11/historic-pakistans-first-astronaut-zeeshan-ali-selected-for-mission-to-chinese-space-station-pakobserver-789286.jpg"
   },
   {
-   "title": "Evotec Announces Chief Scientific Officer Transition",
-   "source": "prnewswire.com",
-   "url": "http://www.prnewswire.com/news-releases/evotec-announces-chief-scientific-officer-transition-302892451.html",
-   "date": "20260929",
-   "image": null
-  },
-  {
    "title": "SFFILM honors Project Hail Mary with Sloan Science in Cinema Prize",
    "source": "goldderby.com",
    "url": "https://www.goldderby.com/film/2026/sffilm-project-hail-mary-sloan-science-in-cinema-prize/",
@@ -322,13 +160,6 @@
    "url": "https://www.zawya.com/en/press-release/companies-news/prognica-labs-and-pinnacology-research-development-announce-strategic-partnership-1847809",
    "date": "20261022",
    "image": "https://media.zawya.com/prod/images/gm_preview/756faebb2454-topimage.png"
-  },
-  {
-   "title": "Maryland board : Lottery agency stonewalling investigation",
-   "source": "capitalgazette.com",
-   "url": "https://www.capitalgazette.com/2026/09/29/contract-appeals-board-sanctions-lottery-agency-for-roadblocks-to-investigation/",
-   "date": "20260929",
-   "image": "https://www.capitalgazette.com/wp-content/uploads/2026/09/P3APBLDFO5EMHP3ED64FUDM4SQ.jpg"
   },
   {
    "title": "AI rapidly improving , could vastly boost U . S . GDP : Anthropic Clark",
@@ -371,95 +202,26 @@
    "url": "https://cen.acs.org/acs-news/magid-abou-gharbia-wins-2026-john-scott-award/104/web/2026/11",
    "date": "20261106",
    "image": "https://s7d1.scene7.com/is/image/CENODS/acs-member-wins-prestigious-john-scott-award---668200:Widescreen?$responsive$&qlt=90,0&resMode=sharp2&fmt=webp&op_sharpen=1"
+  },
+  {
+   "title": "From IIT Madras And Stanford To A $9 Million AI Startup : Meet The Researcher Tackling Chip Overheating",
+   "source": "jagranjosh.com",
+   "url": "https://www.jagranjosh.com/news/from-iit-madras-and-stanford-to-a-9-million-dollar-ai-startup-meet-the-researcher-tackling-chip-overheating-188508",
+   "date": "20261019",
+   "image": "https://img.jagranjosh.com/images/2026/10/19/article/image/co-founders-of-Discovered-materials-1792396849830.webp"
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
- "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/3e8ae999e91845af3fe355126e8e841708f97c46.jpg?Authorization=3_20261227231400_b90e22799036c4325bc47873_ed3376a2a09559eba6821837b21a01720fe87d06_005_20270103231400_0000_dnld",
+ "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/3e8ae999e91845af3fe355126e8e841708f97c46.jpg?Authorization=3_20261228233835_331cac0c37078c258c0c6d66_2eab7a81f59833064adee6b09931d43731fe4b95_005_20270104233835_0000_dnld",
  "image_attribution": "Thomas Kitchin / Public domain / Wikimedia Commons",
  "years": [
-  1509,
-  1543,
-  1687,
-  1752,
-  1789,
-  1831,
-  1859,
-  1869,
-  1895,
-  1905,
-  1911,
-  1928,
-  1938,
   1953,
-  1964,
-  1990,
-  2003,
-  2012,
+  1969,
   2015
  ],
  "decades": [
-  "1500s",
-  "1540s",
-  "1680s",
-  "1750s",
-  "1780s",
-  "1830s",
-  "1850s",
-  "1860s",
-  "1890s",
-  "1900s",
-  "1910s",
-  "1920s",
-  "1930s",
   "1950s",
   "1960s",
-  "1990s",
-  "2000s",
   "2010s"
- ],
- "history": "The historical trajectory of scientific discovery began with empirical cataloging in ancient agricultural societies, where astronomy and mathematics were crucial for seasonal planning and structural engineering. The classical Greek era introduced deductive reasoning and natural philosophy, though empirical testing was secondary to logical argument. During the Islamic Golden Age, scholars such as Ibn al-Haytham advanced experimental methods, particularly in optics and the physics of light, bridging the gap between ancient philosophy and modern empirical investigation.\n\nThe Renaissance revived and expanded classical learning, epitomized by polymaths like Leonardo da Vinci, whose detailed anatomical drawings and mechanical designs integrated close empirical observation with artistic representation. The subsequent Scientific Revolution institutionalized the scientific method through induction and experimentation. The 18th and 19th centuries were dominated by the industrial application of thermodynamics and electromagnetism, transforming global economies and setting the stage for modern energy systems.\n\nThe 20th century revolutionized human understanding of the very large and the very small. Relativity and quantum mechanics overthrew Newtonian absolute space and time, while the discovery of the structure of DNA by James Watson, Francis Crick, Rosalind Franklin, and Maurice Wilkins unlocked the code of life. In the late 20th and early 21st centuries, scientific discovery shifted toward big science, characterized by genome sequencing, planetary exploration rovers, the detection of gravitational waves, and artificial intelligence-driven research, continually expanding the frontiers of human knowledge.",
- "significance": "Scientific discoveries form the bedrock of contemporary global civilization, driving medical advancements, technological innovation, economic productivity, and environmental understanding. They have drastically increased human life expectancy, eradicated devastating infectious diseases, and connected the globe through instantaneous digital communication. Furthermore, ongoing scientific research is critical for addressing existential challenges, such as climate change, sustainable energy transition, and public health crises, ensuring that humanity can navigate an increasingly complex technological future.",
- "key_events": [
-  {
-   "title": "The Scientific Revolution",
-   "date": "1543-1687",
-   "description": "This transformative period displaced Aristotelian natural philosophy in favor of empirical observation, controlled experimentation, and mathematical modeling. Pioneered by Copernicus, Galileo, Kepler, and Newton, it established the modern framework of natural science."
-  },
-  {
-   "title": "Formulation of the Laws of Motion and Gravity",
-   "date": "1687",
-   "description": "Isaac Newton's publication of 'Philosophiae Naturalis Principia Mathematica' provided the mathematical framework for classical mechanics. These laws successfully united terrestrial motion and celestial mechanics under a single set of universal rules."
-  },
-  {
-   "title": "The Theory of Evolution by Natural Selection",
-   "date": "1859",
-   "description": "Charles Darwin presented empirical evidence demonstrating that all species of life descend over time from common ancestors through natural selection. This discovery profoundly altered human understanding of biology and humanity's place in nature."
-  },
-  {
-   "title": "The Relativity and Quantum Revolutions",
-   "date": "1905-1925",
-   "description": "Albert Einstein's theories of relativity overhauled classical concepts of space, time, and gravity, while quantum mechanics revealed the probabilistic nature of subatomic particles. Together, they shattered Newtonian determinism."
-  },
-  {
-   "title": "Elucidation of DNA Structure",
-   "date": "1953",
-   "description": "The identification of the DNA double helix revealed the chemical basis for heredity and genetic storage. This breakthrough enabled the birth of molecular biology and genetic engineering."
-  }
- ],
- "related_topics": [
-  "Scientific Method",
-  "History of Science",
-  "Physics",
-  "Biology",
-  "Chemistry",
-  "Technology"
- ],
- "word_count": 1232,
- "timeline_events": 21,
- "research_status": "complete",
- "updated_at": "2026-12-28T08:08:55Z",
- "knowledge_sources": [
-  "https://en.wikipedia.org/wiki/Science_and_inventions_of_Leonardo_da_Vinci"
- ],
- "attribution": "Contains content synthesized with knowledge from Wikipedia/Wikidata — CC BY-SA"
+ ]
 }
