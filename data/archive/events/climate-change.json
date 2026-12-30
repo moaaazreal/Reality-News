@@ -6,19 +6,84 @@
  "description": "The science, politics and impacts of Earth's changing climate.",
  "timeline": [
   {
+   "date": "1824",
+   "title": "Discovery of the Greenhouse Effect",
+   "description": "French physicist Joseph Fourier calculates that Earth's atmosphere traps heat, laying the conceptual foundation for understanding climate regulation."
+  },
+  {
+   "date": "1896",
+   "title": "Arrhenius Calculates Carbon Warming",
+   "description": "Swedish scientist Svante Arrhenius publishes the first calculation that industrial emissions of carbon dioxide could substantially warm the planet through the greenhouse effect."
+  },
+  {
+   "date": "1938",
+   "title": "Callendar Effect Proposed",
+   "description": "British engineer Guy Stewart Callendar compiles historical temperature records and links rising global temperatures directly to human carbon dioxide emissions."
+  },
+  {
+   "date": "1958",
+   "title": "The Keeling Curve Begins",
+   "description": "Charles David Keeling initiates continuous daily measurements of atmospheric carbon dioxide at Mauna Loa, Hawaii, providing definitive proof of rising greenhouse gas concentrations."
+  },
+  {
+   "date": "1965",
+   "title": "Presidential Warning on Pollution",
+   "description": "A scientific advisory committee warns U.S. President Lyndon B. Johnson about the environmental dangers of fossil fuel combustion and inadvertent climate modification."
+  },
+  {
+   "date": "1975",
+   "title": "Coining of 'Global Warming'",
+   "description": "Scientist Wallace Broecker publishes a pivotal paper using the phrase 'global warming' in a scientific title, helping popularize the term."
+  },
+  {
    "date": "1988",
-   "title": "IPCC founded",
-   "description": "The Intergovernmental Panel on Climate Change is established."
+   "title": "IPCC Established and Hansen Testimony",
+   "description": "The Intergovernmental Panel on Climate Change is formed, and NASA scientist James Hansen testifies to the U.S. Senate that human-induced global warming has arrived."
+  },
+  {
+   "date": "1992",
+   "title": "Rio Earth Summit",
+   "description": "At the United Nations Conference on Environment and Development, nations adopt the UN Framework Convention on Climate Change, establishing a global forum for climate action."
   },
   {
    "date": "1997",
-   "title": "Kyoto Protocol",
-   "description": "First major treaty on emission reductions."
+   "title": "Kyoto Protocol Adopted",
+   "description": "Industrialized nations agree to legally binding targets for cutting greenhouse gas emissions under the Kyoto Protocol in Japan."
+  },
+  {
+   "date": "2001",
+   "title": "IPCC Third Assessment Report",
+   "description": "The IPCC concludes that there is new and stronger evidence that most of the warming observed over the previous 50 years is attributable to human activities."
+  },
+  {
+   "date": "2007",
+   "title": "IPCC Fourth Assessment Report",
+   "description": "The report states that warming of the climate system is unequivocal and links climate change firmly to human greenhouse gas emissions."
   },
   {
    "date": "2015",
-   "title": "Paris Agreement",
-   "description": "Nearly every nation commits to limiting warming."
+   "title": "The Paris Agreement",
+   "description": "World leaders adopt the Paris Agreement at COP21, committing to limit global warming to well under 2 °C above pre-industrial levels."
+  },
+  {
+   "date": "2018",
+   "title": "IPCC Special Report on 1.5 °C",
+   "description": "The IPCC releases a landmark report detailing the severe risks of exceeding 1.5 °C of global warming and outlining pathways for rapid emission reductions."
+  },
+  {
+   "date": "2021",
+   "title": "Glasgow Climate Pact",
+   "description": "COP26 results in the Glasgow Climate Pact, which features explicit language about phasing down unabated coal power and accelerating climate finance."
+  },
+  {
+   "date": "2023",
+   "title": "Global Stocktake at COP28",
+   "description": "The first global stocktake under the Paris Agreement calls for a transition away from fossil fuels in energy systems to achieve net zero by 2050."
+  },
+  {
+   "date": "2024",
+   "title": "Hottest Year on Record",
+   "description": "Global average temperatures reach +1.60 °C above pre-industrial levels, making 2024 the warmest year since regular tracking began in 1850."
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",

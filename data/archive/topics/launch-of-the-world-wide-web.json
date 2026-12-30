@@ -1,0 +1,228 @@
+{
+ "slug": "launch-of-the-world-wide-web",
+ "name": "launch-of-the-world-wide-web",
+ "type": "technology",
+ "origin": "Invented by British scientist Tim Berners-Lee at CERN in Geneva, Switzerland, in 1989.",
+ "overview": "The launch of the World Wide Web marked a fundamental shift in global communication, originating as a decentralized information management proposal at CERN in 1989 and debuting publicly in 1991. It transformed the internet from a specialized academic network into a universally accessible hypermedia space.",
+ "introduction": "The genesis of the World Wide Web is intrinsically linked to the European Organization for Nuclear Research (CERN), a massive international particle physics laboratory based near Geneva, Switzerland. In March 1989, British scientist Tim Berners-Lee submitted a proposal entitled 'Information Management: A Proposal' to his management. Facing the chronic problem of losing track of projects, institutional knowledge, and disparate computer systems across thousands of visiting scientists, Berners-Lee conceptualized a universal linked information system. His vision combined two existing technologies: hypertext, which allowed text to contain links to other text, and the Internet, which provided the underlying data transmission infrastructure.\n\nWorking alongside Belgian computer scientist Robert Cailliau, Berners-Lee refined the proposal into a working system by late 1990. He developed the three fundamental pillars of the Web: Uniform Resource Locators (URLs) for addressing resources, Hypertext Transfer Protocol (HTTP) for retrieving them, and Hypertext Markup Language (HTML) for formatting them. Crucially, Berners-Lee also wrote the first web browser, named 'WorldWideWeb' (later renamed Nexus), and the first web server, running on a NeXT computer at CERN. By December 1990, the world's first website was live, though initially restricted to the CERN internal network.\n\nThe public debut of the technology occurred in August 1991, when Berners-Lee published a summary of the project on the alt.hypertext Usenet newsgroup, effectively opening the Web to the outside world. Recognizing the immense potential for humanity, CERN made the software available on a royalty-free basis in April 1993, declaring that the code and protocol would be free for anyone to use forever. This pivotal decision catalyzed rapid global adoption, triggering the commercial dot-com boom of the late 1990s and irrevocably altering human society, commerce, education, and culture.",
+ "history": "Following its internal debut at CERN in late 1990, the World Wide Web remained a niche academic tool until the release of user-friendly graphical browsers. The watershed moment arrived in February 1993 with the release of NCSA Mosaic by the National Center for Supercomputing Applications at the University of Illinois, which allowed images to be embedded directly within text rather than displayed in a separate window. This innovation made the Web accessible to non-technical users. Marc Andreessen, one of Mosaic's primary creators, subsequently co-founded Netscape Communications and released Netscape Navigator in late 1994, which dominated the early commercial browser market. As commercialization accelerated, governments, corporations, and individuals rushed to establish an online presence. The late 1990s witnessed the speculative dot-com boom, characterized by massive venture capital investments in web-based startups, followed by the dot-com crash of 2000–2002. Out of the wreckage emerged Web 2.0 in the mid-2000s, shifting the Web from static pages to interactive, user-generated platforms, social media, and cloud computing. In subsequent decades, the Web faced new challenges, including concerns over data privacy, platform monopolies, misinformation, and cybersecurity, prompting ongoing debates about governance, decentralization, and the future evolution of digital infrastructure.",
+ "significance": "The World Wide Web is arguably the most influential technological innovation of the late 20th century, fundamentally reshaping how humanity communicates, conducts commerce, acquires knowledge, and entertains itself. By democratizing access to global information, it dissolved geographical boundaries and disrupted traditional industries ranging from journalism and retail to finance and education. Today, the Web underpins the modern global digital economy, serving as the foundational infrastructure for cloud computing, remote work, social connectivity, and artificial intelligence integration. Its enduring legacy is a testament to the power of open standards and decentralized collaboration, though it continuously challenges society to address issues of digital equity, privacy, and information integrity.",
+ "timeline": [
+  {
+   "date": "1989-03",
+   "title": "Initial Proposal",
+   "description": "Tim Berners-Lee writes 'Information Management: A Proposal' at CERN, outlining the foundational concepts for a global hypertext system."
+  },
+  {
+   "date": "1990-11",
+   "title": "Formal Project Definition",
+   "description": "Berners-Lee and Robert Cailliau formalize the project, naming it the 'World Wide Web' after rejecting alternatives like Information Mesh."
+  },
+  {
+   "date": "1990-12",
+   "title": "First Web Server and Browser",
+   "description": "Berners-Lee builds the first web server and the first web browser (WorldWideWeb) on a NeXT computer at CERN, bringing the system online."
+  },
+  {
+   "date": "1991-08",
+   "title": "Public Internet Debut",
+   "description": "Tim Berners-Lee posts a summary of the World Wide Web project to the alt.hypertext Usenet newsgroup, inviting external users."
+  },
+  {
+   "date": "1991-12",
+   "title": "First US Web Server",
+   "description": "The Stanford Linear Accelerator Center (SLAC) installs the first web server outside of Europe, expanding the Web's geographic footprint."
+  },
+  {
+   "date": "1993-02",
+   "title": "Release of NCSA Mosaic",
+   "description": "NCSA releases Mosaic, a graphical web browser that popularizes the Web by allowing images to be displayed inline with text."
+  },
+  {
+   "date": "1993-04",
+   "title": "CERN Releases Web Technology Free",
+   "description": "CERN places the World Wide Web technology into the public domain, making source code and protocols royalty-free for everyone."
+  },
+  {
+   "date": "1994-04",
+   "title": "First International WWW Conference",
+   "description": "The First International World Wide Web Conference is held at CERN, bringing together developers and researchers from around the globe."
+  },
+  {
+   "date": "1994-10",
+   "title": "Founding of the W3C",
+   "description": "Tim Berners-Lee founds the World Wide Web Consortium (W3C) at MIT to develop interoperable standards and guidelines for the Web."
+  },
+  {
+   "date": "1994-12",
+   "title": "Netscape Navigator Release",
+   "description": "Netscape Communications releases Netscape Navigator, which rapidly becomes the dominant commercial browser of the mid-1990s."
+  },
+  {
+   "date": "1995-08",
+   "title": "Netscape IPO",
+   "description": "Netscape goes public with a highly successful initial public offering, igniting the massive commercial dot-com boom."
+  },
+  {
+   "date": "1998-09",
+   "title": "Google Incorporation",
+   "description": "Google is incorporated, eventually revolutionizing how users navigate, index, and retrieve information on the World Wide Web."
+  },
+  {
+   "date": "2000-03",
+   "title": "Dot-Com Bubble Peak",
+   "description": "The NASDAQ stock market peaks and subsequently crashes, bursting the speculative bubble built around early web startups."
+  },
+  {
+   "date": "2001-01",
+   "title": "Launch of Wikipedia",
+   "description": "Wikipedia launches, demonstrating the collaborative potential of Web-based community knowledge creation."
+  },
+  {
+   "date": "2004-08",
+   "title": "Rise of Web 2.0",
+   "description": "The term Web 2.0 gains widespread popularity, characterizing a shift toward interactive, user-generated content and social media platforms."
+  },
+  {
+   "date": "2007-01",
+   "title": "Introduction of the Smartphone Web",
+   "description": "The launch of the iPhone initiates the mobile internet era, eventually driving the majority of web traffic to mobile devices."
+  },
+  {
+   "date": "2014-10",
+   "title": "HTML5 Recommendation",
+   "description": "The W3C finalizes the HTML5 specification as an official W3C Recommendation, modernizing web standards for multimedia and applications."
+  }
+ ],
+ "key_dates": [
+  {
+   "date": "1989-03",
+   "event": "Initial Proposal"
+  },
+  {
+   "date": "1990-11",
+   "event": "Formal Project Definition"
+  },
+  {
+   "date": "1990-12",
+   "event": "First Web Server and Browser"
+  },
+  {
+   "date": "1991-08",
+   "event": "Public Internet Debut"
+  },
+  {
+   "date": "1991-12",
+   "event": "First US Web Server"
+  },
+  {
+   "date": "1993-02",
+   "event": "Release of NCSA Mosaic"
+  },
+  {
+   "date": "1993-04",
+   "event": "CERN Releases Web Technology Free"
+  },
+  {
+   "date": "1994-04",
+   "event": "First International WWW Conference"
+  },
+  {
+   "date": "1994-10",
+   "event": "Founding of the W3C"
+  },
+  {
+   "date": "1994-12",
+   "event": "Netscape Navigator Release"
+  },
+  {
+   "date": "1995-08",
+   "event": "Netscape IPO"
+  },
+  {
+   "date": "1998-09",
+   "event": "Google Incorporation"
+  },
+  {
+   "date": "2000-03",
+   "event": "Dot-Com Bubble Peak"
+  },
+  {
+   "date": "2001-01",
+   "event": "Launch of Wikipedia"
+  },
+  {
+   "date": "2004-08",
+   "event": "Rise of Web 2.0"
+  },
+  {
+   "date": "2007-01",
+   "event": "Introduction of the Smartphone Web"
+  },
+  {
+   "date": "2014-10",
+   "event": "HTML5 Recommendation"
+  }
+ ],
+ "key_events": [
+  {
+   "title": "CERN Proposal (1989)",
+   "date": "1989-03",
+   "description": "Tim Berners-Lee outlines a distributed hypertext system to manage institutional information chaos. This document serves as the foundational blueprint for the World Wide Web."
+  },
+  {
+   "title": "First Website Live (1990)",
+   "date": "1990-12",
+   "description": "Running on a NeXT computer at CERN, the system successfully hosts the world's first web page. It explains the project and instructs users on how to create their own pages."
+  },
+  {
+   "title": "CERN Open-Source Declaration (1993)",
+   "date": "1993-04",
+   "description": "CERN releases a statement making web protocols and code freely available without royalties. This critical decision removes legal barriers and fuels rapid global proliferation."
+  },
+  {
+   "title": "Mosaic and the Graphical Era (1993)",
+   "date": "1993-02",
+   "description": "NCSA Mosaic introduces inline images and user-friendly graphical navigation. It bridges the gap between academic computing and general public adoption."
+  },
+  {
+   "title": "Establishment of the W3C (1994)",
+   "date": "1994-10",
+   "description": "Led by Tim Berners-Lee at MIT, the World Wide Web Consortium is formed. It assumes stewardship of web standards to ensure long-term compatibility and open growth."
+  }
+ ],
+ "related_topics": [
+  "Internet",
+  "Tim Berners-Lee",
+  "HTML",
+  "HTTP",
+  "World Wide Web Consortium",
+  "Dot-com bubble"
+ ],
+ "word_count": 1156,
+ "research_status": "complete",
+ "recent_articles": [],
+ "source": "AI discovery engine (random topics pass — deep 700-word enrichment)",
+ "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/cc5627bb8c6e28a64ca88b28f84839e62b0cefb5.jpg?Authorization=3_20261230203003_df1739ed1c55d0d1ac72eb7f_d1dfee74c550a3f3aa7e366ca568e7793fe8c86a_005_20270106203003_0000_dnld",
+ "image_attribution": "ComputerUserUser / CC0 / Wikimedia Commons",
+ "years": [
+  1989,
+  1990,
+  1991,
+  1993,
+  1994,
+  1995,
+  1998,
+  2000,
+  2001,
+  2004,
+  2007,
+  2014
+ ],
+ "decades": [
+  "1980s",
+  "1990s",
+  "2000s",
+  "2010s"
+ ]
+}

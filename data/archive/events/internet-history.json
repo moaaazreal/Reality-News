@@ -6,29 +6,84 @@
  "description": "From ARPANET to the global web — the network that reshaped communication, commerce and society.",
  "timeline": [
   {
-   "date": "1969",
-   "title": "ARPANET's first message",
-   "description": "The first nodes of ARPANET exchange data."
+   "date": "1969-10",
+   "title": "First ARPANET Message",
+   "description": "Computers at UCLA and Stanford Research Institute successfully connected, transmitting the first message across the ARPANET."
   },
   {
-   "date": "1983",
-   "title": "TCP/IP adoption",
-   "description": "ARPANET switches to TCP/IP, the modern internet protocol."
+   "date": "1972",
+   "title": "Introduction of Email",
+   "description": "Ray Tomlinson invented network email, introducing the '@' sign to route messages between different hosts on ARPANET."
+  },
+  {
+   "date": "1973",
+   "title": "International Connections",
+   "description": "ARPANET established its first international connections to nodes in Norway and the United Kingdom."
+  },
+  {
+   "date": "1983-01",
+   "title": "Adoption of TCP/IP",
+   "description": "ARPANET officially adopted the Transmission Control Protocol and Internet Protocol (TCP/IP), standardizing network communication."
+  },
+  {
+   "date": "1984",
+   "title": "Domain Name System (DNS)",
+   "description": "The Domain Name System was introduced, translating numerical IP addresses into memorable, human-readable domain names."
+  },
+  {
+   "date": "1986",
+   "title": "Establishment of NSFNET",
+   "description": "The U.S. National Science Foundation launched NSFNET, creating a high-speed backbone that connected supercomputing centers and universities."
+  },
+  {
+   "date": "1989",
+   "title": "Proposal of the World Wide Web",
+   "description": "Tim Berners-Lee circulated his proposal at CERN for a 'mesh' of hyperlinked information systems, laying the groundwork for the web."
   },
   {
    "date": "1991",
-   "title": "World Wide Web goes public",
-   "description": "Tim Berners-Lee releases the WWW."
+   "title": "Public Release of the Web",
+   "description": "The World Wide Web became publicly available on the Internet, introducing graphical browsers and HTTP protocols."
+  },
+  {
+   "date": "1993",
+   "title": "Launch of Mosaic Browser",
+   "description": "The release of the NCSA Mosaic web browser popularized graphical navigation of the World Wide Web for the general public."
+  },
+  {
+   "date": "1994",
+   "title": "Commercial E-Commerce Begins",
+   "description": "Early commercial transactions and secure protocols emerged, paving the way for online retail giants like Amazon."
+  },
+  {
+   "date": "1998",
+   "title": "Founding of Google",
+   "description": "Google was incorporated, introducing advanced search algorithms that transformed how users discover information online."
+  },
+  {
+   "date": "2001",
+   "title": "Dot-Com Correction and Recovery",
+   "description": "The bursting of the dot-com bubble restructured the tech industry, setting the stage for sustainable web-based business models."
   },
   {
    "date": "2004",
-   "title": "Social media era",
-   "description": "Facebook launches, reshaping online interaction."
+   "title": "Rise of Web 2.0",
+   "description": "Platforms emphasizing user-generated content and social networking, including Facebook, began to transform internet culture."
   },
   {
    "date": "2007",
-   "title": "Smartphone internet",
-   "description": "The iPhone puts the web in every pocket."
+   "title": "The Mobile Internet Era",
+   "description": "The introduction of modern smartphones shifted internet consumption from desktop computers to mobile devices."
+  },
+  {
+   "date": "2010",
+   "title": "Cloud Computing Proliferation",
+   "description": "Enterprise and consumer services increasingly migrated to scalable cloud infrastructure provided by major technology firms."
+  },
+  {
+   "date": "2020",
+   "title": "Pandemic Acceleration",
+   "description": "Global COVID-19 lockdowns underscored the critical societal role of the internet for remote work, education, and commerce."
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",

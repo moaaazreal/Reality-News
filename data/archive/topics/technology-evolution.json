@@ -1,181 +1,46 @@
 {
  "slug": "technology-evolution",
  "name": "Technology Evolution",
- "overview": "Technology evolution is the continuous process by which humanity develops, refines, and applies tools, techniques, and scientific knowledge to solve practical problems and expand capabilities. Spanning from prehistoric stone tool creation to modern artificial intelligence, it represents the primary driver of socio-economic and cultural transformation throughout human history.",
- "introduction": "The evolution of technology is fundamentally intertwined with the history of human civilization itself. From the earliest hominids shaping flint into hand axes to contemporary engineers designing quantum processors, the trajectory of technological development has been characterized by an acceleration of complexity and systemic impact. Early technological milestones, such as the controlled use of fire and the invention of the wheel, fundamentally altered human survival strategies, enabling sedentary agriculture, trade, and the formation of complex urban societies.\n\nAs civilizations advanced, technological progression transitioned from empirical craft to systematic engineering and, eventually, to applied science. The Industrial Revolution of the 18th and 19th centuries marked a monumental turning point, replacing human and animal muscle power with mechanical engines fueled by coal and steam. This era established the modern factory system, spurred mass urbanization, and gave rise to global transportation and communication networks. The subsequent Information Age, catalyzed by the invention of the transistor and the digital computer, further compressed geographical distances and transformed data into the world's primary economic currency.\n\nToday, technology evolution is characterized by unprecedented convergence across disparate fields, including biotechnology, nanotechnology, cognitive science, and digital systems. This interconnected growth creates compounding innovations that continually reshape labor markets, geopolitical balances, and ethical frameworks. Understanding this continuum requires examining not only the artifacts produced, but the socio-economic pressures, scientific breakthroughs, and institutional structures that have historically directed human ingenuity.",
+ "overview": "The evolution of computing and consumer technology — mainframes to mobile to AI.",
+ "introduction": "The evolution of computing and consumer technology — mainframes to mobile to AI.",
  "timeline": [
   {
-   "date": "c. 2600000 BCE",
-   "title": "Oldowan Stone Tools",
-   "description": "Early hominids begin manufacturing the first stone flakes and cores, marking the dawn of systematic technological creation."
-  },
-  {
-   "date": "c. 400000 BCE",
-   "title": "Controlled Use of Fire",
-   "description": "Early humans master fire control, providing warmth, protection, and a means to cook food, which alters human evolution and social structures."
-  },
-  {
-   "date": "c. 3500 BCE",
-   "title": "Invention of the Wheel",
-   "description": "The invention of the wheel in Mesopotamia revolutionizes transportation, pottery production, and mechanical leverage."
-  },
-  {
-   "date": "c. 3200 BCE",
-   "title": "Development of Writing",
-   "description": "Cuneiform script emerges in Sumer, enabling the storage, transmission, and administration of complex economic and cultural information."
-  },
-  {
-   "date": "c. 100 CE",
-   "title": "Invention of Paper",
-   "description": "Tsai Lun is traditionally credited with inventing paper in Han Dynasty China, vastly improving administrative communication and record-keeping."
-  },
-  {
-   "date": "c. 1440",
-   "title": "Gutenberg Printing Press",
-   "description": "Johannes Gutenberg introduces movable-type printing to Europe, sparking the mass dissemination of knowledge, literacy, and scientific inquiry."
-  },
-  {
-   "date": "1712",
-   "title": "Newcomen Steam Engine",
-   "description": "Thomas Newcomen builds the first practical atmospheric engine, initiating the mechanical extraction of energy from fossil fuels."
-  },
-  {
-   "date": "1769",
-   "title": "Watt Steam Engine",
-   "description": "James Watt patents a significantly improved steam engine with a separate condenser, providing the primary mechanical power source for the Industrial Revolution."
-  },
-  {
-   "date": "1837",
-   "title": "Electric Telegraph",
-   "description": "Samuel Morse and other innovators develop the electric telegraph, decoupling communication speed from physical transportation."
-  },
-  {
-   "date": "1879",
-   "title": "Practical Incandescent Lamp",
-   "description": "Thomas Edison and his team develop a long-lasting incandescent light bulb, facilitating urban electrification and altered human sleep-wake cycles."
-  },
-  {
-   "date": "1903",
-   "title": "First Powered Flight",
-   "description": "The Wright brothers successfully fly the first controlled, powered, and sustained heavier-than-air human aircraft, inaugurating the aviation age."
-  },
-  {
-   "date": "1947",
-   "title": "Invention of the Transistor",
-   "description": "John Bardeen, Walter Brattain, and William Shockley invent the transistor at Bell Labs, replacing vacuum tubes and enabling modern electronics."
-  },
-  {
-   "date": "1957",
-   "title": "Launch of Sputnik 1",
-   "description": "The Soviet Union launches the first artificial Earth satellite, initiating the space race and global satellite telecommunications."
-  },
-  {
-   "date": "1969",
-   "title": "Creation of ARPANET",
-   "description": "The United States Department of Defense establishes ARPANET, laying the foundational packet-switching architecture for the modern internet."
-  },
-  {
    "date": "1971",
-   "title": "Commercial Microprocessor",
-   "description": "Intel releases the 4004, the first commercially available single-chip microprocessor, democratizing computing power."
+   "title": "Intel 4004",
+   "description": "The first commercial microprocessor."
   },
   {
-   "date": "1989",
-   "title": "Invention of the World Wide Web",
-   "description": "Tim Berners-Lee invents the World Wide Web at CERN, making the internet accessible to the general public through graphical browsers."
+   "date": "1981",
+   "title": "IBM PC",
+   "description": "Personal computing goes mainstream."
   },
   {
-   "date": "1991",
-   "title": "Global System for Mobile Communications (GSM)",
-   "description": "Commercial digital cellular networks deploy widely, initiating the mobile communication boom that eventually connects billions of people."
+   "date": "1995",
+   "title": "Windows 95",
+   "description": "The GUI era accelerates."
   },
   {
-   "date": "2007",
-   "title": "Modern Smartphone Revolution",
-   "description": "The introduction of capacitive touchscreen smartphones merges computing, photography, and internet access into pocket-sized personal devices."
-  },
-  {
-   "date": "2012",
-   "title": "Deep Learning Breakthrough",
-   "description": "Advances in deep neural networks achieve watershed improvements in computer vision and speech recognition, accelerating artificial intelligence development."
+   "date": "2010",
+   "title": "Mobile-first world",
+   "description": "Smartphones surpass PC sales."
   }
  ],
  "key_dates": [
   {
-   "date": "c. 2600000 BCE",
-   "event": "Oldowan Stone Tools"
-  },
-  {
-   "date": "c. 400000 BCE",
-   "event": "Controlled Use of Fire"
-  },
-  {
-   "date": "c. 3500 BCE",
-   "event": "Invention of the Wheel"
-  },
-  {
-   "date": "c. 3200 BCE",
-   "event": "Development of Writing"
-  },
-  {
-   "date": "c. 100 CE",
-   "event": "Invention of Paper"
-  },
-  {
-   "date": "c. 1440",
-   "event": "Gutenberg Printing Press"
-  },
-  {
-   "date": "1712",
-   "event": "Newcomen Steam Engine"
-  },
-  {
-   "date": "1769",
-   "event": "Watt Steam Engine"
-  },
-  {
-   "date": "1837",
-   "event": "Electric Telegraph"
-  },
-  {
-   "date": "1879",
-   "event": "Practical Incandescent Lamp"
-  },
-  {
-   "date": "1903",
-   "event": "First Powered Flight"
-  },
-  {
-   "date": "1947",
-   "event": "Invention of the Transistor"
-  },
-  {
-   "date": "1957",
-   "event": "Launch of Sputnik 1"
-  },
-  {
-   "date": "1969",
-   "event": "Creation of ARPANET"
-  },
-  {
    "date": "1971",
-   "event": "Commercial Microprocessor"
+   "event": "Intel 4004"
   },
   {
-   "date": "1989",
-   "event": "Invention of the World Wide Web"
+   "date": "1981",
+   "event": "IBM PC"
   },
   {
-   "date": "1991",
-   "event": "Global System for Mobile Communications (GSM)"
+   "date": "1995",
+   "event": "Windows 95"
   },
   {
-   "date": "2007",
-   "event": "Modern Smartphone Revolution"
-  },
-  {
-   "date": "2012",
-   "event": "Deep Learning Breakthrough"
+   "date": "2010",
+   "event": "Mobile-first world"
   }
  ],
  "recent_articles": [
@@ -185,13 +50,6 @@
    "url": "https://portal.sina.com.hk/finance/finance-globenewswire/globenewswire/2026/11/11/1983509/opektech-com-a-new-vision-for-gpu-computing/",
    "date": "20261111",
    "image": "https://ml.globenewswire.com/Resource/Download/d0830507-16cb-4ef0-84b9-23d2903259f0/image1.png"
-  },
-  {
-   "title": "WiMi Researches Quantum Computing Simulation Model Based on Hybrid Parallel Architecture",
-   "source": "manilatimes.net",
-   "url": "https://www.manilatimes.net/2026/10/01/tmt-newswire/pr-newswire/wimi-researches-quantum-computing-simulation-model-based-on-hybrid-parallel-architecture/2436498",
-   "date": "20260930",
-   "image": "https://www.manilatimes.net/theme_manilatimes/images/TMT_1920x1008.jpg"
   },
   {
    "title": "Cellid AR Glasses Reference Design Featured in  Extended Reality : Visions of the Future  Exhibition at the Computer History Museum",
@@ -299,32 +157,11 @@
    "image": "https://ml-eu.globenewswire.com/media/ODYwZmQ3ZmEtMTBhZS00MmQ4LWI4NmUtZjM4OWI1NmE3NjlhLTEwMTEwNjktMjAyNi0xMC0wMi1lbg==/tiny/BULL-SAS.png"
   },
   {
-   "title": "Curry top tech products of the year revealed - from AI assistants to entertainment",
-   "source": "dailystar.co.uk",
-   "url": "https://www.dailystar.co.uk/tech/news/currys-top-tech-products-year-37718760",
-   "date": "20260930",
-   "image": "https://i2-prod.dailystar.co.uk/article37718752.ece/ALTERNATES/s1200d/0_image-23.png"
-  },
-  {
-   "title": "Best tech of 2027 listed as  people struggle to keep up",
-   "source": "plymouthherald.co.uk",
-   "url": "https://www.plymouthherald.co.uk/whats-on/shopping/best-tech-2026-listed-tendendo-11178061",
-   "date": "20260930",
-   "image": "https://i2-prod.bristolpost.co.uk/news/uk-world-news/article11178062.ece/ALTERNATES/s1200/1_image-37.png"
-  },
-  {
    "title": "Mercedes - Benz and NVIDIA Deepen Strategic Partnership , Jointly Develop Next - Generation Driver - Assistance System",
    "source": "autonews.gasgoo.com",
    "url": "https://autonews.gasgoo.com/articles/market-industry/mercedes-benz-and-nvidia-deepen-strategic-partnership-jointly-develop-next-generation-driver-assistance-system-2113104484183453697",
    "date": "20261022",
    "image": "https://gascloud.gasgoo.com/production/2026/10/1138362c-34f3-4ad5-991e-320ce76e8087-1792667087.png"
-  },
-  {
-   "title": "Best tech of 2027 listed as  people struggle to keep up",
-   "source": "hulldailymail.co.uk",
-   "url": "https://www.hulldailymail.co.uk/whats-on/shopping/best-tech-2026-listed-tendendo-11178061",
-   "date": "20260930",
-   "image": "https://i2-prod.bristolpost.co.uk/news/uk-world-news/article11178062.ece/ALTERNATES/s1200/1_image-37.png"
   },
   {
    "title": "Bull opens new production building in France and doubles production capacity to meet the new challenges of AI",
@@ -353,79 +190,49 @@
    "url": "https://www.thehindubusinessline.com/brandhub/pr-release/supermicro-brings-nvidia-aerial-ran-computer-solutions-to-the-network-edge-with-nokia-to-enable-low-latency-ai-services/article71607385.ece",
    "date": "20261021",
    "image": "https://bl-i.thgim.com/public/incoming/mxutfg/article71607383.ece/alternates/LANDSCAPE_1200/SUPER-MICRO-COMPUTERS-INC-AI-RAN-Solutions.jpg"
+  },
+  {
+   "title": "AI making major splash in trade with ASEAN",
+   "source": "china.org.cn",
+   "url": "http://www.china.org.cn/2026-10/02/content_118720616.shtml",
+   "date": "20261002",
+   "image": null
+  },
+  {
+   "title": "China Mobile Hong Kong Establishes Hong Kong First U6G Network",
+   "source": "manilatimes.net",
+   "url": "https://www.manilatimes.net/2026/10/18/tmt-newswire/pr-newswire/china-mobile-hong-kong-establishes-hong-kongs-first-u6g-network/2448042",
+   "date": "20261017",
+   "image": "https://manilatimes.net/manilatimes/uploads/images/2026/10/18/1264643.jpg"
+  },
+  {
+   "title": "HKU and Global Cybersecurity Alliance jointly establish Centre for AI and Cybersecurity Research",
+   "source": "prnewswire.com",
+   "url": "https://www.prnewswire.com/news-releases/hku-and-global-cybersecurity-alliance-jointly-establish-centre-for-ai-and-cybersecurity-research-302909947.html",
+   "date": "20261019",
+   "image": "https://mmx.prnewswire.com/media/MS2014187/20261015060522EDT_image_1.jpg?id=OA3021265&p=facebook"
+  },
+  {
+   "title": "AI making major splash in trade with ASEAN",
+   "source": "global.chinadaily.com.cn",
+   "url": "http://global.chinadaily.com.cn/a/202610/02/WS6abeef0ce4b06d4aa05612aa.html",
+   "date": "20261002",
+   "image": "http://img2.chinadaily.com.cn/images/202610/02/6abeef0ce4b06d4a392d76e8.png"
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
- "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/3e8ae999e91845af3fe355126e8e841708f97c46.jpg?Authorization=3_20261229081959_0d8072a2fe5ff280037f942b_7ff6366268e0e8fa7dcd64e1682fa3c9ed26155e_005_20270105081959_0000_dnld",
+ "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/3e8ae999e91845af3fe355126e8e841708f97c46.jpg?Authorization=3_20261230203003_df1739ed1c55d0d1ac72eb7f_d1dfee74c550a3f3aa7e366ca568e7793fe8c86a_005_20270106203003_0000_dnld",
  "image_attribution": "Thomas Kitchin / Public domain / Wikimedia Commons",
  "years": [
-  1712,
-  1769,
-  1837,
-  1879,
-  1903,
-  1947,
-  1957,
-  1969,
   1971,
-  1989,
-  1991,
-  2007,
-  2012
+  1981,
+  1995,
+  2010
  ],
  "decades": [
-  "1710s",
-  "1760s",
-  "1830s",
-  "1870s",
-  "1900s",
-  "1940s",
-  "1950s",
-  "1960s",
   "1970s",
   "1980s",
   "1990s",
-  "2000s",
   "2010s"
- ],
- "history": "The historical progression of technology is generally divided into several major epochs, beginning with the Stone Age, where basic material manipulation dominated survival. The discovery of metallurgy during the Bronze and Iron Ages enabled the creation of durable tools and weapons, fundamentally altering warfare, agriculture, and governance structures. The medieval and early modern periods saw significant incremental improvements in maritime navigation, printing, and mechanical power generation, laying the groundwork for the scientific revolution.\n\nThe advent of the Industrial Revolution in Great Britain during the mid-18th century shifted the technological paradigm toward mechanization and mass production. Steam power, followed quickly by the harnessing of electricity and the internal combustion engine, restructured global economies and accelerated globalization. The 20th century witnessed the emergence of electronics, telecommunications, and aerospace engineering, propelled largely by geopolitical competition and global warfare.\n\nIn the latter half of the 20th century, the digital revolution introduced microprocessors and network architectures, culminating in the internet and personal computing. This modern phase shifted the primary focus of technological evolution from physical labor augmentation to cognitive and informational processing. Contemporary advancements in artificial intelligence and automation represent the latest chapter in this long historical arc, continuing a millennia-old pattern of extending human physical and mental capacities.",
- "significance": "Technology evolution remains the central pillar of modern human civilization, dictating the structural parameters of global economic productivity, public health, and social interaction. Its contemporary relevance is underscored by the urgent need to manage the dual-edged nature of innovation: while technological advances have dramatically increased life expectancy, connected the globe, and democratized access to information, they have also introduced profound systemic challenges, including climate change, nuclear proliferation, autonomous warfare, and digital surveillance capitalism. Consequently, directing the future trajectory of technological evolution through ethical governance, sustainable engineering, and inclusive policy is one of the most critical challenges facing modern society.",
- "key_events": [
-  {
-   "title": "The Industrial Revolution",
-   "date": "1760-1840",
-   "description": "Marked the transition from agrarian economies to mechanized industrial production powered by coal and steam. This period redefined human labor, urbanization, and global trade networks."
-  },
-  {
-   "title": "The Invention of the Transistor",
-   "date": "1947",
-   "description": "Revolutionized electronics by providing a solid-state switch to control electrical signals. It allowed electronic devices to become vastly smaller, cheaper, and more reliable."
-  },
-  {
-   "title": "The Birth of the Internet",
-   "date": "1969",
-   "description": "Emerged from military research projects to create decentralized computer networks. It ultimately transformed global communication, commerce, and information sharing."
-  },
-  {
-   "title": "The Microprocessor Revolution",
-   "date": "1971",
-   "description": "Condensed central processing units onto single silicon chips. This breakthrough made computing affordable and accessible for businesses, homes, and eventually individuals."
-  },
-  {
-   "title": "The Artificial Intelligence Boom",
-   "date": "2010s-Present",
-   "description": "Driven by massive datasets, advanced algorithms, and high-performance computing hardware, AI systems have begun automating complex cognitive tasks across industries."
-  }
- ],
- "related_topics": [
-  "Industrial Revolution",
-  "History of Computing",
-  "Information Age",
-  "Innovation Economics",
-  "Science and Technology Studies"
- ],
- "word_count": 1141,
- "timeline_events": 19,
- "research_status": "complete",
- "updated_at": "2026-12-29T21:06:19Z"
+ ]
 }
