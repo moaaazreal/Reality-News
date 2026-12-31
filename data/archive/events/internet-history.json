@@ -6,29 +6,89 @@
  "description": "From ARPANET to the global web — the network that reshaped communication, commerce and society.",
  "timeline": [
   {
-   "date": "1969",
-   "title": "ARPANET's first message",
-   "description": "The first nodes of ARPANET exchange data."
+   "date": "1969-10",
+   "title": "First ARPANET Message",
+   "description": "Researchers successfully transmit the first message, 'LO', between computers at UCLA and Stanford University."
   },
   {
-   "date": "1983",
-   "title": "TCP/IP adoption",
-   "description": "ARPANET switches to TCP/IP, the modern internet protocol."
+   "date": "1972",
+   "title": "Introduction of Network Email",
+   "description": "Ray Tomlinson invents network email, creating the '@' symbol convention to route messages across different hosts."
+  },
+  {
+   "date": "1973",
+   "title": "First International Connections",
+   "description": "ARPANET establishes international connections to nodes in Norway and the United Kingdom."
+  },
+  {
+   "date": "1974",
+   "title": "TCP Concept Published",
+   "description": "Vint Cerf and Bob Kahn publish their seminal paper detailing Transmission Control Protocol for packet-switched networks."
+  },
+  {
+   "date": "1983-01",
+   "title": "TCP/IP Adoption",
+   "description": "ARPANET officially transitions to the TCP/IP protocol suite, establishing the technical foundation for the modern Internet."
+  },
+  {
+   "date": "1984",
+   "title": "Domain Name System (DNS)",
+   "description": "The Domain Name System is introduced, replacing numerical IP addresses with human-readable domain names like .com, .org, and .edu."
+  },
+  {
+   "date": "1989-03",
+   "title": "Invention of the World Wide Web",
+   "description": "Tim Berners-Lee submits his initial proposal for the World Wide Web while working at CERN."
   },
   {
    "date": "1991",
-   "title": "World Wide Web goes public",
-   "description": "Tim Berners-Lee releases the WWW."
+   "title": "First Web Page Goes Live",
+   "description": "The World Wide Web becomes publicly available on the Internet as Tim Berners-Lee publishes the first-ever website."
+  },
+  {
+   "date": "1993",
+   "title": "Release of Mosaic Browser",
+   "description": "The Mosaic web browser is released, popularizing the graphical interface and driving early mainstream adoption of the Web."
+  },
+  {
+   "date": "1994",
+   "title": "Commercialization and E-Commerce",
+   "description": "Netscape Navigator launches, and early e-commerce platforms like Amazon and Craigslist are founded."
+  },
+  {
+   "date": "1998",
+   "title": "Founding of Google",
+   "description": "Google is incorporated, eventually transforming how users discover and navigate information on the Internet."
+  },
+  {
+   "date": "2001",
+   "title": "Launch of Wikipedia",
+   "description": "Wikipedia launches, demonstrating the collaborative potential of user-generated content on the web."
   },
   {
    "date": "2004",
-   "title": "Social media era",
-   "description": "Facebook launches, reshaping online interaction."
+   "title": "Rise of Social Media (Web 2.0)",
+   "description": "Facebook is launched, marking the rapid ascent of interactive social networking platforms and user-driven content."
   },
   {
    "date": "2007",
-   "title": "Smartphone internet",
-   "description": "The iPhone puts the web in every pocket."
+   "title": "Introduction of the Smartphone Era",
+   "description": "The release of the iPhone accelerates mobile internet usage, shifting traffic increasingly away from desktop computers."
+  },
+  {
+   "date": "2010",
+   "title": "Cloud Computing and Streaming Boom",
+   "description": "High-speed broadband proliferation enables cloud storage dominance and the mass scaling of video streaming services."
+  },
+  {
+   "date": "2016",
+   "title": "Global Internet Penetration Milestone",
+   "description": "Estimates indicate that over half of the global human population is actively using the Internet."
+  },
+  {
+   "date": "2020",
+   "title": "Pandemic Acceleration",
+   "description": "COVID-19 lockdowns drive unprecedented reliance on the Internet for remote work, education, and global commerce."
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
