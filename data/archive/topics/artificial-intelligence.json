@@ -1,145 +1,73 @@
 {
  "slug": "artificial-intelligence",
  "name": "Artificial Intelligence",
- "overview": "Artificial intelligence (AI) is the capability of computational systems to perform tasks typically associated with human intelligence, spanning computer science, engineering, and mathematics. Founded as an academic discipline in 1956, the field has experienced alternating waves of optimism and funding contractions, known as AI winters, before surging ahead in the 21st century via deep learning and generative models.",
- "introduction": "Artificial intelligence represents a broad and evolving scientific field that develops methods and software enabling computational systems to perceive their environments, reason, learn, and take actions to maximize their chances of achieving defined goals. Prominent modern applications include advanced web search engines, chatbots, virtual assistants, autonomous vehicles, complex strategy game analysis, and multi-modal content generation spanning text, images, audio, and video.\n\nThe traditional goals of AI research encompass learning, reasoning, knowledge representation, planning, natural language processing, perception, and robotics support. Researchers utilize diverse techniques ranging from state space search, mathematical optimization, and formal logic to artificial neural networks, probabilistic statistics, and economic operations research. In addition to computer science, the discipline draws heavily upon psychology, linguistics, philosophy, and neuroscience.\n\nToday, prominent organizations such as OpenAI, Google DeepMind, and Meta pursue artificial general intelligence (AGI)—systems intended to complete nearly any cognitive task at least as well as an average human. As these capabilities have expanded dramatically, widespread adoption has also amplified critical discussions regarding AI safety, unintended societal harms, copyright and privacy concerns, environmental resource footprints, and long-term existential risks.",
+ "overview": "The development of machines capable of performing tasks that require human-like intelligence — from early symbolic AI to modern deep learning systems.",
+ "introduction": "The development of machines capable of performing tasks that require human-like intelligence — from early symbolic AI to modern deep learning systems.",
  "timeline": [
   {
    "date": "1950",
-   "title": "Turing Test Proposed",
-   "description": "Mathematician Alan Turing published his seminal paper introducing the imitation game as an empirical test for machine intelligence."
+   "title": "Turing Test proposed",
+   "description": "Alan Turing publishes Computing Machinery and Intelligence, proposing the Turing Test."
   },
   {
    "date": "1956",
-   "title": "Dartmouth Workshop",
-   "description": "John McCarthy, Marvin Minsky, and colleagues organized the Dartmouth Summer Research Project, officially founding AI as an academic discipline."
-  },
-  {
-   "date": "1956",
-   "title": "Logic Theorist",
-   "description": "Allen Newell, Herbert Simon, and Cliff Shaw developed the Logic Theorist, widely considered the first running artificial intelligence program."
-  },
-  {
-   "date": "1966",
-   "title": "ELIZA Chatbot",
-   "description": "Joseph Weizenbaum created ELIZA at MIT, an early natural language processing program that simulated a Rogerian psychotherapist."
-  },
-  {
-   "date": "1969",
-   "title": "Perceptrons Published",
-   "description": "Marvin Minsky and Seymour Papert published 'Perceptrons', highlighting the mathematical limitations of single-layer neural networks and contributing to the first AI winter."
-  },
-  {
-   "date": "1980",
-   "title": "XCON Expert System",
-   "description": "Digital Equipment Corporation deployed XCON, marking a major commercial success for rule-based expert systems and reviving industry interest."
+   "title": "Dartmouth Conference",
+   "description": "The term Artificial Intelligence is coined at the Dartmouth Summer Research Project."
   },
   {
    "date": "1997",
-   "title": "Deep Blue Defeats Kasparov",
-   "description": "IBM's Deep Blue supercomputer defeated reigning world chess champion Garry Kasparov in a historic six-game match."
-  },
-  {
-   "date": "2011",
-   "title": "Watson Wins Jeopardy!",
-   "description": "IBM's question-answering system Watson defeated human champions Ken Jennings and Brad Rutter on the quiz show Jeopardy!"
+   "title": "Deep Blue beats Kasparov",
+   "description": "IBM Deep Blue defeats world chess champion Garry Kasparov."
   },
   {
    "date": "2012",
-   "title": "AlexNet Breakthrough",
-   "description": "Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton won the ImageNet competition using a deep convolutional neural network accelerated by GPUs."
-  },
-  {
-   "date": "2016",
-   "title": "AlphaGo Defeats Lee Sedol",
-   "description": "Google DeepMind's AlphaGo defeated world champion Lee Sedol in the ancient game of Go, a milestone previously thought decades away."
+   "title": "AlexNet deep learning breakthrough",
+   "description": "Deep neural networks transform computer vision."
   },
   {
    "date": "2017",
-   "title": "Transformer Architecture Introduced",
-   "description": "Google researchers published 'Attention Is All You Need', introducing the transformer neural network architecture that underpins modern generative AI."
-  },
-  {
-   "date": "2020",
-   "title": "GPT-3 Released",
-   "description": "OpenAI released GPT-3, demonstrating unprecedented few-shot text generation capabilities across a vast range of natural language tasks."
+   "title": "Transformer architecture",
+   "description": "Google publishes Attention Is All You Need."
   },
   {
    "date": "2022",
-   "title": "ChatGPT Launch",
-   "description": "OpenAI launched ChatGPT to the public, igniting a worldwide consumer and commercial boom in generative artificial intelligence applications."
+   "title": "ChatGPT launch",
+   "description": "Conversational AI reaches mass adoption."
   },
   {
    "date": "2023",
-   "title": "AlphaFold Protein Structure Database",
-   "description": "DeepMind released predicted structures for nearly all cataloged proteins, revolutionizing structural biology and medical research."
-  },
-  {
-   "date": "2024",
-   "title": "Reasoning Models Emerge",
-   "description": "Advanced reasoning models utilizing chains of thought were introduced, significantly improving performance in complex mathematics and coding."
+   "title": "Multimodal models era",
+   "description": "Large language models integrate text, image and audio capabilities."
   }
  ],
  "key_dates": [
   {
    "date": "1950",
-   "event": "Turing Test Proposed"
+   "event": "Turing Test proposed"
   },
   {
    "date": "1956",
-   "event": "Dartmouth Workshop"
-  },
-  {
-   "date": "1956",
-   "event": "Logic Theorist"
-  },
-  {
-   "date": "1966",
-   "event": "ELIZA Chatbot"
-  },
-  {
-   "date": "1969",
-   "event": "Perceptrons Published"
-  },
-  {
-   "date": "1980",
-   "event": "XCON Expert System"
+   "event": "Dartmouth Conference"
   },
   {
    "date": "1997",
-   "event": "Deep Blue Defeats Kasparov"
-  },
-  {
-   "date": "2011",
-   "event": "Watson Wins Jeopardy!"
+   "event": "Deep Blue beats Kasparov"
   },
   {
    "date": "2012",
-   "event": "AlexNet Breakthrough"
-  },
-  {
-   "date": "2016",
-   "event": "AlphaGo Defeats Lee Sedol"
+   "event": "AlexNet deep learning breakthrough"
   },
   {
    "date": "2017",
-   "event": "Transformer Architecture Introduced"
-  },
-  {
-   "date": "2020",
-   "event": "GPT-3 Released"
+   "event": "Transformer architecture"
   },
   {
    "date": "2022",
-   "event": "ChatGPT Launch"
+   "event": "ChatGPT launch"
   },
   {
    "date": "2023",
-   "event": "AlphaFold Protein Structure Database"
-  },
-  {
-   "date": "2024",
-   "event": "Reasoning Models Emerge"
+   "event": "Multimodal models era"
   }
  ],
  "recent_articles": [
@@ -186,32 +114,11 @@
    "image": "https://www.manilatimes.net/theme_manilatimes/images/TMT_1920x1008.jpg"
   },
   {
-   "title": "Faster , bigger , easier : Interpol stark warning on AI - fuelled cybercrime for corporate world",
-   "source": "moneycontrol.com",
-   "url": "https://www.moneycontrol.com/world/faster-bigger-easier-interpol-s-stark-warning-on-ai-fuelled-cybercrime-for-corporate-world-article-14043258.html",
-   "date": "20261002",
-   "image": "https://images.moneycontrol.com/static-mcnews/2026/06/20260615031933_artificial-intelligence-blocks-bloomberg.jpg"
-  },
-  {
-   "title": "The West created an uncontrollable monster as Putin prepares Russia for the 2027 AI nightmare",
-   "source": "bankingnews.gr",
-   "url": "https://www.bankingnews.gr/diethni/articles/919598/the-west-created-an-uncontrollable-monster-as-putin-prepares-russia-for-the-2027-ai-nightmare",
-   "date": "20261228",
-   "image": "https://www.bankingnews.gr/media/k2/items/cache/055d505069e9904e55acffd9a369295c_XL.jpg?v=2"
-  },
-  {
    "title": "Ransomware hits cyber insurance for 47 % of Singapore firms",
    "source": "sbr.com.sg",
    "url": "https://sbr.com.sg/insurance/news/ransomware-hits-cyber-insurance-47-singapore-firms",
    "date": "20261016",
    "image": "https://sbr.com.sg/s3/files/styles/opengraph/public/2026-10/by-pressmaster-from-envato_two-young-intercultural-programmers-trying-to-solv-2023-11-27-04-58-03-utc_cyber.jpg?h=a0def058&itok=oGCF1zl8"
-  },
-  {
-   "title": "Gavin Newsom orders California firms to keep  AI  name unchanged after Trump  superintelligence  decree",
-   "source": "timesofindia.indiatimes.com",
-   "url": "https://timesofindia.indiatimes.com/world/us/gavin-newsom-orders-california-firms-to-keep-ai-name-unchanged-after-trumps-superintelligence-decree/articleshow/134618783.cms",
-   "date": "20261001",
-   "image": "https://static.toiimg.com/thumb/msid-134619112,width-1280,height-720,resizemode-6,overlay-toi_sw,pt-32,y_pad-600/photo.jpg"
   },
   {
    "title": "Trump Rages At Fox News Host For Not Using His  Super Intelligence  Moniker",
@@ -221,18 +128,18 @@
    "image": "https://img.huffingtonpost.com/asset/6b0b9ab7180000763fd99a81.jpeg?cache=RjR14abFB7&ops=1200_630"
   },
   {
+   "title": "The West created an uncontrollable monster as Putin prepares Russia for the 2027 AI nightmare",
+   "source": "bankingnews.gr",
+   "url": "https://www.bankingnews.gr/diethni/articles/919598/the-west-created-an-uncontrollable-monster-as-putin-prepares-russia-for-the-2027-ai-nightmare",
+   "date": "20261228",
+   "image": "https://www.bankingnews.gr/media/k2/items/cache/055d505069e9904e55acffd9a369295c_XL.jpg?v=2"
+  },
+  {
    "title": "Microsoft can justify higher valuation as AI demand drives Azure growth , UBS says",
    "source": "proactiveinvestors.com",
    "url": "https://www.proactiveinvestors.com/companies/news/1100192/microsoft-can-justify-higher-valuation-as-ai-demand-drives-azure-growth-ubs-says-1100192.html",
    "date": "20261015",
    "image": "https://cdn.proactiveinvestors.com/eyJidWNrZXQiOiJwYS1jZG4iLCJrZXkiOiJ1cGxvYWRcL05ld3NcL0ltYWdlXC8yMDI2XzEwXC9zaHV0dGVyc3RvY2stMTM1NzQ5NjkwOS5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEyMDAsImhlaWdodCI6NjMwLCJmaXQiOiJjb3ZlciJ9fX0="
-  },
-  {
-   "title": "A US high school student won gold at the International AI Olympiad ; Team united states returned with 1 gold , 1 silver , and 2 honourable mentions",
-   "source": "timesofindia.indiatimes.com",
-   "url": "https://timesofindia.indiatimes.com/world/us/a-us-high-school-student-won-gold-at-the-international-ai-olympiad-team-usa-returned-with-1-gold-1-silver-and-2-honourable-mentions/articleshow/134619105.cms",
-   "date": "20261002",
-   "image": "https://static.toiimg.com/thumb/msid-134619249,width-1280,height-720,resizemode-6,overlay-toi_sw,pt-32,y_pad-600/photo.jpg"
   },
   {
    "title": "It Super Intelligence : Trump Takes Aim at Fox News Host Shannon Bream for Saying  Artificial Intelligence",
@@ -291,13 +198,6 @@
    "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/11/29/thumbs_b_c_e565e3085a59c49741016f7b6982f9b7.jpg"
   },
   {
-   "title": "Technology must serve humanity , AI should not create new dividing lines : Kazakhstan President",
-   "source": "news.webindia123.com",
-   "url": "https://news.webindia123.com/news/Articles/World/20261002/4506013.html",
-   "date": "20261001",
-   "image": null
-  },
-  {
    "title": "A  super  rebrand : Navy mandates dropping  artificial intelligence",
    "source": "navytimes.com",
    "url": "https://www.navytimes.com:443/off-duty/military-culture/2026/10/23/a-super-rebrand-navy-mandates-dropping-artificial-intelligence/",
@@ -305,95 +205,64 @@
    "image": "https://one.sightlinemg.com/wp-content/uploads/2026/10/AI.png.png"
   },
   {
-   "title": "Newsom Tells California Agencies to Keep Saying AI Despite Trump  Super Intelligence  Order",
-   "source": "theepochtimes.com",
-   "url": "https://www.theepochtimes.com/us/newsom-tells-california-agencies-to-keep-saying-ai-despite-trump-super-intelligence-order-6097292",
-   "date": "20261001",
-   "image": "https://img.theepochtimes.com/assets/uploads/2026/07/01/id6055969-AP26169562119974-1080x720.jpg"
-  },
-  {
    "title": "Someone please explain to her : Trump rips Fox News anchor for not going along with his high - tech rebrand * WorldNetDaily * by Joe Kovacs",
    "source": "wnd.com",
    "url": "https://www.wnd.com/2026/11/someone-please-explain-her-trump-rips-fox-news/",
    "date": "20261129",
    "image": "https://www.wnd.com/wp-content/uploads/2026/05/donald-trump-flag-serious-stern-media-reporters-microphones-1200x630.jpg"
+  },
+  {
+   "title": "Saturday October 24th - Open Thread - The Last Refuge",
+   "source": "theconservativetreehouse.com",
+   "url": "https://theconservativetreehouse.com/blog/2026/10/24/saturday-october-24th-open-thread-2/",
+   "date": "20261024",
+   "image": "https://theconservativetreehouse.com/wp-content/uploads/2014/05/tomb-of-the-unknown-memorial-day.jpg"
+  },
+  {
+   "title": "Saturday October 24th - Open Thread - The Last Refuge",
+   "source": "theconservativetreehouse.com",
+   "url": "https://theconservativetreehouse.com/blog/2026/10/24/saturday-october-24th-open-thread-2/comment-page-1/",
+   "date": "20261024",
+   "image": "https://theconservativetreehouse.com/wp-content/uploads/2014/05/tomb-of-the-unknown-memorial-day.jpg"
+  },
+  {
+   "title": "Fox News host targeted in Trump  AI  usage meltdown is unfazed , keeps using term he despises",
+   "source": "independent.co.uk",
+   "url": "https://www.independent.co.uk/news/world/americas/us-politics/fox-news-shannon-bream-trump-ai-si-b3093548.html",
+   "date": "20261129",
+   "image": "https://static.independent.co.uk/2026/11/29/19/10/Screenshot-2026-11-29-at-2-03-06-PM.jpg?trim=0,2,29,0&crop=1200:800"
+  },
+  {
+   "title": "Trump Threatens Media for Refusing to Call AI  Super Intelligence",
+   "source": "truthout.org",
+   "url": "https://truthout.org/articles/trump-threatens-media-for-refusing-to-call-ai-super-intelligence/",
+   "date": "20261130",
+   "image": "https://truthout.org/app/uploads/2026/11/2026-1130-trump-1200x675.jpg"
+  },
+  {
+   "title": "AI risks for Australian finance - Shafaqna English | International Shia News & Fatwas",
+   "source": "en.shafaqna.com",
+   "url": "https://en.shafaqna.com/495838/ai-risks-for-australian-finance/",
+   "date": "20261130",
+   "image": "https://en.shafaqna.com/wp-content/uploads/2026/11/en.shafaqna-AI-risks-for-Australian-finance.jpg"
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
+ "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/52689c3d3982f4aa49e2fff781d2b6b64fcd8350.png?Authorization=3_20261231080744_14dc9f124d47c8b36ddc5ffa_18d549d5bf4cd0b9021904239fd7725e14f0bd43_005_20270107080744_0000_dnld",
+ "image_attribution": "JPxG / Public domain / Wikimedia Commons",
  "years": [
   1950,
   1956,
-  1966,
-  1969,
-  1980,
   1997,
-  2011,
   2012,
-  2016,
   2017,
-  2020,
   2022,
-  2023,
-  2024
+  2023
  ],
  "decades": [
   "1950s",
-  "1960s",
-  "1980s",
   "1990s",
   "2010s",
   "2020s"
- ],
- "history": "The formal genesis of artificial intelligence occurred during the 1956 Dartmouth Summer Research Project, organized by John McCarthy, Marvin Minsky, Nathaniel Rochester, and Claude Shannon. Early decades were characterized by symbolic reasoning and heuristic search algorithms, exemplified by programs like the Logic Theorist and General Problem Solver. However, limitations in processing power and the combinatorial explosion of complex tasks led to the first major 'AI winter' in the 1970s, during which government and corporate funding dried up.\n\nA brief resurgence occurred in the 1980s with the commercialization of expert systems, which encoded human domain knowledge into rule-based engines. This too was followed by a secondary funding contraction when hardware maintenance and knowledge acquisition proved overly brittle. The modern era began taking shape in the late 1990s and 2000s as statistical machine learning methods gained prominence.\n\nA fundamental turning point arrived around 2012, when researchers successfully scaled artificial neural networks using graphics processing units (GPUs), sparking the deep learning revolution. This was further accelerated in 2017 by the introduction of the transformer architecture by Google researchers. The subsequent 2020s AI boom has been defined by unprecedented scaling of large language models and generative AI systems, transforming global industries and driving intense debates over regulation and ethics.",
- "significance": "Artificial intelligence has evolved from a niche academic pursuit into a foundational pillar of modern global infrastructure, fundamentally reshaping industries from healthcare and finance to creative arts and software engineering. Its modern iterations—particularly deep learning and large-scale generative models—have redefined human-computer interaction, automating complex cognitive tasks and accelerating scientific discovery in domains such as protein folding and materials science. Simultaneously, the rapid proliferation of AI has forced policymakers, ethicists, and technologists worldwide to confront profound challenges concerning workforce displacement, algorithmic bias, misinformation, and the long-term stewardship of increasingly autonomous systems.",
- "key_events": [
-  {
-   "title": "The Dartmouth Workshop",
-   "date": "1956",
-   "description": "A foundational summer workshop organized by prominent computer scientists that established artificial intelligence as a formal field of academic study. The event set the primary research agenda of simulating human cognitive traits."
-  },
-  {
-   "title": "Perceptrons and the First AI Winter",
-   "date": "1969",
-   "description": "The mathematical critique of single-layer neural networks by Minsky and Papert exposed critical computational limitations. This realization, combined with unmet promises, led to steep cuts in government and private research funding."
-  },
-  {
-   "title": "Deep Blue vs. Kasparov",
-   "date": "1997",
-   "description": "IBM's specialized chess computer defeated world champion Garry Kasparov, marking the first time a machine beat a reigning human champion in classical chess under tournament conditions."
-  },
-  {
-   "title": "The Deep Learning Revolution",
-   "date": "2012",
-   "description": "The breakthrough success of AlexNet demonstrated that deep convolutional neural networks, powered by modern graphical processing units and massive datasets, vastly outperformed traditional computer vision techniques."
-  },
-  {
-   "title": "Introduction of the Transformer Architecture",
-   "date": "2017",
-   "description": "Google researchers published the transformer model, utilizing self-attention mechanisms to process sequential data with unprecedented efficiency and scale, setting the stage for modern large language models."
-  },
-  {
-   "title": "The Generative AI Boom",
-   "date": "2022-2024",
-   "description": "The widespread public release of conversational interfaces and multi-modal generative models sparked massive global investment, widespread workforce disruption, and urgent policy debates regarding safety and regulation."
-  }
- ],
- "related_topics": [
-  "Machine Learning",
-  "Deep Learning",
-  "Natural Language Processing",
-  "Artificial Neural Networks",
-  "Computer Vision",
-  "Ethics of Artificial Intelligence"
- ],
- "word_count": 1059,
- "timeline_events": 15,
- "research_status": "complete",
- "updated_at": "2026-12-30T08:03:23Z",
- "knowledge_sources": [
-  "https://en.wikipedia.org/wiki/Artificial_intelligence"
- ],
- "attribution": "Contains content synthesized with knowledge from Wikipedia/Wikidata — CC BY-SA",
- "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/52689c3d3982f4aa49e2fff781d2b6b64fcd8350.png?Authorization=3_20261230080324_5efb69677e9e5bb84c1217db_0e238320974fa01ee6d608cee6e120352847f188_005_20270106080324_0000_dnld",
- "image_attribution": "JPxG / Public domain / Wikimedia Commons"
+ ]
 }
