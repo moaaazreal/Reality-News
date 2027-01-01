@@ -6,29 +6,79 @@
  "description": "From ARPANET to the global web — the network that reshaped communication, commerce and society.",
  "timeline": [
   {
-   "date": "1969",
-   "title": "ARPANET's first message",
-   "description": "The first nodes of ARPANET exchange data."
+   "date": "1969-10",
+   "title": "First ARPANET Message",
+   "description": "The first successful message, 'LO', was sent between computers at UCLA and Stanford Research Institute."
   },
   {
-   "date": "1983",
-   "title": "TCP/IP adoption",
-   "description": "ARPANET switches to TCP/IP, the modern internet protocol."
+   "date": "1972",
+   "title": "Introduction of Network Email",
+   "description": "Ray Tomlinson invented network email, introducing the '@' symbol to route messages to specific users on different hosts."
+  },
+  {
+   "date": "1973",
+   "title": "First International Connections",
+   "description": "ARPANET established international connections to institutions in Norway and the United Kingdom."
+  },
+  {
+   "date": "1983-01",
+   "title": "Adoption of TCP/IP",
+   "description": "ARPANET and the Defense Data Network officially adopted the TCP/IP protocol suite, establishing the technical foundation for the modern Internet."
+  },
+  {
+   "date": "1984",
+   "title": "Introduction of DNS",
+   "description": "The Domain Name System was introduced, replacing numeric IP addresses with standardized hierarchical naming conventions."
+  },
+  {
+   "date": "1988",
+   "title": "The Morris Worm",
+   "description": "The first major computer worm distributed across the Internet highlighted critical vulnerabilities in network security."
+  },
+  {
+   "date": "1989-03",
+   "title": "Proposal for the World Wide Web",
+   "description": "Tim Berners-Lee submitted his proposal for an information management system at CERN, giving birth to the World Wide Web."
   },
   {
    "date": "1991",
-   "title": "World Wide Web goes public",
-   "description": "Tim Berners-Lee releases the WWW."
+   "title": "Public Availability of the Web",
+   "description": "The World Wide Web was made publicly available on the Internet, expanding access beyond academic and government sectors."
+  },
+  {
+   "date": "1993",
+   "title": "Release of Mosaic Browser",
+   "description": "The National Center for Supercomputing Applications released Mosaic, the first graphical web browser that popularized the web."
+  },
+  {
+   "date": "1994",
+   "title": "Commercialization and E-Commerce",
+   "description": "Netscape Navigator launched, and early e-commerce platforms like Amazon and Craigslist were founded, marking the commercial boom."
+  },
+  {
+   "date": "1998",
+   "title": "Founding of Google",
+   "description": "Google was incorporated, revolutionizing web search and indexing methodologies."
+  },
+  {
+   "date": "2001",
+   "title": "Launch of Wikipedia",
+   "description": "Wikipedia was launched, embodying the collaborative, crowdsourced ethos of the early web."
   },
   {
    "date": "2004",
-   "title": "Social media era",
-   "description": "Facebook launches, reshaping online interaction."
+   "title": "Rise of Web 2.0 and Social Media",
+   "description": "The launch of Facebook catalyzed the transition toward user-generated content and interactive social platforms."
   },
   {
    "date": "2007",
-   "title": "Smartphone internet",
-   "description": "The iPhone puts the web in every pocket."
+   "title": "Introduction of the Smartphone Era",
+   "description": "The release of the iPhone brought mobile internet access to mainstream consumers, transforming daily usage habits."
+  },
+  {
+   "date": "2010",
+   "title": "Cloud Computing Maturation",
+   "description": "Major cloud infrastructure services scaled globally, shifting data storage and processing away from local hardware."
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",

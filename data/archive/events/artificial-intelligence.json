@@ -7,78 +7,38 @@
  "timeline": [
   {
    "date": "1950",
-   "title": "Turing Test Proposed",
-   "description": "Mathematician Alan Turing published 'Computing Machinery and Intelligence,' proposing the imitation game as a practical operational test for machine intelligence."
+   "title": "Turing Test proposed",
+   "description": "Alan Turing publishes Computing Machinery and Intelligence, proposing the Turing Test."
   },
   {
    "date": "1956",
-   "title": "Dartmouth Workshop",
-   "description": "John McCarthy, Marvin Minsky, Nathaniel Rochester, and Claude Shannon organized the Dartmouth Summer Research Project, formally founding artificial intelligence as an academic discipline."
-  },
-  {
-   "date": "1956",
-   "title": "Logic Theorist",
-   "description": "Allen Newell, Herbert A. Simon, and Cliff Shaw developed the Logic Theorist, widely considered the first working artificial intelligence program."
-  },
-  {
-   "date": "1966",
-   "title": "ELIZA Chatbot",
-   "description": "Joseph Weizenbaum developed ELIZA at MIT, an early natural language processing program that simulated a Rogerian psychotherapist through pattern matching."
-  },
-  {
-   "date": "1969",
-   "title": "Perceptrons Published",
-   "description": "Marvin Minsky and Seymour Papert published 'Perceptrons,' highlighting the mathematical limitations of single-layer neural networks and contributing to the onset of the first AI winter."
-  },
-  {
-   "date": "1980",
-   "title": "XCON Expert System",
-   "description": "Digital Equipment Corporation deployed XCON, a rule-based expert system that successfully configured computer orders, sparking a commercial boom in expert systems."
-  },
-  {
-   "date": "1987",
-   "title": "Second AI Winter",
-   "description": "The market for specialized Lisp machine hardware collapsed due to advances in personal computers, leading to a severe reduction in funding and interest in AI."
+   "title": "Dartmouth Conference",
+   "description": "The term Artificial Intelligence is coined at the Dartmouth Summer Research Project."
   },
   {
    "date": "1997",
-   "title": "Deep Blue Defeats Kasparov",
-   "description": "IBM's Deep Blue chess-playing computer defeated world chess champion Garry Kasparov in a historic six-game match."
-  },
-  {
-   "date": "2011",
-   "title": "IBM Watson Wins Jeopardy!",
-   "description": "IBM's question-answering system Watson defeated human champions Ken Jennings and Brad Rutter on the quiz show Jeopardy!, showcasing advanced natural language processing."
+   "title": "Deep Blue beats Kasparov",
+   "description": "IBM Deep Blue defeats world chess champion Garry Kasparov."
   },
   {
    "date": "2012",
-   "title": "ImageNet Breakthrough",
-   "description": "A deep convolutional neural network named AlexNet drastically outperformed prior computer vision techniques in the ImageNet competition, marking the dawn of the deep learning era."
-  },
-  {
-   "date": "2016",
-   "title": "AlphaGo Defeats Lee Sedol",
-   "description": "Google DeepMind's AlphaGo defeated 18-time world Go champion Lee Sedol, a milestone achievement given the game's immense complexity and intuitive nature."
+   "title": "AlexNet deep learning breakthrough",
+   "description": "Deep neural networks transform computer vision."
   },
   {
    "date": "2017",
-   "title": "Transformer Architecture Introduced",
-   "description": "Google researchers published 'Attention Is All You Need,' introducing the transformer neural network architecture that underpins modern large language models."
-  },
-  {
-   "date": "2020",
-   "title": "OpenAI Releases GPT-3",
-   "description": "OpenAI released GPT-3, an autoregressive language model with 175 billion parameters that demonstrated unprecedented few-shot text generation capabilities."
+   "title": "Transformer architecture",
+   "description": "Google publishes Attention Is All You Need."
   },
   {
    "date": "2022",
-   "title": "Launch of ChatGPT",
-   "description": "OpenAI launched ChatGPT, a conversational interface built on fine-tuned GPT models that sparked widespread public adoption and a global AI boom."
+   "title": "ChatGPT launch",
+   "description": "Conversational AI reaches mass adoption."
   },
   {
-   "date": "2024",
-   "title": "Reasoning Models Emerge",
-   "description": "AI developers introduced reasoning models trained to generate intermediate chains of thought, significantly improving performance on complex mathematics and coding tasks."
+   "date": "2023",
+   "title": "Multimodal models era",
+   "description": "Large language models integrate text, image and audio capabilities."
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
