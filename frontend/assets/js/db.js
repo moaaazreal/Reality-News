@@ -1,16 +1,15 @@
 /* Reality News — IndexedDB Layer
    Stores: live_news, breaking_news, trending_news, archive_index,
-   archive_topics, archive_events, article_details, cache_metadata,
-   user_preferences, bookmarks, reading_history, auth_session  */
+   archive_topics, archive_events, article_details, cache_metadata
+   (Jan 2027: user stores removed with signup/sign-in — owner order) */
 
 const RN_DB = (() => {
   const DB_NAME = "reality_news";
-  const DB_VERSION = 1;
+  const DB_VERSION = 2;
   const STORES = [
     "live_news", "breaking_news", "trending_news",
     "archive_index", "archive_topics", "archive_events",
-    "article_details", "image_metadata", "cache_metadata",
-    "user_preferences", "bookmarks", "reading_history", "auth_session"
+    "article_details", "image_metadata", "cache_metadata"
   ];
   let dbPromise = null;
 
@@ -24,6 +23,10 @@ const RN_DB = (() => {
           if (!db.objectStoreNames.contains(s)) {
             db.createObjectStore(s, { keyPath: "key" });
           }
+        }
+        /* drop the old user stores (auth removal, Jan 2027) */
+        for (const s of ["user_preferences", "bookmarks", "reading_history", "auth_session"]) {
+          if (db.objectStoreNames.contains(s)) db.deleteObjectStore(s);
         }
       };
       req.onsuccess = () => resolve(req.result);

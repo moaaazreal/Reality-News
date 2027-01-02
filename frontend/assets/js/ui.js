@@ -148,8 +148,9 @@ const RN_UI = (() => {
 
   function injectGlobalAds() {
     if (!C.ADSTERRA.ENABLED) return;
-    /* Social Bar: injected DIRECTLY into body (not a hidden container —
-       hidden holders break the floating bar). POPUNDER is banned (owner). */
+    /* SOCIAL BAR stays ACTIVE (owner clarification, Jan 2027) — injected
+       DIRECTLY into body (hidden holders break the floating bar).
+       POPUNDER is BANNED (owner) — never re-add it. */
     try {
       const conf = C.ADSTERRA.SOCIAL_BAR;
       if (conf && document.querySelector("script[data-rn-socialbar]") === null) {
@@ -165,8 +166,8 @@ const RN_UI = (() => {
         });
       }
     } catch (e) { /* ad failure must never break the page */ }
-    /* Dec 23 owner: sticky corner ads REMOVED — banners now sit IN-FLOW
-       above the footer (see renderFooter pre-footer strip). */
+    /* Dec 23 owner: sticky corner ads REMOVED — banners sit IN-FLOW above
+       the footer (see renderFooter pre-footer strip). */
   }
 
   /* ---------- header / footer ---------- */
@@ -200,14 +201,13 @@ const RN_UI = (() => {
         '<a class="logo" href="' + page("index.html") + '">REALITY <span>NEWS</span><small>' + esc(C.TAGLINE) + "</small></a>" +
         '<div class="header-actions">' +
           '<button class="icon-btn" id="theme-toggle" title="Dark / Light mode" aria-label="Toggle theme">◐</button>' +
-          '<div class="user-menu-wrap" id="user-menu-wrap"></div>' +
         "</div></div></div>" +
       '<nav class="main-nav"><div class="wrap"><ul>' +
         NAV.map(([href, label]) => '<li><a href="' + page(href) + '" class="' + (isActive(href) ? "active" : "") + '">' + esc(label) + "</a></li>").join("") +
       "</ul></div></nav>";
 
     document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
-    if (window.RN_USER) window.RN_USER.renderUserMenu(document.getElementById("user-menu-wrap"));
+    /* Jan 2027 owner order: signup/sign-in REMOVED permanently — no user menu */
   }
 
   function renderFooter() {
@@ -238,7 +238,7 @@ const RN_UI = (() => {
         '<div class="footer-col"><h4>Reality</h4><ul>' +
           '<li><a href="' + page("about.html") + '">About Us</a></li><li><a href="' + page("editorial-policy.html") + '">Editorial Policy</a></li>' +
           '<li><a href="' + page("corrections.html") + '">Corrections</a></li><li><a href="' + page("advertising.html") + '">Advertising</a></li>' +
-          '<li><a href="' + page("privacy-policy.html") + '">Privacy Policy</a></li><li><a href="' + page("terms.html") + '">Terms of Use</a></li>' +
+          '<li><a href="' + page("privacy-policy.html") + '">Privacy Policy</a></li><li><a href="' + page("terms.html") + '">Terms of Service</a></li>' +
           '<li><a href="' + page("contact.html") + '">Contact</a></li>' +
         "</ul></div>" +
       "</div>" +
@@ -286,7 +286,6 @@ const RN_UI = (() => {
         (opts.noSummary ? "" : '<p class="card-summary">' + esc(a.summary || "") + "</p>") +
         '<div class="card-actions">' +
           '<a class="chip-btn" href="' + page("article.html?id=") + id + '">Read More →</a>' +
-          '<button class="chip-btn bm-btn" data-id="' + id + '" data-title="' + esc(a.title) + '">🔖 Bookmark</button>' +
           '<button class="chip-btn sh-btn" data-id="' + id + '">↗ Share</button>' +
         "</div>" +
       "</div></article>"
@@ -306,21 +305,15 @@ const RN_UI = (() => {
         '<h3 class="card-title"><a href="' + page("article.html?id=") + id + '">' + esc(a.title) + "</a></h3>" +
         '<p class="card-summary">' + esc(a.summary || "") + "</p>" +
         '<div class="card-actions"><a class="chip-btn" href="' + page("article.html?id=") + id + '">Read More →</a>' +
-        '<button class="chip-btn bm-btn" data-id="' + id + '" data-title="' + esc(a.title) + '">🔖 Bookmark</button></div>' +
+        '<button class="chip-btn sh-btn" data-id="' + id + '">↗ Share</button></div>' +
       "</div></article>"
     );
   }
 
-  /* Global delegation for bookmark / share buttons */
+  /* Global delegation for share buttons */
   function bindCardActions(root) {
     (root || document).addEventListener("click", (e) => {
-      const bm = e.target.closest(".bm-btn");
       const sh = e.target.closest(".sh-btn");
-      if (bm) {
-        e.preventDefault();
-        window.RN_USER.toggleBookmark({ id: bm.dataset.id, title: bm.dataset.title || "" });
-        bm.classList.toggle("active", window.RN_USER.isBookmarked(bm.dataset.id));
-      }
       if (sh) {
         e.preventDefault();
         const url = location.origin + location.pathname.replace(/[^/]*$/, "") + "article.html?id=" + sh.dataset.id;

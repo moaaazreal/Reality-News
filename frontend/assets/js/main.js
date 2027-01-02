@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /* Main content: smart loading */
     A.smartLoad("live_news", "news/latest.json", (data, meta) => {
-      const arts = RN_USER.personalize(data.articles || []);
+      const arts = data.articles || [];
       if (!arts.length) {
         mainEl.innerHTML = '<div class="empty-state"><div class="icon">📰</div><h3>No news available yet</h3><p>The news pipeline is running — please refresh in a few minutes.</p></div>';
         return;
@@ -189,15 +189,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const name = U.catName(cat);
     $("cat-name").textContent = name;
     document.title = name + " — Reality News";
-    /* hidden category notice (blueprint 19.4) */
-    if ((RN_USER.hiddenCategories() || []).includes(cat)) {
-      const note = document.createElement("div");
-      note.className = "notice";
-      note.innerHTML = '👁 This category is hidden in your <a href="profile.html#prefs">Preferences</a> — it stays out of your personal feed, but you can still browse it here.';
-      $("cat-name").after(note);
-    }
     A.smartLoad("live_news", "news/latest.json", (data) => {
-      const arts = RN_USER.personalize((data.articles || []).filter((a) => a.category === cat));
+      const arts = (data.articles || []).filter((a) => a.category === cat);
       if (!arts.length) {
         $("cat-list").innerHTML = '<div class="empty-state"><div class="icon">📭</div><h3>No ' + U.esc(name) + ' news right now</h3><p>No stories are available in this category at the moment.</p></div>';
         return;
@@ -234,7 +227,6 @@ document.addEventListener("DOMContentLoaded", () => {
         $("article-content").innerHTML = '<div class="err-hero"><h1>404</h1><p>Story not found — it may have been archived.</p><a class="btn primary" href="index.html">← Back to Home</a></div>';
         return;
       }
-      await RN_USER.recordView(art);
       document.title = art.title + " — Reality News";
 
       const related = (await RN_DB.get("live_news", "current"))?.value?.articles
@@ -245,8 +237,6 @@ document.addEventListener("DOMContentLoaded", () => {
         '<article class="article-wrap">' +
         '<div class="article-head"><div class="crumb"><a href="category.html?cat=' + U.esc(art.category) + '">' + U.esc(U.catName(art.category)) + "</a></div>" +
         "<h1>" + U.esc(art.title) + "</h1>" +
-        ((RN_USER.getPrefs().urdu_mode && art.title_ur && art.title_ur !== art.title) ?
-          '<div style="font-size:20px;font-weight:600;direction:rtl;margin:4px 0;color:var(--text-2)">' + U.esc(art.title_ur) + "</div>" : "") +
         '<div class="article-meta"><span>' + U.esc(art.source || "Unknown source") + "</span><span>" + U.fmtDate(art.published_at) + "</span>" +
         (art.ai_processed ? '<span class="badge ai">AI-assisted summary</span>' : "") +
         (art.breaking ? '<span class="badge breaking">Breaking</span>' : "") + "</div></div>" +
@@ -257,7 +247,6 @@ document.addEventListener("DOMContentLoaded", () => {
         '<div class="article-inline-ad">' + U.adSlotHTML("native", "Sponsored") + "</div>" +
         '<div id="full-details" style="padding-bottom:20px"></div>' +
         '<div class="article-actions">' +
-          '<button class="btn primary bm-btn" data-id="' + U.esc(art.id) + '" data-title="' + U.esc(art.title) + '">🔖 Bookmark</button>' +
           '<button class="btn" id="share-btn">↗ Share</button>' +
           '<a class="btn" href="' + U.esc(art.url || "#") + '" target="_blank" rel="noopener">📰 Read Original Report ↗</a>' +
           '<a class="btn" href="corrections.html">⚠ Report Correction</a>' +
@@ -393,7 +382,7 @@ document.addEventListener("DOMContentLoaded", () => {
         A.load("news/latest.json"),
         A.load("news/sections.json").catch(() => null),
       ]);
-      const arts = RN_USER.personalize(live.articles || []);
+      const arts = live.articles || [];
       const ids = sec ? ((sec.sections || sec)[secKey] || []) : [];
       const byId = {};
       arts.forEach((a) => { byId[a.id] = a; });
@@ -479,266 +468,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { loadingEl: $("digest-content") });
   }
 
-  /* ============ MY NEWS ============ */
-  else if (page === "my-news") {
-    const followed = RN_USER.followedCategories();
-    const topics = RN_USER.followedTopics();
-    A.smartLoad("live_news", "news/latest.json", (data) => {
-      const arts = data.articles || [];
-      const matchTopic = (a) => topics.some((t) =>
-        (a.title + " " + (a.summary || "") + " " + (a.event || "")).toLowerCase().includes(t.toLowerCase()));
-      let feed = arts;
-      if (followed.length || topics.length) {
-        feed = arts.filter((a) => followed.includes(a.category) || matchTopic(a));
-      }
-      $("my-feed").innerHTML = feed.length ?
-        '<div class="row-list">' + feed.map(U.rowHTML).join("") + "</div>"
-        : '<div class="empty-state"><div class="icon">📰</div><h3>No news in your followed categories</h3><p><a href="profile.html#prefs" style="color:var(--accent)">Follow categories in Preferences →</a></p></div>';
-    }, { loadingEl: $("page-loading"), statusEl: $("page-status") });
-    const fc = $("followed-info");
-    const parts = [];
-    if (followed.length) parts.push("Categories: " + followed.map(U.catName).join(", "));
-    if (topics.length) parts.push("Topics: " + topics.join(", "));
-    fc.textContent = parts.length ? "Following — " + parts.join(" · ")
-      : "No categories or topics followed — showing the default feed. Follow categories in Preferences and topics from any Archive topic page.";
-  }
-
-  /* ============ MY LIBRARY (saved + collections, blueprint 19.5) ============ */
-  else if (page === "my-library") {
-    (async () => {
-      const listEl = $("library-list");
-      const collEl = $("collections-view");
-
-      const renderSaved = async () => {
-        const bms = (await RN_USER.getBookmarks()).map((r) => r.value).sort((a, b) => b.saved_at - a.saved_at);
-        const cols = RN_USER.getCollections();
-        listEl.innerHTML = bms.length ?
-          '<div class="grid grid-4">' + bms.map((a) => U.cardHTML(a)).join("") + "</div>"
-          : '<div class="empty-state"><div class="icon">🔖</div><h3>No saved articles yet</h3><p>Tap the Bookmark button on any news card — saved articles will appear here.</p></div>';
-        if (bms.length && cols.length) {
-          const add = document.createElement("div");
-          add.className = "card mt-md";
-          add.innerHTML = '<div class="card-head"><h3>Add a saved article to a collection</h3></div>' +
-            '<div class="row gap-sm wrap">' +
-            '<select id="add-coll-target">' + cols.map((c) => '<option value="' + c.id + '">' + U.esc(c.name) + " (" + c.items.length + ")</option>").join("") + "</select>" +
-            '<select id="add-coll-article">' + bms.map((a) => '<option value="' + U.esc(a.id) + '">' + U.trunc(U.esc(a.title), 60) + "</option>").join("") + "</select>" +
-            '<button class="btn btn-sm btn-primary" id="add-coll-btn">Add →</button></div>';
-          listEl.appendChild(add);
-          document.getElementById("add-coll-btn").onclick = () => {
-            const art = bms.find((x) => x.id === document.getElementById("add-coll-article").value);
-            RN_USER.addToCollection(document.getElementById("add-coll-target").value, art);
-            UI.okToast ? UI.okToast("Added to collection.") : alert("Added to collection.");
-            renderCollections();
-          };
-        }
-      };
-
-      const renderCollections = () => {
-        const cols = RN_USER.getCollections();
-        collEl.innerHTML =
-          '<div class="card mb-md"><div class="row gap-sm wrap">' +
-          '<input type="text" id="col-name" placeholder="New collection name (e.g. AI Developments)" style="max-width:320px" maxlength="60" />' +
-          '<button class="btn btn-sm btn-primary" id="col-create">+ Create Collection</button></div></div>' +
-          (cols.length ? cols.map((c) => `
-            <div class="card mb-md" data-cid="${c.id}">
-              <div class="card-head"><h3>📂 ${U.esc(c.name)}</h3>
-                <span class="muted small">${c.items.length} item${c.items.length === 1 ? "" : "s"}</span></div>
-              <div class="row gap-sm mb-md">
-                <button class="btn btn-sm" data-ren="${c.id}">✏ Rename</button>
-                <button class="btn btn-sm" data-open="${c.id}">${c.items.length ? "View Items" : "Empty"}</button>
-                <button class="btn btn-sm" data-del="${c.id}" style="border-color:var(--danger);color:var(--danger)">🗑 Delete</button>
-              </div>
-              <div class="row-list" id="items-${c.id}" style="display:none"></div>
-            </div>`).join("")
-          : '<div class="empty-state"><div class="icon">📂</div><h3>No collections yet</h3><p>Collections let you group saved articles — e.g. "AI Developments", "Pakistan News", "Science Discoveries".</p></div>');
-        document.getElementById("col-create").onclick = () => {
-          const name = document.getElementById("col-name").value.trim();
-          if (!name) { alert("Please enter a collection name."); return; }
-          RN_USER.createCollection(name);
-          renderCollections();
-        };
-        collEl.querySelectorAll("[data-ren]").forEach((b) => b.onclick = () => {
-          const c = RN_USER.getCollections().find((x) => x.id === b.getAttribute("data-ren"));
-          const name = prompt("Rename collection:", c.name);
-          if (name && name.trim()) { RN_USER.renameCollection(c.id, name.trim()); renderCollections(); }
-        });
-        collEl.querySelectorAll("[data-del]").forEach((b) => b.onclick = () => {
-          if (confirm("Delete this collection? Saved articles themselves stay in Saved Articles.")) {
-            RN_USER.deleteCollection(b.getAttribute("data-del"));
-            renderCollections();
-          }
-        });
-        collEl.querySelectorAll("[data-open]").forEach((b) => b.onclick = () => {
-          const cid = b.getAttribute("data-open");
-          const list = document.getElementById("items-" + cid);
-          if (list.style.display === "none") {
-            const items = RN_USER.getCollectionItems(cid);
-            list.innerHTML = items.length ? items.map((a) => U.rowHTML(a)).join("")
-              : '<p class="muted small">No items yet — add saved articles from the Saved Articles tab.</p>';
-            list.style.display = "";
-            list.querySelectorAll("[data-rm]").forEach((rm) => rm.onclick = () => {
-              RN_USER.removeFromCollection(cid, rm.getAttribute("data-rm"));
-              renderCollections();
-            });
-          } else list.style.display = "none";
-        });
-      };
-
-      /* wire item remove buttons inside rowHTML */
-      document.addEventListener("click", (e) => {
-        const rm = e.target.closest("[data-rm]");
-        if (rm) {
-          const cid = rm.closest("[data-cid]").getAttribute("data-cid");
-          RN_USER.removeFromCollection(cid, rm.getAttribute("data-rm"));
-          renderCollections();
-        }
-      });
-
-      document.querySelectorAll("[data-ltab]").forEach((b) => b.addEventListener("click", () => {
-        document.querySelectorAll("[data-ltab]").forEach((x) => x.classList.toggle("active", x === b));
-        const t = b.getAttribute("data-ltab");
-        listEl.style.display = t === "saved" ? "" : "none";
-        collEl.style.display = t === "collections" ? "" : "none";
-        if (t === "collections") renderCollections();
-      }));
-      await renderSaved();
-    })();
-  }
-
-  /* ============ MY ACTIVITY ============ */
-  else if (page === "my-activity") {
-    (async () => {
-      const hist = (await RN_USER.getHistory()).map((r) => r.value);
-      $("history-list").innerHTML = hist.length ?
-        '<div class="row-list">' + hist.map((a) =>
-          '<div class="row-item"><a href="article.html?id=' + encodeURIComponent(a.id) + '">' + U.imageHTML(a, "card-img") + "</a>" +
-          '<div class="card-body"><div class="card-meta"><span class="badge cat">' + U.esc(U.catName(a.category)) + "</span><span>Viewed " + U.timeAgo(new Date(a.viewed_at).toISOString()) + "</span></div>" +
-          '<h3 class="card-title"><a href="article.html?id=' + encodeURIComponent(a.id) + '">' + U.esc(a.title) + "</a></h3></div></div>").join("") + "</div>"
-        : '<div class="empty-state"><div class="icon">🕘</div><h3>No reading history yet</h3><p>Read some articles — your recently viewed stories will appear here.</p></div>';
-    })();
-  }
-
-  /* ============ PROFILE ============ */
-  else if (page === "profile") {
-    const s = RN_USER.getSession();
-    if (!s) { location.href = "signin.html"; return; }
-    $("prof-name").textContent = s.name;
-    $("prof-email").textContent = s.email;
-    $("prof-provider").textContent = s.provider === "reality-auth" ? "✅ Signed in with Reality Auth" : "Guest session (browser only — not a Reality Auth account)";
-    $("prof-joined").textContent = new Date(s.joined).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
-
-    /* preferences */
-    const prefs = RN_USER.getPrefs();
-    const C = window.RN_CONFIG;
-    const checks = $("cat-checks");
-    checks.innerHTML = C.CATEGORIES.map((c) => {
-      const on = (prefs.categories || []).includes(c.id);
-      return '<label><input type="checkbox" value="' + c.id + '"' + (on ? " checked" : "") + "> " + U.esc(c.name) + "</label>";
-    }).join("");
-    checks.addEventListener("change", () => {
-      const cats = [...checks.querySelectorAll("input:checked")].map((i) => i.value);
-      RN_USER.savePrefs({ categories: cats });
-    });
-    /* hidden categories (blueprint 19.4) */
-    const hidden = $("hidden-checks");
-    hidden.innerHTML = C.CATEGORIES.map((c) => {
-      const on = (prefs.hidden_categories || []).includes(c.id);
-      return '<label><input type="checkbox" value="' + c.id + '"' + (on ? " checked" : "") + "> " + U.esc(c.name) + "</label>";
-    }).join("");
-    hidden.addEventListener("change", () => {
-      const cats = [...hidden.querySelectorAll("input:checked")].map((i) => i.value);
-      RN_USER.savePrefs({ hidden_categories: cats });
-    });
-    $("font-select").value = prefs.fontSize || "normal";
-    $("font-select").addEventListener("change", (e) => RN_USER.savePrefs({ fontSize: e.target.value }));
-    $("urdu-toggle").checked = !!prefs.urdu_mode;
-    $("urdu-toggle").addEventListener("change", (e) => RN_USER.savePrefs({ urdu_mode: e.target.checked }));
-    $("history-pause").checked = RN_USER.historyPaused();
-    $("history-pause").addEventListener("change", (e) => RN_USER.pauseHistory(e.target.checked));
-    $("clear-history-btn").addEventListener("click", async () => {
-      await RN_DB.clear("reading_history"); alert("Reading history cleared."); location.reload();
-    });
-    $("export-btn").addEventListener("click", async () => {
-      const data = { prefs: RN_USER.getPrefs(), bookmarks: (await RN_USER.getBookmarks()).map((r) => r.value), history: (await RN_USER.getHistory()).map((r) => r.value) };
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob); a.download = "reality-news-my-data.json"; a.click();
-    });
-  }
-
-  /* ============ SIGN IN (Reality Auth + Cloudflare Turnstile) ============ */
-  else if (page === "signin") {
-    const form = $("signin-form");
-    if (RN_USER.getSession()) { location.href = "profile.html"; return; }
-    const errBox = $("auth-error");
-    const showErr = (msg) => { errBox.textContent = "⚠ " + msg; errBox.style.display = ""; };
-
-    /* Cloudflare Turnstile (owner rule): box visible FIRST, both sign-in options
-   stay locked until Cloudflare verification passes */
-    let turnstileToken = "";
-    const RNCFG = window.RN_CONFIG || {};
-    const CF = RNCFG.CLOUDFLARE || {};
-    const unlockOptions = () => {
-      const opts = document.getElementById("auth-options");
-      if (opts) { opts.style.opacity = "1"; opts.style.pointerEvents = "auto"; opts.style.filter = "none"; }
-    };
-    const lockOptions = () => {
-      const opts = document.getElementById("auth-options");
-      if (opts) { opts.style.opacity = "0.45"; opts.style.pointerEvents = "none"; opts.style.filter = "grayscale(0.5)"; }
-    };
-    if (CF.TURNSTILE_ENABLED && CF.TURNSTILE_SITE_KEY) {
-      const box = document.getElementById("turnstile-box");
-      const widget = box.querySelector(".cf-turnstile");
-      widget.setAttribute("data-sitekey", CF.TURNSTILE_SITE_KEY);
-      window.rnTurnstileDone = (token) => {
-        turnstileToken = token;
-        unlockOptions();
-        const btn = $("signin-btn");
-        if (btn) btn.disabled = false;
-      };
-      const s = document.createElement("script");
-      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
-      s.async = true;
-      document.head.appendChild(s);
-      lockOptions();
-      const btn = $("signin-btn");
-      if (btn) { btn.disabled = true; btn.textContent = "Locked until verification"; }
-    } else {
-      unlockOptions(); // no turnstile configured — options stay available
-    }
-
-    /* OPTION 1 — Reality Auth SSO redirect (returns to site after sign-in) */
-    const raBtn = document.getElementById("realityauth-btn");
-    if (raBtn) raBtn.addEventListener("click", () => {
-      const returnTo = encodeURIComponent(location.origin + "/auth/callback.html?app=reality-news");
-      location.href = (RNCFG.AUTH_URL || "https://realityauth.netlify.app") + "/signin.html?return_to=" + returnTo;
-    });
-
-form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      errBox.style.display = "none";
-      if (CF.TURNSTILE_ENABLED && CF.TURNSTILE_SITE_KEY && !turnstileToken) {
-        showErr("Please complete the human verification box first.");
-        return;
-      }
-      const email = $("email-input").value.trim();
-      const password = $("password-input").value;
-      const btn = $("signin-btn");
-      btn.disabled = true;
-      btn.textContent = "Signing in...";
-      try {
-        await RN_USER.signIn(email, password);
-        location.href = "profile.html";
-      } catch (err) {
-        showErr(err.message || "Sign-in failed. Please try again.");
-        btn.disabled = false;
-        btn.textContent = "Sign In with Reality Auth →";
-        /* reset the challenge for the next attempt */
-        if (CF.TURNSTILE_ENABLED && window.turnstile) {
-          try { window.turnstile.reset(); turnstileToken = ""; turnstileReady = false; } catch (e2) {}
-        }
-      }
-    });
-    
-  }
+  /* Jan 2027 owner order: signup/sign-in + all user features (profile,
+     bookmarks, collections, reading history, my-news/my-library/my-activity)
+     REMOVED permanently. */
 });

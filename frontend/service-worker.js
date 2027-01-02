@@ -2,10 +2,9 @@
    Role: website shell + static asset cache + offline fallback.
    (News/archive data caching is IndexedDB's job — api.js) */
 
-const CACHE_NAME = "reality-news-shell-v1.5.1";
-/* Dec 23 archive-only redesign: shell = archive pages (+ old news URLs are
-   redirect stubs kept so cached clients don't break). REALIGORA = merged
-   events+topics page. */
+const CACHE_NAME = "reality-news-shell-v1.6.0";
+/* Jan 2027: signup/sign-in + user pages REMOVED (owner order) — shell is
+   archive pages only. Bump forces old caches to purge. */
 const SHELL_ASSETS = [
   "./", "./index.html", "./offline.html", "./404.html",
   "./archive/index.html", "./archive/realigora.html", "./archive/topic.html",
@@ -13,12 +12,11 @@ const SHELL_ASSETS = [
   "./archive/timeline.html", "./archive/years.html", "./archive/year.html",
   "./archive/decade.html",
   "./about.html", "./contact.html", "./editorial-policy.html", "./privacy-policy.html",
-  "./terms.html", "./advertising.html", "./corrections.html", "./signin.html",
-  "./favicon.svg", "./favicon.ico", "./assets/js/ad-shield.js", "./assets/icons/icon-192.png", "./assets/icons/icon-512.png", "./auth/callback.html",
-  "./my-library.html", "./my-activity.html", "./profile.html",
+  "./terms.html", "./advertising.html", "./corrections.html",
+  "./favicon.svg", "./favicon.ico", "./assets/js/ad-shield.js", "./assets/icons/icon-192.png", "./assets/icons/icon-512.png",
   "./assets/css/style.css",
   "./assets/js/config.js", "./assets/js/db.js", "./assets/js/api.js",
-  "./assets/js/user.js", "./assets/js/ui.js", "./assets/js/main.js", "./assets/js/archive.js"
+  "./assets/js/ui.js", "./assets/js/main.js", "./assets/js/archive.js"
 ];
 
 self.addEventListener("install", (e) => {

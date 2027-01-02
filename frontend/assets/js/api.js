@@ -208,12 +208,24 @@ const RN_API = (() => {
     }
   }
 
-  /* ---------- On-demand loaders (archive topics/events) ---------- */
+  /* ---------- On-demand loaders (archive topics/events) ----------
+     Jan 2027 fix (owner: images "rarely show"): B2 image URLs carry a
+     download-authorization token that rotates on every pipeline run, so a
+     topic doc cached in IndexedDB for days keeps a DEAD image URL. Topic and
+     event caches now expire after 6h (pipeline refreshes URLs at least 4x
+     per day), so image URLs are never more than one run stale. */
+  const ARCHIVE_CACHE_TTL_MS = 6 * 3600 * 1000;
+  function cacheFresh(entry) {
+    return !!(entry && entry.data && entry.saved_at &&
+      (Date.now() - entry.saved_at) < ARCHIVE_CACHE_TTL_MS);
+  }
+
   async function loadArchiveTopic(slug) {
     const cached = await RN_DB.get("archive_topics", slug);
-    if (cached) return cached.value;
+    if (cacheFresh(cached)) return cached.value;
     const fsData = await fsGet("archive_data", "topic_" + slug);
     if (fsData) { await RN_DB.put("archive_topics", slug, fsData); return fsData; }
+    if (cached) return cached.value; /* offline fallback: stale beats nothing */
     const data = await fetchJSON(dataUrl("archive/topics/" + slug + ".json"));
     await RN_DB.put("archive_topics", slug, data);
     return data;
@@ -221,9 +233,10 @@ const RN_API = (() => {
 
   async function loadArchiveEvent(slug) {
     const cached = await RN_DB.get("archive_events", slug);
-    if (cached) return cached.value;
+    if (cacheFresh(cached)) return cached.value;
     const fsData = await fsGet("archive_data", "event_" + slug);
     if (fsData) { await RN_DB.put("archive_events", slug, fsData); return fsData; }
+    if (cached) return cached.value; /* offline fallback: stale beats nothing */
     const data = await fetchJSON(dataUrl("archive/events/" + slug + ".json"));
     await RN_DB.put("archive_events", slug, data);
     return data;

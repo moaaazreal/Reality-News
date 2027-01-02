@@ -30,9 +30,7 @@ service cloud.firestore {
                     && request.resource.data.keyword.size() <= 120;
       allow update, delete: if false;
     }
-    // User private data (future Reality Auth): only the owner
-    match /users/{userId}/{document=**} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
-    }
+    // Jan 2027 owner order: signup/sign-in removed permanently —
+    // the /users/{userId} rules block was deleted with it.
   }
 }

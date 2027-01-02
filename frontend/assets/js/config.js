@@ -22,20 +22,12 @@ window.RN_CONFIG = {
   /* Local/dev JSON fallback (served by serve.py; local preview only) */
   DATA_BASE: "",           // "" = local ./data | production relies on Firestore
 
-  AUTH_URL: "https://realityauth.netlify.app",  // Reality Auth SSO server
-  AUTH_CLIENT_ID: "reality-news",
-  /* Reality Auth SSO (blueprint Section 19; see REALITY-AUTH-OWNER-MANUAL.md)
-     callback must be registered EXACTLY in the Auth owner console */
-  AUTH_CALLBACK: "/auth/callback.html",
-  AUTH_SCOPES: "profile email",
-  SUPABASE: {  // first-party PKCE mode — public anon key only
-    URL: "https://wkcicmbdfqojpgcycmtx.supabase.co",
-    ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndrY2ljbWJkZnFvanBnY3ljbXR4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwOTQwNzIsImV4cCI6MjExMDY3MDA3Mn0.ZFT0bi-KkHJ0DbGn-3F7JAKVajitzNpmSCqbs2B_Gy4"
-  },
+  /* Jan 2027 owner order: signup/sign-in removed permanently —
+     AUTH_URL / AUTH_CLIENT_ID / AUTH_CALLBACK / AUTH_SCOPES / SUPABASE deleted. */
 
-  /* Cloudflare integration (blueprint: Cloudflare = security layer)
-     Turnstile "Verify you are human" widget on the sign-in page (Managed mode).
-     Widget: reality-news-signin — domains: reality-news.netlify.app + localhost */
+  /* Cloudflare Turnstile — KEPT (sign-in se alag): yeh archive keyword-research
+     queue ka bot gate hai (Managed mode). Widget: reality-news-signin —
+     domains: reality-news.netlify.app + localhost */
   CLOUDFLARE: {
     TURNSTILE_SITE_KEY: "0x4AAAAAAGizafoa0TGqXBay",
     TURNSTILE_ENABLED: true,
@@ -73,8 +65,8 @@ window.RN_CONFIG = {
 
   ADSTERRA: {
     ENABLED: true,
-    /* POPUNDER PERMANENTLY DISABLED per owner decision (Dec 2026) — never add it back.
-       All other Adsterra formats active. */
+    /* POPUNDER PERMANENTLY DISABLED per owner decision (Jan 2027) — never add it back.
+       SOCIAL BAR stays ACTIVE (owner clarification). All other formats active too. */
     SOCIAL_BAR: '<script data-cfasync="false" src="https://bicea.org/14/1cf50f70e1478759752e7695ef83b50e"><\/script>',
     NATIVE_BANNER: '<script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/f42d6807620e81b7c86ba0b0ae8fb68d"><\/script><div id="container-f42d6807620e81b7c86ba0b0ae8fb68d"></div>',
     BANNER_160x300: '<script>atOptions = { \'key\': \'b82e795ee44a3e35ca7bed4b1d966a52\', \'format\': \'iframe\', \'height\': 300, \'width\': 160, \'params\': {} };</script><script data-cfasync="false" src="https://bicea.org/22/b82e795ee44a3e35ca7bed4b1d966a52"><\/script>',

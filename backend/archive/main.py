@@ -1,7 +1,15 @@
 """Reality News — Archive System (main)
-GDELT DOC 2.0 based historical discovery + topic encyclopedia stubs + events.
-Resumable backfill: checkpoint file data/archive/checkpoints/checkpoint.json
+ARCHIVE-ONLY ERA (owner order Jan 1, 2027 — news system REMOVED):
+No news providers, no news feeder, no GDELT news attachment. The pipeline
+is purely encyclopedia-topic based:
+  1. User keyword queue (search-not-found topics) — Gemini detail records
+  2. Re-Update pass — thin topics -> 700-word deep standard (Gemini)
+  3. Random topics pass — 50 NEW topics per run; TOPIC DISCOVERY on
+     GROQ + OPENROUTER keys, DETAIL ENRICHMENT on GEMINI keys
+  4. Image backfill (Wikimedia Commons -> B2 archive bucket, never deleted)
+  5. Index/year/decade publish to Firestore
 
+Resumable checkpoint: data/archive/checkpoints/checkpoint.json
 Usage:  python backend/archive/main.py  [--topics slug1,slug2]"""
 
 import argparse
@@ -12,8 +20,6 @@ import sys
 import time
 from datetime import datetime, timezone
 
-import requests
-
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "backend"))
 
@@ -22,8 +28,6 @@ load_dotenv(os.path.join(ROOT, "backend", ".env"))
 
 ARCHIVE_DIR = os.path.join(ROOT, "data", "archive")
 CHECKPOINT = os.path.join(ARCHIVE_DIR, "checkpoints", "checkpoint.json")
-
-GDELT_DOC = "https://api.gdeltproject.org/api/v2/doc/doc"
 
 TOPIC_REGISTRY = [
     {"slug": "artificial-intelligence", "name": "Artificial Intelligence",
@@ -110,37 +114,6 @@ def _now():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def gdelt_search(query, start, end, max_records=40):
-    """GDELT DOC 2.0 artlist search — free, no key. Returns normalized records.
-    Retries once on 429 (GDELT rate-limits bursts)."""
-    params = {
-        "query": f'{query} sourcelang:eng',
-        "mode": "artlist",
-        "maxrecords": max_records,
-        "format": "json",
-        "startdatetime": start,
-        "enddatetime": end,
-    }
-    r = requests.get(GDELT_DOC, params=params, timeout=30,
-                     headers={"User-Agent": "RealityNews/1.0"})
-    if r.status_code == 429:
-        time.sleep(60)  # owner rule: 60s before retry (was 30s)
-        r = requests.get(GDELT_DOC, params=params, timeout=30,
-                         headers={"User-Agent": "RealityNews/1.0"})
-    r.raise_for_status()
-    data = r.json()
-    out = []
-    for a in data.get("articles", []):
-        out.append({
-            "title": a.get("title", "").strip(),
-            "url": a.get("url"),
-            "source": a.get("domain", "GDELT"),
-            "date": a.get("seendate", ""),
-            "image": a.get("socialimage") or None,
-        })
-    return out
-
-
 def load_checkpoint():
     if os.path.exists(CHECKPOINT):
         with open(CHECKPOINT, "r", encoding="utf-8") as f:
@@ -154,81 +127,7 @@ def save_checkpoint(cp):
         json.dump(cp, f, indent=1)
 
 
-def backfill_topic(topic, cp):
-    """GDELT DOC: pull recent-window records for a topic (resumable)."""
-    slug = topic["slug"]
-    # GDELT DOC 2.0 search window: last 3 months (times are YYYYMMDDHHMMSS)
-    from datetime import timedelta
-    end = datetime.now(timezone.utc)
-    start = end - timedelta(days=90)
-    try:
-        # topic.get("query") fallback: random-topics payloads carry no "query"
-        # field — the old topic["query"] raised KeyError 'query' for every
-        # random topic, killing the whole GDELT backfill for them (Dec 20).
-        recs = gdelt_search(topic.get("query") or topic["name"],
-                            start.strftime("%Y%m%d%H%M%S"),
-                            end.strftime("%Y%m%d%H%M%S"))
-    except Exception as e:
-        print(f"  ✗ GDELT {slug}: {e}")
-        return cp
-    records = []
-    for r in recs:
-        if not r["title"] or not r["url"]:
-            continue
-        records.append({
-            "title": r["title"],
-            "source": r["source"],
-            "url": r["url"],
-            "date": r["date"][:8] if r["date"] else "",
-            "image": r["image"],
-        })
-    cp[slug] = {
-        "last_run": _now(),
-        "window": "90d",
-        "records": len(records),
-        "status": "done" if records else "no_records",
-    }
-    # Feature 10 — topic image (Wikimedia Commons, licence-checked, B2 upload)
-    topic_image = None
-    try:
-        from live.image_fallback import find_commons_image, _category_query
-        from storage.b2_client import B2Client
-        b2 = B2Client(role="archive")
-        if b2.available:
-            tok = b2.download_authorization()
-            res = find_commons_image(topic["query"] or topic["name"],
-                                     fallback_query=_category_query(topic.get("type")))
-            if res:
-                data, ext, attribution, _ = res
-                up = b2.upload_image(data, ext, f"image/{ext}")
-                if up:
-                    topic_image = {"url": b2.image_url(up["key"], tok),
-                                   "key": up["key"], "attribution": attribution}
-    except Exception as e:
-        print(f"  ✗ topic image: {str(e)[:80]}")
-
-    # Save topic file
-    os.makedirs(os.path.join(ARCHIVE_DIR, "topics"), exist_ok=True)
-    payload = {
-        "slug": slug,
-        "name": topic["name"],
-        "overview": topic["overview"],
-        "introduction": topic["overview"],
-        "timeline": topic.get("timeline", []),
-        "key_dates": [{"date": t["date"], "event": t["title"]} for t in topic.get("timeline", [])],
-        "recent_articles": records[:25],
-        "source": "GDELT DOC 2.0 + Reality News topic registry",
-    }
-    if topic_image:
-        payload["image"] = topic_image["url"]
-        payload["image_attribution"] = topic_image["attribution"]
-    with open(os.path.join(ARCHIVE_DIR, "topics", f"{slug}.json"), "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=1)
-    print(f"  ✓ topic {slug}: {len(records)} recent records" + (", image attached" if topic_image else ""))
-    return cp
-
-
-# ---------------- Feature 11 — 100 random topics per run ----------------
+# ---------------- Feature 11 — random topics per run ----------------
 
 RANDOM_TOPICS_PROMPT = """Generate {n} DISTINCT encyclopedia topics for a news history archive.
 Mix of: {mix}.
@@ -352,10 +251,8 @@ def deep_enrich_topic(name, ttype, providers, context_text=None, canonical=None)
 
 
 def build_provider_sets(n_workers):
-    """Dec 23 owner rule: ARCHIVE ka sara kaam GEMINI keys pe (8 keys).
-    (Groq/OpenRouter keys sirf news history-selection step ke liye hain —
-    live/news_history_feed.py). Each worker's key_idx staggered so all 8
-    Gemini keys share the load."""
+    """ARCHIVE detail enrichment runs on GEMINI keys (8 keys).
+    Each worker's key_idx staggered so all 8 Gemini keys share the load."""
     from ai.processor import GeminiProvider
     sets = []
     for w in range(max(1, n_workers)):
@@ -446,6 +343,56 @@ def image_backfill_pass(fs, force=False, max_topics=None):
     return done
 
 
+def refresh_topic_image_urls(fs):
+    """Jan 1 2027 fix (owner: topic images 'rarely show'): B2 image URLs embed
+    a download-authorization token that EXPIRES after 7 days, so topics
+    published days earlier kept dead image URLs. Every scheduled run now
+    rebuilds every topic's image URL from its stored image_key with a FRESH
+    7-day token and republishes to Firestore — URLs are never more than one
+    run stale. The image FILES themselves are never deleted (owner rule)."""
+    from storage.b2_client import B2Client
+    tdir = os.path.join(ARCHIVE_DIR, "topics")
+    if not os.path.isdir(tdir):
+        return 0
+    b2 = B2Client(role="archive")
+    if not b2.available:
+        print("  x image URL refresh: archive B2 not configured — skipped")
+        return 0
+    tok = b2.download_authorization()
+    if not tok:
+        print("  x image URL refresh: download authorization failed")
+        return 0
+    refreshed, scanned = 0, 0
+    for fn in sorted(os.listdir(tdir)):
+        if not fn.endswith(".json"):
+            continue
+        try:
+            tp = json.load(open(os.path.join(tdir, fn), encoding="utf-8"))
+        except Exception:
+            continue
+        scanned += 1
+        url = tp.get("image") or ""
+        if not url.startswith("http"):
+            continue
+        m = re.search(r"/file/[^/]+/(.+?)(\?|$)", url)
+        key = tp.get("image_key") or (m.group(1) if m else None)
+        if not key:
+            continue
+        fresh = b2.image_url(key, tok)
+        if fresh and fresh != url:
+            tp["image"] = fresh
+            tp["image_key"] = key
+            try:
+                with open(os.path.join(tdir, fn), "w", encoding="utf-8") as f:
+                    json.dump(tp, f, ensure_ascii=False, indent=1)
+                refreshed += 1
+            except Exception:
+                pass
+    print(f"  ✓ image URLs rebuilt with fresh token: {refreshed}/{scanned} topics "
+          "(republished by the index pass below)")
+    return refreshed
+
+
 def _topic_year_tags(tp):
     """Dec 23 owner spec: EVERY topic gets year + decade tags so year/decade
     pages can build real records. Years are mined from event_date, the
@@ -486,17 +433,22 @@ def random_topics_pass(fs, count=20, b2=None):
         print(f"  ✗ random topics setup failed: {e}")
         return []
 
-    # Dec 23 owner rule: random topics are archive work -> GEMINI keys only
-    # (rotation across all 8 Gemini keys).
-    from ai.processor import GeminiProvider
-    providers = [p for p in (GeminiProvider(),) if p.available]
-    if not providers:
-        print("  ✗ no AI providers — random topics skipped")
+    # Jan 1 2027 owner rule: TOPIC DISCOVERY (searching for new topic names)
+    # runs on GROQ + OPENROUTER keys (rotated); DETAIL ENRICHMENT (700-word
+    # records) stays on GEMINI keys.
+    from ai.processor import GeminiProvider, GroqProvider, OpenRouterProvider
+    gemini = [p for p in (GeminiProvider(),) if p.available]
+    discovery = [p for p in (GroqProvider(), OpenRouterProvider()) if p.available]
+    if not gemini:
+        print("  ✗ no Gemini providers — random topics skipped (details need Gemini)")
+        return []
+    if not discovery:
+        print("  ✗ no Groq/OpenRouter providers — random topics skipped (discovery)")
         return []
     prov_idx = {"i": 0}
 
     def next_provider():
-        p = providers[prov_idx["i"] % len(providers)]
+        p = discovery[prov_idx["i"] % len(discovery)]
         prov_idx["i"] += 1
         return p
 
@@ -623,7 +575,7 @@ def random_topics_pass(fs, count=20, b2=None):
             # Dec 21 owner chain: FREE knowledge FIRST (Wikipedia/Wikidata/
             # Dictionary) -> then AI synthesizes the 700-word record from it.
             kb = knowledge_fetch(name)
-            rec = deep_enrich_topic(name, it.get("type"), providers,
+            rec = deep_enrich_topic(name, it.get("type"), gemini,
                                     context_text=kb.get("block") or None)
             tl_src = (rec or {}).get("timeline") or it.get("timeline") or []
             payload = {
@@ -668,7 +620,7 @@ def random_topics_pass(fs, count=20, b2=None):
             made.append({"slug": slug, "name": name, "overview": payload["overview"],
                          "type": payload["type"], "payload": payload})
             fresh += 1
-        print(f"  ✓ batch {attempts} ({prov.name}): +{fresh} topics (total {len(made)}/{count})")
+        print(f"  ✓ batch {attempts} ({prov.name} discovery): +{fresh} topics (total {len(made)}/{count})")
         _report_random_progress(f"{len(made)}/{count} topics (batch {attempts}, {prov.name})")
         if len(made) < count:
             time.sleep(60)  # per-key rule: 60s between every AI request (was 30s)
@@ -912,82 +864,13 @@ def process_keyword_queue(fs, max_keywords=3):
     return len(processed_ids)
 
 
-def import_news_candidates(fs, max_items=12):
-    """Dec 23 archive-only redesign: import stories selected by the news
-    feeder (live/news_history_feed.py) from the `archive_news_queue` collection
-    as THIN topic stubs. The Re-Update pass (thinnest-first) enriches them to
-    the 700-word deep standard in the SAME run with GEMINI keys.
-    Processed docs are deleted so a story is never imported twice."""
-    import hashlib
-    if not fs.available:
-        print("  news candidates: Firestore not configured — skipped")
-        return 0
-    try:
-        pending = fs.db.collection("archive_news_queue").where(
-            "status", "==", "pending").limit(max_items).get()
-    except Exception as e:
-        print(f"  ✗ news candidates read failed: {str(e)[:120]}")
-        return 0
-    pending = list(pending)
-    if not pending:
-        print("  news candidates: none pending")
-        return 0
-    print(f"  [News -> History] importing {len(pending)} selected stories as archive stubs")
-    tdir = os.path.join(ARCHIVE_DIR, "topics")
-    os.makedirs(tdir, exist_ok=True)
-    done_ids = []
-    for d in pending:
-        data = d.to_dict() or {}
-        title = (data.get("title") or "").strip()
-        if not title:
-            done_ids.append(d.id)
-            continue
-        try:
-            slug = _slugify(title) or ("news-" + hashlib.sha1(title.lower().encode()).hexdigest()[:10])
-            fp = os.path.join(tdir, slug + ".json")
-            if os.path.exists(fp):
-                done_ids.append(d.id)  # already in the archive (dedupe)
-                print(f"    - skip (exists): {title[:60]}")
-                continue
-            why = (data.get("why") or "").strip()
-            stub = {
-                "slug": slug, "name": title[:120], "type": "topic",
-                "overview": why or "Historical record generated from today's news — enrichment pending.",
-                "introduction": why or "Historical record generated from today's news — enrichment pending.",
-                "origin": "news-selection",
-                "category": (data.get("category") or "war-politics"),
-                "event_date": data.get("event_date", ""),
-                "source_headlines": data.get("source_headlines", [])[:5],
-                "timeline": [], "key_dates": [], "key_events": [],
-                "related_topics": [], "sources": [],
-                "source": "Reality News history selection (from today's news)",
-                "research_status": "pending",
-                "requested_keyword": title.lower(),
-                "created_at": _now(), "updated_at": _now(),
-            }
-            with open(fp, "w", encoding="utf-8") as f:
-                json.dump(stub, f, ensure_ascii=False, indent=1)
-            fs.write_archive_doc("topic", slug, stub)
-            done_ids.append(d.id)
-            print(f"    + stub created: {title[:60]} -> {slug}")
-        except Exception as e:
-            print(f"    x import failed ({title[:40]}): {str(e)[:100]}")
-    for doc_id in done_ids:
-        try:
-            fs.db.collection("archive_news_queue").document(doc_id).delete()
-        except Exception:
-            pass
-    return len(done_ids)
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--topics", help="comma-separated slugs (default: all)")
-    ap.add_argument("--skip-gdelt", action="store_true", help="skip GDELT backfill (queue processing only)")
     ap.add_argument("--skip-random", action="store_true", help="skip random-topics pass")
     ap.add_argument("--skip-reupdate", action="store_true", help="skip 700-word re-update pass")
     ap.add_argument("--random-count", type=int, default=50,
-                    help="new random topics per run (Dec 22 owner spec: 20)")
+                    help="new random topics per run (Jan 1 2027 owner spec: 50)")
     ap.add_argument("--reupdate-count", type=int, default=40,
                     help="how many thin topics to re-enrich per run (default: 40)")
     ap.add_argument("--reupdate-workers", type=int, default=4,
@@ -999,7 +882,7 @@ def main():
     args = ap.parse_args()
 
     print("=" * 60)
-    print("REALITY NEWS — Archive Discovery v9.0 (GDELT + Research Engine)")
+    print("REALITY NEWS — Archive Discovery v10.0 (topics only, no news)")
     print("=" * 60)
 
     from firebase.firestore_client import FirestoreWriter
@@ -1019,19 +902,11 @@ def main():
         except Exception as e:
             print(f"  ✗ bucket purge failed: {str(e)[:140]}")
 
-    # hourly keyword queue processing FIRST (blueprint 14.4)
+    # search-not-found keyword queue processing FIRST (blueprint 14.4)
     try:
         process_keyword_queue(fs)
     except Exception as e:
         print(f"  ✗ keyword queue: {str(e)[:120]}")
-
-    # Dec 23 archive-only redesign: import today's historically-significant
-    # news (selected by the feeder via Groq/OpenRouter) as thin stubs BEFORE
-    # the re-update pass so they are enriched thinnest-first in this same run.
-    try:
-        import_news_candidates(fs)
-    except Exception as e:
-        print(f"  ✗ news candidates import: {str(e)[:120]}")
 
     # Dec 21 owner spec — priority order: (1) re-update EXISTING topics to the
     # 700-word deep standard, (2) then 50 fresh random topics per run.
@@ -1043,8 +918,8 @@ def main():
         except Exception as e:
             print(f"  ✗ re-update: {str(e)[:120]}")
 
-    # Feature 11 — 20 random topics per run (Dec 22 owner spec: 50 -> 20 so the
-    # re-update pass gets the bulk of the 6-hour window for 700-word upgrades)
+    # Feature 11 — 50 random topics per run (Jan 1 2027 owner spec; discovery
+    # on Groq+OpenRouter, details on Gemini)
     random_topics = []
     if not args.skip_random:
         try:
@@ -1057,36 +932,30 @@ def main():
         slugs = set(args.topics.split(","))
         topics = [t for t in topics if t["slug"] in slugs]
 
-    cp = load_checkpoint()
-    events = []
+    # Jan 1 2027 owner order: news system REMOVED — no news feeder, no
+    # archive_news_queue imports, no GDELT recent-article attachment.
+    # The pipeline is topic-only: keyword queue -> re-update -> random topics
+    # -> images -> index publish.
 
-    # Dec 23 owner spec: EVERY topic carries an image. After GDELT/random
-    # created anything new, backfill missing images (force re-fetches ALL
+    cp = load_checkpoint()
+
+    # Dec 23 owner spec: EVERY topic carries an image. After the random-topics
+    # pass created anything new, backfill missing images (force re-fetches ALL
     # after a bucket purge). Runs before the index/tagging publish pass.
     try:
         image_backfill_pass(fs, force=args.image_force or args.clear_buckets)
     except Exception as e:
         print(f"  ✗ image backfill: {str(e)[:140]}")
 
-    if not args.skip_gdelt:
-        for i, topic in enumerate(topics, 1):
-            print(f"\n[{i}/{len(topics)}] Topic: {topic['name']}")
-            cp = backfill_topic(topic, cp)
-            save_checkpoint(cp)
-            sleep_s = 60  # GDELT burst rate-limit — 60s gap between topic requests (was 30s)
-            # synthetic event record from latest timeline entry + recent articles
-            recent = cp.get(topic["slug"], {}).get("records", 0)
-            events.append({
-                "slug": topic["slug"],
-                "title": topic["name"],
-                "date": topic.get("timeline", [{}])[-1].get("date", ""),
-                "description": topic["overview"],
-                "source": "GDELT DOC 2.0 / Reality News topic registry",
-                "records": recent,
-            })
-            time.sleep(sleep_s)  # rate-limit courtesy
+    # Jan 1 2027 fix: rebuild image URLs with a FRESH B2 token (7-day validity,
+    # refreshed 4x/day) so topic images never go dead. The index publish pass
+    # below republishes every topic doc to Firestore with the fresh URLs.
+    try:
+        refresh_topic_image_urls(fs)
+    except Exception as e:
+        print(f"  ✗ image URL refresh: {str(e)[:140]}")
 
-    # Event pages: write each topic as an event file too (fallback to registry if GDELT failed)
+    # Event pages: write each topic as an event file too
     # Index accumulation fix (Dec 20): the old code built the index from ONLY
     # this run's topics (registry + fresh randoms ~37) and OVERWROTE the
     # Firestore index doc — hundreds of previously published topics vanished

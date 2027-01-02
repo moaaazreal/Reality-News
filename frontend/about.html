@@ -4,6 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About — Reality News</title>
+  <link rel="canonical" href="https://reality-news.netlify.app/about.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Reality News">
+  <meta property="og:title" content="About — Reality News">
+  <meta property="og:description" content="About Reality News — a living history archive by Reality Corporation. Today's news becomes tomorrow's permanent historical record.">
+  <meta property="og:url" content="https://reality-news.netlify.app/about.html">
+  <meta property="og:image" content="https://reality-news.netlify.app/assets/icons/icon-512.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About — Reality News">
+  <meta name="twitter:description" content="About Reality News — a living history archive by Reality Corporation. Today's news becomes tomorrow's permanent historical record.">
+  <meta name="twitter:image" content="https://reality-news.netlify.app/assets/icons/icon-512.png">
+
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -21,23 +33,25 @@
 
   <p><b>Reality News</b> is a living history archive built and operated by <a href="https://realitycorp.netlify.app" target="_blank" rel="noopener"><b>Reality Corporation</b></a> — a technology company that designs modern, people-first digital products.</p>
 
-  <h2>Our Idea: News Is Raw Material for History</h2>
-  <p>News today is scattered across dozens of websites, apps and feeds. Important stories get buried under noise, and history disappears the moment the next headline arrives. Reality News flips the model: <b>the site is a permanent archive</b>. Every day our history engine collects the world's news and asks one question — <i>which of these stories will historians still care about in fifty years?</i></p>
+  <h2>Our Idea: A Living History Archive</h2>
+  <p>Knowledge is scattered across dozens of websites, apps and feeds, and context disappears the moment the next headline arrives. Reality News flips the model: <b>the site is a permanent encyclopedia of everything worth remembering</b> — topics, events, timelines, years and decades — growing every single day, from the 1700s to today.</p>
 
   <h2>How It Works</h2>
   <ul>
-    <li><b>Collection</b> — thousands of headlines are gathered daily from news providers across the world.</li>
-    <li><b>History selection</b> — an AI history editor (built on Groq and OpenRouter models) filters out routine news — crimes, gossip, match results — and keeps what deserves a permanent record: wars, treaties, elections, disasters, historic firsts, major deaths and milestones.</li>
-    <li><b>Deep enrichment</b> — selected stories become archive records written to the 700-word deep standard: introduction, detailed history, significance, key dates and broad timelines, powered by Gemini models with research from Wikipedia/Wikidata and licensed web sources.</li>
-    <li><b>Everything is preserved</b> — records are never auto-deleted; the archive only grows.</li>
+    <li><b>Topic discovery</b> — four scheduled pipeline runs per day search for fifty new encyclopedia topics per run. Topic discovery is powered by Groq and OpenRouter models, mixed across countries, inventions, civilizations, science, wars, space, medicine, sports and more.</li>
+    <li><b>Free knowledge first</b> — every topic starts with well-established facts gathered from Wikipedia, Wikidata and licensed web research.</li>
+    <li><b>Deep enrichment</b> — Gemini models then write each record to the 700-word deep standard: introduction, detailed history, significance, key dates and a broad timeline of 15–25 events spanning the topic's entire history.</li>
+    <li><b>Images</b> — every record carries a licence-checked image hosted on our own Backblaze B2 storage. Images are never deleted and their links are refreshed automatically so they always display.</li>
+    <li><b>Your searches</b> — if you search for something we don't have yet, it goes into the research queue and the pipeline prepares a full record for it automatically.</li>
+    <li><b>Everything is preserved</b> — records and images are never auto-deleted; the archive only grows.</li>
   </ul>
 
   <h2>What You'll Find Here</h2>
   <ul>
     <li><b><a href="archive/realigora.html">REALIGORA</a></b> — our flagship record collection: every historical event and encyclopedia topic in one filterable page.</li>
-    <li><b>Timelines</b> — broad timelines for topics from artificial intelligence to Pakistan's history.</li>
+    <li><b>Timelines</b> — broad timelines for topics from artificial intelligence to space exploration.</li>
     <li><b>Years &amp; Decades</b> — explore records from <b>1700 to today</b>; every topic is tagged with the years and decades it touches, so the story of any era is one click away.</li>
-    <li><b>Search</b> — search on the homepage filters the archive instantly; if something is missing, you can add it to the research queue and the pipeline will prepare a full record.</li>
+    <li><b>Search</b> — one search across the whole site (homepage and REALIGORA work identically): it filters the archive instantly, and if something is missing you can add it to the research queue with one click — the pipeline prepares a full record automatically.</li>
   </ul>
 
   <h2>Our Principles</h2>
@@ -55,6 +69,6 @@
   <p>Feedback, corrections or queries: use the <a href="contact.html">Contact page</a>.</p>
 </div></main>
 <footer id="site-footer"></footer>
-<script src="assets/js/config.js"></script><script src="assets/js/db.js"></script><script src="assets/js/api.js"></script><script src="assets/js/user.js"></script><script src="assets/js/ui.js"></script><script src="assets/js/main.js"></script>
+<script src="assets/js/config.js"></script><script src="assets/js/db.js"></script><script src="assets/js/api.js"></script><script src="assets/js/ui.js"></script><script src="assets/js/main.js"></script>
 </body>
 </html>

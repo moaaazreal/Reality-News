@@ -149,15 +149,54 @@ document.addEventListener("DOMContentLoaded", () => {
     return wrap.outerHTML;
   }
 
+  /* ===== shared zero-result + research-queue flow (Jan 2027) =====
+     ONE function used by EVERY archive search surface (homepage live
+     search, REALIGORA filter, archive search page): when nothing matches,
+     offer to add the topic to the pipeline research queue. */
+  function renderZeroResultInto(q, container) {
+    container.innerHTML =
+      '<div class="result-count">0 historical records found</div>' +
+      '<div class="empty-state" data-rn-zero-box><div class="icon">🏛</div>' +
+      '<h3>Sorry, this topic is not available in our Archive yet.</h3>' +
+      '<p>Add it to the research queue — the pipeline will prepare a full record during the next scheduled archive update.</p>' +
+      '<button class="btn primary" data-rn-queue-btn>➕ Add "' + U.esc(q) + '" to research queue</button></div>' +
+      '<div data-rn-queue-slot></div>';
+    const btn = container.querySelector("[data-rn-queue-btn]");
+    if (!btn) return;
+    btn.onclick = async () => {
+      btn.disabled = true;
+      btn.textContent = "⏳ Preparing verification…";
+      const zero = container.querySelector("[data-rn-zero-box]");
+      if (zero) zero.remove();
+      const slot = container.querySelector("[data-rn-queue-slot]");
+      if (!slot) return;
+      /* never leave the button stuck on "Preparing…" — 15s cap + error UI */
+      let html = null;
+      try {
+        html = await Promise.race([
+          queueMissingKeyword(q),
+          new Promise((res) => setTimeout(() => res(null), 15000)),
+        ]);
+      } catch (e) { html = null; }
+      if (html) { slot.innerHTML = html; return; }
+      slot.innerHTML = '<div class="empty-state"><div class="icon">⚠</div>' +
+        '<h3>Could not prepare the verification</h3>' +
+        '<p>Check your connection and try again.</p>' +
+        '<button class="btn primary" data-rn-queue-retry>↻ Try again</button></div>';
+      const retry = container.querySelector("[data-rn-queue-retry]");
+      if (retry) retry.onclick = () => { slot.innerHTML = ""; btn.onclick({}); };
+    };
+  }
+
+  /* expose the keyword-queue flow so ANY archive page can reuse it */
+  window.RN_ARC = { queueMissingKeyword, renderZeroResultInto };
+
   /* ===== archive index (Dec 22 owner spec: 10 topics + View All, live
      on-page search — NO separate search page navigation) ===== */
   if (page === "archive-index" || page === "archive-home") {
     /* archive-home = the site HOMEPAGE (Dec 23 archive-only redesign) — same
        sections, but links are relative to the site root, not /archive/ */
     const LP = page === "archive-home" ? "archive/" : "";
-    /* expose the keyword-queue flow so any archive page can reuse it
-       (fixes the old RN_ARC ReferenceError on the search page too) */
-    window.RN_ARC = { queueMissingKeyword };
 
     getIndex().then((idx) => {
       const topics = idx.topics && idx.topics.length ? idx.topics : C.ARCHIVE_TOPICS;
@@ -261,39 +300,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (seq !== searchSeq) return; /* a newer keystroke superseded this search */
 
         if (!total) {
-          /* light zero-result state — heavy queue/Turnstile flow only on click,
-             rendered OUTSIDE the light box so the heading never duplicates */
-          body.innerHTML =
-            '<div class="result-count">0 historical records found</div>' +
-            '<div class="empty-state" id="arc-zero-box"><div class="icon">🏛</div>' +
-            '<h3>Sorry, this topic is not available in our Archive yet.</h3>' +
-            '<p>Add it to the research queue — the pipeline will prepare a full record during the next scheduled archive update.</p>' +
-            '<button class="btn primary" id="arc-queue-btn">➕ Add "' + U.esc(q) + '" to research queue</button></div>' +
-            '<div id="arc-queue-slot"></div>';
-          const btn = document.getElementById("arc-queue-btn");
-          if (btn) btn.onclick = async () => {
-            btn.disabled = true;
-            btn.textContent = "⏳ Preparing verification…";
-            const zero = document.getElementById("arc-zero-box");
-            if (zero) zero.remove();
-            const slot = document.getElementById("arc-queue-slot");
-            if (!slot) return;
-            /* never leave the button stuck on "Preparing…" — 15s cap + error UI */
-            let html = null;
-            try {
-              html = await Promise.race([
-                window.RN_ARC.queueMissingKeyword(q),
-                new Promise((res) => setTimeout(() => res(null), 15000)),
-              ]);
-            } catch (e) { html = null; }
-            if (html) { slot.innerHTML = html; return; }
-            slot.innerHTML = '<div class="empty-state"><div class="icon">⚠</div>' +
-              '<h3>Could not prepare the verification</h3>' +
-              '<p>Check your connection and try again.</p>' +
-              '<button class="btn primary" id="arc-queue-retry">↻ Try again</button></div>';
-            const retry = document.getElementById("arc-queue-retry");
-            if (retry) retry.onclick = () => { slot.innerHTML = ""; btn.onclick({}); };
-          };
+          /* shared zero-result state + research-queue flow (same function
+             REALIGORA and the archive search page use) */
+          renderZeroResultInto(q, body);
           return;
         }
         body.innerHTML =
@@ -357,7 +366,15 @@ document.addEventListener("DOMContentLoaded", () => {
         "<p>" + U.esc(r.desc) + "</p>" +
         '<span class="open">' + (r.kind === "event" ? "Open Event →" : "Read Topic →") + "</span></a>";
 
-      const render = (list, label) => {
+      /* Jan 2027 owner spec: REALIGORA search = SAME function as the homepage
+         search — filter the unified record list; when nothing matches, offer
+         the shared research-queue flow so the topic lands in the pipeline. */
+      const render = (list, label, q) => {
+        if (q && !list.length) {
+          renderZeroResultInto(q, $("rig-topics"));
+          $("rig-count").textContent = "0 records matching \"" + q + "\"";
+          return;
+        }
         $("rig-topics").innerHTML = list.length ? list.map(recordCard).join("")
           : '<div class="empty-state"><div class="icon">🔍</div><h3>No records match</h3>' +
             '<p>Try a different word, or add the topic to the research queue from the homepage search.</p></div>';
@@ -371,7 +388,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!q) return render(records, "records in REALIGORA");
         render(records.filter((r) =>
           (r.name + " " + r.desc + " " + r.years.join(" ") + " " + r.date).toLowerCase().includes(q)),
-          'records matching "' + q + '"');
+          'records matching "' + q + '"', q);
       };
       let rigTmr = null;
       $("rig-filter").addEventListener("input", (e) => {
@@ -529,14 +546,10 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
       document.title = t.name + " — Reality News Archive";
-      const followedTopics = (window.RN_USER && window.RN_USER.followedTopics()) || [];
-      const isFollowed = followedTopics.some((x) => x.toLowerCase() === String(t.name).toLowerCase());
       let h = '<div class="page-head"><div class="crumb"><a href="index.html">Archive</a> / Topics</div><h1>' + U.esc(t.name) + "</h1>" +
         '<p>' + U.esc(t.overview || "") + "</p>" +
         (t.word_count ? '<p class="muted small">📊 ' + t.word_count + ' words · ' + ((t.timeline || []).length || t.timeline_events || 0) + ' timeline events' +
-          (t.research_status === "complete" ? ' · ✅ fully enriched' : t.research_status === "limited" ? ' · ◐ limited coverage' : "") + "</p>" : "") +
-        (window.RN_USER ? '<button class="btn ' + (isFollowed ? "" : "primary") + '" id="follow-topic-btn">' +
-          (isFollowed ? "✓ Following — Click to Unfollow" : "+ Follow This Topic") + "</button>" : "") + "</div>";
+          (t.research_status === "complete" ? ' · ✅ fully enriched' : t.research_status === "limited" ? ' · ◐ limited coverage' : "") + "</p>" : "") + "</div>";
       /* Dec 23: topic image (Commons/B2) right under the title — every
          archive record carries an image per owner spec */
       if (t.image && t.image.startsWith("http")) {
@@ -547,6 +560,9 @@ document.addEventListener("DOMContentLoaded", () => {
       /* Dec 21: deep-enrichment sections (700-word archive standard) */
       if (t.history) h += '<div class="context-box"><h3>🏛 Detailed History</h3><p style="color:var(--text-2)">' + U.esc(t.history) + "</p></div>";
       if (t.significance) h += '<div class="context-box"><h3>⭐ Why It Matters</h3><p style="color:var(--text-2)">' + U.esc(t.significance) + "</p></div>";
+      /* Jan 2027 owner ad map: IN-CONTENT native banner in the reading cut —
+         after the last content box, BEFORE the Important Dates section */
+      h += '<div class="topic-inline-ad">' + U.adSlotHTML("native", "Sponsored") + "</div>";
       if (t.key_dates && t.key_dates.length) {
         h += '<section class="section"><div class="section-head"><h2>Important Dates</h2></div><ul class="context-box" style="list-style:none">' +
           t.key_dates.map((k) => "<li><b>" + U.esc(k.date) + "</b> — " + U.esc(k.event) + "</li>").join("") + "</ul></section>";
@@ -565,17 +581,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
       h += '<div class="article-note">📚 Source references are preserved with each record. Reality News Archive does not claim to be a complete worldwide newspaper database.</div>';
       if (t.attribution) h += '<div class="muted small" style="margin-top:6px"> ℹ️ ' + U.esc(t.attribution) + '</div>';
-      h += '<div class="desktop-only" style="margin-top:16px">' + U.adSlotHTML("b728", "Advertisement") + "</div>" +
-           '<div style="margin-top:12px">' + U.adSlotHTML("native", "Sponsored") + "</div>" +
-           '<div class="mobile-only" style="margin-top:16px">' + U.adSlotHTML("b300", "Advertisement") + "</div>";
+      /* Jan 2027 owner ad map: wide three-column strip near the page end —
+         160x600 skyscrapers on BOTH sides + native banner in the middle
+         (wide desktops), matching the pre-footer layout above the footer */
+      h += '<div class="topic-ads-row">' +
+        '<div class="desktop-only-wide">' + U.adSlotHTML("b600", "Advertisement") + "</div>" +
+        '<div class="tar-center">' + U.adSlotHTML("native", "Sponsored") + "</div>" +
+        '<div class="desktop-only-wide">' + U.adSlotHTML("b600", "Advertisement") + "</div>" +
+        "</div>" +
+        '<div class="desktop-only" style="margin-top:16px">' + U.adSlotHTML("b728", "Advertisement") + "</div>" +
+        '<div class="mobile-only" style="margin-top:16px">' + U.adSlotHTML("b300", "Advertisement") + "</div>";
       $("topic-content").innerHTML = h;
       U.mountAdSlots($("topic-content"));
-      const fb = document.getElementById("follow-topic-btn");
-      if (fb) fb.onclick = () => {
-        const now = window.RN_USER.toggleFollowTopic(t.name);
-        fb.textContent = now ? "✓ Following — Click to Unfollow" : "+ Follow This Topic";
-        fb.classList.toggle("primary", !now);
-      };
     }).catch(() => {
       $("topic-content").innerHTML = '<div class="empty-state"><div class="icon">⚠</div><h3>Unable to load topic</h3><p>Please check your network and refresh.</p></div>';
     });
@@ -683,7 +700,7 @@ document.addEventListener("DOMContentLoaded", () => {
           '<div class="row-item"><div class="card-body"><div class="card-meta"><span class="badge cat">' + U.esc(e.date || "Historical") + "</span></div>" +
           '<h3 class="card-title"><a href="event.html?slug=' + encodeURIComponent(e.slug) + '">' + U.esc(e.title) + "</a></h3>" +
           '<p class="card-summary">' + U.esc(e.description || "") + "</p></div></div>").join("") + "</div>"
-        : '<div class="empty-state"><div class="icon">🏛</div><h3>Historical events are being discovered</h3><p>The GDELT discovery pipeline will publish records soon.</p></div>';
+        : '<div class="empty-state"><div class="icon">🏛</div><h3>Historical events are being discovered</h3><p>The discovery pipeline will publish records soon.</p></div>';
     });
   }
 

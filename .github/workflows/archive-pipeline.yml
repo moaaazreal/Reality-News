@@ -1,23 +1,22 @@
-name: Reality History Pipeline (news -> archive)
+name: Reality Archive Pipeline
 
-# Dec 23 owner redesign — ARCHIVE-ONLY ERA. The site is a living history
-# archive; news is only raw material. Every scheduled run is now the SAME
-# unified pipeline (no more alternating kinds):
-#   1. FEEDER  (live/main.py): collect news -> dedupe -> HISTORY SELECTION
-#      (Groq + OpenRouter keys) -> queue selected stories (archive_news_queue)
-#      + publish news_data/history_feed for the homepage strip.
-#   2. ARCHIVE (archive/main.py): import candidates as stubs -> keyword queue
-#      -> Re-Update pass (thin stubs first) + random topics (50) — all
-#      enrichment on GEMINI keys (700-word deep standard) -> images + publish.
-# Schedule: PKT 00:00 / 06:00 / 12:00 / 18:00 (UTC 19, 01, 07, 13).
-# (Vercel dispatcher/watchdog REMOVED Dec 2026 per owner decision — GitHub
-# scheduled workflow is the only automated trigger.)
+# Jan 1, 2027 owner spec — ARCHIVE-ONLY ERA (news system REMOVED):
+#   4 scheduled runs per day (PKT 00:00 / 06:00 / 12:00 / 18:00),
+#   6-hour timeout per run, 50 random topics per run.
+#   - TOPIC DISCOVERY (searching for new topics) -> GROQ + OPENROUTER keys
+#   - DETAIL ENRICHMENT (700-word records) -> GEMINI keys
+#   - Images: Wikimedia Commons -> B2 archive bucket (never auto-deleted)
+#   No news providers, no news feeder, no GDELT news attachment.
 
 on:
   workflow_dispatch:
     inputs:
+      random_count:
+        description: "New random topics this run (owner spec: 50)"
+        required: false
+        default: "50"
       reupdate_count:
-        description: "Archive re-update: thin topics to upgrade this run (mass backfill: 500+)"
+        description: "Archive re-update: thin topics to upgrade this run"
         required: false
         default: "40"
       reupdate_workers:
@@ -28,16 +27,8 @@ on:
         description: "Skip random-topics generation"
         type: boolean
         default: false
-      skip_gdelt:
-        description: "Skip GDELT backfill"
-        type: boolean
-        default: false
-      skip_feeder:
-        description: "Skip the news feeder step (archive work only)"
-        type: boolean
-        default: false
       clear_buckets:
-        description: "ONE-OFF: purge BOTH B2 buckets first (owner order Dec 23)"
+        description: "ONE-OFF: purge BOTH B2 buckets first (owner order)"
         type: boolean
         default: false
       image_force:
@@ -52,15 +43,14 @@ permissions:
   contents: write
 
 concurrency:
-  group: live-news
+  group: archive-pipeline
   cancel-in-progress: false
 
 jobs:
-  history:
+  archive:
     runs-on: ubuntu-latest
-    # Owner: 4-hour window — the feeder is fast (collect+select ~40 min);
-    # the archive step owns the rest (enrichment + images + publish).
-    timeout-minutes: 240
+    # Owner: 6-hour window per run (Jan 1 2027 spec).
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -70,10 +60,9 @@ jobs:
           cache-dependency-path: backend/requirements.txt
       - run: pip install -r backend/requirements.txt
 
-      # ---------- STEP 1: NEWS FEEDER (collect + history selection) ----------
-      - name: News feeder (collect -> select historical stories)
-        if: github.event.inputs.skip_feeder != 'true' && github.event.inputs.clear_buckets != 'true'
+      - name: Archive pipeline (keyword queue -> re-update -> 50 random topics -> images -> publish)
         env:
+          # Topic discovery (random-topics search): GROQ + OPENROUTER
           GROQ_API_KEY_1: ${{ secrets.GROQ_API_KEY_1 }}
           GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
           GROQ_API_KEY_3: ${{ secrets.GROQ_API_KEY_3 }}
@@ -82,29 +71,7 @@ jobs:
           OPENROUTER_API_KEY_2: ${{ secrets.OPENROUTER_API_KEY_2 }}
           OPENROUTER_API_KEY_3: ${{ secrets.OPENROUTER_API_KEY_3 }}
           OPENROUTER_API_KEY_4: ${{ secrets.OPENROUTER_API_KEY_4 }}
-          NEWSAPI_KEY: ${{ secrets.NEWSAPI_KEY }}
-          APITUBE_KEY: ${{ secrets.APITUBE_KEY }}
-          NEWSDATA_KEY: ${{ secrets.NEWDATA_KEY }}
-          FREENEWSAPI_KEY: ${{ secrets.FREENEWSAPI_KEY }}
-          WORLDNEWSAPI_KEY: ${{ secrets.WORLDNEWSAPI_KEY }}
-          B2_KEY_ID: ${{ secrets.B2_KEY_ID }}
-          B2_APP_KEY: ${{ secrets.B2_APP_KEY }}
-          B2_BUCKET_NAME: ${{ secrets.B2_BUCKET_NAME }}
-          B2_BUCKET_ID: ${{ secrets.B2_BUCKET_ID }}
-          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
-        run: python backend/live/main.py --max-candidates 10
-
-      # ---------- STEP 2: ARCHIVE (import + enrich + publish) ----------
-      - name: Archive pipeline (stubs -> 700-word records -> publish)
-        env:
-          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
-          TAVILY_API_KEY_2: ${{ secrets.TAVILY_API_KEY_2 }}
-          TAVILY_API_KEY_3: ${{ secrets.TAVILY_API_KEY_3 }}
-          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
-          # CRITICAL: without this, archive's Firestore client silently disables
-          # itself (fs.available=False) — imports + topics never reach Firestore.
-          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
-          # Dec 23 owner rule: ALL archive enrichment runs on GEMINI keys.
+          # Detail enrichment (700-word records): GEMINI keys 1-8
           GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
@@ -113,6 +80,13 @@ jobs:
           GEMINI_API_KEY_6: ${{ secrets.GEMINI_API_KEY_6 }}
           GEMINI_API_KEY_7: ${{ secrets.GEMINI_API_KEY_7 }}
           GEMINI_API_KEY_8: ${{ secrets.GEMINI_API_KEY_8 }}
+          # Keyword-queue web research (search-not-found topics)
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          TAVILY_API_KEY_2: ${{ secrets.TAVILY_API_KEY_2 }}
+          TAVILY_API_KEY_3: ${{ secrets.TAVILY_API_KEY_3 }}
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          # CRITICAL: without this, Firestore client silently disables itself
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
           B2_KEY_ID: ${{ secrets.B2_KEY_ID }}
           B2_APP_KEY: ${{ secrets.B2_APP_KEY }}
           B2_BUCKET_NAME: ${{ secrets.B2_BUCKET_NAME }}
@@ -123,10 +97,10 @@ jobs:
           B2_ARCHIVE_BUCKET_ID: ${{ secrets.B2_ARCHIVE_BUCKET_ID }}
         run: >
           python backend/archive/main.py
+          --random-count ${{ github.event.inputs.random_count || '50' }}
           --reupdate-count ${{ github.event.inputs.reupdate_count || '40' }}
           --reupdate-workers ${{ github.event.inputs.reupdate_workers || '4' }}
           ${{ github.event.inputs.skip_random == 'true' && '--skip-random' || '' }}
-          ${{ github.event.inputs.skip_gdelt == 'true' && '--skip-gdelt' || '' }}
           ${{ github.event.inputs.clear_buckets == 'true' && '--clear-buckets' || '' }}
           ${{ github.event.inputs.image_force == 'true' && '--image-force' || '' }}
 
@@ -138,9 +112,8 @@ jobs:
           if git diff --cached --quiet; then
             echo "No data changes"
           else
-            git commit -m "live backup: $(date -u +'%Y-%m-%d %H:%M UTC')"
-            # Runs can take hours; owner/code commits may land on remote meanwhile
-            # (this caused two backup-push failures Dec 13: non-fast-forward).
+            git commit -m "archive backup: $(date -u +'%Y-%m-%d %H:%M UTC')"
+            # Runs take hours; owner/code commits may land on remote meanwhile.
             # Rebase our single data commit onto latest remote main, then push.
             git fetch origin main
             git rebase origin/main || git rebase --abort
