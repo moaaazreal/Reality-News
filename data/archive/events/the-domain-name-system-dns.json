@@ -1,0 +1,91 @@
+{
+ "slug": "the-domain-name-system-dns",
+ "title": "The Domain Name System (DNS)",
+ "date": "",
+ "location": "Global",
+ "description": "The Domain Name System (DNS) is the hierarchical and decentralized naming system for computers, services, and other resources connected to the Internet or a private network. It translates human-friendly alphanumeric domain names into the numerical IP addresses required for computer routing and communication.",
+ "timeline": [
+  {
+   "date": "1974",
+   "title": "Introduction of HOSTS.TXT",
+   "description": "SRI International establishes the HOSTS.TXT file to map ARPANET host names to numerical addresses in a centralized manner."
+  },
+  {
+   "date": "1983-11",
+   "title": "Invention of DNS",
+   "description": "Paul Mockapetris publishes RFC 882 and RFC 883, defining the architecture and protocol specifications for the Domain Name System."
+  },
+  {
+   "date": "1984-01",
+   "title": "Initial Implementation",
+   "description": "The first implementation of DNS software is deployed on UNIX systems, developed by Douglas Terry, Mark Painter, David Riggle, and Sowmitra Mohan."
+  },
+  {
+   "date": "1985-03",
+   "title": "First Top-Level Domains",
+   "description": "The first commercial top-level domains, including .com, .org, .net, .edu, and .gov, are established and registered."
+  },
+  {
+   "date": "1987-11",
+   "title": "DNS Specification Update",
+   "description": "RFC 1034 and RFC 1035 are published by Paul Mockapetris, superseding earlier documents and establishing the definitive standard for modern DNS."
+  },
+  {
+   "date": "1992",
+   "title": "Commercialization of Registries",
+   "description": "Network Solutions assumes responsibility for managing top-level domain registries under a cooperative agreement with the National Science Foundation."
+  },
+  {
+   "date": "1998-09",
+   "title": "Establishment of ICANN",
+   "description": "The Internet Corporation for Assigned Names and Numbers is formed to coordinate the maintenance and methodologies of several databases related to the namespaces of the internet."
+  },
+  {
+   "date": "1999-11",
+   "title": "First Anycast Root Server",
+   "description": "I-root becomes the first DNS root server to utilize IP anycast routing, improving global redundancy and response times."
+  },
+  {
+   "date": "2000-06",
+   "title": "Introduction of New TLDs",
+   "description": "ICANN approves the addition of new generic top-level domains, including .biz, .info, .name, and .pro."
+  },
+  {
+   "date": "2005-03",
+   "title": "Publication of DNSSEC Standards",
+   "description": "The Internet Engineering Task Force publishes RFC 4033, 4034, and 4035, defining the modern DNS Security Extensions to ensure data integrity."
+  },
+  {
+   "date": "2008-07",
+   "title": "Kaminsky Vulnerability Disclosure",
+   "description": "Security researcher Dan Kaminsky publicly discloses a critical flaw in DNS cache poisoning, prompting a massive coordinated global software patch."
+  },
+  {
+   "date": "2010-07",
+   "title": "DNSSEC Signed Root Zone",
+   "description": "Cryptographic signatures are successfully added to the root zone of the Domain Name System, establishing a chain of trust for DNSSEC."
+  },
+  {
+   "date": "2012-06",
+   "title": "New gTLD Program Opening",
+   "description": "ICANN opens the application window for the massive expansion of generic top-level domains, introducing thousands of new domain endings."
+  },
+  {
+   "date": "2016-10",
+   "title": "Dyn DDoS Attack",
+   "description": "A massive distributed denial-of-service attack leveraging the Mirai botnet targets DNS provider Dyn, disrupting major global websites."
+  },
+  {
+   "date": "2018-03",
+   "title": "Standardization of DNS over TLS",
+   "description": "The IETF publishes RFC 7858, formally defining DNS over TLS (DoT) to encrypt client-server DNS queries and enhance user privacy."
+  },
+  {
+   "date": "2018-10",
+   "title": "Standardization of DNS over HTTPS",
+   "description": "RFC 8484 is published, standardizing DNS over HTTPS (DoH) to blend DNS queries into standard HTTPS web traffic."
+  }
+ ],
+ "source": "AI discovery engine (random topics pass — deep 700-word enrichment)",
+ "related": []
+}

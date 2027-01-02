@@ -1,46 +1,190 @@
 {
  "slug": "world-wars",
  "name": "World Wars",
- "overview": "The two global conflicts of the 20th century that reshaped the modern world order.",
- "introduction": "The two global conflicts of the 20th century that reshaped the modern world order.",
+ "overview": "A world war is an international armed conflict involving most or all of the world's major powers. Conventionally, the term is restricted to the two global conflagrations of the 20th century: World War I (1914–1918) and World War II (1939–1945).",
+ "introduction": "A world war is an international conflict that involves most or all of the world's major global powers. In conventional historiography, the term is reserved for the two catastrophic conflicts that occurred during the first half of the 20th century: World War I (1914–1918) and World War II (1939–1945). However, historians and political scientists have occasionally applied the descriptor to other extensive global struggles, including the Seven Years' War, the French Revolutionary and Napoleonic Wars, the Cold War, and the modern war on terror.\n\nThe etymology of the term developed progressively throughout the 19th and early 20th centuries. The Oxford English Dictionary recorded an early usage in a Scottish newspaper, The People's Journal, in 1848, stating that \"a war among the great powers is now necessarily a world-war.\" Karl Marx and Friedrich Engels used related concepts in their 1850 essays. German writer August Wilhelm Otto Niemann utilized \"Der Weltkrieg\" in a 1904 novel title. Following the outbreak of hostilities in 1914, German biologist Ernst Haeckel popularized \"First World War\" to describe the unfolding European conflagration, a term formalized in English by military commentators and later codified by Time magazine in 1939.\n\nThe material conditions enabling world wars emerged from the industrialization and globalization of the 19th and 20th centuries. The Second Industrial Revolution provided the mass production capabilities, advanced logistics, and devastating new weaponry necessary to sustain global-scale combat. Furthermore, the extensive colonial empires possessed by European powers ensured that conflicts originating in Europe would inevitably engulf territories across Africa, Asia, and the Americas, transforming localized disputes into planetary struggles characterized by unprecedented mobilization of civilian and military resources.",
  "timeline": [
   {
-   "date": "1914",
-   "title": "World War I begins",
-   "description": "The assassination at Sarajevo triggers global war."
+   "date": "1756",
+   "title": "Outbreak of the Seven Years' War",
+   "description": "Fought across Europe, the Americas, and Asia, this 18th-century conflict is frequently cited by historians as an early prototype of a world war due to its global theater of operations."
   },
   {
-   "date": "1918",
-   "title": "WWI ends",
-   "description": "Armistice ends the Great War."
+   "date": "1792",
+   "title": "French Revolutionary Wars Begin",
+   "description": "The outbreak of hostilities involving revolutionary France and various European monarchies inaugurated decades of continent-spanning warfare."
   },
   {
-   "date": "1939",
-   "title": "World War II begins",
-   "description": "Germany invades Poland."
+   "date": "1848",
+   "title": "First Recorded Use of 'World-War'",
+   "description": "The Scottish newspaper The People's Journal published a passage using the term 'world-war' to describe a potential conflict among great powers."
   },
   {
-   "date": "1945",
-   "title": "WWII ends",
-   "description": "Victory in Europe and the Pacific; the UN is founded."
+   "date": "1904",
+   "title": "Publication of 'Der Weltkrieg'",
+   "description": "German writer August Wilhelm Otto Niemann used the term Weltkrieg in the title of his anti-British novel, anticipating a future global conflict."
+  },
+  {
+   "date": "1914-06",
+   "title": "Assassination of Archduke Franz Ferdinand",
+   "description": "The killing of the Austro-Hungarian heir in Sarajevo served as the immediate catalyst for the outbreak of the First World War."
+  },
+  {
+   "date": "1914-09",
+   "title": "Ernst Haeckel Coins 'First World War'",
+   "description": "German biologist and philosopher Ernst Haeckel publicly referred to the unfolding European conflict as the first world war in the full sense of the word."
+  },
+  {
+   "date": "1915",
+   "title": "Introduction of Chemical Warfare and Armenian Genocide",
+   "description": "Chemical weapons were deployed on the Western Front in violation of international conventions, while the Ottoman Empire perpetrated the Armenian genocide."
+  },
+  {
+   "date": "1917",
+   "title": "Russian Revolutions and US Entry",
+   "description": "Russia exited the war following Bolshevik revolutions, while the United States entered the conflict on the side of the Allied powers."
+  },
+  {
+   "date": "1918-11",
+   "title": "Armistice of Compiègne",
+   "description": "Fighting on the Western Front ceased following an armistice with Germany, effectively ending the military engagements of World War I."
+  },
+  {
+   "date": "1919-06",
+   "title": "Signing of the Treaty of Versailles",
+   "description": "The formal peace treaty officially concluded the state of war between Germany and the Allied powers, imposing severe penalties on Berlin."
+  },
+  {
+   "date": "1931",
+   "title": "Japanese Invasion of Manchuria",
+   "description": "Imperial Japan invaded Manchuria, marking an early step in aggressive territorial expansion that would culminate in global war."
+  },
+  {
+   "date": "1939-09",
+   "title": "Invasion of Poland and Outbreak of World War II",
+   "description": "Nazi Germany invaded Poland, prompting Great Britain and France to declare war and marking the official start of World War II."
+  },
+  {
+   "date": "1939-06",
+   "title": "Time Magazine Coins 'World War I' and 'World War II'",
+   "description": "Time magazine officially popularized the retrospective designation 'World War I' and prospectively utilized the term 'World War II'."
+  },
+  {
+   "date": "1941-12",
+   "title": "Attack on Pearl Harbor",
+   "description": "Imperial Japan launched a surprise attack on the United States naval base at Pearl Harbor, drawing the US directly into the global conflict."
+  },
+  {
+   "date": "1942",
+   "title": "Implementation of the Final Solution",
+   "description": "Nazi Germany formalized and accelerated the systematic industrial extermination of European Jews and other targeted demographics in the Holocaust."
+  },
+  {
+   "date": "1945-05",
+   "title": "Victory in Europe (VE Day)",
+   "description": "Nazi Germany unconditionally surrendered to the Allied forces, ending the European theater of World War II."
+  },
+  {
+   "date": "1945-08",
+   "title": "Atomic Bombings of Hiroshima and Nagasaki",
+   "description": "The United States deployed atomic weapons against Japan, leading to unprecedented destruction and the only wartime use of nuclear arms."
+  },
+  {
+   "date": "1945-09",
+   "title": "Surrender of Japan and End of World War II",
+   "description": "Imperial Japan signed formal surrender documents aboard the USS Missouri, bringing World War II to a definitive close."
+  },
+  {
+   "date": "1945-10",
+   "title": "Establishment of the United Nations",
+   "description": "The United Nations Charter came into effect, creating an international peacekeeping organization designed to avert future world wars."
+  },
+  {
+   "date": "1947",
+   "title": "Beginning of the Cold War",
+   "description": "Geopolitical tensions between the Western capitalist nations and the Soviet-led communist bloc established a prolonged era of indirect global confrontation."
   }
  ],
  "key_dates": [
   {
-   "date": "1914",
-   "event": "World War I begins"
+   "date": "1756",
+   "event": "Outbreak of the Seven Years' War"
   },
   {
-   "date": "1918",
-   "event": "WWI ends"
+   "date": "1792",
+   "event": "French Revolutionary Wars Begin"
   },
   {
-   "date": "1939",
-   "event": "World War II begins"
+   "date": "1848",
+   "event": "First Recorded Use of 'World-War'"
   },
   {
-   "date": "1945",
-   "event": "WWII ends"
+   "date": "1904",
+   "event": "Publication of 'Der Weltkrieg'"
+  },
+  {
+   "date": "1914-06",
+   "event": "Assassination of Archduke Franz Ferdinand"
+  },
+  {
+   "date": "1914-09",
+   "event": "Ernst Haeckel Coins 'First World War'"
+  },
+  {
+   "date": "1915",
+   "event": "Introduction of Chemical Warfare and Armenian Genocide"
+  },
+  {
+   "date": "1917",
+   "event": "Russian Revolutions and US Entry"
+  },
+  {
+   "date": "1918-11",
+   "event": "Armistice of Compiègne"
+  },
+  {
+   "date": "1919-06",
+   "event": "Signing of the Treaty of Versailles"
+  },
+  {
+   "date": "1931",
+   "event": "Japanese Invasion of Manchuria"
+  },
+  {
+   "date": "1939-09",
+   "event": "Invasion of Poland and Outbreak of World War II"
+  },
+  {
+   "date": "1939-06",
+   "event": "Time Magazine Coins 'World War I' and 'World War II'"
+  },
+  {
+   "date": "1941-12",
+   "event": "Attack on Pearl Harbor"
+  },
+  {
+   "date": "1942",
+   "event": "Implementation of the Final Solution"
+  },
+  {
+   "date": "1945-05",
+   "event": "Victory in Europe (VE Day)"
+  },
+  {
+   "date": "1945-08",
+   "event": "Atomic Bombings of Hiroshima and Nagasaki"
+  },
+  {
+   "date": "1945-09",
+   "event": "Surrender of Japan and End of World War II"
+  },
+  {
+   "date": "1945-10",
+   "event": "Establishment of the United Nations"
+  },
+  {
+   "date": "1947",
+   "event": "Beginning of the Cold War"
   }
  ],
  "recent_articles": [
@@ -221,17 +365,77 @@
   }
  ],
  "source": "GDELT DOC 2.0 + Reality News topic registry",
- "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/3e8ae999e91845af3fe355126e8e841708f97c46.jpg?Authorization=3_20270101210724_22a1d0d3ccf6335e023fc673_758dadeee50420d9d1fe3c831f0af07cf99867fe_005_20270108210724_0000_dnld",
+ "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/3e8ae999e91845af3fe355126e8e841708f97c46.jpg?Authorization=3_20270102085205_96b7f44a8ecba8f31473c32c_beb97208cb3e47e09e23e474bf5e819eaca7ba6f_005_20270109085205_0000_dnld",
  "image_attribution": "Thomas Kitchin / Public domain / Wikimedia Commons",
  "years": [
+  1756,
+  1792,
+  1848,
+  1904,
   1914,
+  1915,
+  1917,
   1918,
+  1919,
+  1931,
   1939,
-  1945
+  1941,
+  1942,
+  1945,
+  1947
  ],
  "decades": [
+  "1750s",
+  "1790s",
+  "1840s",
+  "1900s",
   "1910s",
   "1930s",
   "1940s"
- ]
+ ],
+ "history": "The history of world wars is defined by the rapid escalation of industrial military capacity and complex geopolitical alliance systems. World War I (1914–1918) erupted following the assassination of Archduke Franz Ferdinand of Austria, triggering a domino effect of mutual defense pacts between the Central Powers (primarily Germany and Austria-Hungary) and the Allied Powers (chiefly Great Britain, France, Russia, and later the United States). The war saw the introduction of industrialized trench warfare, chemical weapons, and mechanized military hardware, culminating in the collapse of four major empires and the redrawing of the global map via the Treaty of Versailles.\n\nUnresolved geopolitical tensions, economic devastation, and the rise of aggressive totalitarian regimes in Europe and Asia directly precipitated World War II (1939–1945). This second global conflict pitted the Axis powers—led by Nazi Germany, Imperial Japan, and fascist Italy—against the Allied coalition, which eventually included the \"Big Four\" of Great Britain, the United States, the Soviet Union, and China. World War II remains the deadliest conflict in human history, marked by total war mobilization, devastating aerial bombardment, the state-sponsored industrial genocide of the Holocaust perpetrated by Nazi Germany, and the ultimate dawn of the nuclear age when the United States dropped atomic bombs on Hiroshima and Nagasaki in August 1945. In the post-war era, the threat of mutually assured destruction during the Cold War substituted direct great-power military engagement with proxy conflicts, maintaining the conceptual framework of global-scale ideological confrontation.",
+ "significance": "The concept and historical reality of world wars fundamentally reshaped the modern international order, giving rise to collective security organizations designed to prevent future global conflicts, such as the League of Nations after World War I and the United Nations after World War II. The devastating human toll—including tens of millions of military and civilian casualties, systemic war crimes, and genocides like the Holocaust—permanently transformed international law, leading to the codification of the Geneva Conventions and the legal definition of crimes against humanity and genocide. Furthermore, the conclusion of World War II ushered in the nuclear age, permanently altering global geopolitics and establishing the framework for the Cold War and contemporary nuclear deterrence.",
+ "key_events": [
+  {
+   "title": "The July Crisis and Outbreak of WWI",
+   "date": "1914-07",
+   "description": "The diplomatic crisis following the assassination of Archduke Franz Ferdinand activated a web of European alliance commitments. This cascade of mutual defense declarations swiftly transformed a localized Balkan dispute into a continental and global war."
+  },
+  {
+   "title": "The Treaty of Versailles",
+   "date": "1919-06",
+   "description": "Negotiated by the Allied victors, the peace treaty imposed punishing financial reparations and territorial losses on Germany. These harsh terms destabilized the Weimar Republic and fostered the political grievances that facilitated the rise of fascism."
+  },
+  {
+   "title": "Invasion of Poland",
+   "date": "1939-09",
+   "description": "Nazi Germany's unprovoked military assault on Poland shattered European peace efforts. In fulfillment of treaty obligations, Great Britain and France declared war on Germany, initiating the Second World War."
+  },
+  {
+   "title": "The Holocaust",
+   "date": "1941-1945",
+   "description": "Nazi Germany orchestrated the state-sponsored, systematic genocide of approximately six million European Jews alongside millions of others deemed subhuman. This industrial slaughter stands as one of the darkest atrocities in human history."
+  },
+  {
+   "title": "Atomic Bombings of Hiroshima and Nagasaki",
+   "date": "1945-08",
+   "description": "Seeking to force a rapid Japanese capitulation and avoid a bloody land invasion, the United States dropped atomic bombs on two Japanese cities. The catastrophic destruction ushered humanity into the nuclear age."
+  }
+ ],
+ "related_topics": [
+  "World War I",
+  "World War II",
+  "The Holocaust",
+  "Cold War",
+  "Treaty of Versailles"
+ ],
+ "word_count": 1392,
+ "timeline_events": 20,
+ "research_status": "complete",
+ "updated_at": "2027-01-02T08:51:57Z",
+ "knowledge_sources": [
+  "https://en.wikipedia.org/wiki/World_war"
+ ],
+ "attribution": "Contains content synthesized with knowledge from Wikipedia/Wikidata — CC BY-SA",
+ "image_key": "news-images/3e8ae999e91845af3fe355126e8e841708f97c46.jpg"
 }

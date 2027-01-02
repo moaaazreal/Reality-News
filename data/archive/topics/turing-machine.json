@@ -110,8 +110,8 @@
  ],
  "recent_articles": [],
  "source": "AI discovery engine (random topics pass)",
- "image": "https://f005.backblazeb2.com/file/RealityNews/news-images/45e46fa111d6712c421805c19e73b5a365ac4d11.jpg?Authorization=3_20261221075147_60d0b14df1091515fe8c321e_14bcd3578017cd4a8ca67b0858982de0bcad72e4_005_20261228075147_0000_dnld",
- "image_attribution": "FocalPoint / CC BY-SA 4.0 / Wikimedia Commons",
+ "image": "https://f005.backblazeb2.com/file/RealityNewsArchive/news-images/cc5627bb8c6e28a64ca88b28f84839e62b0cefb5.jpg?Authorization=3_20270102085205_96b7f44a8ecba8f31473c32c_beb97208cb3e47e09e23e474bf5e819eaca7ba6f_005_20270109085205_0000_dnld",
+ "image_attribution": "ComputerUserUser / CC0 / Wikimedia Commons",
  "history": "The history of the Turing machine begins in the mid-1930s amidst intense mathematical inquiry into the foundations of logic and the scope of decidability. In 1936, British mathematician Alan Turing published his landmark paper, 'On Computable Numbers, with an Application to the Entscheidungsproblem', which conceptualized the automatic machine or a-machine. Working independently around the same time, American logician Alonzo Church developed the lambda calculus, another formal system capturing effective computability. Church recognized the power of Turing's formulation and coined the moniker 'Turing machine' in a 1937 review of Turing's paper, eventually leading to the formulation of the Church-Turing thesis.\n\nDuring the 1940s and 1950s, as electronic computers began to emerge from the theoretical drawing boards into physical reality, the Turing machine transitioned from a tool for logical proof into the foundational paradigm of theoretical computer science. Researchers such as Martin Davis and Emil Post further explored computability and recursion theory, formalizing the boundaries between what machines could and could not compute. The halting problem, proven undecidable by Turing using his machine model, became a cornerstone concept establishing that certain algorithmic questions possess no general computational solution.\n\nIn subsequent decades, as computer science matured into an independent academic discipline, the Turing machine served as the baseline for complexity theory—the classification of problems based on the time and space required by a Turing machine to solve them. Concepts like polynomial time and NP-completeness rely directly on Turing machine variants, such as deterministic and non-deterministic Turing machines. Although physical computers diverged architecturally by adopting random-access memory and integrated circuits, the Turing machine remains the ultimate theoretical benchmark for assessing computational capability and programming language expressiveness.",
  "significance": "The Turing machine remains the bedrock of theoretical computer science, providing a rigorous mathematical framework to define algorithms, computability, and computational complexity. It underpins the concept of Turing completeness, which defines whether a programming language or hardware system can simulate any computer algorithm. Furthermore, proofs surrounding the unsolvability of the halting problem established permanent theoretical boundaries on software verification and automated reasoning.",
  "key_events": [
@@ -173,5 +173,6 @@
   "1980s",
   "2010s",
   "2020s"
- ]
+ ],
+ "image_key": "news-images/cc5627bb8c6e28a64ca88b28f84839e62b0cefb5.jpg"
 }
