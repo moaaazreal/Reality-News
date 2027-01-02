@@ -239,7 +239,7 @@ const RN_UI = (() => {
           '<li><a href="' + page("about.html") + '">About Us</a></li><li><a href="' + page("editorial-policy.html") + '">Editorial Policy</a></li>' +
           '<li><a href="' + page("corrections.html") + '">Corrections</a></li><li><a href="' + page("advertising.html") + '">Advertising</a></li>' +
           '<li><a href="' + page("privacy-policy.html") + '">Privacy Policy</a></li><li><a href="' + page("terms.html") + '">Terms of Service</a></li>' +
-          '<li><a href="' + page("contact.html") + '">Contact</a></li>' +
+          '<li><a href="' + page("support.html") + '">Support</a></li><li><a href="' + page("contact.html") + '">Contact</a></li>' +
         "</ul></div>" +
       "</div>" +
       /* Dec 22 owner: NO ads in the footer — ads live in-content, sticky

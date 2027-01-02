@@ -1,5 +1,6 @@
-"""Reality News — Daily Validation (Blueprint 21.4)
-Checks JSON structure, counts, duplicate IDs, timestamps, manifests."""
+"""Reality News — Daily Validation (Blueprint 21.4, Jan 2027 archive-only)
+Checks archive index/topics/events JSON structure + counts + safety rules.
+(News checks removed with the news system — owner order.)"""
 
 import json
 import os
@@ -20,40 +21,48 @@ def load(path):
         return json.load(f)
 
 
-def check_articles(path):
-    d = load(path)
-    if d is None:
-        warnings.append(f"{path}: missing (acceptable for breaking)")
-        return
-    arts = d.get("articles", [])
-    ids = [a.get("id") for a in arts]
-    dups = len(ids) - len(set(ids))
-    if dups:
-        errors.append(f"{path}: {dups} duplicate IDs")
-    for a in arts[:5]:
-        if not a.get("title") or not a.get("url"):
-            errors.append(f"{path}: invalid article record (missing title/url)")
-            break
-    print(f"  {path}: {len(arts)} articles")
-
-
 def main():
-    print("Reality News — Data Validation")
-    check_articles("news/latest.json")
-    check_articles("news/breaking.json")
-    check_articles("news/trending.json")
-
-    m = load("news/manifest.json")
-    if not m:
-        errors.append("news/manifest.json missing")
-    else:
-        print(f"  manifest version: {m.get('version')}")
+    print("Reality News — Archive Data Validation")
 
     idx = load("archive/index.json")
     if not idx:
-        warnings.append("archive/index.json missing")
+        errors.append("archive/index.json missing")
     else:
-        print(f"  archive topics: {len(idx.get('topics', []))}")
+        topics = idx.get("topics", [])
+        events = idx.get("events", [])
+        print(f"  archive topics: {len(topics)}")
+        print(f"  archive events: {len(events)}")
+        slugs = [t.get("slug") for t in topics]
+        dups = len(slugs) - len(set(slugs))
+        if dups:
+            errors.append(f"archive/index.json: {dups} duplicate topic slugs")
+
+    tdir = os.path.join(DATA, "archive", "topics")
+    if os.path.isdir(tdir):
+        files = [f for f in os.listdir(tdir) if f.endswith(".json")]
+        bad = 0
+        for f in files:
+            try:
+                with open(os.path.join(tdir, f), "r", encoding="utf-8") as fh:
+                    t = json.load(fh)
+                if not t.get("name") or not t.get("slug"):
+                    bad += 1
+            except Exception:
+                bad += 1
+        print(f"  topic files: {len(files)} ({bad} invalid)")
+        if bad:
+            warnings.append(f"{bad} invalid topic files")
+        if idx and len(idx.get("topics", [])) and len(files) < len(idx.get("topics", [])) // 2:
+            warnings.append("topic files far fewer than index topics")
+    else:
+        warnings.append("data/archive/topics/ missing")
+
+    edir = os.path.join(DATA, "archive", "events")
+    if os.path.isdir(edir):
+        n = len([f for f in os.listdir(edir) if f.endswith(".json")])
+        print(f"  event files: {n}")
+    else:
+        warnings.append("data/archive/events/ missing")
 
     # B2 token must not be tracked in data/
     if os.path.exists(os.path.join(DATA, "b2_token.json")):
